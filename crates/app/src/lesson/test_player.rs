@@ -457,6 +457,7 @@ fn TestView(test: TestContent) -> Element {
                     aria_valuenow: "{pct}",
                     div { class: "lp-bar", style: "inline-size: {pct}%" }
                 }
+                crate::desk::FocusToggle {}
             }
             if *confirm_close.read() {
                 div { class: "lt-confirm-backdrop",

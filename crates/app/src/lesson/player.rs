@@ -439,7 +439,10 @@ pub(super) fn PlayerView(
         .replace("{total}", &format_number(count_total as u64, lang, eastern));
     drop(p);
 
-    let with_notes = wide && *notes_open.read();
+    // Focus mode leaves only the lesson: the notes pane and its button step aside.
+    let focused = try_use_context::<crate::settings::device::DevicePrefs>()
+        .is_some_and(|prefs| *prefs.study_focus.read());
+    let with_notes = wide && !focused && *notes_open.read();
     rsx! {
         div { class: if with_notes { "lp with-notes" } else { "lp" },
             div { class: "lp-main",
@@ -462,9 +465,10 @@ pub(super) fn PlayerView(
                     aria_valuenow: "{pct}",
                     div { class: "lp-bar", style: "inline-size: {pct}%" }
                 }
-                if wide && !with_notes {
+                if wide && !focused && !with_notes {
                     notes::ShowNotes { on_show: move |_| notes_open.set(true) }
                 }
+                crate::desk::FocusToggle {}
             }
             div { class: "lp-body",
                 div { class: "lp-col", key: "{step:?}", tabindex: "-1", "data-lesson-stage": "true",

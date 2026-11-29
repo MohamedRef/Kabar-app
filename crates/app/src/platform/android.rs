@@ -353,6 +353,20 @@ pub fn system_bars(day: i32, night: i32) -> Result<(), String> {
     })
 }
 
+/// `SystemBars.immersive(activity, on)`: focus mode hides or shows the bars.
+pub fn immersive(on: bool) -> Result<(), String> {
+    with_activity(|env, activity| {
+        let class = app_class(env, activity, jni_str!("app.kabar.SystemBars"))?;
+        env.call_static_method(
+            &class,
+            jni_str!("immersive"),
+            jni_sig!("(Landroid/app/Activity;Z)V"),
+            &[JValue::Object(activity), JValue::Bool(on)],
+        )?;
+        Ok(())
+    })
+}
+
 /// `BackKey.install(activity)`, then `WebViewGuard.install(activity)`: routes
 /// the Back key through the page, guards the WebView against a lost
 /// renderer, and returns how recent runs ended, one per line.

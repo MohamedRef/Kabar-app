@@ -8,6 +8,7 @@ import android.os.Build
 import android.view.View
 import android.view.Window
 import android.view.WindowManager
+import android.view.WindowInsets
 import android.view.WindowInsetsController
 
 /**
@@ -44,6 +45,35 @@ object SystemBars {
                 flags = if (lightBars) flags or light else flags and light.inv()
                 @Suppress("DEPRECATION")
                 window.decorView.systemUiVisibility = flags
+            }
+        }
+    }
+
+    /**
+     * Focus mode: hides the status and navigation bars while a lesson or a
+     * review session is in focus; a swipe from the edge shows them for a
+     * moment. `on = false` brings them back.
+     */
+    @JvmStatic
+    fun immersive(activity: Activity, on: Boolean) {
+        activity.runOnUiThread {
+            val window = activity.window
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                val controller = window.insetsController ?: return@runOnUiThread
+                if (on) {
+                    controller.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                    controller.hide(WindowInsets.Type.systemBars())
+                } else {
+                    controller.show(WindowInsets.Type.systemBars())
+                }
+            } else {
+                @Suppress("DEPRECATION")
+                val hide = View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY or View.SYSTEM_UI_FLAG_FULLSCREEN or
+                    View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+                @Suppress("DEPRECATION")
+                val flags = window.decorView.systemUiVisibility
+                @Suppress("DEPRECATION")
+                window.decorView.systemUiVisibility = if (on) flags or hide else flags and hide.inv()
             }
         }
     }

@@ -110,26 +110,28 @@ pub fn Handle(pane: Pane) -> Element {
     }
 }
 
-/// Focus mode for a review session on tablet and Mac: one press hides the
-/// sidebar, the next brings it back; the choice stays on this device.
-/// Hidden on phones, where a session already has the whole screen.
+/// Focus mode, on every platform and width (shared `study_ui::FocusToggle`):
+/// while a lesson or a review session is open, one press hides the sidebar,
+/// rail and top bars, and on Android the status and navigation bars too, so
+/// only the task is left. The choice stays on this device; pressed again,
+/// everything comes back.
 #[component]
 pub fn FocusToggle() -> Element {
     let ui = use_context::<Ui>();
-    let db = use_context::<Db>();
-    let prefs = use_context::<DevicePrefs>();
-    let on = *prefs.study_focus.read();
-    let label = ui.t(if on { DeskMsg::FocusOff } else { DeskMsg::FocusOn });
+    let db = try_use_context::<Db>();
+    let prefs = try_use_context::<DevicePrefs>();
+    let on = prefs.is_some_and(|p| *p.study_focus.read());
+    crate::platform::use_immersive(on);
+    // Test harnesses without device preferences draw no toggle.
+    let (Some(db), Some(prefs)) = (db, prefs) else {
+        return rsx! {};
+    };
     rsx! {
-        div { class: "focus-bar",
-            button {
-                class: "focus-toggle",
-                aria_pressed: if on { "true" } else { "false" },
-                title: "{label}",
-                onclick: move |_| prefs.set_study_focus(&db, !on),
-                span { aria_hidden: "true", if on { "⤡ " } else { "⤢ " } }
-                "{label}"
-            }
+        study_ui::FocusToggle {
+            on,
+            enter: ui.t(DeskMsg::FocusOn),
+            leave: ui.t(DeskMsg::FocusOff),
+            ontoggle: move |v: bool| prefs.set_study_focus(&db, v),
         }
     }
 }
