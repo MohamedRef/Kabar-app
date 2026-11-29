@@ -285,6 +285,7 @@ fn WordCard(i: usize) -> Element {
                 button {
                     class: "chip draft",
                     onclick: move |_| {
+                        crate::returns::leave(ui);
                         let mut screen = ui.screen;
                         screen.set(Screen::Teach);
                     },
@@ -450,6 +451,7 @@ pub(super) fn remove_highlight(db: &Db, st: ReaderState, id: &str) {
 
 /// Opens Teach Kabar with the word and its sentence filled in.
 pub(crate) fn teach_word(ui: Ui, inbox: TeachInbox, seed: TeachSeed) {
+    crate::returns::leave(ui);
     let mut slot = inbox.0;
     slot.set(Some(seed));
     let mut screen = ui.screen;

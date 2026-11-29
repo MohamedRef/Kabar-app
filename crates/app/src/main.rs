@@ -42,6 +42,7 @@ mod portraits;
 mod pron;
 mod reader;
 mod reset;
+mod returns;
 mod review;
 mod schedule;
 mod screen;

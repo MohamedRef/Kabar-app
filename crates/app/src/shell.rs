@@ -109,6 +109,8 @@ pub(super) fn Shell() -> Element {
             }
             main { class: "content", key: "{current:?}-{generation}-{persistence::READ_RETRY}",
                 persistence::ReadNotice {}
+                // After a jump out of a text: one way back to it (returns.rs).
+                returns::ReturnBar {}
                 if !settings_open { persistence::SaveNotice {} }
                 match current {
                     Screen::Today => rsx! { coach::today::Today {} },
