@@ -160,7 +160,10 @@ fn PlaceLine(found: Found) -> Element {
             " "
             button {
                 class: "ghost small",
-                onclick: move |_| ui.open_lesson(lesson.clone()),
+                onclick: move |_| {
+                    crate::returns::leave(ui);
+                    ui.open_lesson(lesson.clone());
+                },
                 "{ui.t(ReaderMsg::GrammarOpenLesson)}"
             }
         }
