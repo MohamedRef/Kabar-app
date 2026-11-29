@@ -22,6 +22,7 @@ kotlin {
 tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile>("compileTestKotlin") {
     source(file("../src/main/kotlin/app/kabar/WebViewGuard.kt"))
     source(file("../src/main/kotlin/app/kabar/BackKeys.kt"))
+    source(file("../src/main/kotlin/app/kabar/KabarFront.kt"))
 }
 
 tasks.test {

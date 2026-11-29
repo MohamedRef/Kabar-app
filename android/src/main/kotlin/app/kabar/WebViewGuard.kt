@@ -45,6 +45,7 @@ object WebViewGuard {
     private const val PREFS = "kabar_exits"
     private const val SEEN = "seen"
     private const val GONE = "renderer_gone"
+    private const val JAVA_CRASH = "java_crash"
     /** How long [install] keeps looking for wry's WebView (it may come after the first render). */
     private const val TRIES = 40
     private const val RETRY_MS = 250L
@@ -59,9 +60,54 @@ object WebViewGuard {
     // Keep platform lifecycle and process side effects out of JVM regression tests.
     // The public entry point always uses the real Android recovery policy.
     internal fun install(activity: Activity, recovery: RendererRecovery): String {
+        keepJavaCrashes(activity.applicationContext)
         activity.runOnUiThread { attach(activity, 0, recovery) }
         return exits(activity.applicationContext)
     }
+
+    /**
+     * Android's exit record only says "CRASH (Java)". Keeps the exception and
+     * its first frames for the next start's diagnostics, then lets the
+     * previous handler end the process as before. Once per process.
+     */
+    private fun keepJavaCrashes(context: Context) {
+        val previous = Thread.getDefaultUncaughtExceptionHandler()
+        if (previous is CrashKeeper) return
+        Thread.setDefaultUncaughtExceptionHandler(CrashKeeper(context, previous))
+    }
+
+    private class CrashKeeper(
+        private val context: Context,
+        private val previous: Thread.UncaughtExceptionHandler?,
+    ) : Thread.UncaughtExceptionHandler {
+        override fun uncaughtException(thread: Thread, e: Throwable) {
+            try {
+                context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+                    .putString(JAVA_CRASH, javaCrashLine(thread.name, e))
+                    .commit()
+            } catch (ignored: Throwable) {
+                // Never stand in the way of the crash itself.
+            }
+            previous?.uncaughtException(thread, e)
+        }
+    }
+
+    internal fun javaCrashLine(thread: String, e: Throwable): String {
+        val lines = mutableListOf("${Instant.now()} Java crash on thread $thread: $e")
+        e.stackTrace.take(FRAMES).forEach { lines.add("  at $it") }
+        var cause = e.cause
+        var depth = 0
+        while (cause != null && cause !== e && depth < 3) {
+            lines.add("  caused by $cause")
+            cause.stackTrace.take(2).forEach { lines.add("  at $it") }
+            cause = cause.cause
+            depth++
+        }
+        return lines.joinToString("\n")
+    }
+
+    /** Stack frames kept for a Java crash: enough to find the line. */
+    private const val FRAMES = 8
 
     private fun attach(activity: Activity, tries: Int, recovery: RendererRecovery) {
         if (activity.isFinishing || activity.isDestroyed) return
@@ -125,6 +171,7 @@ object WebViewGuard {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val lines = mutableListOf<String>()
         prefs.getString(GONE, null)?.let { lines.add(it) }
+        prefs.getString(JAVA_CRASH, null)?.let { lines.add(it) }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             val seen = prefs.getLong(SEEN, 0L)
             val am = context.getSystemService(ActivityManager::class.java)
@@ -143,7 +190,7 @@ object WebViewGuard {
             }
             fresh.lastOrNull()?.let { prefs.edit().putLong(SEEN, it.timestamp).apply() }
         }
-        prefs.edit().remove(GONE).apply()
+        prefs.edit().remove(GONE).remove(JAVA_CRASH).apply()
         return lines.joinToString("\n")
     }
 

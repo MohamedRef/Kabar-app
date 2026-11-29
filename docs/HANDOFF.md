@@ -439,7 +439,16 @@ Rules (Mohamed's decisions; all in force):
   the Back key through the page (every Back = one step; exit only from Today).
   Tests use `history.system()`, not `history.back()`.
 - Android crash reports start from Settings › Storage diagnostics
-  (WebViewGuard records renderer loss and exit reasons).
+  (WebViewGuard records renderer loss and exit reasons). The next start
+  also shows the last Java crash (exception and first frames, kept by
+  WebViewGuard's uncaught-exception handler) and the last Rust panic
+  (`last-panic.txt` in the data folder, `diag::keep_panics_in`).
+- One Kabar screen per process: `MainActivity` is `singleTop`, and the
+  invisible helpers (SignInReturnActivity, ShareActivity, UpdateTapActivity) bring the running
+  task forward through `KabarFront` instead of starting the launcher intent.
+  A second MainActivity in the same process crashes Kabar (Rust and its
+  WebView start once). `scripts/android-check-apk.sh` checks the launch mode;
+  `android/renderer-tests` covers KabarFront and the Java crash note.
 
 - Journey test (audit F23): `store/journey_tests.rs` runs first launch →
   grade → restart → restore (backup on a new phone) → two-device sync on
@@ -525,6 +534,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-11-29: v2026.11.25 crashed (native + Java, in front) on Google sign-in from Welcome after the manual reinstall the new signing key required: the installer had opened Kabar, so "Back to Kabar" put a second MainActivity in the same process. Fixed with `singleTop` + `KabarFront`; diagnostics now keep the last Java crash and Rust panic. Batna has the same SignInReturn code.
 - 2026-11-26: Release gained a "Dry run" option (off by default), matching Steps; the three apps share one release flow.
 - 2026-11-26: Today puts the hero (the one next step) above the lesson-plan card, the plan's lessons-left count agrees with its noun (`coach/agenda.rs` `lessons_left`), and the theme sets study-ui's role tokens `--ui-brand` (primary green) and `--ui-ok`, so shared calendar ink never uses the pale `--accent` container.
 - 2026-11-26. Calendar and agenda unit headings open that exact unit on its own route. Lesson titles open their players.

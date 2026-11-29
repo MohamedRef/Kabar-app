@@ -40,12 +40,8 @@ class ShareActivity : Activity() {
         }
     }
 
-    /** Same intent the launcher uses: resumes the existing task instead of restarting the app. */
-    private fun openKabar() {
-        val launch = packageManager.getLaunchIntentForPackage(packageName) ?: return
-        launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
-        startActivity(launch)
-    }
+    /** Resumes the running Kabar instead of starting a second copy of its screen (KabarFront). */
+    private fun openKabar() = KabarFront.bring(this)
 
     private companion object {
         const val TAG = "KabarShare"

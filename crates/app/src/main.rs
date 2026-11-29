@@ -153,6 +153,7 @@ fn open_store() -> Result<(Store, std::path::PathBuf), String> {
 fn open_store() -> Result<(Store, std::path::PathBuf), String> {
     let dir = platform::data_dir()?;
     std::fs::create_dir_all(&dir).map_err(|e| format!("{}: {e}", dir.display()))?;
+    diag::keep_panics_in(&dir);
     let path = dir.join("kabar.db");
     // A content bundle from the update feed replaces the built-in content
     // before anything reads it (update/content.rs).
