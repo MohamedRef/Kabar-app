@@ -123,7 +123,14 @@ fn main() {
         #[cfg(not(target_os = "macos"))]
         let menu = None;
         dioxus::LaunchBuilder::desktop()
-            .with_cfg(Config::new().with_window(window).with_menu(menu).with_disable_context_menu(true))
+            .with_cfg(
+                Config::new()
+                    .with_window(window)
+                    .with_menu(menu)
+                    // The system menu brings Copy; study-shell's plain-copy
+                    // script shows it only over a selection or a text field.
+                    .with_disable_context_menu(false),
+            )
             .launch(App);
     }
     // The web: the kept database is read before the first screen.
@@ -132,7 +139,17 @@ fn main() {
         platform::web::boot().await;
         dioxus::launch(App);
     });
-    #[cfg(not(any(all(feature = "desktop", not(target_os = "android")), target_arch = "wasm32")))]
+    // Android: a long press must be free to select text for the system's
+    // Copy, so the WebView's contextmenu is not cancelled.
+    #[cfg(all(target_os = "android", feature = "mobile"))]
+    dioxus::LaunchBuilder::mobile()
+        .with_cfg(dioxus::mobile::Config::new().with_disable_context_menu(false))
+        .launch(App);
+    #[cfg(not(any(
+        all(feature = "desktop", not(target_os = "android")),
+        all(target_os = "android", feature = "mobile"),
+        target_arch = "wasm32"
+    )))]
     dioxus::launch(App);
 }
 
@@ -248,6 +265,10 @@ fn Loaded(db: Db, path: std::path::PathBuf) -> Element {
     annotated::use_words(&db);
     use_width_tracking(ui.width, ui.tablet);
     sheet::use_gestures();
+    // Selected text copies as plain text (Cmd/Ctrl+C, menus, long-press).
+    use_hook(|| {
+        document::eval(&study_shell::plain_copy_script());
+    });
     use_cloud(&db, path, ui, link);
     coach::use_clock(coach, db.clone());
     schedule::use_optimizer(db.clone(), ui, coach);

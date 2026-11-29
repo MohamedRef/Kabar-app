@@ -61,6 +61,8 @@ jobs:
         run: node --test crates/app/tests/system-back.test.cjs
       - name: Production Android Back and Settings keyboard regression tests
         run: node --test crates/app/tests/ui-runtime.test.mjs
+      - name: Copy selected text as plain text regression tests
+        run: node --test crates/app/tests/plain-copy.test.cjs
       - name: Content checks (lessons, tests, glosses, offline pack manifests)
         run: cargo run -p kabar-tools -- validate
       # Learner progress, answers and reviews point at content ids. Against
