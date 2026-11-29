@@ -63,5 +63,8 @@ class Intent {
     companion object {
         const val FLAG_ACTIVITY_NEW_TASK = 0x10000000
         const val FLAG_ACTIVITY_CLEAR_TASK = 0x00008000
+        const val FLAG_ACTIVITY_RESET_TASK_IF_NEEDED = 0x00200000
     }
 }
+
+class ComponentName(val packageName: String, val className: String)

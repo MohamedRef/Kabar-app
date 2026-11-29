@@ -1,5 +1,6 @@
 package android.app
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.PreferenceStore
 import android.content.Intent
@@ -19,6 +20,7 @@ open class Activity(val preferenceStore: PreferenceStore = PreferenceStore()) : 
 }
 
 class ActivityManager {
+    var appTasks: List<AppTask> = emptyList()
     var history: List<ApplicationExitInfo> = emptyList()
     var failQuery: Boolean = false
     val queries = mutableListOf<Triple<String, Int, Int>>()
@@ -28,6 +30,18 @@ class ActivityManager {
         if (failQuery) throw SecurityException("exit history unavailable")
         return history
     }
+
+    class AppTask(val taskInfo: RecentTaskInfo, private val gone: Boolean = false) {
+        var movedToFront = false
+            private set
+
+        fun moveToFront() {
+            if (gone) throw IllegalArgumentException("task gone")
+            movedToFront = true
+        }
+    }
+
+    class RecentTaskInfo(val baseActivity: ComponentName?, val topActivity: ComponentName?)
 
     class RunningAppProcessInfo {
         companion object { const val IMPORTANCE_FOREGROUND = 100 }

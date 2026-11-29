@@ -20,7 +20,7 @@ dex="$(mktemp)"
 trap 'rm -f "$dex"' EXIT
 unzip -p "$APK" 'classes*.dex' >"$dex"
 missing=0
-for cls in app/kabar/ShareActivity app/kabar/PendingShare app/kabar/OcrBridge app/kabar/ImagePickActivity app/kabar/ExportSaveActivity app/kabar/UpdateInstaller app/kabar/UpdateNotice app/kabar/UpdateCheckJob app/kabar/PushBridge app/kabar/PushService app/kabar/SignInReturnActivity; do
+for cls in app/kabar/ShareActivity app/kabar/PendingShare app/kabar/OcrBridge app/kabar/ImagePickActivity app/kabar/ExportSaveActivity app/kabar/UpdateInstaller app/kabar/UpdateNotice app/kabar/UpdateCheckJob app/kabar/PushBridge app/kabar/PushService app/kabar/SignInReturnActivity app/kabar/KabarFront; do
   if ! LC_ALL=C grep -aqF "L$cls;" "$dex"; then
     echo "Missing $cls in $APK"
     [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error::Missing $cls in the APK"
@@ -50,6 +50,8 @@ if command -v aapt2 >/dev/null; then
   grep -q "REQUEST_INSTALL_PACKAGES" <<<"$manifest" || fail "The manifest lost REQUEST_INSTALL_PACKAGES (self-updates)."
   grep -q "dataExtractionRules" <<<"$manifest" && grep -q "fullBackupContent" <<<"$manifest" \
     || fail "The manifest lost its backup rules: Auto Backup would copy the update APK and audio, go over 25 MB and skip kabar.db (#370)."
+  # singleTop is 1. A second MainActivity in one process crashes Kabar.
+  grep -qE 'launchMode\([^)]*\)=(1|\(type 0x10\)0x1)( |$)' <<<"$manifest" || fail "MainActivity lost launchMode=singleTop: a second Kabar screen would crash the app."
   grep -q "windowSoftInputMode" <<<"$manifest" || fail "MainActivity lost windowSoftInputMode=adjustResize: the keyboard would cover the Check button."
   # A debuggable APK runs slower and lets anyone with USB read Kabar's data.
   if grep -q "^application-debuggable" <<<"$badging"; then
