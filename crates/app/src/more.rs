@@ -245,7 +245,7 @@ pub fn TopBar(current: Screen) -> Element {
         UiLanguage::En => "Back",
     };
     rsx! {
-        header { class: "top-bar",
+        header { class: "top-bar", "data-study-chrome": "true",
             if tab {
                 span { class: "brand-small latin",
                     crate::brand::Mark {}

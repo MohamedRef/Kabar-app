@@ -474,7 +474,8 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
 | Releases | `v2026.11.16` (2026-11-22, alpha, build 964 at `1725fd1`); `v2026.11.15` (2026-11-22, alpha, build 962 at `baffc4e`); `v2026.11.10` published 2026-11-15 (alpha channel; calendar versions since `v2026.11.1`, 2026-11-08); previews every 4 h |
 | Critic loop | final pass 10 done 2026-11-04; loop closed. Don't start another unless asked. |
 | Open PRs / issues | 2026-11-19: no open PRs from the cloud session. Open issues: #661, #687, #688 (item 6), #689 (web at phone width; the 2026-11-19 sweep is in its comments), #692 (all its points decided, see Open work) and the code review's #710–#715 |
-| Mac desk tools | ⌘K quick search, drag-to-resize sidebar and Reader word panel, review focus mode (`crates/app/src/desk/`, 2026-11-11, ported from Batna) |
+| Mac desk tools | ⌘K quick search, drag-to-resize sidebar and Reader word panel (`crates/app/src/desk/`, 2026-11-11, ported from Batna) |
+| Focus mode | `desk::FocusToggle` = shared `study_ui::FocusToggle` (study-libs #50) on every width and platform, in lessons, tests and review sessions: hides `data-study-chrome` (sidebar, rail, top bar), the lesson notes pane, and on Android the system bars (`platform::use_immersive`, `SystemBars.immersive`); `pref.study_focus`, `data-study-focus` (2026-11-29) |
 | Brand | K2 since 2026-11-08: kawung launcher icon on batik indigo; the same mark beside the name (`brand.rs`) |
 | Start over | «ابدأ من الأول» per level or the whole course (ported from Batna #1341): one synced marker `reset.<level>` / `reset.all` in `settings`, its row HLC is the cutoff; nothing deleted, undo removes it (see § 2 Start over) |
 | Coverage | 94.42% when last measured 2026-11-04 (floor 93) |
@@ -534,6 +535,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-11-29: focus mode on every platform and width from the shared library (study-libs #50): the «تركيز» button now also shows in lessons and tests and on phones; on, it hides the sidebar, rail, top bar and the lesson notes pane, and on Android the status and navigation bars.
 - 2026-11-29: «ارجع للي كنت فيه»: a link out of a text in the Reader (a word's Teach Kabar or its waiting draft, a grammar point's «افتح الدرس») leaves a way back; the screen it opens shows a bar at the top that returns to the text (still open in `ReaderState`), and it hides once he is back in the Reader by any way; × lets it go. Shared order and bar with Batna and Steps (`study_shell::ReturnTrail`, `study_ui::ReturnBar`, study-libs #49); Kabar's spots and strings are in `crates/app/src/returns.rs`. Test: `returns::tests`.
 - 2026-11-29: copying selected text gives plain text everywhere (`study_shell::plain_copy_script`, study-libs #48): a `copy` handler writes only `text/plain` (the WebView's styled HTML pasted as a picture in some Mac apps); the desktop right-click menu (with Copy) is back, shown only over a selection or a text field, and the Reader keeps its own Save menu; Android no longer cancels `contextmenu`, so a long press can select text. Test: `node --test crates/app/tests/plain-copy.test.cjs`.
 - 2026-11-29: v2026.11.25 crashed (native + Java, in front) on Google sign-in from Welcome after the manual reinstall the new signing key required: the installer had opened Kabar, so "Back to Kabar" put a second MainActivity in the same process. Fixed with `singleTop` + `KabarFront`; diagnostics now keep the last Java crash and Rust panic. Batna has the same SignInReturn code.

@@ -201,6 +201,27 @@ pub fn system_bars(day: &str, night: &str) {
     }
 }
 
+/// Focus mode on Android: the status and navigation bars hide while the
+/// calling component (the focus button of an open lesson or review session)
+/// is mounted and focus is on; a swipe from the edge shows them for a
+/// moment. They come back when focus goes off or the task closes. Nothing
+/// on the Mac or the web, where hiding the app's own chrome is the whole
+/// of focus.
+pub fn use_immersive(on: bool) {
+    use dioxus::prelude::*;
+    use_effect(use_reactive!(|on| immersive(on)));
+    use_drop(|| immersive(false));
+}
+
+fn immersive(on: bool) {
+    #[cfg(target_os = "android")]
+    if let Err(e) = android::immersive(on) {
+        crate::diag::report!("focus bars failed: {e}");
+    }
+    #[cfg(not(target_os = "android"))]
+    let _ = on;
+}
+
 /// Android: keeps a lost WebView renderer from crashing Kabar
 /// (`app.kabar.WebViewGuard`). Android reclaims a backgrounded app's
 /// renderer under memory pressure; unhandled, that kills Kabar as a crash

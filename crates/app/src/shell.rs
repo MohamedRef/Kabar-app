@@ -44,7 +44,7 @@ pub(super) fn Shell() -> Element {
 
     rsx! {
         div { class: "shell",
-            nav { class: "nav", aria_label: "Kabar",
+            nav { class: "nav", "data-study-chrome": "true", aria_label: "Kabar",
                 div { class: "brand latin",
                     crate::brand::Mark {}
                     span { class: "brand-words",

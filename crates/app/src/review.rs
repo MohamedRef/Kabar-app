@@ -224,7 +224,7 @@ pub fn ReviewScreen() -> Element {
                 p { class: "review-error", role: "alert", "{ui.t(msg)}" }
             }
             if matches!(view, View::Classic | View::Wall | View::Burst) {
-                crate::desk::FocusToggle {}
+                div { class: "focus-bar", crate::desk::FocusToggle {} }
             }
             match view {
                 View::Home => rsx! { ReviewHome {} },

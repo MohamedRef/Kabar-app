@@ -38,7 +38,7 @@
      are not, and a hidden sidebar has no edge. */
   .app:is([data-width="compact"], [data-width="medium"], [data-nav="slim"]) .kb-resize[data-pane="nav"],
   .app:has(.reader.focus) .kb-resize[data-pane="nav"],
-  .app[data-study-focus="on"][data-focus="true"] .kb-resize[data-pane="nav"] { display: none; }
+  .app[data-study-focus="on"]:has(.study-focus-toggle) .kb-resize[data-pane="nav"] { display: none; }
 
   /* The Reader's word panel: a thin column between the text and the card. */
   .app:is([data-width="expanded"], [data-width="large"], [data-width="extra-large"]) .read-layout.with-panel {
@@ -52,22 +52,12 @@
   .kb-resize-grip { transition: none; }
 }
 
-/* ---------- focus mode for review sessions ---------- */
-.focus-bar { display: none; }
-.app:not([data-width="compact"]) .focus-bar {
-  display: flex; justify-content: flex-end; margin-block-end: var(--sp-2, 0.5rem);
-}
-.focus-toggle {
-  display: inline-flex; align-items: center; gap: var(--sp-1, 0.25rem);
-  min-block-size: var(--tap); padding-inline: var(--sp-3, 0.75rem);
-  border: 1px solid var(--line); border-radius: var(--radius-pill);
-  background: var(--surface); color: var(--text); font-size: var(--fs-sm, 0.875rem); font-weight: 600;
-}
-.focus-toggle:hover { border-color: var(--primary, var(--indigo)); }
-.focus-toggle[aria-pressed="true"] { background: var(--soft); color: var(--indigo); border-color: color-mix(in srgb, var(--indigo) 30%, var(--line)); }
-/* On: the sidebar or rail steps aside while a session holds the screen. */
-.app[data-study-focus="on"][data-focus="true"]:not([data-width="compact"]) .shell { grid-template-columns: minmax(0, 1fr); }
-.app[data-study-focus="on"][data-focus="true"]:not([data-width="compact"]) .nav { display: none; }
+/* ---------- focus mode (desk::FocusToggle, study_ui::FOCUS_CSS) ----------
+   On every width: while a lesson or a review session shows the toggle and
+   focus is on, the sidebar, rail and top bars (data-study-chrome) step
+   aside and the task takes the whole window. */
+.focus-bar { display: flex; justify-content: flex-end; margin-block-end: var(--sp-2, 0.5rem); }
+.app[data-study-focus="on"]:has(.study-focus-toggle) .shell { grid-template-columns: minmax(0, 1fr); }
 
 /* ---------- quick search ---------- */
 .nav-search .nav-kbd {
