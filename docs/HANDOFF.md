@@ -444,7 +444,7 @@ Rules (Mohamed's decisions; all in force):
   WebViewGuard's uncaught-exception handler) and the last Rust panic
   (`last-panic.txt` in the data folder, `diag::keep_panics_in`).
 - One Kabar screen per process: `MainActivity` is `singleTop`, and the
-  invisible helpers (SignInReturnActivity, ShareActivity) bring the running
+  invisible helpers (SignInReturnActivity, ShareActivity, UpdateTapActivity) bring the running
   task forward through `KabarFront` instead of starting the launcher intent.
   A second MainActivity in the same process crashes Kabar (Rust and its
   WebView start once). `scripts/android-check-apk.sh` checks the launch mode;
