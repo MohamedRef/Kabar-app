@@ -11,6 +11,7 @@ use kabar_protocol::coach::{
     ActivityKind, CoachProfile, DailyPlan, LanguageFocus, LaunchedPlanStep, LocalDate, PlanItem,
     PlanItemKind, PlanSize, ReminderStyle,
 };
+use study_ui::{StudyStartAction, StudyStartActions};
 
 use super::text::{self, T, tt};
 use super::widgets::{Nur, Progress, SizePicker, Stat};
@@ -104,6 +105,56 @@ fn pick_size(db: &Db, coach: Coach, profile: &CoachProfile, today: LocalDate, si
     rev += 1;
 }
 
+#[derive(Clone, PartialEq)]
+struct StudyStarts {
+    lesson: StudyStartAction,
+    review: Option<StudyStartAction>,
+}
+
+fn study_starts(
+    ui: Ui,
+    db: &Db,
+    coach: Coach,
+    profile: &CoachProfile,
+    plan: &DailyPlan,
+    done: &[bool],
+) -> Option<StudyStarts> {
+    let pending = || plan.items.iter().zip(done).filter(|(_, done)| !**done).map(|(item, _)| item);
+    let review_item = pending().find(|item| matches!(item.kind, PlanItemKind::Review { .. }));
+    let lang = ui.lang();
+    let lesson = if profile.target.is_some() {
+        let next = super::agenda::next_assignment(db, &coach, profile, u32::from(plan.size.minutes()), lang)?;
+        let id = next.id.clone();
+        StudyStartAction {
+            label: tt(lang, T::StartLessons).into(),
+            detail: next.title.clone(),
+            on_open: EventHandler::new(move |()| ui.open_lesson(id.clone())),
+        }
+    } else {
+        review_item?;
+        let step = pending().find(|item| matches!(item.kind, PlanItemKind::Lesson { .. }))?;
+        let PlanItemKind::Lesson { unit_id } = &step.kind else { return None };
+        let title = lesson_for(db, coach, unit_id).and_then(|id| crate::journey::lesson_title(&id))?;
+        let step = step.clone();
+        let date = plan.date;
+        let db = db.clone();
+        StudyStartAction {
+            label: tt(lang, T::StartLessons).into(),
+            detail: title,
+            on_open: EventHandler::new(move |()| start_item(ui, &db, coach, &step, date)),
+        }
+    };
+    let review = review_item.map(|item| {
+        let mut screen = ui.screen;
+        StudyStartAction {
+            label: tt(lang, T::ReviewCards).into(),
+            detail: labels::minutes(&ui, u32::from(item.minutes)),
+            on_open: EventHandler::new(move |()| screen.set(Screen::Review)),
+        }
+    });
+    Some(StudyStarts { lesson, review })
+}
+
 #[component]
 pub fn Today() -> Element {
     let ui = use_context::<Ui>();
@@ -152,6 +203,7 @@ pub fn Today() -> Element {
     ];
     // The one clear next step: the first thing on the plan not done yet.
     let next = (0..plan.items.len()).find(|&i| !progress.done.get(i).copied().unwrap_or(false));
+    let starts = study_starts(ui, &db, coach, &profile, &plan, &progress.done);
     let recap_ready =
         recap::recap_ready(progress.goal_met, stats.studied(), coach.time_of_day(), &profile.study_times);
 
@@ -163,7 +215,7 @@ pub fn Today() -> Element {
         div { class: "coach-grid today-grid",
             div { class: "today-main",
                 if welcome {
-                    WelcomeBack { profile: profile.clone(), plan: plan.clone(), today }
+                    WelcomeBack { profile: profile.clone(), plan: plan.clone(), today, starts }
                     if profile.target.is_some() { super::agenda::Agenda { profile: profile.clone(), today_minutes: goal } }
                 } else {
                     div { class: "today-size", role: "group", aria_label: "{tt(ui.lang(), T::HowLong)}",
@@ -180,6 +232,7 @@ pub fn Today() -> Element {
                     Hero {
                         plan: plan.clone(),
                         next,
+                        starts,
                         minutes_done: progress.minutes_done,
                         left: minutes_left(
                             u32::from(plan.size.minutes()),
@@ -258,7 +311,13 @@ pub(super) fn minutes_left(goal: u32, done: u32, open_steps: u32) -> u32 {
 }
 
 #[component]
-fn Hero(plan: DailyPlan, next: Option<usize>, minutes_done: u32, left: u32) -> Element {
+fn Hero(
+    plan: DailyPlan,
+    next: Option<usize>,
+    minutes_done: u32,
+    left: u32,
+    #[props(default)] starts: Option<StudyStarts>,
+) -> Element {
     let ui = use_context::<Ui>();
     let db = use_context::<Db>();
     let coach = use_context::<Coach>();
@@ -280,6 +339,9 @@ fn Hero(plan: DailyPlan, next: Option<usize>, minutes_done: u32, left: u32) -> E
                 p { class: "hero-eyebrow", "{tt(lang, T::PlanEyebrow)}" }
                 h2 { id: "hero-title", class: "hero-title", "{tt(lang, T::AllDoneTitle)}" }
                 {time}
+                if let Some(starts) = starts {
+                    StudyStartActions { lesson: starts.lesson, review: starts.review }
+                } else {
                 button {
                     class: "primary wide hero-start",
                     onclick: move |_| match &more {
@@ -294,6 +356,7 @@ fn Hero(plan: DailyPlan, next: Option<usize>, minutes_done: u32, left: u32) -> E
                         " · "
                         bdi { lang: "id", dir: "ltr", "{t}" }
                     }
+                }
                 }
             }
         };
@@ -322,6 +385,11 @@ fn Hero(plan: DailyPlan, next: Option<usize>, minutes_done: u32, left: u32) -> E
     let start = step.clone();
     let date = plan.date;
     let id = step.id.clone();
+    // Reading and weak-spot steps have their own dedicated route.
+    let show_plan_start = starts.is_none()
+        || matches!(step.kind, PlanItemKind::Reading | PlanItemKind::WeakSpot { .. })
+        || (matches!(step.kind, PlanItemKind::Review { .. })
+            && starts.as_ref().is_some_and(|starts| starts.review.is_none()));
     rsx! {
         crate::ui::Card { class: "hero today-hero", aria_labelledby: "hero-title",
             p { class: "hero-eyebrow",
@@ -348,6 +416,10 @@ fn Hero(plan: DailyPlan, next: Option<usize>, minutes_done: u32, left: u32) -> E
                 }
             }
             {time}
+            if let Some(starts) = starts {
+                StudyStartActions { lesson: starts.lesson, review: starts.review }
+            }
+            if show_plan_start {
             button {
                 class: "primary wide hero-start",
                 onclick: {
@@ -356,6 +428,7 @@ fn Hero(plan: DailyPlan, next: Option<usize>, minutes_done: u32, left: u32) -> E
                 },
                 "{label}"
                 span { class: "chev hero-arrow", aria_hidden: "true" }
+            }
             }
             if manual {
                 button {
@@ -377,7 +450,12 @@ fn Hero(plan: DailyPlan, next: Option<usize>, minutes_done: u32, left: u32) -> E
 /// button for its first item, and a quiet way to pick a bigger plan.
 /// Never a streak count or a number of days away.
 #[component]
-fn WelcomeBack(profile: CoachProfile, plan: DailyPlan, today: LocalDate) -> Element {
+fn WelcomeBack(
+    profile: CoachProfile,
+    plan: DailyPlan,
+    today: LocalDate,
+    #[props(default)] starts: Option<StudyStarts>,
+) -> Element {
     let ui = use_context::<Ui>();
     let db = use_context::<Db>();
     let coach = use_context::<Coach>();
@@ -391,6 +469,9 @@ fn WelcomeBack(profile: CoachProfile, plan: DailyPlan, today: LocalDate) -> Elem
             h3 { class: "welcome-back-plan-title",
                 "{ui.t(CoachMsg::WelcomeBackPlan)} · {labels::minutes(&ui, u32::from(plan.size.minutes()))}"
             }
+            if let Some(starts) = starts.as_ref() {
+                StudyStartActions { lesson: starts.lesson.clone(), review: starts.review.clone() }
+            }
             ul { class: "plan",
                 for item in plan.items.iter() {
                     PlanRow {
@@ -403,7 +484,8 @@ fn WelcomeBack(profile: CoachProfile, plan: DailyPlan, today: LocalDate) -> Elem
                     }
                 }
             }
-            if let Some(item) = first {
+            if let Some(item) = first.filter(|item| starts.is_none() ||
+                matches!(item.kind, PlanItemKind::Reading | PlanItemKind::WeakSpot { .. })) {
                 button {
                     class: "primary wide welcome-back-start",
                     onclick: {

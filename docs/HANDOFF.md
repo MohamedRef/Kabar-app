@@ -460,6 +460,7 @@ Rules (Mohamed's decisions; all in force):
 ## 9. Current state (2026-11-24)
 
 Today uses shared compact cards for the coach’s assigned lessons. Stats shows the monthly study calendar with recorded activity and any named assignments before the learner's target level date. The study calendar shows total planned minutes in each date cell and opens a lesson from its full row. The month and selected day sit side by side when the calendar has enough space.
+The shared study-start cards open the first unfinished assignment and the existing Review screen independently. Without a target, a coach plan with both a pending lesson and pending cards uses the same two actions.
 
 Lesson and test choices can use several columns. Slides pair the teaching text with the example list on a wide reading surface.
 
@@ -535,6 +536,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-11-30: Today adopted the shared lesson and review start cards (study-libs #53).
 - 2026-11-29: focus mode on every platform and width from the shared library (study-libs #50): the «تركيز» button now also shows in lessons and tests and on phones; on, it hides the sidebar, rail, top bar and the lesson notes pane, and on Android the status and navigation bars.
 - 2026-11-29: «ارجع للي كنت فيه»: a link out of a text in the Reader (a word's Teach Kabar or its waiting draft, a grammar point's «افتح الدرس») leaves a way back; the screen it opens shows a bar at the top that returns to the text (still open in `ReaderState`), and it hides once he is back in the Reader by any way; × lets it go. Shared order and bar with Batna and Steps (`study_shell::ReturnTrail`, `study_ui::ReturnBar`, study-libs #49); Kabar's spots and strings are in `crates/app/src/returns.rs`. Test: `returns::tests`.
 - 2026-11-29: copying selected text gives plain text everywhere (`study_shell::plain_copy_script`, study-libs #48): a `copy` handler writes only `text/plain` (the WebView's styled HTML pasted as a picture in some Mac apps); the desktop right-click menu (with Copy) is back, shown only over a selection or a text field, and the Reader keeps its own Save menu; Android no longer cancels `contextmenu`, so a long press can select text. Test: `node --test crates/app/tests/plain-copy.test.cjs`.

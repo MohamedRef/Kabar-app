@@ -10,6 +10,8 @@ pub enum T {
     /// Above the duration chips.
     HowLong,
     StartPlan,
+    StartLessons,
+    ReviewCards,
     ContinuePlan,
     /// Hero's quiet second action (ticks a step that has no lesson record).
     MarkStepDone,
@@ -49,6 +51,11 @@ pub fn tt(lang: UiLanguage, msg: T) -> &'static str {
         (StartPlan, ArEg) => "ابدأ خطتك",
         (StartPlan, Ar) => "ابدأ خطتك",
         (StartPlan, En) => "Start your plan",
+        (StartLessons, ArEg) => "ابدأ مذاكرة الدروس",
+        (StartLessons, Ar) => "ابدأ دراسة الدروس",
+        (StartLessons, En) => "Start lessons",
+        (ReviewCards, ArEg | Ar) => "راجع الكروت",
+        (ReviewCards, En) => "Review cards",
         (ContinuePlan, ArEg) => "كمّل خطتك",
         (ContinuePlan, Ar) => "تابع خطتك",
         (ContinuePlan, En) => "Continue your plan",
