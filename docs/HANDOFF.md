@@ -240,7 +240,7 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 | `main-clock.yml` | every push to main | GitHub cron runs late here, so this waits until 4 h after the last preview, then dispatches preview APK, coverage and Settings browser. Newer merge restarts it. |
 | `android-preview.yml` | cron every 4 h (backup) + manual + main-clock | signed preview APK → `preview` release + feed (skips if main unchanged) |
 | `coverage.yml` | cron/main-clock + manual | line-coverage floor (93%). Red → fix in its own PR. |
-| `settings-browser.yml` | cron/main-clock + manual; PR only when its test changes | Playwright check of Settings on the web build; `scripts/ci-apt-install.sh` first points apt at an Ubuntu mirror that resolves (Azure, archive.ubuntu.com, kernel.org, MIT), since `--with-deps` calls apt |
+| `settings-browser.yml` | cron/main-clock + manual; PR only when its test changes | Playwright check of Settings on the web build; the shared study-libs action `.github/actions/apt-install` (pinned by commit) first points apt at an Ubuntu mirror that answers (Azure, archive.ubuntu.com, kernel.org, MIT; it rewrites any `*.archive.ubuntu.com` and security.ubuntu.com source), since `--with-deps` calls apt |
 | `android-webview-regression.yml` | `android/**` changes + manual | Kotlin/JVM tests |
 | `mac.yml` | nightly + manual, **never on PRs** | macOS build. Never wait on it to merge. |
 | `web-deploy.yml` | push to main touching app/core/protocol/content/web, and after a release | deploys Worker `kabar-web`, stamped with the preview version and build (`scripts/version.sh preview`, like the preview APK) |
@@ -536,6 +536,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-11-30: Dependency advisories went red on RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3): `ed25519-dalek` 3 brings 5.1.0, with study-libs `update-verify` on the same version; the Settings browser run uses the shared study-libs `apt-install` action instead of `scripts/ci-apt-install.sh`.
 - 2026-11-30: Today adopted the shared lesson and review start cards (study-libs #53).
 - 2026-11-29: focus mode on every platform and width from the shared library (study-libs #50): the «تركيز» button now also shows in lessons and tests and on phones; on, it hides the sidebar, rail, top bar and the lesson notes pane, and on Android the status and navigation bars.
 - 2026-11-29: «ارجع للي كنت فيه»: a link out of a text in the Reader (a word's Teach Kabar or its waiting draft, a grammar point's «افتح الدرس») leaves a way back; the screen it opens shows a bar at the top that returns to the text (still open in `ReaderState`), and it hides once he is back in the Reader by any way; × lets it go. Shared order and bar with Batna and Steps (`study_shell::ReturnTrail`, `study_ui::ReturnBar`, study-libs #49); Kabar's spots and strings are in `crates/app/src/returns.rs`. Test: `returns::tests`.
