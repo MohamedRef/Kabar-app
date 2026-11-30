@@ -298,6 +298,41 @@ fn today_shows_the_plan_and_changes_its_size() {
 }
 
 #[test]
+fn today_opens_the_assigned_lesson_and_review_independently() {
+    let date = today_of(MORNING);
+    let profile = CoachProfile {
+        target: Some(kabar_protocol::coach::Target { level: "bipa1".into(), by: date.add_days(20) }),
+        ..profile()
+    };
+    let db = db_with(Some(profile.clone()));
+    db.0.borrow_mut()
+        .save_plan(&DailyPlan {
+            date,
+            size: profile.daily_size,
+            comeback: false,
+            items: vec![PlanItem {
+                id: "review".into(),
+                kind: PlanItemKind::Review { cards: 5 },
+                minutes: 5,
+            }],
+        })
+        .unwrap();
+    let mut app = today_app(En, db, MORNING);
+    let coach = app.ctx::<Coach>();
+    let expected = app.dom.in_app(|| {
+        super::agenda::next_assignment(&app.db, &coach, &profile, u32::from(profile.daily_size.minutes()), En)
+            .expect("a lesson is assigned today")
+    });
+    app.click_on("button", tt(En, T::StartLessons));
+    assert_eq!(app.screen_now(), Screen::Lesson);
+    let ui = app.ctx::<crate::Ui>();
+    assert_eq!(app.dom.in_app(|| ui.lesson.peek().clone()).as_deref(), Some(expected.id.as_str()));
+    app.dom.in_app(|| ui.close_lesson());
+    app.click_on("button", tt(En, T::ReviewCards));
+    assert_eq!(app.screen_now(), Screen::Review);
+}
+
+#[test]
 fn today_steps_tick_off_and_untick() {
     let db = db_with(Some(CoachProfile { daily_size: PlanSize::Deep, ..profile() }));
     let mut app = today_app(En, db, MORNING);
@@ -809,10 +844,12 @@ fn coach_settings_need_a_profile() {
 
 // --- the wording helpers ------------------------------------------------------
 
-const ALL_T: [T; 20] = [
+const ALL_T: [T; 22] = [
     T::PlanEyebrow,
     T::HowLong,
     T::StartPlan,
+    T::StartLessons,
+    T::ReviewCards,
     T::ContinuePlan,
     T::MarkStepDone,
     T::ThenRows,

@@ -59,6 +59,18 @@ fn assignments(
     (rows, assignments)
 }
 
+pub(super) fn next_assignment(
+    db: &Db,
+    coach: &Coach,
+    profile: &CoachProfile,
+    today_minutes: u32,
+    lang: UiLanguage,
+) -> Option<&'static kabar_core::journey::Lesson> {
+    let (rows, calendar) = assignments(db, coach, profile, today_minutes, lang);
+    let next = calendar.first()?.next_lesson?;
+    Some(rows[next].1)
+}
+
 fn agenda_cards(
     ui: &Ui,
     agenda: &kabar_core::assignments::Agenda,
