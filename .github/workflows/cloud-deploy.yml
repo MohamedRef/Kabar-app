@@ -47,15 +47,15 @@ jobs:
           else
             echo "go=true" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         if: steps.ready.outputs.go == 'true'
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         if: steps.ready.outputs.go == 'true'
         with:
           targets: wasm32-unknown-unknown
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
         if: steps.ready.outputs.go == 'true'
         with:
           key: kabar-cloud-deploy
@@ -65,7 +65,7 @@ jobs:
         if: steps.ready.outputs.go == 'true'
         run: |
           cargo binstall -y --force worker-build@0.8
-          npm install -g wrangler@4
+          npm install -g wrangler@4.169.1
 
       # The committed wrangler.toml holds a placeholder id; the real one is
       # looked up (or the database made, the first time) and filled in here.

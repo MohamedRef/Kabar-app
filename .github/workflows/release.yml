@@ -73,14 +73,14 @@ jobs:
         run: |
           echo "::error::Releases are cut from main only; this run is on $GITHUB_REF (#572)."
           exit 1
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
           # The build number counts the commits; the version counts this
           # month's release tags (docs/RELEASE.md §3).
           fetch-depth: 0
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
         with:
           key: release-tools
           save-if: false
@@ -128,7 +128,7 @@ jobs:
         run: |
           cargo run -q -p kabar-tools -- validate
           cargo run -q -p kabar-tools -- update bundle --out dist/packs
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: kabar-release-pack
           path: dist/packs/
@@ -142,7 +142,7 @@ jobs:
     env:
       KABAR_BUILD: ${{ needs.prepare.outputs.build }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
       - name: Release version into Cargo.toml (the app's label, versionName, CFBundleShortVersionString)
@@ -150,20 +150,20 @@ jobs:
         with:
           mode: apply
           version: ${{ needs.prepare.outputs.version }}
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           targets: aarch64-linux-android
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
         with:
           key: android-preview
           save-if: false
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         with:
           distribution: temurin
           java-version: "17"
       - name: Install dx 0.7.10
         uses: MohamedRef/study-libs/.github/actions/dx@678871d7e7da3ba0042c05909d2eee9f0cad4109
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: kabar-release-pack
           path: dist/packs
@@ -207,7 +207,7 @@ jobs:
           unzip -l dist/android/kabar.apk | grep -q 'lib/arm64-v8a/' \
             || { echo "APK has no arm64-v8a library"; exit 1; }
           ls -lh dist/android/kabar.apk
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: kabar-release-apk
           path: dist/android/kabar.apk
@@ -221,7 +221,7 @@ jobs:
     env:
       KABAR_BUILD: ${{ needs.prepare.outputs.build }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
       - name: Release version into Cargo.toml (the app's label, versionName, CFBundleShortVersionString)
@@ -229,16 +229,16 @@ jobs:
         with:
           mode: apply
           version: ${{ needs.prepare.outputs.version }}
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           components: llvm-tools
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
         with:
           key: macos
           save-if: false
       - name: Install dx 0.7.10
         uses: MohamedRef/study-libs/.github/actions/dx@678871d7e7da3ba0042c05909d2eee9f0cad4109
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: kabar-release-pack
           path: dist/packs
@@ -284,7 +284,7 @@ jobs:
           codesign -dvv dist/mac/Kabar.app 2>&1 | grep -E 'Authority|Identifier'
           ditto -c -k --keepParent dist/mac/Kabar.app dist/mac/Kabar.app.zip
           ls -lh dist/mac/Kabar.app.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: kabar-release-mac
           path: dist/mac/Kabar.app.zip
@@ -302,17 +302,17 @@ jobs:
     env:
       KABAR_BUILD: ${{ needs.prepare.outputs.build }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
           # What's new reads the changes/ files merged since the feed's build.
           fetch-depth: 0
-      - uses: dtolnay/rust-toolchain@stable
-      - uses: Swatinem/rust-cache@v2
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
         with:
           key: release-tools
           save-if: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: dist/in
       - name: Signed feed per channel
@@ -340,7 +340,7 @@ jobs:
             cargo run -q -p kabar-tools -- update verify "$out"
             ls -l "$out"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: kabar-release-feeds
           path: dist/update/
