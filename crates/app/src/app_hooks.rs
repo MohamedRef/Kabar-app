@@ -226,15 +226,9 @@ pub(super) fn use_share_inbox(ui: Ui, inbox: reader::Inbox) {
         }
     });
     use_future(move || async move {
-        let mut eval = document::eval(
-            r#"
-            const send = () => dioxus.send(!document.hidden);
-            document.addEventListener("visibilitychange", send);
-            window.addEventListener("focus", send);
-            send();
-            await new Promise(() => {});
-            "#,
-        );
+        // Shown or hidden; hidden (or the page left) pushes the outbox
+        // before the network goes (`study_sync::FOREGROUND_JS`).
+        let mut eval = document::eval(study_sync::FOREGROUND_JS);
         let mut shown = true;
         while let Ok(visible) = eval.recv::<bool>().await {
             if visible != shown {

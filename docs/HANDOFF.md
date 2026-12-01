@@ -168,6 +168,20 @@ Key design rules (also in `CLAUDE.md`):
     purpose: Kabar Cloud's cron has no zone history and must reach the
     same answer as the device.
 
+### Last place across devices (2026-12-01)
+
+Lanjut's position (the synced `sessions` row, newest from any device,
+`Store::position`) also steers Today: with a target level,
+`coach::agenda::next_assignment` follows the shared
+`study_lesson_scheduler::continue_lesson` (study-libs #56), so a lesson left
+part-way on any device opens first; once it is finished (position cleared),
+the day's own rotation picks the next lesson (Mohamed, 2026-12-01, same rule
+as Batna and Steps). Every position save and a finished lesson push the
+outbox at once (`lesson::player::push_now`, Kick) instead of the 2-second
+tick; the front/back script is the shared `study_sync::FOREGROUND_JS`
+(hidden or page left → `Background(true)`, which pushes before closing the
+socket). Test: `coach::ui_tests::today_reopens_the_lesson_left_part_way_on_any_device`.
+
 ### Start over («ابدأ من الأول»)
 
 Ported from Batna #1341 (`crates/core/src/reset.rs`, `crates/app/src/reset/`,
@@ -538,6 +552,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-01: Today's lesson button reopens the lesson left part-way on any device (Lanjut's synced position); a lesson's place goes up at once and as the app goes to the back (§ 2 Last place across devices, study-libs #56).
 - 2026-12-01: the code is now under the MIT License (`LICENSE`, Cargo `license = "MIT"`, Mohamed); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 - 2026-12-01: the «تركيز» button shows only its icon on every width (study-libs #55, Mohamed); its label stays the accessible name and tooltip.
 - 2026-11-30: Dependency advisories went red on RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3): `ed25519-dalek` 3 brings 5.1.0, with study-libs `update-verify` on the same version; the Settings browser run uses the shared study-libs `apt-install` action instead of `scripts/ci-apt-install.sh`.

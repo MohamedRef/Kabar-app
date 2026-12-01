@@ -333,6 +333,40 @@ fn today_opens_the_assigned_lesson_and_review_independently() {
 }
 
 #[test]
+fn today_reopens_the_lesson_left_part_way_on_any_device() {
+    let date = today_of(MORNING);
+    let profile = CoachProfile {
+        target: Some(kabar_protocol::coach::Target { level: "bipa1".into(), by: date.add_days(20) }),
+        ..profile()
+    };
+    let db = db_with(Some(profile.clone()));
+    let mut app = today_app(En, db, MORNING);
+    let coach = app.ctx::<Coach>();
+    let size = u32::from(profile.daily_size.minutes());
+    let planned =
+        app.dom.in_app(|| super::agenda::next_assignment(&app.db, &coach, &profile, size, En)).unwrap();
+    // Another device left a different lesson part-way (its synced position).
+    let unit = planned.id.rsplit_once('.').unwrap().0;
+    let away = crate::journey::unit_lessons(unit).into_iter().rfind(|id| *id != planned.id).unwrap();
+    let away = crate::journey::lesson_by_id(&away).unwrap();
+    let position = kabar_protocol::lesson::LessonPosition {
+        lesson_id: away.id.clone(),
+        step: kabar_protocol::lesson::LessonStep::Slide { index: 1 },
+        progress: None,
+        response: None,
+    };
+    app.db.0.borrow_mut().save_position(&position).unwrap();
+    let next =
+        app.dom.in_app(|| super::agenda::next_assignment(&app.db, &coach, &profile, size, En)).unwrap();
+    assert_eq!(next.id, away.id, "the part-way lesson comes before the day's rotation");
+    // Finished (the position cleared): the day's rotation again.
+    app.db.0.borrow_mut().clear_position().unwrap();
+    let next =
+        app.dom.in_app(|| super::agenda::next_assignment(&app.db, &coach, &profile, size, En)).unwrap();
+    assert_eq!(next.id, planned.id);
+}
+
+#[test]
 fn today_steps_tick_off_and_untick() {
     let db = db_with(Some(CoachProfile { daily_size: PlanSize::Deep, ..profile() }));
     let mut app = today_app(En, db, MORNING);
