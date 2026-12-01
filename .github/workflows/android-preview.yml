@@ -87,7 +87,7 @@ jobs:
       # build with a throwaway key, like a PR run (#572).
       KEEP_KEY: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
           # "What's new" reads the changes/ files merged since the build on the feed.
@@ -110,10 +110,10 @@ jobs:
           build="$BUILD"
           echo "KABAR_BUILD=$build" >> "$GITHUB_ENV"
           echo "Kabar $v, build $build"
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           targets: aarch64-linux-android
-      - uses: Swatinem/rust-cache@v2
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           key: android-preview
       # Content-only: when everything merged since the build on the feed is
@@ -147,7 +147,7 @@ jobs:
           echo "Only content or stylesheets changed since $prev: the feed keeps its APK."
           echo "CONTENT_ONLY=true" >> "$GITHUB_ENV"
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
         if: env.CONTENT_ONLY != 'true'
         with:
           distribution: temurin
@@ -310,7 +310,7 @@ jobs:
           echo "${CONTENT_ONLY:-false}" > dist/content-only
           ls -l dist/update
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: kabar-preview-apk
           path: |
@@ -328,7 +328,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: kabar-preview-apk
           path: dist
