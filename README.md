@@ -215,3 +215,7 @@ Continuing the work (agents and new chats): start with [AGENTS.md](AGENTS.md) an
 | [VISUAL-ASSETS.md](docs/VISUAL-ASSETS.md) | Art pipeline |
 | [PENLAB.md](docs/PENLAB.md) | Pen Lab |
 | [ATTRIBUTION.md](ATTRIBUTION.md) | Every dataset, font and sound with its license |
+
+## License
+
+The code in this repository is under the [MIT License](LICENSE). Fonts, sounds, datasets, art and other third-party files listed in [ATTRIBUTION.md](ATTRIBUTION.md) keep their own licences.

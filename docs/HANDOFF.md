@@ -473,6 +473,8 @@ Rules (Mohamed's decisions; all in force):
 
 ## 9. Current state (2026-11-24)
 
+The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
+
 Today uses shared compact cards for the coach’s assigned lessons. Stats shows the monthly study calendar with recorded activity and any named assignments before the learner's target level date. The study calendar shows total planned minutes in each date cell and opens a lesson from its full row. The month and selected day sit side by side when the calendar has enough space.
 The shared study-start cards open the first unfinished assignment and the existing Review screen independently. Without a target, a coach plan with both a pending lesson and pending cards uses the same two actions.
 
@@ -551,6 +553,7 @@ Mohamed can paste this into any new chat or account to continue:
 ## 11. Log
 
 - 2026-12-01: Today's lesson button reopens the lesson left part-way on any device (Lanjut's synced position); a lesson's place goes up at once and as the app goes to the back (§ 2 Last place across devices, study-libs #56).
+- 2026-12-01: the code is now under the MIT License (`LICENSE`, Cargo `license = "MIT"`, Mohamed); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 - 2026-12-01: the «تركيز» button shows only its icon on every width (study-libs #55, Mohamed); its label stays the accessible name and tooltip.
 - 2026-11-30: Dependency advisories went red on RUSTSEC-2026-0620 (`curve25519-dalek` 4.1.3): `ed25519-dalek` 3 brings 5.1.0, with study-libs `update-verify` on the same version; the Settings browser run uses the shared study-libs `apt-install` action instead of `scripts/ci-apt-install.sh`.
 - 2026-11-30: Today adopted the shared lesson and review start cards (study-libs #53).
