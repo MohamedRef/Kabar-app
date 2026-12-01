@@ -1,5 +1,7 @@
 # Attribution
 
+The code in this repository is under the [MIT License](LICENSE). Fonts, sounds, datasets, art and other third-party files listed in this file keep their own licences.
+
 Every dataset, corpus, font and sound used by Kabar, with its license.
 
 ## Data
