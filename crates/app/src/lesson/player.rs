@@ -161,6 +161,7 @@ pub(super) fn PlayerView(
                 return;
             }
         }
+        push_now();
         let mut failed = finish_failed;
         failed.set(false);
         let mut finished = finished;
@@ -622,7 +623,17 @@ pub(super) fn save_with(db: CopyValue<Db>, p: &Player, d: &Draft) {
     save(db, &pos);
 }
 pub(super) fn save(db: CopyValue<Db>, pos: &LessonPosition) {
-    if let Err(e) = db.read().0.borrow_mut().save_position(pos) {
-        crate::diag::report!("saving the lesson position failed: {e}");
+    match db.read().0.borrow_mut().save_position(pos) {
+        Ok(()) => push_now(),
+        Err(e) => crate::diag::report!("saving the lesson position failed: {e}"),
+    }
+}
+
+/// Sends the outbox up now rather than on the next 2-second tick, so where
+/// the learner is in a lesson (or that it is finished) reaches the other
+/// devices at once (adapted from batna-app main: crates/app/src/cloud/ui.rs).
+pub(super) fn push_now() {
+    if let Some(cloud) = try_consume_context::<crate::Cloud>() {
+        cloud.send(crate::cloud::Command::Kick);
     }
 }

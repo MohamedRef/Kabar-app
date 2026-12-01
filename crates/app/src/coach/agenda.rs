@@ -4,7 +4,7 @@ use super::{Coach, labels};
 use crate::{Db, Ui};
 pub(crate) use calendar::LessonCalendar;
 use dioxus::prelude::*;
-use kabar_core::assignments::{DayBudget, LessonWork, agendas};
+use kabar_core::assignments::{Continue, DayBudget, LastPlace, LessonWork, agendas, continue_lesson};
 use kabar_core::locale::UiLanguage;
 use kabar_protocol::coach::{CoachProfile, LocalDate};
 use study_ui::{AgendaOption, AgendaSelect, CompactLessonCards, LessonAgendaCard, LessonCardItem};
@@ -67,8 +67,14 @@ pub(super) fn next_assignment(
     lang: UiLanguage,
 ) -> Option<&'static kabar_core::journey::Lesson> {
     let (rows, calendar) = assignments(db, coach, profile, today_minutes, lang);
-    let next = calendar.first()?.next_lesson?;
-    Some(rows[next].1)
+    // The lesson left part-way on any device (its synced position) comes
+    // first, at its step; after a finished one, the day's own rotation.
+    let position = crate::persistence::read_or("lesson position", db.0.borrow().position());
+    let last = position.map(|p| LastPlace { lesson: p.lesson_id, step: 0, finished: false, at_ms: 0 });
+    match continue_lesson(calendar.first(), last.as_ref(), |id| crate::journey::lesson_by_id(id).is_some())? {
+        Continue::Resume => crate::journey::lesson_by_id(&last?.lesson),
+        Continue::Start(next) => Some(rows[next].1),
+    }
 }
 
 fn agenda_cards(
