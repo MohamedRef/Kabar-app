@@ -509,3 +509,26 @@
 .lp-slide { --study-split-primary: 1.2fr; --study-split-gap: clamp(1.25rem, 3cqi, 3rem); }
 .lp-feedback { --study-split-primary: .8fr; }
 .lp-feedback-reading { overflow-wrap: anywhere; }
+
+/* Long reading, writing and speaking prompts (upper levels). Logical
+   properties only: the page is RTL, the target-language text is LTR. */
+.lp-reading {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding-block: 1rem;
+  padding-inline: 1.1rem;
+  margin-block-end: 1rem;
+}
+.lp-reading-head { gap: 0.5rem; align-items: center; }
+.lp-reading-title { margin: 0; font-family: var(--font-latin); font-size: 1.2rem; }
+.lp-reading-text { font-family: var(--font-latin); font-size: 1.1rem; line-height: 1.7; max-inline-size: 70ch; }
+.lp-reading-text p { margin-block: 0.6rem; }
+.lp-reading-questions { margin: 0; padding-inline-start: 1.25rem; display: grid; gap: 1.1rem; }
+.lp-reading-q .lp-question-meaning { margin-block-end: 0.5rem; }
+.lp-task { margin-block-end: 0.75rem; }
+.lp-essay { min-block-size: 12rem; line-height: 1.6; }
+.lp-word-count { margin-block-start: 0.35rem; text-align: end; }
+.lp-checklist { margin-block: 0.4rem; padding-inline-start: 1.25rem; }
+.lp-checklist li { margin-block: 0.2rem; }
+.lp-model { display: block; }

@@ -54,16 +54,16 @@ scenes:
         ar: يا بو راهايو، هل أستطيع المساعدة؟
         en: Bu, can I help?
       - speaker: Bu Rahayu
-        text: Wah, matur nuwun. Tukokna gula sekilo neng toko pojok, ya.
-        ar_eg: يا سلام، متشكّرة. هاتلي كيلو سكّر من الدكّان اللي على الناصية، ماشي.
-        ar: رائع، شكرًا. اشترِ لي كيلو سكّر من الدكّان عند الزاوية، حسنًا.
-        en: Oh, thank you. Get me a kilo of sugar from the corner shop, okay.
+        text: Wah, matur nuwun. Tukokna gula sekilo neng toko cedhak omah, ya.
+        ar_eg: يا سلام، متشكّرة. هاتلي كيلو سكّر من الدكّان اللي جنب البيت، ماشي.
+        ar: رائع، شكرًا. اشترِ لي كيلو سكّر من الدكّان القريب من البيت، حسنًا.
+        en: Oh, thank you. Get me a kilo of sugar from the shop near the house, okay.
         note:
           ar_eg: "tuku = يشتري، وtukokna = «اشتريلي!» (اشتري عشاني). الـ-na أو -ke معناها «لحدّ تاني». كلمات: gula = سكر."
           ar: "tuku = يشتري، وtukokna = «اشترِ لي!». واللاحقة -na أو -ke تعني «من أجل شخص آخر». مفردات: gula = سكر."
           en: "tuku = buy, tukokna = \"buy it for me!\". The -na or -ke means \"for someone\". Words: gula = sugar."
       - speaker: Karim
-        text: Siap, Bu! Enteni sedhela.
+        text: Iya, Bu! Enteni sedhela.
         ar_eg: حاضر يا بو راهايو! استنّي شويّة.
         ar: حاضر يا بو راهايو! انتظري قليلًا.
         en: Right away, Bu! Wait a moment.
@@ -146,8 +146,8 @@ questions:
       ar_eg: بو راهايو طلبت من كريم يعمل إيه؟
       ar: ماذا طلبت بو راهايو من كريم؟
       en: What did Bu Rahayu ask Karim to do?
-    options: ["nyapu latar", "tuku gula", "nyirami kembang"]
-    answer: 1
+    options: ["tuku gula", "nyapu latar", "nyirami kembang"]
+    answer: 0
   - id: q02
     type: fill_blank
     sentence: Latare ___, ya.
@@ -156,7 +156,7 @@ questions:
       ar: اكنس الفناء، حسنًا.
       en: Sweep the yard, okay.
     answers: [sapunen]
-    options: ["sapunen", "sapu", "nyapu"]
+    options: ["sapu", "sapunen", "nyapu"]
   - id: q03
     type: multiple_choice
     question_meaning:

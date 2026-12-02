@@ -103,6 +103,26 @@ scenes:
         ar_eg: ههههه! مصري وخايف من الرملة؟ مش مصدّقة!
         ar: ههههه! مصريّ يخاف من الرمل؟ لا أصدّق!
         en: Hahaha! An Egyptian afraid of sand? I don't believe it!
+      - speaker: Karim
+        text: "Ora, Mbak. Neng Mesir aku seneng segara, dudu ara-ara samun."
+        ar_eg: "لأ يا مباك. في مصر بحب البحر، مش الصحرا."
+        ar: "لا يا مباك، في مصر أحبّ البحر لا الصحراء."
+        en: "No, Mbak. In Egypt I love the sea, not the desert."
+      - speaker: Mbak Ayu
+        text: "Saiki coba maca: dhuwit, dhewe, wedhi, wedi."
+        ar_eg: "دلوقتي جرّب تقرا: dhuwit، dhewe، wedhi، wedi."
+        ar: "والآن جرّب أن تقرأ: dhuwit، dhewe، wedhi، wedi."
+        en: "Now try reading: dhuwit, dhewe, wedhi, wedi."
+      - speaker: Karim
+        text: "Dhuwit... dhewe... wedhi... wedi. Piye, Mbak?"
+        ar_eg: "dhuwit... dhewe... wedhi... wedi. إيه رأيك يا مباك؟"
+        ar: "dhuwit... dhewe... wedhi... wedi. ما رأيك يا مباك؟"
+        en: "Dhuwit... dhewe... wedhi... wedi. How was that, Mbak?"
+      - speaker: Mbak Ayu
+        text: "Telu bener, siji isih kaya basa Arab. Ora apa-apa, sesuk latihan maneh."
+        ar_eg: "تلاتة صح، وواحدة لسه زي العربي. مش مهم، بكرة نتمرّن تاني."
+        ar: "ثلاث صحيحة، وواحدة ما زالت كالعربية. لا بأس، نتدرّب غدًا مجدّدًا."
+        en: "Three right, one still sounds Arabic. Never mind, we'll practise again tomorrow."
 new_words:
   - word: ejaan
     pos: noun
@@ -150,8 +170,8 @@ questions:
       ar_eg: سمعت أنهي كلمة؟
       ar: أيّ كلمة سمعت؟
       en: Which word did you hear?
-    options: ["wedi", "wedhi"]
-    answer: 1
+    options: ["wedhi", "wedi"]
+    answer: 0
     meaning:
       ar_eg: رملة
       ar: رمل
@@ -164,7 +184,7 @@ questions:
       ar: إن كنت مريضًا، فاشرب الجامو.
       en: If you're sick, drink jamu.
     answers: [lara]
-    options: ["lara", "loro", "lori"]
+    options: ["loro", "lori", "lara"]
   - id: q04
     type: translate
     direction: from_target

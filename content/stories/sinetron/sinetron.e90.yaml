@@ -117,6 +117,26 @@ scenes:
           ar_eg: sare = ينام (كراما إنجيل)، وعلى نفسك تقول tilem. وكمان tindak = يروح، ngunjuk = يشرب، ngendika = يقول.
           ar: sare = ينام (كراما إنغيل)، وعن نفسك تقول tilem. وكذلك tindak = يذهب، وngunjuk = يشرب، وngendika = يقول.
           en: sare = sleep (krama inggil); for yourself, tilem. Also tindak = go, ngunjuk = drink, ngendika = say.
+      - speaker: Pak Harsono
+        text: "Inggih, Nak. Sugeng sare. Punika sampun leres."
+        ar_eg: "ماشي يا ابني. تصبح على خير. كده صح."
+        ar: "حسنًا يا بنيّ. تصبح على خير. هذا صحيح."
+        en: "All right, son. Good night. That's right now."
+      - speaker: Bu Harsono
+        text: "Nak Karim sampun pinter, Pak."
+        ar_eg: "كريم بقى شاطر يا حاج."
+        ar: "صار كريم ماهرًا يا زوجي."
+        en: "Karim has got clever, dear."
+      - speaker: Karim
+        text: "Matur nuwun, Bu. Sugeng sare."
+        ar_eg: "متشكّر يا طنط. تصبحي على خير."
+        ar: "شكرًا يا سيّدتي. تصبحين على خير."
+        en: "Thank you, Bu. Good night."
+      - speaker: Narrator
+        text: "Karim sinau: dhahar kangge tiyang sanes, nedha kangge awak piyambak."
+        ar_eg: "كريم اتعلّم: dhahar للناس التانية، وnedha لنفسه."
+        ar: "تعلّم كريم: dhahar للآخرين، وnedha لنفسه."
+        en: "Karim learned: dhahar for others, nedha for himself."
 new_words:
   - word: nedha
     pos: verb
@@ -150,8 +170,8 @@ questions:
       ar_eg: بو هارسونو ضحكت ليه؟
       ar: لماذا ضحكت بو هارسونو؟
       en: Why did Bu Harsono laugh?
-    options: ["Karim used krama inggil about himself.", "Karim spoke Arabic.", "Karim forgot the letter."]
-    answer: 0
+    options: ["Karim spoke Arabic to the guest by mistake.", "Karim used krama inggil about himself.", "Karim forgot the letter."]
+    answer: 1
   - id: q02
     type: fill_blank
     sentence: Kula sampun ___.
@@ -160,15 +180,15 @@ questions:
       ar: لقد أكلت (كراما، عن نفسي).
       en: I have eaten (krama, about myself).
     answers: [nedha]
-    options: ["nedha", "dhahar", "mangan"]
+    options: ["dhahar", "mangan", "nedha"]
   - id: q03
     type: multiple_choice
     question_meaning:
       ar_eg: تقول إيه لراجل كبير رايح ينام؟
       ar: ماذا تقول لرجل مسنّ ذاهب إلى النوم؟
       en: What do you say to an elder going to bed?
-    options: ["Sugeng tilem.", "Sugeng sare.", "Turu kana."]
-    answer: 1
+    options: ["Sugeng tilem.", "Turu kana.", "Sugeng sare."]
+    answer: 2
   - id: q04
     type: translate
     direction: from_target

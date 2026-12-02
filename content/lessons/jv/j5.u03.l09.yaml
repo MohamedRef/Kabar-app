@@ -6,6 +6,38 @@ can_do:
   ar_eg: تسمع رسالة صوتية وتكتبها بالإملا الصح، بالـ dh والـ th والـ a.
   ar: أن تستمع إلى رسالة صوتية وتكتبها بالإملاء القياسي، بـ dh وth وa.
   en: Follow a voice message and write it in standard spelling, with dh, th and a.
+slides:
+  - title: Krungu basa Madiun
+    body:
+      ar_eg: |
+        Mbak Ayu من ماديون، والكلام اليومي هناك فيه كلمات من الشرق. افهمها لما تسمعها، ورد إنت بكلام يوجيا:
+        - nang = neng (لـ / في) · sek = sik، dhisik (الأول) · teko = saka (من)، وكمان teka (جه).
+        - nemen = banget (أوي) · ae = wae (بس) · ta في آخر السؤال = to.
+        دي مش لهجة سورابايا: ماديون بتقول ora وana وkowe، مش gak وonok وkoen. (لسه مستنية مراجعة من حد من ماديون.)
+      ar: |
+        Mbak Ayu من ماديون، وفي كلامها اليومي ألفاظ من الشرق. افهمها حين تسمعها، وأجب أنت بكلام يوجياكرتا:
+        - nang = neng (إلى / في) · sek = sik، dhisik (أولًا) · teko = saka (من)، وأيضًا teka (جاء).
+        - nemen = banget (جدًّا) · ae = wae (فقط) · ta في آخر السؤال = to.
+        وليست هذه لهجة سورابايا: فماديون تقول ora وana وkowe لا gak وonok وkoen. (تنتظر مراجعة متكلّم من ماديون.)
+      en: |
+        Mbak Ayu is from Madiun, and everyday talk there has some eastern words. Understand them when you hear them; you answer the Jogja way:
+        - nang = neng (to / at) · sek = sik, dhisik (first) · teko = saka (from), and also teka (came).
+        - nemen = banget (very) · ae = wae (just) · ta closing a question = to.
+        This is not Surabaya speech: Madiun says ora, ana and kowe, not gak, onok and koen. (Awaits a check by a Madiun speaker.)
+    grammar: jv.dialect.madiun
+    examples:
+      - text: Mas, ngenteni sek, aku arep nang warung.
+        ar_eg: استنى شوية يا ماس، أنا رايحة الكشك. (ماديون؛ يوجيا ngenteni sik … neng warung)
+        ar: انتظر قليلًا يا أخي، سأذهب إلى الكشك. (ماديون؛ وبكلام يوجياكرتا ngenteni sik … neng warung)
+        en: Wait a moment, Mas, I'm popping to the stall. (Madiun; Jogja ngenteni sik … neng warung)
+      - text: Pecele enak nemen!
+        ar_eg: البيتشل حلو أوي! (ماديون؛ يوجيا enak banget)
+        ar: البيتشل لذيذ جدًّا! (ماديون؛ وبكلام يوجياكرتا enak banget)
+        en: The pecel is really good! (Madiun; Jogja enak banget)
+      - text: Sampeyan teko Mesir ta, Mas?
+        ar_eg: إنت من مصر مش كده؟ (ماديون؛ يوجيا saka Mesir to)
+        ar: أنت من مصر، أليس كذلك؟ (ماديون؛ وبكلام يوجياكرتا saka Mesir to)
+        en: You're from Egypt, right? (Madiun; Jogja saka Mesir to)
 exercises:
   - id: e01
     type: listen
@@ -141,6 +173,20 @@ exercises:
       ar_eg: أنا جاي دلوقتي يا آيو!
       ar: أنا قادم الآن يا آيو!
       en: I'm coming now, Ayu!
+  - id: e10
+    type: multiple_choice
+    question: Sampeyan teko Mesir ta, Mas? Pecele enak nemen, lho!
+    question_meaning:
+      ar_eg: Mbak Ayu قالت كده بكلام ماديون. يعني إيه بكلام يوجيا؟
+      ar: قالت Mbak Ayu هذا بكلام ماديون. ما معناه بكلام يوجياكرتا؟
+      en: Mbak Ayu says this in Madiun speech. What is it the Jogja way?
+    options: ['Sampeyan teka neng Mesir to, Mas? Pecele enak sithik, lho!', 'Sampeyan arep neng Mesir to, Mas? Pecele ora enak, lho!', 'Sampeyan saka Mesir to, Mas? Pecele enak banget, lho!']
+    answer: 2
+    explain:
+      ar_eg: teko قبل اسم مكان = saka (من)، وta = to، وnemen = banget (أوي). الكلام ده للفهم، وإنت بتقول saka وbanget.
+      ar: teko قبل اسم المكان = saka (من)، وta = to، وnemen = banget (جدًّا). هذا للفهم، وتقول أنت saka وbanget.
+      en: teko before a place is saka (from), ta is to, nemen is banget (very). This is for understanding; you say saka and banget.
+    words: [saka, banget]
 dialogue:
   title: Ing Alun-alun
   lines:

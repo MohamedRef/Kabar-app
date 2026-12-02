@@ -42,12 +42,15 @@ slides:
       ar_eg: |
         عشان تسأل: …-nya di mana? = … فين؟ Tiketnya di mana? = التذكرة فين؟
         وخلي بالك: كلمة المكان قبل الحاجة دايمًا. «di meja atas» غلط، والصح di atas meja.
+        ولو مش هنا: lain = تاني، غير: di meja lain = على ترابيزة تانية.
       ar: |
         وللسؤال: …-nya di mana؟ = أين …؟ Tiketnya di mana؟ = أين التذكرة؟
         وتذكّر: الظرف يسبق الاسم دائمًا؛ «di meja atas» خطأ، والصواب di atas meja.
+        وإن لم يكن هنا: lain = آخر، غير: di meja lain = على طاولة أخرى.
       en: |
         To ask: …-nya di mana? = Where is …? Tiketnya di mana? = Where's the ticket?
         Remember: the position word always comes first. Not «di meja atas» but di atas meja.
+        Not here? lain = other, another: di meja lain = on another table.
     grammar: id.location.words
     examples:
       - text: Tiketnya di mana? — Di dalam tas.
@@ -71,9 +74,9 @@ exercises:
   - id: e02
     type: listen
     text: Tasnya di bawah kursi.
-    options: [Tasnya di bawah kursi., Tasnya di atas kursi., Tasnya di samping kursi.]
+    options: [Tasnya di bawah kursi., Tasnya di atas kursi., Tasnya di kursi lain.]
     answer: 0
-    words: [bawah, kursi, tas]
+    words: [bawah, kursi, tas, lain]
   - id: e03
     type: fill_blank
     sentence: Kucingnya di ___ meja.
@@ -91,16 +94,16 @@ exercises:
   - id: e04
     type: build_sentence
     source:
-      ar_eg: الكتاب على الترابيزة.
-      ar: الكتاب على الطاولة.
-      en: The book is on the table.
-    answer: Bukunya di atas meja.
+      ar_eg: الكتاب على ترابيزة تانية.
+      ar: الكتاب على طاولة أخرى.
+      en: The book is on another table.
+    answer: Bukunya di atas meja lain.
     distractors: [bawah, ke]
-    words: [atas, meja]
+    words: [atas, meja, lain]
     explain:
-      ar_eg: Bukunya + di atas meja (على الترابيزة). bawah وke زيادة.
-      ar: Bukunya di atas meja. bawah وke زائدتان.
-      en: Bukunya + di atas meja. bawah and ke are extra.
+      ar_eg: Bukunya + di atas meja (على الترابيزة) + lain (تانية، بعد الاسم). bawah وke زيادة.
+      ar: Bukunya di atas meja lain، وlain بعد الاسم. bawah وke زائدتان.
+      en: Bukunya + di atas meja + lain (after the noun). bawah and ke are extra.
   - id: e05
     type: fill_blank
     sentence: Kucingnya di ___ rumah.
@@ -169,6 +172,16 @@ exercises:
       ar: أنا في الخارج، وقطتي في الداخل.
       en: I'm outside; my cat is inside.
     words: [luar, kucing, dalam]
+  - id: e10
+    type: listen
+    text: Bukunya tidak di sini. Di meja lain.
+    options: [Bukunya tidak di sini. Di meja lain., Bukunya tidak di sini. Di bawah meja., 'Bukunya di sini, di atas meja.']
+    answer: 0
+    meaning:
+      ar_eg: الكتاب مش هنا. على ترابيزة تانية.
+      ar: الكتاب ليس هنا. إنه على طاولة أخرى.
+      en: The book isn't here. It's on another table.
+    words: [lain, meja]
 dialogue:
   lines:
     - speaker: Bu Yanti
@@ -228,6 +241,11 @@ new_words:
     ar_eg: قطة
     ar: قطة
     en: cat
+  - word: lain
+    pos: adjective
+    ar_eg: تاني، غير
+    ar: آخر، غير
+    en: other, another, different
 review:
   status: draft
   verified: false

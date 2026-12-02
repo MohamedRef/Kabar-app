@@ -74,9 +74,9 @@ scenes:
         en: Medan?! Son, Medan's in Sumatra! That's a plane ride!
       - speaker: Bayu
         text: Mbak Sari aja kuliah di Kairo, Pak, terus sekarang kerja di Kalimantan. Medan kan masih Indonesia. Kata Mbak Sari, merantau itu sekolah yang paling mahal, tapi juga paling berharga.
-        ar_eg: أبلة ساري درست في القاهرة يا بابا، ودلوقتي بتشتغل في كاليمانتان. ميدان لسّه جوّه إندونيسيا. وأبلة ساري بتقول إن الغربة أغلى مدرسة، بس كمان أثمن مدرسة.
-        ar: درست أختي ساري في القاهرة يا أبي، وهي الآن تعمل في كاليمانتان. وميدان ما زالت في إندونيسيا. وتقول أختي إنّ الغربة أغلى مدرسة، لكنّها أثمنها أيضًا.
-        en: Sari studied in Cairo, Dad, and now she works in Kalimantan. Medan's still Indonesia. Sari says leaving home is the most expensive school, but also the most valuable.
+        ar_eg: ده أبلة ساري حتى درست في القاهرة يا بابا، ودلوقتي بتشتغل في كاليمانتان. ميدان لسّه جوّه إندونيسيا. وأبلة ساري بتقول إن الغربة أغلى مدرسة، بس كمان أثمن مدرسة.
+        ar: حتّى أختي ساري درست في القاهرة يا أبي، وهي الآن تعمل في كاليمانتان. وميدان ما زالت في إندونيسيا. وتقول أختي إنّ الغربة أغلى مدرسة، لكنّها أثمنها أيضًا.
+        en: Even Sari studied in Cairo, Dad, and now she works in Kalimantan. Medan's still Indonesia. Sari says leaving home is the most expensive school, but also the most valuable.
         note:
           ar_eg: merantau يعني تسيب بلدك عشان تتعلّم أو تشتغل وتبني نفسك. ثقافة الـ merantau قويّة قوي في إندونيسيا، خصوصًا عند شعب المينانجكاباو في سومطرة الغربية - زي المصري اللي بيسافر يشتغل ويرجع. aja هنا بمعنى «حتّى» (Mbak Sari aja = حتّى ساري)، kan = مش كده؟، terus = lalu.
           ar: merantau أن تترك موطنك للدراسة أو العمل وبناء نفسك. وثقافة الـ merantau قوية جدًّا في إندونيسيا، ولا سيّما عند شعب المينانغكاباو في سومطرة الغربية - كالمصري الذي يسافر ليعمل ثم يعود. aja هنا بمعنى «حتّى» (Mbak Sari aja = حتّى ساري)، kan = أليس كذلك؟، terus = lalu.
@@ -128,7 +128,7 @@ scenes:
       en: Cairo, Karim and Nadia's flat, afternoon. Nadia is at her laptop, and on the screen are twenty students from a pesantren in East Java, the boys in caps and the girls in headscarves.
     lines:
       - speaker: Nadia
-        text: Assalamualaikum, para santri! Hari ini kita belajar sedikit bahasa Arab Mesir, biar nanti kalian nggak bingung di jalanan Kairo.
+        text: Asalamualaikum, para santri! Hari ini kita belajar sedikit bahasa Arab Mesir, biar nanti kalian nggak bingung di jalanan Kairo.
         ar_eg: السلام عليكم يا طلبة! النهارده هنتعلّم شوية عربي مصري، عشان متتوهوش بعدين في شوارع القاهرة.
         ar: السلام عليكم أيّها الطلّاب! سنتعلّم اليوم شيئًا من العامية المصرية، كي لا تحتاروا لاحقًا في شوارع القاهرة.
         en: Assalamu alaikum, students! Today we'll learn a little Egyptian Arabic, so you won't be lost on the streets of Cairo later.
@@ -289,14 +289,14 @@ questions:
       ar: قال إنّ علوم الاتصال تناسب من يحبّ الكتابة.
       en: He said that Communication Studies suits people who like writing.
     answers: [bahwa]
-    options: ["apakah", "bahwa", "supaya"]
+    options: ["bahwa", "apakah", "supaya"]
   - id: q03
     type: multiple_choice
     question_meaning:
       ar_eg: نادية قصدها إيه لما قالت «من ساعة ما الجوّ في القاهرة بقى صافي»؟
       ar: ماذا تقصد نادية بقولها «منذ أن صار الجوّ في القاهرة صافيًا»؟
       en: What does Nadia mean by "since the weather in Cairo has been so clear"?
-    options: ["Musim panas di Kairo sudah mulai.", "Dia bercanda tentang \"aplikasi cuaca\" Karim, dan tahu rahasianya.", "Karim bekerja sebagai penyiar cuaca.", "Dia tidak tahu jawabannya."]
+    options: ["Musim panas di Kairo sudah mulai.", "Dia bercanda tentang \"aplikasi cuaca\" Karim, dan tahu rahasianya.", "Karim bekerja sebagai penyiar cuaca di televisi Mesir sekarang.", "Dia tidak tahu jawabannya."]
     answer: 1
   - id: q04
     type: listen
@@ -305,8 +305,8 @@ questions:
       ar_eg: مين اللي بيدفع مصاريف المعيشة؟
       ar: من يتحمّل نفقات المعيشة؟
       en: Who pays the living costs?
-    options: ["Universitas Al-Azhar", "pemerintah Mesir", "para mahasiswa sendiri", "Ustazah Nadia"]
-    answer: 2
+    options: ["para mahasiswa sendiri", "Universitas Al-Azhar", "pemerintah Mesir", "Ustazah Nadia"]
+    answer: 0
     meaning:
       ar_eg: لطلبة أجانب كتير، المصاريف ببلاش أو رخيصة جدًا، وفيه منح كمان. بس مصاريف المعيشة عليكم.
       ar: بالنسبة إلى كثير من الطلاب الأجانب، الرسوم مجّانية أو زهيدة جدًّا، وهناك منح أيضًا. لكنّ نفقات المعيشة عليكم.

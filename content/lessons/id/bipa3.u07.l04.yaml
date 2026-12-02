@@ -54,6 +54,26 @@ slides:
         ar_eg: المدرسة دي أسسها عالم دين.
         ar: أسّس تلك المدرسةَ عالمُ دين.
         en: That madrasah was founded by an Islamic scholar.
+  - title: Madrasah yang didirikan ulama itu
+    grammar: id.yang.relative
+    body:
+      ar_eg: |
+        yang بتوصف «الفاعل» بس. لو الاسم اتعمل فيه الفعل، الجملة بعد yang لازم تبقى مجهول:
+        madrasah yang didirikan ulama itu = المدرسة اللي أسسها العالم ده (di-)، buku yang saya baca = الكتاب اللي قريته (ضمير + جذر).
+        أبدًا: madrasah yang ulama itu mendirikan ✗. لكن ulama yang mendirikan madrasah = العالم اللي أسس المدرسة (هو الفاعل، فـ meN-).
+      ar: |
+        لا تصف yang إلا الفاعل، فإذا وقع الفعل على الموصوف بُنيت الصلة للمجهول:
+        madrasah yang didirikan ulama itu = المدرسة التي أسسها ذلك العالم، buku yang saya baca = الكتاب الذي قرأته (ضمير + جذر).
+        ولا يُقال madrasah yang ulama itu mendirikan، أما ulama yang mendirikan madrasah فصحيح لأن العالم هو الفاعل.
+      en: |
+        yang can only describe the subject. If the action was done to the noun, the clause after yang is passive:
+        madrasah yang didirikan ulama itu = the madrasah that scholar founded (di-); buku yang saya baca = the book I read (pronoun + root).
+        Never *madrasah yang ulama itu mendirikan. But ulama yang mendirikan madrasah = the scholar who founded the madrasah (he's the doer, so meN-).
+    examples:
+      - text: Madrasah yang didirikan ulama itu sekarang sangat besar.
+        ar_eg: المدرسة اللي أسسها العالم ده بقت كبيرة أوي دلوقتي.
+        ar: صارت المدرسة التي أسسها ذلك العالم كبيرة جدًّا الآن.
+        en: The madrasah that scholar founded is now very big.
 exercises:
   - id: e01
     type: match_pairs
@@ -176,6 +196,16 @@ exercises:
       ar: وُلد ذلك العالم في لومبوك وتُوفّي عام 1997.
       en: That scholar was born in Lombok and passed away in 1997.
     words: [ulama, lahir, wafat]
+  - id: e09
+    type: multiple_choice
+    question: Ini madrasah yang ___ ulama itu pada tahun 1937.
+    options: [didirikan, mendirikan, dia mendirikan]
+    answer: 0
+    words: [mendirikan, madrasah, ulama]
+    explain:
+      ar_eg: "المدرسة اتأسست (هي مش اللي أسست)، فبعد yang مجهول: yang didirikan ulama itu. yang + mendirikan يبقى المدرسة هي اللي أسست، وyang dia mendirikan غلط."
+      ar: "المدرسة أُسِّست ولم تؤسِّس، فالصلة مبنية للمجهول: yang didirikan ulama itu. أما yang mendirikan فتجعل المدرسة فاعلًا، وyang dia mendirikan خطأ."
+      en: "The madrasah was founded (it didn't found anything), so the clause after yang is passive: yang didirikan ulama itu. yang mendirikan would make the madrasah the founder, and *yang dia mendirikan is wrong."
 dialogue:
   title: Siapa Kartini?
   lines:

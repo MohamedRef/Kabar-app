@@ -709,7 +709,10 @@ why = { arz = "رسمي", ar = "رسمي", en = "Stiff." }
         assert_eq!(form_at(eat, SpeechLevel::KramaInggil), Some("dhahar"));
         assert_eq!(form_at(eat, SpeechLevel::KramaAndhap), Some("nedha"));
         let you = row("you_singular");
-        assert_eq!(form_at(you, SpeechLevel::Madya), Some("samang"));
+        // sampeyan is madya (Mohamed, 2026-12-02), so the row has no krama form
+        // and krama and krama andhap fall back to it.
+        assert_eq!(form_at(you, SpeechLevel::Madya), Some("sampeyan"));
+        assert_eq!(form_at(you, SpeechLevel::Krama), Some("sampeyan"));
         assert_eq!(form_at(you, SpeechLevel::KramaAndhap), Some("sampeyan"));
         let i = row("i_me");
         assert_eq!(form_at(i, SpeechLevel::KramaAndhap), Some("dalem"));

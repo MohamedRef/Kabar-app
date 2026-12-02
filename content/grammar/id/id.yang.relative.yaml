@@ -1,0 +1,100 @@
+schema: kabar.grammar/v1
+id: id.yang.relative
+language: id
+level: bipa3
+title:
+  target: Masjid yang dibangun beliau — yang + pasif
+  en: "Relative clauses: yang with the passive"
+  ar_eg: "«اللي» مع المبني للمجهول: الكتاب اللي قريته"
+  ar: الصلة بـyang مع المبني للمجهول
+summary:
+  ar_eg: "yang بتوصف الفاعل بس. عشان تقول «الكتاب اللي Rina قريته» لازم تحوّل للمجهول: buku yang dibaca Rina، أو مع أنا / إحنا / إنت: buku yang saya baca. أبدًا: buku yang Rina membaca."
+  ar: "لا تصف yang إلا الفاعل، فإذا كان الموصوف مفعولًا وجب المبني للمجهول: buku yang dibaca Rina، ومع المتكلم والمخاطب: buku yang saya baca، ولا يُقال buku yang Rina membaca."
+  en: "yang can only point at the subject of its clause. To say \"the book Rina read\", make the clause passive: buku yang dibaca Rina, or with I / we / you: buku yang saya baca. Never *buku yang Rina membaca."
+pattern:
+  - "subject relative: noun + yang + meN-verb + object (orang yang menulis buku itu)"
+  - "object relative, 3rd person: noun + yang + di-verb + (oleh) + agent (buku yang ditulis Pramoedya)"
+  - "object relative, I / we / you: noun + yang + (aspect) + saya / kami / kamu + bare root (buku yang sudah saya baca)"
+  - "state: noun + yang + ter-verb (desa yang terletak di kaki gunung)"
+  - "wrong: noun + yang + agent + meN-verb (buku yang Rina membaca)"
+explanation:
+  ar_eg: |
+    في المصري «اللي» بتشاور على أي حاجة: «الراجل اللي شافني» (الفاعل) و«الكتاب اللي قريته» (المفعول).
+    في الإندونيسي yang بتشاور على الفاعل بتاع الجملة اللي بعدها بس. فلو الاسم هو «المفعول» في المعنى، لازم الجملة تبقى مبني للمجهول عشان يبقى هو الفاعل:
+    1) الفاعل: orang yang menulis buku itu = الشخص اللي كتب الكتاب (meN- عادي).
+    2) المفعول + هو / هي / اسم: buku yang ditulis Pramoedya = الكتاب اللي كتبه برامويديا (di-).
+    3) المفعول + أنا / إحنا / إنت: buku yang saya baca = الكتاب اللي أنا قريته (ضمير + جذر من غير meN-، زي Buku itu saya baca).
+       sudah / akan / belum قبل الضمير: rumah yang akan kami kunjungi.
+    4) الحالة: desa yang terletak di kaki gunung، surat yang tertulis dalam bahasa Arab (ter-).
+    الغلطة اللي كل المتعلمين بيعملوها: buku yang saya membaca ✗ أو buku yang Rina membaca ✗.
+    الاختبار: الاسم اللي قبل yang هو اللي عمل الفعل؟ meN-. اتعمل فيه الفعل؟ di- أو ضمير + جذر.
+  ar: |
+    «الذي» في العربية تشير إلى الفاعل والمفعول معًا (الرجل الذي رآني، والكتاب الذي قرأته)، أما yang فلا تشير إلا إلى فاعل الصلة. فإن كان الموصوف مفعولًا في المعنى وجب بناء الصلة للمجهول ليصير فاعلًا:
+    1) الفاعل: orang yang menulis buku itu (الذي كتب الكتاب).
+    2) المفعول مع الغائب أو الاسم: buku yang ditulis Pramoedya (الكتاب الذي كتبه برامويديا).
+    3) المفعول مع المتكلم أو المخاطب: buku yang saya baca (ضمير + جذر بلا meN-)، وتتقدم sudah / akan / belum على الضمير: rumah yang akan kami kunjungi.
+    4) الحال: desa yang terletak di kaki gunung (ter-).
+    والخطأ الشائع: buku yang saya membaca ✗، buku yang Rina membaca ✗.
+    والضابط: إن كان الموصوف هو الفاعل فـmeN-، وإن وقع عليه الفعل فـdi- أو الضمير مع الجذر.
+  en: |
+    Egyptian «اللي» (and English "that") can point at a subject or an object: «الكتاب اللي قريته» = the book I read.
+    Indonesian yang only points at the subject of the clause after it. If the noun is the object in meaning, make the clause passive so the noun becomes its subject:
+    1) Subject: orang yang menulis buku itu = the person who wrote that book (plain meN-).
+    2) Object, he / she / a name as doer: buku yang ditulis Pramoedya = the book Pramoedya wrote (di-).
+    3) Object, I / we / you as doer: buku yang saya baca = the book I read (pronoun + bare root, as in Buku itu saya baca). sudah / akan / belum go before the pronoun: rumah yang akan kami kunjungi.
+    4) A state: desa yang terletak di kaki gunung (ter-).
+    The classic learner mistake: *buku yang saya membaca, *buku yang Rina membaca.
+    Test: did the noun before yang do the action? meN-. Was it done to the noun? di-, or pronoun + root.
+examples:
+  - text: Masjid yang didirikan TGKH Zainuddin itu masih ramai.
+    breakdown: masjid = object of didirikan → yang + di-verb + agent
+    en: The mosque that TGKH Zainuddin founded is still busy.
+    ar_eg: الجامع اللي أسسه الشيخ زين الدين لسه مليان ناس.
+    ar: لا يزال المسجد الذي أسسه الشيخ زين الدين عامرًا بالناس.
+  - text: Buku sejarah yang saya baca kemarin sangat menarik.
+    breakdown: yang + saya + baca (bare root, no meN-)
+    en: The history book I read yesterday was very interesting.
+    ar_eg: كتاب التاريخ اللي قريته امبارح كان شيق جدًا.
+    ar: كان كتاب التاريخ الذي قرأته أمس شائقًا جدًا.
+  - text: Pahlawan yang melawan penjajah itu lahir di Lombok.
+    breakdown: pahlawan = subject of melawan → yang + meN-verb
+    en: The hero who fought the colonisers was born in Lombok.
+    ar_eg: البطل اللي حارب الاستعمار اتولد في لومبوك.
+    ar: وُلد في لومبوك البطلُ الذي قاوم المستعمرين.
+  - text: Benteng yang dibangun pada tahun 1545 itu sekarang menjadi museum.
+    en: The fort that was built in 1545 is now a museum.
+    ar_eg: القلعة اللي اتبنت سنة ١٥٤٥ بقت متحف دلوقتي.
+    ar: صارت القلعة التي بُنيت عام ١٥٤٥ متحفًا الآن.
+  - text: Kain yang kami beli di Sade dibuat oleh ibu-ibu desa itu.
+    en: The cloth we bought in Sade was made by the village women.
+    ar_eg: القماش اللي اشتريناه في ساديه عاملينه ستات القرية.
+    ar: القماش الذي اشتريناه في سادي صنعته نساء القرية.
+mistakes:
+  - wrong: Buku yang saya membaca kemarin sangat menarik.
+    right: Buku yang saya baca kemarin sangat menarik.
+    why:
+      ar_eg: "الكتاب مش هو اللي قرا، فالجملة بعد yang مبني للمجهول بالضمير: saya + baca من غير meN-."
+      ar: "الكتاب لم يقرأ، فتُبنى الصلة للمجهول بالضمير: saya baca بلا meN-."
+      en: "The book didn't do the reading, so the clause is a pronoun passive: saya baca, no meN-."
+  - wrong: Masjid yang TGKH Zainuddin mendirikan masih ramai.
+    right: Masjid yang didirikan TGKH Zainuddin masih ramai.
+    why:
+      ar_eg: مع اسم أو هو / هي استعمل di- والفاعل بعد الفعل.
+      ar: مع الاسم أو الغائب تُستعمل di- ويتأخر الفاعل.
+      en: With a name or he / she, use di- and put the doer after the verb.
+arabic_bridge:
+  ar_eg: "في العربي بنقول «الكتاب الذي قرأتُه» والضمير «ـه» بيرجع على الكتاب. الإندونيسي مالوش الضمير الراجع ده، فبيحل المشكلة بالمبني للمجهول: buku yang saya baca = حرفيًا «الكتاب اللي اتقرا مني»."
+  ar: "تقول العربية «الكتاب الذي قرأتُه» بضمير عائد، ولا عائد في الإندونيسية، فتلجأ إلى المبني للمجهول: buku yang saya baca، أي «الكتاب الذي قُرئ مني»."
+  en: Arabic says «الكتاب الذي قرأتُه» with a resumptive pronoun (ـه). Indonesian has none, so it uses the passive instead — buku yang saya baca is literally "the book that was read by me".
+tags: [relative, passive, voice]
+prerequisites: [id.yang.basic, id.passive.di, id.voice.active-passive]
+see_also: [id.prefix.ter, id.noun-phrase.order]
+cues:
+  - match: "yang di"
+    note:
+      ar_eg: "yang + di-: «اللي اتعمل»: buku yang ditulis Pramoedya = الكتاب اللي كتبه برامويديا."
+      ar: "yang + di-: صلة مبنية للمجهول."
+      en: "yang + di-verb: \"that was …-ed\" (object relative)."
+review:
+  status: draft
+  verified: false

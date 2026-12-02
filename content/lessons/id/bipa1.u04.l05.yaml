@@ -14,22 +14,29 @@ slides:
         - kurang = إلا: jam delapan kurang sepuluh = ٨ إلا عشرة
         - seperempat = ربع: jam tujuh lewat seperempat = ٧ وربع
         وفي الكتابة بيحطوا نقطة: 07.15.
+        فعلين مع المواعيد: berangkat = يمشي/يتحرك (يطلع مشوار أو سفر)، kembali = يرجع.
       ar: |
         - lewat = و (بعد الساعة): jam tujuh lewat sepuluh = السابعة وعشر دقائق
         - kurang = إلا: jam delapan kurang sepuluh = الثامنة إلا عشر دقائق
         - seperempat = ربع: jam tujuh lewat seperempat = السابعة والربع
         وتُكتب بنقطة: 07.15.
+        وفعلان مع المواعيد: berangkat = ينطلق، يغادر، وkembali = يعود.
       en: |
         - lewat = past: jam tujuh lewat sepuluh = 7:10
         - kurang = to: jam delapan kurang sepuluh = 7:50
         - seperempat = a quarter: jam tujuh lewat seperempat = 7:15
         Written with a dot: 07.15.
+        Two verbs for schedules: berangkat = to set off, leave; kembali = to come back.
     grammar: id.time.clock
     examples:
       - text: Jam delapan kurang seperempat.
         ar_eg: تمانية إلا ربع.
         ar: الثامنة إلا ربعًا.
         en: A quarter to eight.
+      - text: Kami berangkat jam tujuh lewat sepuluh.
+        ar_eg: هنمشي الساعة سبعة وعشرة.
+        ar: سننطلق في السابعة وعشر دقائق.
+        en: We set off at ten past seven.
   - title: Setengah delapan = ٧:٣٠!
     body:
       ar_eg: |
@@ -67,7 +74,15 @@ exercises:
         ar_eg: ٧ وربع
         ar: السابعة والربع
         en: '7:15'
-    words: [jam, setengah, lewat, seperempat]
+      - text: berangkat
+        ar_eg: يمشي، يتحرك
+        ar: ينطلق، يغادر
+        en: to set off, leave
+      - text: kembali
+        ar_eg: يرجع
+        ar: يعود
+        en: to come back
+    words: [jam, setengah, lewat, seperempat, berangkat, kembali]
   - id: e02
     type: multiple_choice
     question: '08.30'
@@ -84,31 +99,31 @@ exercises:
     words: [setengah, sembilan]
   - id: e03
     type: multiple_choice
-    question: '09.50'
+    question: 'Kami kembali ___. (09.50)'
     question_meaning:
-      ar_eg: الساعة ١٠ إلا عشرة. تقولها إزاي؟
-      ar: الساعة العاشرة إلا عشر دقائق. كيف تقولها؟
-      en: It's 9:50. How do you say it?
+      ar_eg: هنرجع الساعة ١٠ إلا عشرة. تقولها إزاي؟
+      ar: سنعود في العاشرة إلا عشر دقائق. كيف تقولها؟
+      en: We're back at 9:50. How do you say it?
     options: [jam sepuluh kurang sepuluh, jam sepuluh lewat sepuluh, jam sembilan kurang sepuluh]
     answer: 0
     explain:
       ar_eg: kurang = إلا، يعني ١٠ إلا ١٠.
       ar: kurang = إلا، أي العاشرة إلا عشرًا.
       en: kurang = "to", so ten to ten.
-    words: [kurang]
+    words: [kurang, kembali]
   - id: e04
     type: translate
     direction: to_target
     source_meaning:
-      ar_eg: الساعة سبعة ونص دلوقتي.
-      ar: الساعة الآن السابعة والنصف.
-      en: It's half past seven now.
-    answers: [Sekarang jam setengah delapan., Sekarang jam setengah delapan, Sekarang pukul setengah delapan., Jam setengah delapan sekarang., Sekarang setengah delapan.]
+      ar_eg: إحنا هنمشي الساعة سبعة ونص.
+      ar: سننطلق في السابعة والنصف.
+      en: We set off at half past seven.
+    answers: [Kami berangkat jam setengah delapan., Kami berangkat jam setengah delapan, Kami berangkat pukul setengah delapan., Kita berangkat jam setengah delapan., Jam setengah delapan kami berangkat.]
     explain:
-      ar_eg: ٧ ونص = setengah delapan (نص على تمانية).
-      ar: السابعة والنصف = setengah delapan.
-      en: 7:30 = setengah delapan ("half to eight").
-    words: [sekarang, setengah]
+      ar_eg: ٧ ونص = setengah delapan (نص على تمانية)، وberangkat = نمشي.
+      ar: السابعة والنصف = setengah delapan، وberangkat = ننطلق.
+      en: 7:30 = setengah delapan ("half to eight"); berangkat = set off.
+    words: [berangkat, setengah]
   - id: e05
     type: listen
     text: jam setengah tujuh
@@ -168,6 +183,24 @@ exercises:
       ar_eg: Dia datang (جاي) + jam tujuh kurang sepuluh (سبعة إلا عشرة). lewat وsetengah زيادة.
       ar: Dia datang jam tujuh kurang sepuluh. lewat وsetengah زائدتان.
       en: Dia datang + jam tujuh kurang sepuluh. lewat and setengah are extra.
+  - id: e10
+    type: listen
+    text: Kami berangkat jam enam, dan kembali jam setengah sepuluh.
+    question:
+      ar_eg: هيرجعوا الساعة كام؟
+      ar: متى سيعودون؟
+      en: What time will they be back?
+    options: ['٩:٣٠', '٦:٠٠', '١٠:٣٠']
+    answer: 0
+    meaning:
+      ar_eg: هنمشي الساعة ستة، ونرجع الساعة تسعة ونص.
+      ar: سننطلق في السادسة، ونعود في التاسعة والنصف.
+      en: We set off at six and come back at half past nine.
+    words: [berangkat, kembali, setengah]
+    explain:
+      ar_eg: kembali jam setengah sepuluh = يرجعوا ٩ ونص (setengah بتاخد الساعة الجاية). الساعة ستة دي وقت berangkat.
+      ar: kembali jam setengah sepuluh = يعودون في التاسعة والنصف؛ والسادسة موعد الانطلاق.
+      en: kembali jam setengah sepuluh = back at 9:30; six is when they set off.
 dialogue:
   lines:
     - speaker: Pak Irwan
@@ -216,6 +249,16 @@ new_words:
     ar_eg: ييجي
     ar: يأتي
     en: to come
+  - word: berangkat
+    pos: verb
+    ar_eg: يمشي، يتحرك (لمشوار أو سفر)
+    ar: ينطلق، يغادر
+    en: to set off, leave, depart
+  - word: kembali
+    pos: verb
+    ar_eg: يرجع
+    ar: يعود
+    en: to come back, return
 review:
   status: draft
   verified: false

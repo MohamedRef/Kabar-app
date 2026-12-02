@@ -96,6 +96,26 @@ scenes:
         ar_eg: يا سلام... كريم بقى بيعرف يتواضع ويشرّف في جملة واحدة. أنا مبسوط جدًّا. ماشي، موافق.
         ar: رائع... صار كريم يجمع بين التواضع والتشريف في جملة واحدة. أنا سعيد جدًّا. حسنًا، أوافق.
         en: Well... Karim can now use humble and honorific krama together. I'm delighted. Yes, I accept.
+      - speaker: Karim
+        text: "Matur nuwun, Pak. Jam pitu dalu, nggih."
+        ar_eg: "متشكّر يا عمّ. الساعة سبعة بالليل، ماشي."
+        ar: "شكرًا يا سيّدي. في السابعة مساءً، حسنًا."
+        en: "Thank you, sir. Seven in the evening, then."
+      - speaker: Pak Harsono
+        text: "Nggih, Nak. Ibu mesthi remen."
+        ar_eg: "ماشي يا ابني. المدام أكيد هتفرح."
+        ar: "حسنًا يا بنيّ. ستفرح زوجتي بالتأكيد."
+        en: "All right, son. My wife will surely be pleased."
+      - speaker: Mas Dimas
+        text: "Mas, aku melu ora?"
+        ar_eg: "يا ماس، وأنا آجي ولا لأ؟"
+        ar: "يا ماس، هل آتي أنا أيضًا؟"
+        en: "Mas, am I coming too?"
+      - speaker: Karim
+        text: "Melu! Nanging kowe mbayar dhewe. Hehe."
+        ar_eg: "تيجي! بس انت تدفع لنفسك. هههه."
+        ar: "تعال! لكن ادفع عن نفسك. ههه."
+        en: "Come! But you pay for yourself. Hehe."
 new_words:
   - word: matur
     pos: verb
@@ -129,8 +149,8 @@ questions:
       ar_eg: باك ساسترو بيخدم في الكراتون بقاله قدّ إيه؟
       ar: منذ متى يخدم باك ساسترو في الكراتون؟
       en: How long has Pak Sastro served at the Kraton?
-    options: ["tigang dasa taun", "gangsal taun", "sedasa taun"]
-    answer: 0
+    options: ["gangsal taun", "sedasa taun", "tigang dasa taun"]
+    answer: 2
   - id: q02
     type: fill_blank
     sentence: Pak, kula nyuwun wekdal sekedhap. Kula badhe ___.

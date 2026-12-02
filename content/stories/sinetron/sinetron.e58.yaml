@@ -267,6 +267,26 @@ new_words:
     ar_eg: كاش، حالًا
     ar: نقدًا، معجَّلًا
     en: in cash, paid in full
+  - word: kecamatan
+    pos: noun
+    ar_eg: حيّ / مركز (تقسيم إداري)
+    ar: ناحية (وحدة إدارية)
+    en: sub-district
+  - word: berjajar
+    pos: verb
+    ar_eg: واقفين صفّ
+    ar: يصطفّون
+    en: to stand in a row
+  - word: kondangan
+    pos: noun
+    ar_eg: حضور فرح (كمعزوم)
+    ar: حضور حفل زفاف
+    en: going to a wedding as a guest
+  - word: binti
+    pos: noun
+    ar_eg: "بنت (في الأسماء، فلانة بنت فلان)"
+    ar: بنت (في النسب)
+    en: daughter of (in names)
 questions:
   - id: q01
     type: multiple_choice
@@ -274,8 +294,8 @@ questions:
       ar_eg: ليه بيمطر كتير في جاوة في ديسمبر حسب بايو؟
       ar: لماذا تكثر الأمطار في جاوة في ديسمبر بحسب بايو؟
       en: According to Bayu, why does it rain so much in Java in December?
-    options: ["Karena pawang hujan sedang libur.", "Karena ada pernikahan di Gang Melati.", "Karena musim hujan, dan angin muson barat membawa banyak uap air.", "Karena matahari tidak bersinar."]
-    answer: 2
+    options: ["Karena pawang hujan sedang libur dan tidak bisa menahan hujan hari itu.", "Karena musim hujan, dan angin muson barat membawa banyak uap air.", "Karena ada pernikahan di Gang Melati.", "Karena matahari tidak bersinar."]
+    answer: 1
   - id: q02
     type: fill_blank
     sentence: Saya terima nikah dan kawinnya Sari binti Budi dengan mas kawin tersebut, dibayar ___.
@@ -284,15 +304,15 @@ questions:
       ar: قبلتُ نكاح ساري بنت بودي على المهر المذكور، معجَّلًا.
       en: I accept the marriage of Sari binti Budi with the said dowry, paid in full.
     answers: [tunai]
-    options: ["tunai", "besok", "kredit"]
+    options: ["besok", "tunai", "kredit"]
   - id: q03
     type: multiple_choice
     question_meaning:
       ar_eg: (استنتاج) ليه ساري قالت «دلوقتي بقى ينفع» تنادي كريم «ماس»؟
       ar: (استنتاج) لماذا قالت ساري «الآن صار ذلك جائزًا» عن مناداة كريم بـ«ماس»؟
       en: (Inference) Why does Sari say "now I'm allowed to" call Karim "Mas"?
-    options: ["Karena Karim sekarang lebih tua.", "Karena sekarang dia istrinya, dan \"Mas\" menunjukkan kedekatan dan hormat kepada suami.", "Karena Pak Syamsul menyuruhnya.", "Karena Karim sudah bisa bahasa Jawa."]
-    answer: 1
+    options: ["Karena sekarang dia istrinya, dan \"Mas\" menunjukkan kedekatan dan hormat kepada suami.", "Karena Karim sekarang lebih tua.", "Karena Pak Syamsul menyuruhnya.", "Karena Karim sudah bisa bahasa Jawa, jadi Sari ingin memakai sapaan Jawa juga."]
+    answer: 0
   - id: q04
     type: listen
     text: Matahari memasak air laut. Airnya naik jadi uap. Di atas, uapnya kedinginan, lalu berkumpul jadi awan.
@@ -300,7 +320,7 @@ questions:
       ar_eg: إيه اللي بيحصل للبخار فوق؟
       ar: ماذا يحدث للبخار في الأعلى؟
       en: What happens to the vapour up high?
-    options: ["Uapnya menjadi panas.", "Uapnya jatuh ke laut.", "Uapnya hilang.", "Uapnya dingin, lalu berkumpul jadi awan."]
+    options: ["Uapnya menjadi lebih panas, lalu naik terus ke matahari.", "Uapnya jatuh ke laut.", "Uapnya hilang.", "Uapnya dingin, lalu berkumpul jadi awan."]
     answer: 3
     meaning:
       ar_eg: الشمس بتطبخ مية البحر. المية بتطلع بخار. فوق، البخار بيبرد، ويتلمّ ويبقى سحاب.

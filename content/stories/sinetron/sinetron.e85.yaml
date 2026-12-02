@@ -125,6 +125,26 @@ scenes:
           ar_eg: "kagem = عشان / لـ، بس للكبار بس (كراما إنجيل). كريم قالها صحّ - التمبيه «لباك هارجو» المحترم."
           ar: "kagem = من أجل / لـ، لكن للكبار فقط (كراما إنغيل). وقد قالها كريم صحيحةً - التمبيه «لباك هارجو» المحترم."
           en: "kagem = for, but only for respected people (krama inggil). Karim got it right - tempe \"for the honoured Pak Harjo\"."
+      - speaker: Bu Siti
+        text: "Mangga, Mas. Punika tempe ingkang sae piyambak."
+        ar_eg: "اتفضّل يا أستاذ. دي أحسن تمبيه."
+        ar: "تفضّل يا أستاذ، هذا أجود التمبيه."
+        en: "Here you are, Mas. This is the best tempe."
+      - speaker: Karim
+        text: "Pinten, Bu?"
+        ar_eg: "بكام يا مدام؟"
+        ar: "بكم يا سيّدتي؟"
+        en: "How much, ma'am?"
+      - speaker: Bu Siti
+        text: "Gangsal ewu. Salam kagem Pak Harjo, nggih."
+        ar_eg: "خمسة آلاف. وسلّملي على باك هارجو."
+        ar: "خمسة آلاف. وأبلغ سلامي باك هارجو."
+        en: "Five thousand. Give my regards to Pak Harjo."
+      - speaker: Karim
+        text: "Inggih, Bu. Matur nuwun."
+        ar_eg: "حاضر يا مدام. متشكّر."
+        ar: "حسنًا يا سيّدتي، شكرًا."
+        en: "Yes, ma'am. Thank you."
 new_words:
   - word: kula
     pos: pronoun
@@ -163,8 +183,8 @@ questions:
       ar_eg: بو سيتي بتبيع إيه؟
       ar: ماذا تبيع بو سيتي؟
       en: What does Bu Siti sell?
-    options: ["batik", "salak, pelem lan tempe", "kopi"]
-    answer: 1
+    options: ["salak, pelem lan tempe", "batik lan blangkon", "kopi lan gula jawa"]
+    answer: 0
   - id: q02
     type: fill_blank
     sentence: ___ Karim, saking Mesir.
@@ -173,7 +193,7 @@ questions:
       ar: أنا كريم، من مصر.
       en: I'm Karim, from Egypt.
     answers: [Kula]
-    options: ["Kula", "Aku", "Panjenengan"]
+    options: ["Aku", "Kula", "Panjenengan"]
   - id: q03
     type: multiple_choice
     question_meaning:

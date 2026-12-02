@@ -33,10 +33,6 @@ slides:
         ar_eg: أنا رايح براويروتامان.
         ar: سأذهب إلى براويروتامان.
         en: I'm going to Prawirotaman.
-      - text: Mas Dimas neng omah.
-        ar_eg: ديماس في البيت.
-        ar: ديماس في البيت.
-        en: Mas Dimas is at home.
   - title: ng prabowo?
     body:
       ar_eg: |
@@ -63,10 +59,6 @@ slides:
         ar_eg: لبرابوو؟ (شات)
         ar: إلى برابوو؟ (دردشة)
         en: To Prabowo? (chat)
-      - text: Mrene, cah!
-        ar_eg: تعالوا هنا يا جماعة!
-        ar: تعالوا إلى هنا يا رفاق!
-        en: Come here, guys!
   - title: kene, kono, kana
     body:
       ar_eg: |
@@ -93,25 +85,39 @@ slides:
         ar_eg: أنا هنا يا معلم!
         ar: أنا هنا يا أخي!
         en: I'm here, Mas!
-      - text: Pasare neng kana.
-        ar_eg: السوق هناك (بعيد).
-        ar: السوق هناك بعيدًا.
-        en: The market is over there.
+  - title: Nyuwun sewu, Pak — pundi?
+    body:
+      ar_eg: |
+        بتسأل على الطريق حد أكبر منك؟ افتكر «شنطة السوق» (J1.2): ابدأ بـ nyuwun sewu (لو سمحت)، وبدل ngendi قول pundi، وخلّي Pak / Bu مكان «إنت». وnggih في الآخر بتلطّف السؤال.
+        مع صاحبك: Pasar neng ngendi? ومع راجل كبير: Nyuwun sewu, Pak, pasar pundi, nggih?
+        ⚠️ unverified: محتاجة مراجعة متكلم جاوي.
+      ar: |
+        تسأل عن الطريق من هو أكبر منك؟ تذكّر «حقيبة السوق» (J1.2): ابدأ بـ nyuwun sewu (من فضلك)، وقل pundi بدل ngendi، واجعل Pak / Bu مكان «أنت». وnggih في الآخر تليّن السؤال.
+        مع الصديق: Pasar neng ngendi? ومع الرجل المسنّ: Nyuwun sewu, Pak, pasar pundi, nggih?
+        ⚠️ unverified: تنتظر مراجعة متحدث جاوي.
+      en: |
+        Asking the way from someone older? Remember the market kit (J1.2): start with nyuwun sewu (excuse me), say pundi instead of ngendi, and let Pak / Bu stand for "you". A nggih at the end softens the question.
+        To a friend: Pasar neng ngendi? To an older man: Nyuwun sewu, Pak, pasar pundi, nggih?
+        ⚠️ unverified: awaiting a native speaker's check.
+    examples:
+      - text: Nyuwun sewu, Pak, pasar pundi, nggih?
+        ar_eg: لو سمحت يا حاج، السوق فين؟
+        ar: من فضلك يا سيدي، أين السوق؟
+        en: Excuse me, sir, where's the market?
 exercises:
   - id: e01
     type: multiple_choice
-    question: Aku saka Mesir.
     question_meaning:
-      ar_eg: أنهي جملة إندونيسي معناها كده؟
-      ar: أيّ جملة إندونيسية تقابلها؟
-      en: Which Indonesian sentence matches?
-    options: [Saya di Mesir., Saya ke Mesir., Saya dari Mesir.]
+      ar_eg: تايه في Prawirotaman وعايز تسأل راجل كبير السوق فين. تقول إيه؟
+      ar: ضللت الطريق في Prawirotaman وتريد أن تسأل رجلًا مسنًّا عن السوق. ماذا تقول؟
+      en: You're lost in Prawirotaman and want to ask an older man where the market is. What do you say?
+    options: ['Heh, pasar neng ngendi?', 'Kowe ngerti pasar ngendi?', 'Nyuwun sewu, Pak, pasar pundi?']
     answer: 2
     explain:
-      ar_eg: saka = dari (من).
-      ar: saka = dari (من).
-      en: saka = dari (from).
-    words: [saka]
+      ar_eg: مع راجل كبير ابدأ بـ nyuwun sewu، وقول pundi بدل ngendi، وPak بدل kowe. heh وkowe للصحاب بس.
+      ar: مع الرجل المسنّ ابدأ بـ nyuwun sewu، وقل pundi بدل ngendi، وPak بدل kowe. أما heh وkowe فللأصدقاء.
+      en: To an older man, start with nyuwun sewu, say pundi for ngendi and Pak for kowe. heh and kowe are for friends.
+    words: [nyuwun sewu, pundi]
   - id: e02
     type: multiple_choice
     question_meaning:
@@ -127,18 +133,18 @@ exercises:
     words: [kana, kono, kene, neng]
   - id: e03
     type: fill_blank
-    sentence: Aku ___ kene, Mas!
+    sentence: Nyuwun sewu, Pak, pasar ___, nggih?
     meaning:
-      ar_eg: أنا هنا يا معلم!
-      ar: أنا هنا يا أخي!
-      en: I'm here, Mas!
-    options: [neng, saka, iki]
-    answers: [neng]
+      ar_eg: لو سمحت يا حاج، السوق فين؟
+      ar: من فضلك يا سيدي، أين السوق؟
+      en: Excuse me, sir, where's the market?
+    options: [pundi, saka, kene]
+    answers: [pundi]
     explain:
-      ar_eg: neng هنا بمعنى di (في). «Aku saka kene» تبقى «أنا من هنا»، معنى تاني.
-      ar: neng هنا بمعنى di، أما «Aku saka kene» فمعناها «أنا من هنا».
-      en: neng here means di. "Aku saka kene" would mean "I'm from here".
-    words: [neng, kene]
+      ar_eg: pundi = ngendi (فين) بس مؤدبة، للكبير. saka = من، وkene = هنا.
+      ar: pundi = ngendi (أين) لكنها مهذبة للكبير، وsaka = من، وkene = هنا.
+      en: pundi = ngendi (where), the polite form for an elder. saka = from, kene = here.
+    words: [nyuwun sewu, pundi]
   - id: e04
     type: listen
     text: Aku arep menyang Prawirotaman.
@@ -187,17 +193,18 @@ exercises:
     words: [arep, menyang]
   - id: e07
     type: multiple_choice
+    question: ___, Bu, stasiun pundi?
     question_meaning:
-      ar_eg: أنهي كلمة معناها «في» وبتلاقيها في اللافتات والكلام الرسمي؟
-      ar: أيّ كلمة تعني «في» وتظهر في اللافتات والكلام الرسمي؟
-      en: Which word means "in / at" and appears on signs and in formal speech?
-    options: [ing, kana, kono]
+      ar_eg: بتسأل ست كبيرة على المحطة. تبدأ بإيه؟
+      ar: تسأل سيدة مسنّة عن المحطة. بمَ تبدأ؟
+      en: You're asking an older woman the way to the station. How do you start?
+    options: [Nyuwun sewu, 'Heh, cah, ngapa kowe', 'Mrene, Bu, neng kene']
     answer: 0
     explain:
-      ar_eg: ing = di بس رسمية. kana وkono معناهم «هناك».
-      ar: ing = di لكنها رسمية، أما kana وkono فتعنيان «هناك».
-      en: ing = di, but formal; kana and kono both mean "there".
-    words: [ing, kana, kono]
+      ar_eg: nyuwun sewu = لو سمحتي (permisi). heh وcah وkowe للصحاب بس، وmrene = تعالي هنا.
+      ar: nyuwun sewu = من فضلكِ (permisi). أما heh وcah وkowe فللأصدقاء، وmrene = تعالي إلى هنا.
+      en: nyuwun sewu = excuse me (permisi). heh, cah and kowe are for friends only, and mrene = come here.
+    words: [nyuwun sewu, pundi]
   - id: e08
     type: multiple_choice
     question: Mrene, cah!
@@ -285,6 +292,16 @@ new_words:
     ar_eg: لهناك، روح هناك (= ke sana)
     ar: إلى هناك (= ke sana)
     en: (to) over there (= ke sana)
+  - word: pundi
+    pos: question word
+    ar_eg: فين، أنهي (krama؛ ngoko ngendi / endi) لحد أكبر منك
+    ar: أين، أيّ (krama؛ ngoko ngendi / endi) لمن هو أكبر منك
+    en: where, which (krama; ngoko ngendi / endi), for someone older
+  - word: nyuwun sewu
+    pos: phrase
+    ar_eg: لو سمحت / بعد إذنك (krama) = permisi
+    ar: من فضلك / بعد إذنك (krama) = permisi
+    en: excuse me (krama) = permisi
 review:
   status: draft
   verified: false

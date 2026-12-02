@@ -116,10 +116,10 @@ scenes:
       en: That evening. Bayu video-calls from Bukittinggi in West Sumatra, standing in front of a big wooden house whose roof curves up like buffalo horns.
     lines:
       - speaker: Bayu
-        text: Assalamualaikum! Aku di Bukittinggi, di kampung temanku. Rumah ini namanya rumah gadang. Rumah ini punya ibu temanku, bukan punya bapaknya.
+        text: Asalamualaikum! Aku di Bukittinggi, di kampung temanku. Rumah ini namanya rumah gadang. Rumah ini punya ibu temanku, bukan punya bapaknya.
         ar_eg: السلام عليكم! أنا في بوكيتينجي، في بلد صاحبي. البيت ده اسمه رومه جادانج. والبيت ده بتاع أمّ صاحبي، مش بتاع أبوه.
         ar: السلام عليكم! أنا في بوكيتينغي، في قرية صديقي. يُسمّى هذا البيت «رومه غادانغ»، وهو ملك لأمّ صديقي لا لأبيه.
-        en: Assalamualaikum! I'm in Bukittinggi, in my friend's home village. This house is called a rumah gadang. It belongs to my friend's mother, not his father.
+        en: Asalamualaikum! I'm in Bukittinggi, in my friend's home village. This house is called a rumah gadang. It belongs to my friend's mother, not his father.
         note:
           ar_eg: المينانجكاباو في سومطرة الغربية من أكبر المجتمعات الأمومية في العالم - البيت والأرض بيتورّثوا من الأمّ لبنتها، والعيلة بتتنسب للأمّ. ومع ده هم مسلمين متديّنين جدًا.
           ar: المينانغكاباو في سومطرة الغربية من أكبر المجتمعات الأمومية في العالم؛ يُورَّث البيت والأرض من الأمّ إلى ابنتها ويُنسب الأولاد إلى عشيرة الأمّ، وهم مع ذلك مسلمون شديدو التديّن.
@@ -252,6 +252,21 @@ new_words:
     ar_eg: الكوشة
     ar: منصّة العروسين
     en: bridal dais
+  - word: akad
+    pos: noun
+    ar_eg: عقد (عقد الجواز)
+    ar: عقد (عقد النكاح)
+    en: marriage contract (akad nikah)
+  - word: siraman
+    pos: noun
+    ar_eg: حمّام العروسة قبل الفرح (طقس جاوي)
+    ar: طقس اغتسال العروس
+    en: the bridal bathing rite
+  - word: syariat
+    pos: noun
+    ar_eg: الشريعة
+    ar: الشريعة
+    en: sharia, Islamic law
 questions:
   - id: q01
     type: multiple_choice
@@ -259,8 +274,8 @@ questions:
       ar_eg: إيه اللي بيحصل في ليلة الحنّة في مصر حسب نادية؟
       ar: ماذا يحدث في ليلة الحنّاء في مصر بحسب نادية؟
       en: According to Nadia, what happens on an Egyptian henna night?
-    options: ["Pengantin laki-laki menginjak telur.", "Pengantin dimandikan dengan air kembang.", "Semua orang menari di jalan.", "Teman-teman perempuan menyanyi dan tangan pengantin dihias hena."]
-    answer: 3
+    options: ["Teman-teman perempuan menyanyi dan tangan pengantin dihias hena.", "Pengantin laki-laki menginjak telur.", "Pengantin dimandikan dengan air kembang oleh orang tua dan keluarganya.", "Semua orang menari di jalan."]
+    answer: 0
   - id: q02
     type: fill_blank
     sentence: Di mana bumi dipijak, di situ ___ dijunjung.
@@ -276,8 +291,8 @@ questions:
       ar_eg: (استنتاج) بو راهايو كانت تقصد إيه لما قالت «الوارونج أصلًا بتاعي»؟
       ar: (استنتاج) ماذا قصدت بو راهايو بقولها «الوارونغ ملكي أصلًا»؟
       en: (Inference) What did Bu Rahayu mean by "the warung's been mine all along"?
-    options: ["Dia sudah membeli warung itu dari Pak Budi.", "Dia bercanda bahwa dialah yang sebenarnya mengatur warung.", "Dia ingin pindah ke Bukittinggi.", "Dia marah kepada Pak Budi."]
-    answer: 1
+    options: ["Dia bercanda bahwa dialah yang sebenarnya mengatur warung.", "Dia sudah membeli warung itu dari Pak Budi.", "Dia ingin pindah ke Bukittinggi.", "Dia marah kepada Pak Budi."]
+    answer: 0
   - id: q04
     type: listen
     text: Bulat air karena pembuluh, bulat kata karena mufakat. Kita putusin bareng, ya.
@@ -285,8 +300,8 @@ questions:
       ar_eg: بو راهايو عايزة تقول إيه بالمثل ده؟
       ar: ماذا تريد بو راهايو أن تقول بهذا المثل؟
       en: What does Bu Rahayu mean with this proverb?
-    options: ["Keputusan diambil bersama.", "Air harus dimasak dulu.", "Adat Jawa yang harus menang."]
-    answer: 0
+    options: ["Air harus dimasak dulu.", "Keputusan diambil bersama.", "Adat Jawa yang harus menang."]
+    answer: 1
     meaning:
       ar_eg: المية بتاخد شكل الماسورة، والكلمة بتكمل بالاتفاق. نقرّر مع بعض بقى.
       ar: يستدير الماء بالأنبوب، وتكتمل الكلمة بالتوافق. فلنقرّر معًا.

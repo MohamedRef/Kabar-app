@@ -38,18 +38,21 @@ slides:
         - harus = لازم: Saya harus bekerja = لازم أشتغل.
         - perlu = محتاج: Kamu tidak perlu datang = مش محتاج تيجي.
         النفي بـ tidak قبلها: tidak bisa (مقدرش)، tidak boleh (ممنوع)، وفي الكلام العادي tidak usah = مالوش لزوم.
+        وpenting = مهم: «Ini penting! Kamu harus datang.» = «دي حاجة مهمة! لازم تيجي».
       ar: |
         - boleh = يجوز / مسموح (الإذن)، كما في «Boleh saya foto?»
         وانتبه: bisa للقدرة وboleh للإذن: «هل يمكنني الدخول؟» = Boleh saya masuk?
         - harus = يجب: Saya harus bekerja = يجب أن أعمل.
         - perlu = يحتاج: Kamu tidak perlu datang = لا تحتاج إلى المجيء.
         والنفي بـ tidak قبلها: tidak bisa، tidak boleh (ممنوع)، وفي العامية tidak usah = لا داعي.
+        وpenting = مهم: «Ini penting! Kamu harus datang.» = «هذا مهم! يجب أن تأتي».
       en: |
         - boleh = may (permission) — remember "Boleh saya foto?"
         Careful: bisa = ability, boleh = permission. "May I come in?" = Boleh saya masuk?
         - harus = must: Saya harus bekerja = I must work.
         - perlu = need: Kamu tidak perlu datang = You don't need to come.
         Negate with tidak: tidak bisa (can't), tidak boleh (not allowed); casual tidak usah = no need.
+        penting = important: "Ini penting! Kamu harus datang." = "This is important! You must come."
     grammar: id.verb.modal
     examples:
       - text: Di masjid tidak boleh pakai sepatu.
@@ -114,18 +117,18 @@ exercises:
     words: [tidak usah, pulang, harus, perlu]
   - id: e04
     type: fill_blank
-    sentence: Sudah malam. Saya harus ___.
+    sentence: Ujian besok ___. Kamu harus datang.
     meaning:
-      ar_eg: الوقت اتأخر. لازم أروّح.
-      ar: حلّ الليل. يجب أن أعود إلى البيت.
-      en: It's late. I have to go home.
-    options: [pulang, masuk, coba]
-    answers: [pulang]
-    words: [harus, pulang]
+      ar_eg: امتحان بكرة ___. لازم تيجي.
+      ar: امتحان الغد ___. يجب أن تأتي.
+      en: Tomorrow's exam is ___. You have to come.
+    options: [penting, perlu, pulang]
+    answers: [penting]
+    words: [penting, harus]
     explain:
-      ar_eg: الوقت اتأخر، فلازم pulang = أروّح. masuk = يدخل، وcoba = يجرّب.
-      ar: تأخّر الوقت فيجب pulang أي العودة للبيت.
-      en: It's late, so pulang (go home).
+      ar_eg: لازم تيجي لأن الامتحان penting = مهم. perlu = محتاج، وpulang = يروّح.
+      ar: يجب أن تأتي لأن الامتحان penting أي مهم. perlu = يحتاج، وpulang = يعود للبيت.
+      en: You must come because the exam is penting (important). perlu = need; pulang = go home.
   - id: e05
     type: fill_blank
     sentence: Di masjid tidak ___ pakai sepatu.
@@ -167,12 +170,12 @@ exercises:
   - id: e08
     type: translate
     direction: from_target
-    source_text: Kamu tidak perlu datang.
+    source_text: Ini penting, tapi kamu tidak perlu datang.
     answers_meaning:
-      ar_eg: [مش محتاج تيجي., مش لازم تيجي, إنت مش محتاج تيجي]
-      ar: [لا تحتاج إلى المجيء., لا داعي لأن تأتي, ليس عليك أن تأتي]
-      en: [You don't need to come., You don't have to come, No need for you to come]
-    words: [perlu]
+      ar_eg: [دي حاجة مهمة، بس إنت مش محتاج تيجي., ده مهم، بس مش لازم تيجي]
+      ar: [هذا مهم، لكنك لا تحتاج إلى المجيء., هذا مهم، لكن لا داعي لأن تأتي]
+      en: ['This is important, but you don''t need to come.', 'It''s important, but you don''t have to come']
+    words: [penting, perlu]
   - id: e09
     type: speaking
     text: Boleh saya coba sepatu ini?
@@ -184,23 +187,23 @@ exercises:
   - id: e10
     type: multiple_choice
     question_meaning:
-      ar_eg: إزاي تقول «مش لازم تيجي»؟
-      ar: كيف تقول «لا داعي لأن تأتي»؟
-      en: How do you say "No need to come"?
-    options: ['Tidak usah datang.', 'Tidak boleh datang.', 'Coba datang.']
+      ar_eg: المدير عايز يقول «ده مش مهم، ومفيش داعي تيجي». يقول إيه؟
+      ar: يريد المدير أن يقول «هذا غير مهم، ولا داعي لأن تأتي». ماذا يقول؟
+      en: The boss wants to say "It's not important, no need to come." What does he say?
+    options: ['Ini tidak penting. Tidak usah datang.', 'Ini penting. Kamu harus datang.', 'Ini tidak penting. Coba datang.']
     answer: 0
     explain:
-      ar_eg: tidak usah = مش لازم (بلطف). tidak boleh = ممنوع.
-      ar: tidak usah = لا داعي (بلطف)، وtidak boleh = ممنوع.
-      en: tidak usah = no need (gently); tidak boleh = not allowed.
-    words: [tidak usah, coba]
+      ar_eg: tidak penting = مش مهم، وtidak usah = مالوش لزوم (بلطف). harus = لازم، وcoba = جرّب.
+      ar: tidak penting = غير مهم، وtidak usah = لا داعي. harus = يجب، وcoba = جرّب.
+      en: tidak penting = not important; tidak usah = no need (gently). harus = must; coba = try.
+    words: [penting, tidak usah, coba]
 dialogue:
   lines:
     - speaker: Pak Irwan
-      text: Mohamed, besok kamu harus datang jam tujuh.
-      ar_eg: محمد، بكرة لازم تيجي الساعة سبعة.
-      ar: محمد، غدًا يجب أن تأتي في السابعة.
-      en: Mohamed, tomorrow you have to come at seven.
+      text: Mohamed, besok kamu harus datang jam tujuh. Penting!
+      ar_eg: محمد، بكرة لازم تيجي الساعة سبعة. مهم!
+      ar: محمد، غدًا يجب أن تأتي في السابعة. الأمر مهم!
+      en: Mohamed, tomorrow you have to come at seven. It's important!
     - speaker: Mohamed
       text: Maaf, Pak, saya tidak bisa. Saya perlu ke kantor imigrasi.
       ar_eg: آسف يا أستاذ، مش هقدر. محتاج أروح مكتب الهجرة.
@@ -257,6 +260,11 @@ new_words:
     ar_eg: جزمة
     ar: حذاء
     en: shoes
+  - word: penting
+    pos: adjective
+    ar_eg: مهم
+    ar: مهمّ
+    en: important
 review:
   status: draft
   verified: false

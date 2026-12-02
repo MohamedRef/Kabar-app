@@ -14,16 +14,19 @@ slides:
         في الكتابة الإندونيسية النقطة بتفصل الآلاف: Rp25.000 = dua puluh lima ribu rupiah (٢٥ ألف).
         وفي السوق كتير بيشيلوا «ribu»: «lima belas» يعني ١٥ ألف.
         ورقم الموبايل بيتقال رقم رقم: 0812 = nol delapan satu dua.
+        membeli = يشتري: «Saya mau membeli batik.» = «عايز أشتري باتيك». (وفي الكلام: mau beli.)
       ar: |
         في السوق: «Berapa harganya?» = «بكم هذا؟».
         وفي الكتابة الإندونيسية تفصل النقطة بين الآلاف: Rp25.000 = dua puluh lima ribu rupiah (خمسة وعشرون ألفًا).
         وكثيرًا ما تُحذف «ribu» في السوق: «lima belas» تعني خمسة عشر ألفًا.
         ورقم الهاتف يُقرأ رقمًا رقمًا: 0812 = nol delapan satu dua.
+        membeli = يشتري: «Saya mau membeli batik.» = «أريد أن أشتري باتيكًا». (وفي الكلام: mau beli.)
       en: |
         At the market: "Berapa harganya?" = "How much is it?"
         In writing, a dot separates thousands: Rp25.000 = dua puluh lima ribu rupiah (25,000).
         Market talk often drops ribu: "lima belas" means 15,000.
         Phone numbers are read digit by digit: 0812 = nol delapan satu dua.
+        membeli = to buy: "Saya mau membeli batik." = "I want to buy batik." (In speech: mau beli.)
     grammar: id.number.cardinal
     examples:
       - text: Berapa harganya, Bu? — Dua puluh lima ribu.
@@ -34,6 +37,10 @@ slides:
         ar_eg: القماش ده رخيص!
         ar: هذا القماش رخيص!
         en: This fabric is cheap!
+      - text: Saya mau membeli baju batik.
+        ar_eg: عايز أشتري قميص باتيك.
+        ar: أريد أن أشتري قميص باتيك.
+        en: I want to buy a batik shirt.
 exercises:
   - id: e01
     type: build_sentence
@@ -52,12 +59,12 @@ exercises:
   - id: e02
     type: translate
     direction: from_target
-    source_text: Harganya seratus dua puluh ribu.
+    source_text: Saya membeli baju ini. Harganya seratus dua puluh ribu.
     answers_meaning:
-      ar_eg: [سعره مية وعشرين ألف., بمية وعشرين ألف, تمنه ١٢٠ ألف]
-      ar: [سعره مئة وعشرون ألفًا., ثمنه ١٢٠ ألفًا]
-      en: ['It costs 120,000.', The price is one hundred twenty thousand, 'It''s 120,000']
-    words: [harga, seratus, puluh, ribu]
+      ar_eg: [اشتريت القميص ده. سعره مية وعشرين ألف., اشتريت القميص ده بمية وعشرين ألف, أنا بشتري القميص ده، تمنه ١٢٠ ألف]
+      ar: [اشتريت هذا القميص. سعره مئة وعشرون ألفًا., أشتري هذا القميص، وثمنه ١٢٠ ألفًا]
+      en: ['I bought this shirt. It cost 120,000.', 'I''m buying this shirt. The price is one hundred twenty thousand', 'I bought this shirt for 120,000']
+    words: [membeli, baju, harga, seratus, puluh, ribu]
   - id: e03
     type: translate
     direction: to_target
@@ -69,12 +76,12 @@ exercises:
     words: [kain, murah]
   - id: e04
     type: speaking
-    text: Berapa harganya, Bu? — Lima puluh ribu.
+    text: Saya mau membeli kain. Berapa harganya, Bu?
     meaning:
-      ar_eg: بكام يا حاجة؟ — خمسين ألف.
-      ar: بكم هذا يا سيدتي؟ — خمسون ألفًا.
-      en: How much is it, ma'am? — Fifty thousand.
-    words: [harga, puluh, ribu]
+      ar_eg: عايز أشتري قماش. بكام يا حاجة؟
+      ar: أريد أن أشتري قماشًا. بكم هذا يا سيدتي؟
+      en: I'd like to buy some fabric. How much is it, ma'am?
+    words: [membeli, kain, harga]
   - id: e05
     type: match_pairs
     pairs:
@@ -152,12 +159,12 @@ exercises:
     words: [batik, kain, mahal, murah]
   - id: e10
     type: speaking
-    text: Batik ini, berapa harganya?
+    text: Saya mau membeli batik ini. Berapa harganya?
     meaning:
-      ar_eg: الباتيك ده بكام؟
-      ar: بكم هذا الباتيك؟
-      en: How much is this batik?
-    words: [batik, 'Berapa harganya?']
+      ar_eg: عايز أشتري الباتيك ده. بكام؟
+      ar: أريد أن أشتري هذا الباتيك. بكم هو؟
+      en: I want to buy this batik. How much is it?
+    words: [membeli, batik, 'Berapa harganya?']
 dialogue:
   title: Di Pasar Tanah Abang
   lines:
@@ -227,6 +234,11 @@ new_words:
     ar_eg: غالي
     ar: غالٍ
     en: expensive
+  - word: membeli
+    pos: verb
+    ar_eg: يشتري
+    ar: يشتري
+    en: to buy
 review:
   status: draft
   verified: false

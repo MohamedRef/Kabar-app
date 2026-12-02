@@ -114,6 +114,26 @@ fn placement() -> TestRunner {
     TestRunner::new(t)
 }
 
+/// Picks the option written at `written` in the content, wherever the
+/// runner shows it (choice items are shown reordered).
+/// After the test ended it does nothing, as `answer` does.
+fn choose(r: &mut TestRunner, written: usize) {
+    let (Some(authored), Some(shown)) = (r.item().and_then(TestItem::exercise), r.exercise()) else { return };
+    let k = (0..crate::lesson::order::option_count(&shown))
+        .find(|&k| option_text(&shown, k) == option_text(&authored, written))
+        .unwrap();
+    r.answer(&Answer::Choice(k), EG);
+}
+
+fn option_text(ex: &Exercise, i: usize) -> String {
+    match &ex.kind {
+        ExerciseKind::MultipleChoice { options, .. }
+        | ExerciseKind::Listen { options, .. }
+        | ExerciseKind::FillBlank { options, .. } => options[i].clone(),
+        k => panic!("{k:?}"),
+    }
+}
+
 fn text(s: &str) -> Answer {
     Answer::Text(s.into())
 }
@@ -144,11 +164,11 @@ fn a_level_test_scores_per_skill_and_passes_at_the_mark() {
     let mut r = level();
     assert_eq!(r.step(), TestStep::Intro);
     r.start();
-    r.answer(&Answer::Choice(0), EG); // t01 right
-    r.answer(&Answer::Choice(1), EG); // t02 comprehension, right
+    choose(&mut r, 0); // t01 right
+    choose(&mut r, 1); // t02 comprehension, right
     r.answer(&text("apa kabar"), EG); // t03 right (punctuation and case fold)
     r.answer(&Answer::Matched { missed: vec!["rumah".into()] }, EG); // t04: 3 of 4
-    r.answer(&Answer::Choice(0), EG); // t05 right
+    choose(&mut r, 0); // t05 right
     r.answer(&text("الصحة شي مهم"), EG); // t06: no reference matches → self-check
     assert!(r.item().is_some_and(|i| i.open_task().is_some()));
     r.answer_open("Hai Dimas! Saya di Kairo.");
@@ -188,10 +208,10 @@ fn a_level_test_below_the_mark_fails_gently_and_skips_do_not_count() {
     let mut r = level();
     r.start();
     r.skip(); // t01: can't listen now
-    r.answer(&Answer::Choice(0), EG); // t02 wrong
+    choose(&mut r, 0); // t02 wrong
     r.answer(&text("apa kabr"), EG); // t03 a typo still counts
     r.answer(&Answer::Matched { missed: vec![] }, EG);
-    r.answer(&Answer::Choice(1), EG); // t05 wrong
+    choose(&mut r, 1); // t05 wrong
     r.answer(&text("Health is important"), EG); // t06 reference in another language
     r.answer_open("");
     r.answer(&Answer::Practiced, EG);
@@ -209,11 +229,11 @@ fn a_level_test_below_the_mark_fails_gently_and_skips_do_not_count() {
 fn placement_stops_at_the_first_weak_section() {
     let mut r = placement();
     r.start();
-    r.answer(&Answer::Choice(0), EG);
-    r.answer(&Answer::Choice(0), EG); // bipa1: 100%
+    choose(&mut r, 0);
+    choose(&mut r, 0); // bipa1: 100%
     assert_eq!(r.section().map(|s| s.id.as_str()), Some("bipa2"));
-    r.answer(&Answer::Choice(0), EG);
-    r.answer(&Answer::Choice(1), EG); // bipa2: 50% → start here
+    choose(&mut r, 0);
+    choose(&mut r, 1); // bipa2: 50% → start here
     assert_eq!(r.step(), TestStep::Results);
     let res = r.results();
     assert_eq!(res.start_level.as_deref(), Some("bipa2"));
@@ -229,13 +249,13 @@ fn placement_past_every_section_starts_at_the_next_level() {
     let mut r = placement();
     r.start();
     for _ in 0..5 {
-        r.answer(&Answer::Choice(0), EG);
+        choose(&mut r, 0);
     }
     assert_eq!(r.results().start_level.as_deref(), Some("bipa4"));
     let mut r = placement();
     r.start();
-    r.answer(&Answer::Choice(1), EG);
-    r.answer(&Answer::Choice(1), EG);
+    choose(&mut r, 1);
+    choose(&mut r, 1);
     assert_eq!(r.results().start_level.as_deref(), Some("bipa1"));
 }
 
@@ -252,8 +272,8 @@ fn the_progress_bar_walks_the_items() {
     let mut r = level();
     assert_eq!(r.fraction(), 0.0);
     r.start();
-    r.answer(&Answer::Choice(0), EG);
-    r.answer(&Answer::Choice(1), EG);
+    choose(&mut r, 0);
+    choose(&mut r, 1);
     assert!((r.fraction() - 2.0 / 8.0).abs() < 1e-4);
 }
 
@@ -265,10 +285,10 @@ fn tagged_items_point_back_to_their_units() {
         .replace("{id: p1,", "{id: p1, unit: bipa1.u01,");
     let mut r = TestRunner::new(parse_test(&tagged).unwrap());
     r.start();
-    r.answer(&Answer::Choice(0), EG);
-    r.answer(&Answer::Choice(0), EG); // bipa1: 100%
-    r.answer(&Answer::Choice(1), EG); // p3 (u10) wrong
-    r.answer(&Answer::Choice(1), EG); // p4 (u03) wrong → start in bipa2
+    choose(&mut r, 0);
+    choose(&mut r, 0); // bipa1: 100%
+    choose(&mut r, 1); // p3 (u10) wrong
+    choose(&mut r, 1); // p4 (u03) wrong → start in bipa2
     let res = r.results();
     assert_eq!(res.start_level.as_deref(), Some("bipa2"));
     // Route order, not string order: u03 comes before u10.
@@ -282,7 +302,7 @@ fn untagged_tests_have_no_weak_units() {
     let mut r = placement();
     r.start();
     for _ in 0..4 {
-        r.answer(&Answer::Choice(1), EG);
+        choose(&mut r, 1);
     }
     let res = r.results();
     assert!(res.weak_units.is_empty());
@@ -303,8 +323,8 @@ fn street_forms_fold_only_in_indonesian_tests() {
             );
         let mut r = TestRunner::new(parse_test(&yaml).unwrap());
         r.start();
-        r.answer(&Answer::Choice(0), EG);
-        r.answer(&Answer::Choice(1), EG);
+        choose(&mut r, 0);
+        choose(&mut r, 1);
         r.answer(&text(given), EG);
         r.records().iter().find(|rec| rec.id == "t03").map(|rec| rec.scored.clone())
     };

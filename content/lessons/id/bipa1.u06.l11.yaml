@@ -13,17 +13,20 @@ slides:
         pensil = قلم رصاص، pulpen = قلم جاف، papan tulis = سبورة (papan = لوح).
         tes = اختبار قصير (أصغر من ujian).
         arti = معنى. إنت عارف «Apa artinya?»: معناها إيه؟
-        dengar = اسمع. المدرس بيقول: «Dengar, ya!» = اسمعوا كويس! (وفي الكتابة mendengar، اللي اتعلمتها.)
+        dengar = اسمع! (أمر). المدرس بيقول: «Dengar, ya!» = اسمعوا كويس! خلي بالك: mendengar = يسمع (الصوت بيوصله)، وmendengarkan = يسمع باهتمام، يستمع لـ (جاية قريب).
+        ولو مش فاهم: «Saya tidak mengerti» = «مش فاهم». والمدرس يسأل: «Ada pertanyaan?» = «فيه أسئلة؟».
       ar: |
         pensil = قلم رصاص، pulpen = قلم حبر جاف، papan tulis = سبّورة (papan = لوح).
         tes = اختبار قصير (أصغر من ujian).
         arti = معنى، وأنت تعرف «Apa artinya?»: ما معناه؟
-        dengar = اسمع. يقول المعلّم: «Dengar, ya!» = أنصتوا! (والفعل الكامل mendengar الذي تعلّمته.)
+        dengar = اسمع! (أمر). يقول المعلّم: «Dengar, ya!» = أنصتوا! وانتبه: mendengar = يسمع (يصله الصوت)، وmendengarkan = يستمع، يُنصت إلى (قريبًا).
+        وإن لم تفهم: «Saya tidak mengerti» = «لا أفهم». ويسأل المعلّم: «Ada pertanyaan?» = «هل من أسئلة؟».
       en: |
         pensil = pencil, pulpen = pen, papan tulis = whiteboard (papan = board).
         tes = a quiz, smaller than ujian.
         arti = meaning; you know "Apa artinya?": what does it mean?
-        dengar = listen. Teachers say "Dengar, ya!" = Listen up! (The full verb is mendengar, which you've learnt.)
+        dengar = listen! (a command). Teachers say "Dengar, ya!" = Listen up! Careful: mendengar = to hear (sound reaches you); mendengarkan = to listen to, on purpose (coming soon).
+        Lost? "Saya tidak mengerti" = "I don't understand". The teacher asks: "Ada pertanyaan?" = "Any questions?"
     examples:
       - text: Pak guru menulis di papan tulis.
         ar_eg: الأستاذ بيكتب على السبورة.
@@ -66,10 +69,18 @@ exercises:
         ar: معنى
         en: meaning
       - text: dengar
-        ar_eg: اسمع
-        ar: اسمع
-        en: listen
-    words: [tes, arti, dengar]
+        ar_eg: اسمع! (أمر)
+        ar: اسمع! (أمر)
+        en: listen! (command)
+      - text: mengerti
+        ar_eg: يفهم
+        ar: يفهم
+        en: to understand
+      - text: pertanyaan
+        ar_eg: سؤال
+        ar: سؤال
+        en: question
+    words: [tes, arti, dengar, mengerti, pertanyaan]
   - id: e03
     type: listen
     text: Dengar, ya! Besok ada tes.
@@ -128,33 +139,34 @@ exercises:
   - id: e07
     type: build_sentence
     source:
-      ar_eg: عندك قلم جاف؟
-      ar: هل عندك قلم حبر؟
-      en: Do you have a pen?
-    answer: Kamu punya pulpen?
+      ar_eg: عندي سؤال يا أستاذ.
+      ar: عندي سؤال يا أستاذ.
+      en: I have a question, sir.
+    answer: Saya punya pertanyaan, Pak.
+    alternatives: ['Pak, saya punya pertanyaan.']
     distractors: [tes, arti]
-    words: [pulpen]
+    words: [pertanyaan]
     explain:
-      ar_eg: Kamu punya (عندك) + pulpen (قلم)؟ tes وarti زيادة.
-      ar: Kamu punya pulpen؟ tes وarti زائدتان.
-      en: Kamu punya + pulpen? tes and arti are extra.
+      ar_eg: Saya punya (عندي) + pertanyaan (سؤال) + Pak. tes وarti زيادة.
+      ar: Saya punya pertanyaan، Pak. tes وarti زائدتان.
+      en: Saya punya + pertanyaan + Pak. tes and arti are extra.
   - id: e08
     type: translate
     direction: from_target
-    source_text: Untuk tes, kita memakai pensil.
+    source_text: Maaf, saya tidak mengerti pertanyaan ini.
     answers_meaning:
-      ar_eg: [في الاختبار بنستخدم قلم رصاص, للاختبار بنكتب بالقلم الرصاص]
-      ar: [في الاختبار نستعمل قلم رصاص, نكتب الاختبار بقلم رصاص]
-      en: ['For the quiz, we use a pencil', We use a pencil for the test]
-    words: [tes, pensil]
+      ar_eg: [معلش، أنا مش فاهم السؤال ده, آسف، مش فاهم السؤال ده]
+      ar: [عذرًا، لا أفهم هذا السؤال, آسف، لا أفهم هذا السؤال]
+      en: ['Sorry, I don''t understand this question', 'Sorry, I don''t get this question']
+    words: [mengerti, pertanyaan]
   - id: e09
     type: speaking
-    text: Dengar, ya! Apa artinya?
+    text: Maaf, Pak, saya tidak mengerti. Apa artinya?
     meaning:
-      ar_eg: اسمعوا! معناها إيه؟
-      ar: أنصتوا! ما معناه؟
-      en: Listen! What does it mean?
-    words: [dengar, arti]
+      ar_eg: معلش يا أستاذ، أنا مش فاهم. معناها إيه؟
+      ar: عذرًا يا أستاذ، لا أفهم. ما معناه؟
+      en: Sorry, sir, I don't understand. What does it mean?
+    words: [mengerti, arti]
   - id: e10
     type: multiple_choice
     question: 'Bu guru: «___, ya! Saya mau membaca.»'
@@ -183,15 +195,15 @@ dialogue:
       ar: لا، ممنوع. واكتبوا بقلم الرصاص.
       en: No. And use a pencil, please.
     - speaker: Rina
-      text: Pak, apa artinya ini, di papan tulis?
-      ar_eg: يا أستاذ، معنى دي إيه، اللي على السبورة؟
-      ar: يا أستاذ، ما معنى هذا على السبّورة؟
-      en: Sir, what does this on the whiteboard mean?
+      text: Pak, saya tidak mengerti. Apa artinya ini, di papan tulis?
+      ar_eg: يا أستاذ، أنا مش فاهمة. معنى دي إيه، اللي على السبورة؟
+      ar: يا أستاذ، لا أفهم. ما معنى هذا على السبّورة؟
+      en: Sir, I don't understand. What does this on the whiteboard mean?
     - speaker: Pak Irwan
-      text: Artinya «tes». Silakan, sekarang!
-      ar_eg: معناها «اختبار». يلّا، اتفضلوا دلوقتي!
-      ar: معناه «اختبار». تفضّلوا، ابدؤوا الآن!
-      en: It means "quiz". Go ahead, now!
+      text: Artinya «tes». Ada pertanyaan lagi? Silakan, sekarang!
+      ar_eg: معناها «اختبار». فيه أسئلة تانية؟ يلّا، اتفضلوا دلوقتي!
+      ar: معناه «اختبار». هل من أسئلة أخرى؟ تفضّلوا، ابدؤوا الآن!
+      en: It means "quiz". Any more questions? Go ahead, now!
 new_words:
   - word: pensil
     pos: noun
@@ -220,9 +232,19 @@ new_words:
     en: meaning
   - word: dengar
     pos: verb
-    ar_eg: اسمع (أمر، أو عامية)
-    ar: اسمع (أمرًا أو بالعامية)
-    en: listen, hear (command, casual)
+    ar_eg: اسمع! (أمر، أو عامية)
+    ar: اسمع! (أمرًا أو بالعامية)
+    en: listen! (command, casual)
+  - word: mengerti
+    pos: verb
+    ar_eg: يفهم
+    ar: يفهم
+    en: to understand
+  - word: pertanyaan
+    pos: noun
+    ar_eg: سؤال
+    ar: سؤال
+    en: question
 review:
   status: draft
   verified: false

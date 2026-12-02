@@ -15,18 +15,21 @@ slides:
         - di mana = فين (di ≈ في) — بتتكتب كلمتين.
         - ke mana = على فين (ke ≈ لـ)
         وكلمة السؤال غالبًا بتيجي في الآخر: «Kamu tinggal di mana?» = «إنت ساكن فين؟».
+        وبشكل أرسمي: berasal dari = أصله من (ber + asal = أصل بالعربي): «Saya berasal dari Mesir.»
       ar: |
         «أين» في الإندونيسية = حرف جر + mana، كما في العربية:
         - dari mana = من أين (dari ≈ من)
         - di mana = أين (di ≈ في)، وتُكتب كلمتين.
         - ke mana = إلى أين (ke ≈ إلى)
         وكثيرًا ما تأتي أداة الاستفهام في آخر الجملة: «Kamu tinggal di mana?» = «أين تسكن؟».
+        وبصيغة أكثر رسمية: berasal dari = أصله من (ber + asal من «أصل»): «Saya berasal dari Mesir.»
       en: |
         "Where" = preposition + mana, just like Arabic:
         - dari mana = where from (dari ≈ من)
         - di mana = where (di ≈ في) — written as two words.
         - ke mana = where to (ke ≈ إلى)
         The question phrase often goes last: "Kamu tinggal di mana?" = "Where do you live?"
+        More formal: berasal dari = to come from (ber + asal, Arabic أصل): "Saya berasal dari Mesir."
     grammar: id.question.mana
     examples:
       - text: Anda dari mana? — Saya dari Mesir.
@@ -37,6 +40,10 @@ slides:
         ar_eg: إنت ساكن فين؟ — في منتنج.
         ar: أين تسكن؟ — في منتنج.
         en: Where do you live? — In Menteng.
+      - text: Saya berasal dari Mesir.
+        ar_eg: أنا أصلي من مصر.
+        ar: أنا من مصر أصلًا.
+        en: I come from Egypt.
 exercises:
   - id: e01
     type: match_pairs
@@ -87,14 +94,14 @@ exercises:
     words: [ke mana]
   - id: e04
     type: fill_blank
-    sentence: Anda ___ mana? — Saya dari Mesir.
+    sentence: Anda berasal ___ mana? — Saya dari Mesir.
     meaning:
-      ar_eg: حضرتك منين؟ — أنا من مصر.
-      ar: من أين أنت؟ — أنا من مصر.
-      en: Where are you from? — I'm from Egypt.
+      ar_eg: حضرتك أصلك منين؟ — أنا من مصر.
+      ar: من أين أصلك؟ — أنا من مصر.
+      en: Where do you come from? — I'm from Egypt.
     options: [dari, ke, di]
     answers: [dari]
-    words: [dari, mana]
+    words: [dari, mana, berasal]
     explain:
       ar_eg: dari mana = منين، والرد dari Mesir (من مصر). ke = لـ، وdi = في.
       ar: dari mana = من أين، والجواب dari Mesir. ke إلى وdi في.
@@ -142,20 +149,20 @@ exercises:
   - id: e08
     type: translate
     direction: from_target
-    source_text: Ni Luh orang Bali, tapi dia tinggal di Jakarta.
+    source_text: Ni Luh berasal dari Bali, tapi dia tinggal di Jakarta.
     answers_meaning:
       ar_eg: [ني لوه من بالي، بس ساكنة في جاكرتا., ني لوه بالينيزية بس عايشة في جاكرتا]
       ar: [ني لوه من بالي، لكنها تسكن في جاكرتا., ني لوه بالية لكنها تعيش في جاكرتا]
       en: ['Ni Luh is Balinese, but she lives in Jakarta.', 'Ni Luh is from Bali, but she lives in Jakarta']
-    words: [orang, tapi, tinggal]
+    words: [berasal, tapi, tinggal]
   - id: e09
     type: dictation
-    text: Saya dari Mesir, tapi saya tinggal di Jakarta.
+    text: Saya berasal dari Mesir, tapi tinggal di Jakarta.
     meaning:
-      ar_eg: أنا من مصر، بس ساكن في جاكرتا.
-      ar: أنا من مصر، لكنني أسكن في جاكرتا.
-      en: I'm from Egypt, but I live in Jakarta.
-    words: [dari, Mesir, tapi, tinggal]
+      ar_eg: أنا أصلي من مصر، بس ساكن في جاكرتا.
+      ar: أنا من مصر أصلًا، لكنني أسكن في جاكرتا.
+      en: I come from Egypt, but I live in Jakarta.
+    words: [berasal, dari, Mesir, tapi, tinggal]
 dialogue:
   title: Kopi di Menteng
   lines:
@@ -225,6 +232,13 @@ new_words:
     ar_eg: بس، لكن
     ar: لكن
     en: but
+  - word: berasal
+    pos: verb
+    ar_eg: أصله من، جاي من
+    ar: يرجع أصله إلى، من
+    en: to come from, be from (formal)
+    arabic: أصل
+    bridge: asal
 review:
   status: draft
   verified: false

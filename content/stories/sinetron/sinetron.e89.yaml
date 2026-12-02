@@ -99,6 +99,16 @@ scenes:
           ar_eg: "كلمات: ananging = بس، لكن."
           ar: "مفردات: ananging = لكن."
           en: "Words: ananging = but, however."
+      - speaker: Karim
+        text: "Inggih, Pak. Kula badhe sinau krama inggil malih."
+        ar_eg: "حاضر يا أستاذ. هذاكر الكراما إنغيل تاني."
+        ar: "نعم يا سيّدي، سأدرس الكراما إنغيل مجدّدًا."
+        en: "Yes, sir. I'll study krama inggil again."
+      - speaker: Pak Harjo
+        text: "Sae. Lan sampun supe, batik Giriloyo punika kagem oleh-oleh."
+        ar_eg: "كويس. ومتنساش، باتيك جيريلويو ده هدية."
+        ar: "حسن. ولا تنسَ أنّ باتيك جيريلويو هديّة."
+        en: "Good. And don't forget, the Giriloyo batik is a gift."
       - speaker: Narrator
         text: "Kaca sangalas. Giriloyo sampun rampung."
         ar_eg: "صفحة تسعتاشر. جيريلويو خلصت."
@@ -137,8 +147,8 @@ questions:
       ar_eg: مين بنى البيت حسب اللوحة؟
       ar: من بنى البيت بحسب اللوحة؟
       en: According to the sign, who built the house?
-    options: ["saudagar batik", "Pak Harjo", "Walanda"]
-    answer: 0
+    options: ["Pak Harjo lan kancane", "Walanda", "saudagar batik"]
+    answer: 2
   - id: q02
     type: fill_blank
     sentence: Batik___ dipundamel kanthi tangan.
@@ -147,7 +157,7 @@ questions:
       ar: كان الباتيك يُصنع يدويًّا.
       en: Its batik was made by hand.
     answers: [ipun]
-    options: ["ipun", "e", "aken"]
+    options: ["e", "aken", "ipun"]
   - id: q03
     type: multiple_choice
     question_meaning:

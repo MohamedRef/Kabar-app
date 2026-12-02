@@ -16,21 +16,21 @@ slides:
         - Menurut X, … = على حسب X … (من غير bahwa)
         - Katanya, … = بيقولوا إن … / بيقول إن … (من غير ما تذكر المصدر)
         والحلو إن زمن الفعل مابيتغيرش زي الإنجليزي: Pak Hendra mengatakan bahwa dia sibuk. = قال إنه مشغول.
-        وفي الحوار هتسمع كلام الشارع، وجنبه الرسمي: nggak = tidak، aku = saya، cuma = hanya، deket = dekat، emang = memang، nanya = bertanya، pengin = ingin.
+        وفي الحوار هتسمع كلام الشارع، وجنبه الرسمي: nanya = bertanya.
       ar: |
         لتنقل كلام غيرك:
         - X mengatakan bahwa … = قال X إنّ …
         - Menurut X, … = بحسب X … (بلا bahwa)
         - Katanya, … = يقال إنّ … / يقول إنّ … (دون ذكر القائل)
         ولا يتغيّر زمن الفعل كما في الإنجليزية: Pak Hendra mengatakan bahwa dia sibuk.
-        وفي الحوار لغة الشارع، وبجانبها الصيغة الرسمية: nggak = tidak، aku = saya، cuma = hanya، deket = dekat، emang = memang، nanya = bertanya، pengin = ingin.
+        وفي الحوار لغة الشارع، وبجانبها الصيغة الرسمية: nanya = bertanya.
       en: |
         To report someone's words:
         - X mengatakan bahwa … = X said that …
         - Menurut X, … = According to X, … (no bahwa)
         - Katanya, … = Apparently / they say / he says … (source not named)
         The verb never shifts tense: Pak Hendra mengatakan bahwa dia sibuk. = He said he was busy.
-        The dialogue uses street forms; the formal ones are beside them: nggak = tidak, aku = saya, cuma = hanya, deket = dekat, emang = memang, nanya = bertanya, pengin = ingin.
+        The dialogue uses street forms; the formal ones are beside them: nanya = bertanya.
     examples:
       - text: Bu Lestari mengatakan bahwa banyak santri belajar di Kairo.
         ar_eg: الأستاذة ليستاري قالت إن طلاب معاهد كتير بيدرسوا في القاهرة.
@@ -80,7 +80,11 @@ exercises:
         ar_eg: طالب في معهد ديني (pesantren)
         ar: طالب معهد ديني
         en: pesantren student
-    words: [mengatakan, katanya, bertanya, meminta, santri]
+      - text: kabarnya
+        ar_eg: على حسب الأخبار
+        ar: بحسب الأخبار
+        en: according to reports
+    words: [mengatakan, katanya, bertanya, meminta, santri, kabarnya]
   - id: e02
     type: multiple_choice
     question_meaning:
@@ -178,12 +182,12 @@ exercises:
       en: It's a question, so bertanya apakah. meminta agar is for requests, and mengatakan doesn't take apakah.
   - id: e08
     type: speaking
-    text: Katanya, santri di sini bangun jam empat pagi.
+    text: Kabarnya, santri di sini bangun jam empat pagi.
     meaning:
       ar_eg: بيقولوا إن طلاب المعهد هنا بيصحوا الساعة أربعة الفجر.
       ar: يقال إنّ طلّاب المعهد هنا يستيقظون في الرابعة فجرًا.
-      en: Apparently, the students here get up at four in the morning.
-    words: [katanya, santri]
+      en: Word has it the students here get up at four in the morning.
+    words: [kabarnya, santri]
   - id: e09
     type: multiple_choice
     question: "Pak kiai ___ kami agar datang tepat waktu."
@@ -198,6 +202,20 @@ exercises:
       ar_eg: "الطلب بيبقى meminta + الشخص + agar: meminta kami agar datang = طلب مننا إننا نيجي. وbertanya بتبقى bertanya kepada، وmengatakan مابتاخدش الشخص بعدها على طول."
       ar: "الطلب يكون meminta + الشخص + agar: meminta kami agar datang = طلب منّا أن نحضر. أما bertanya فتكون bertanya kepada، وmengatakan لا يليها الشخص مباشرة."
       en: "A request is meminta + the person + agar: meminta kami agar datang = asked us to come. You bertanya kepada someone, and mengatakan can't take the person straight after it."
+  - id: e10
+    type: fill_blank
+    sentence: ___, harga tiket pesawat ke Kairo akan naik bulan depan.
+    meaning:
+      ar_eg: بيقولوا (على حسب الأخبار) إن سعر تذاكر الطيران للقاهرة هيزيد الشهر الجاي.
+      ar: تفيد الأخبار بأنّ أسعار تذاكر الطيران إلى القاهرة سترتفع الشهر المقبل.
+      en: Word is that air fares to Cairo will go up next month.
+    options: [Kabarnya, Bahwa, Apakah]
+    answers: [Kabarnya]
+    words: [kabarnya]
+    explain:
+      ar_eg: kabarnya = «بيقولوا / على حسب الأخبار»، زي katanya بس أرسم شوية وأقرب للأخبار. bahwa محتاجة فعل قبلها (mengatakan bahwa)، وapakah للسؤال.
+      ar: kabarnya = «تفيد الأخبار»، مثل katanya لكنّها أقرب إلى لغة الأخبار. أمّا bahwa فتحتاج فعلًا قبلها (mengatakan bahwa)، وapakah للسؤال.
+      en: kabarnya = word has it, reportedly; like katanya but closer to news language. bahwa needs a verb before it (mengatakan bahwa), and apakah asks a question.
 dialogue:
   title: Di Tenggarong
   lines:
@@ -227,21 +245,16 @@ new_words:
     ar_eg: يقول
     ar: يقول
     en: to say
-  - word: bertanya
-    pos: verb
-    ar_eg: يسأل
-    ar: يسأل
-    en: to ask
-  - word: meminta
-    pos: verb
-    ar_eg: يطلب
-    ar: يطلب
-    en: to request
   - word: santri
     pos: noun
     ar_eg: طالب في معهد ديني (pesantren)
     ar: طالب معهد ديني
     en: pesantren student
+  - word: kabarnya
+    pos: adverb
+    ar_eg: "بيقولوا، على حسب الأخبار"
+    ar: "تفيد الأخبار، يُقال"
+    en: "reportedly, word has it"
 review:
   status: draft
   verified: false

@@ -10,15 +10,15 @@ slides:
   - title: Di HP
     body:
       ar_eg: |
-        online = أونلاين، على النت. akun = أكاونت، حساب. klik = يدوس، كليك. file = ملف.
+        daring = أونلاين، على النت (الكلمة الرسمية، من dalam jaringan؛ في الكلام بيقولوا online). akun = أكاونت، حساب. klik = يدوس، كليك. file = ملف.
         menyimpan = يحفظ، يخزّن. menghapus = يمسح. mengirimkan = يبعت (حاجة لحد).
         menelepon = يتصل بالتليفون: Saya menelepon ibu saya.
       ar: |
-        online = متصل بالإنترنت. akun = حساب. klik = ينقر. file = ملف.
+        daring = متصل بالإنترنت (الكلمة الفصيحة، من dalam jaringan، وفي الكلام: online). akun = حساب. klik = ينقر. file = ملف.
         menyimpan = يحفظ، يخزّن. menghapus = يحذف، يمسح. mengirimkan = يرسل (شيئًا لأحد).
         menelepon = يتصل هاتفيًا: Saya menelepon ibu saya.
       en: |
-        online = online. akun = account. klik = click. file = file.
+        daring = online (the standard word, from dalam jaringan; in speech people say online). akun = account. klik = click. file = file.
         menyimpan = save, keep. menghapus = delete, erase. mengirimkan = send (something to someone).
         menelepon = phone, call: Saya menelepon ibu saya.
     examples:
@@ -38,7 +38,7 @@ exercises:
   - id: e01
     type: match_pairs
     pairs:
-      - text: online
+      - text: daring
         ar_eg: أونلاين
         ar: متصل بالإنترنت
         en: online
@@ -54,7 +54,7 @@ exercises:
         ar_eg: ملف
         ar: ملف
         en: file
-    words: [online, akun, klik, file]
+    words: [daring, akun, klik, file]
   - id: e02
     type: match_pairs
     pairs:
@@ -96,13 +96,13 @@ exercises:
       ar_eg: أنا ___ صور رينجاني لرينا.
       ar: ___ صور رينجاني إلى رينا.
       en: I ___ the Rinjani photos to Rina.
-    options: [mengirimkan, online, akun]
+    options: [mengirimkan, menyimpan, menghapus]
     answers: [mengirimkan]
-    words: [mengirimkan, online, akun]
+    words: [mengirimkan, menyimpan, menghapus]
     explain:
-      ar_eg: «بعت الصور» = mengirimkan، وبعدها kepada Rina. online وakun (أكاونت) مش أفعال.
-      ar: «أرسل الصور» mengirimkan، ثم kepada Rina. أما online وakun (حساب) فليسا فعلين.
-      en: Sending the photos is mengirimkan, then kepada Rina. online and akun (account) aren't verbs.
+      ar_eg: «بعت الصور» لحد = mengirimkan، وبعدها kepada Rina. menyimpan = يحفظ وmenghapus = يمسح، ومفيش حد بتحفظ أو تمسح «له».
+      ar: «أرسل الصور» إلى أحد mengirimkan، ثم kepada Rina. أما menyimpan «يحفظ» وmenghapus «يحذف» فلا يتجهان إلى شخص.
+      en: Sending the photos to someone is mengirimkan, then kepada Rina. menyimpan (save) and menghapus (delete) don't go to a person.
   - id: e05
     type: multiple_choice
     question_meaning:
@@ -123,13 +123,13 @@ exercises:
       ar_eg: رينا ___ دلوقتي. بترد على رسالتي.
       ar: رينا ___ الآن. إنها تردّ على رسالتي.
       en: Rina is ___ now. She's answering my message.
-    options: [online, file, menyimpan]
-    answers: [online]
-    words: [online, file, menyimpan]
+    options: [daring, file, menyimpan]
+    answers: [daring]
+    words: [daring, file, menyimpan]
     explain:
-      ar_eg: بترد على رسالتي دلوقتي يعني online. file = ملف، وmenyimpan = يحفظ.
-      ar: تردّ على رسالتي الآن يعني أنها online. أما file فملف، وmenyimpan «يحفظ».
-      en: She's answering right now, so she's online. file is a file and menyimpan means to save.
+      ar_eg: بترد على رسالتي دلوقتي يعني daring (أونلاين؛ في الكلام بيقولوا online). file = ملف، وmenyimpan = يحفظ.
+      ar: تردّ على رسالتي الآن أي أنها daring (متصلة؛ وفي الكلام online). أما file فملف، وmenyimpan «يحفظ».
+      en: She's answering right now, so she's daring, online (in speech people say online). file is a file and menyimpan means to save.
   - id: e07
     type: build_sentence
     source:
@@ -163,17 +163,17 @@ exercises:
   - id: e10
     type: multiple_choice
     question: Mau membuat akun baru? ___ di sini.
-    options: [Akun, Online, Klik]
+    options: [Akun, Daring, Klik]
     answer: 2
     explain:
       ar_eg: klik = دوس، انقر.
       ar: klik = انقر.
       en: klik = click.
-    words: [klik, akun, online]
+    words: [klik, akun, daring]
 dialogue:
   lines:
     - speaker: Mohamed
-      text: Rina, aku udah mengirimkan foto-foto dari Senaru. Udah lihat?
+      text: Rina, aku udah kirim foto-foto dari Senaru. Udah lihat?
       ar_eg: يا رينا، بعتلك صور سنارو. شفتيها؟
       ar: يا رينا، أرسلت إليك صور سنارو. هل رأيتها؟
       en: Rina, I've sent you the photos from Senaru. Seen them?
@@ -198,11 +198,11 @@ dialogue:
       ar: نعم، هذا الصباح. تريدني أن أنشئ لها حسابًا أيضًا!
       en: Yes, this morning. She wants me to make her an account too!
 new_words:
-  - word: online
+  - word: daring
     pos: adjective
-    ar_eg: أونلاين
-    ar: متصل بالإنترنت
-    en: online
+    ar_eg: أونلاين (رسمي؛ في الكلام online)
+    ar: متصل بالإنترنت (من dalam jaringan؛ وفي الكلام online)
+    en: online (standard, from dalam jaringan; in speech, online)
   - word: akun
     pos: noun
     ar_eg: أكاونت، حساب

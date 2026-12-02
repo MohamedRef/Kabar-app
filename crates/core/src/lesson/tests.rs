@@ -4,6 +4,7 @@ use super::*;
 
 const L01: &str = include_str!("../../../../fixtures/lessons/bipa1.u01.l01.yaml");
 const L02: &str = include_str!("../../../../fixtures/lessons/bipa1.u01.l02.yaml");
+const LONG: &str = include_str!("../../../../fixtures/lessons/bipa5.long.yaml");
 
 fn l01() -> LessonContent {
     parse_lesson(L01).unwrap()
@@ -11,6 +12,11 @@ fn l01() -> LessonContent {
 
 fn l02() -> LessonContent {
     parse_lesson(L02).unwrap()
+}
+
+/// The upper-level kinds: reading, writing, speaking prompt.
+fn long() -> LessonContent {
+    parse_lesson(LONG).unwrap()
 }
 
 fn ex<'a>(l: &'a LessonContent, id: &str) -> &'a Exercise {
@@ -38,12 +44,14 @@ fn fixtures_parse_and_validate() {
         assert!((3..=6).contains(&l.slides.len()));
         assert!(!l.review.verified, "fixtures stay unverified until the learner approves them");
     }
+    let issues = validate(&long());
+    assert!(issues.is_empty(), "long: {issues:#?}");
 }
 
 #[test]
 fn fixtures_cover_every_exercise_kind() {
     let mut seen = HashSet::new();
-    for l in [l01(), l02()] {
+    for l in [l01(), l02(), long()] {
         for e in &l.exercises {
             let tag = match &e.kind {
                 ExerciseKind::MultipleChoice { .. } => "multiple_choice",
@@ -57,11 +65,14 @@ fn fixtures_cover_every_exercise_kind() {
                 ExerciseKind::FillBlank { .. } => "fill_pick",
                 ExerciseKind::Dictation { .. } => "dictation",
                 ExerciseKind::Speaking { .. } => "speaking",
+                ExerciseKind::Reading { .. } => "reading",
+                ExerciseKind::Writing { .. } => "writing",
+                ExerciseKind::SpeakingPrompt { .. } => "speaking_prompt",
             };
             seen.insert(tag);
         }
     }
-    assert_eq!(seen.len(), 11, "{seen:?}");
+    assert_eq!(seen.len(), 14, "{seen:?}");
 }
 
 #[test]
@@ -407,7 +418,13 @@ fn answer(p: &mut Player, miss: &[&str]) -> Grade {
             Answer::Choice(if wrong { (right + 1) % options.len() } else { right })
         }
         ExerciseKind::MatchPairs { .. } => Answer::Matched { missed: vec![] },
-        ExerciseKind::Speaking { .. } => Answer::Practiced,
+        ExerciseKind::Speaking { .. } | ExerciseKind::SpeakingPrompt { .. } => Answer::Practiced,
+        ExerciseKind::Reading { questions, .. } => Answer::Choices(
+            questions
+                .iter()
+                .map(|q| if wrong { (q.answer + 1) % q.options.len() } else { q.answer })
+                .collect(),
+        ),
         _ if wrong => text("salah sekali"),
         ExerciseKind::FillBlank { answers, .. } => text(&answers[0]),
         _ => text(&references(&e, EG)[0]),
@@ -549,7 +566,7 @@ fn a_checked_answer_reopens_on_its_feedback_and_grades_once() {
     assert_eq!(q.step(), p.step());
     assert_eq!(q.pending(), Some(&Grade::Wrong), "feedback, not a fresh Check");
     // The right answer now changes nothing: the first try stays missed.
-    let right = Answer::Choice(match &ex(&l01(), "e03").kind {
+    let right = Answer::Choice(match &q.exercise().unwrap().kind {
         ExerciseKind::MultipleChoice { answer, .. } => *answer,
         ExerciseKind::Listen { answer: Some(a), .. } => *a,
         k => panic!("{k:?}"),
@@ -655,8 +672,11 @@ fn a_retried_choice_item_reshuffles_its_options_and_grades_the_same() {
     assert_eq!(q2.check(&Answer::Choice(wrong), EG), Grade::Wrong);
     let mut q3 = q.clone();
     assert_eq!(q3.check(&Answer::Choice(right), EG), Grade::Correct);
-    // The first time, an item keeps its written order.
-    assert_eq!(&first, ex(&l01(), "e03"));
+    // The first time, an item shows the order of `shown_options`, not the written one.
+    let written_lesson = l01();
+    let written = ex(&written_lesson, "e03");
+    assert_eq!(Some(first.clone()), shown_options(written, seed_of("bipa1.u01.l01")));
+    assert_ne!(option_texts(&first), option_texts(written));
 }
 
 #[test]
@@ -675,7 +695,8 @@ fn a_retry_always_moves_the_right_option() {
     for l in [l01(), l02()] {
         for ex in &l.exercises {
             for seed in 0..64 {
-                let (Some(view), Some(before)) = (retry_options(ex, seed), right(ex)) else { continue };
+                let Some(first) = shown_options(ex, seed) else { continue };
+                let (Some(view), Some(before)) = (retry_options(ex, seed), right(&first)) else { continue };
                 assert_ne!(right(&view), Some(before), "{} seed {seed}", ex.id);
                 checked += 1;
             }
@@ -694,7 +715,8 @@ fn retry_options_keep_grading_for_every_choice_item() {
             };
             assert_eq!(view.id, ex.id);
             let (before, after) = (option_texts(ex), option_texts(&view));
-            assert_ne!(before, after, "{}", ex.id);
+            let first = shown_options(ex, 42).expect("a retried item was shown reordered first");
+            assert_ne!(option_texts(&first), after, "{}", ex.id);
             // Picking the same option text grades the same, wherever it moved.
             for (k, text) in after.iter().enumerate() {
                 let j = before.iter().position(|t| t == text).unwrap();
@@ -854,7 +876,7 @@ fn trying_again_is_practice_and_keeps_the_first_grade() {
     );
     let mut reopened = reopen(l01(), &pos);
     assert_eq!(reopened.pending(), None, "still unanswered on reopen");
-    let right = Answer::Choice(match &ex(&l01(), "e03").kind {
+    let right = Answer::Choice(match &reopened.exercise().unwrap().kind {
         ExerciseKind::MultipleChoice { answer, .. } => *answer,
         ExerciseKind::Listen { answer: Some(a), .. } => *a,
         k => panic!("{k:?}"),
@@ -891,4 +913,215 @@ fn needs_review_answers_finish_self_check_before_try_again_and_keep_first_grade_
         recorded,
         "practice self-check after reopen never overwrites first try"
     );
+}
+
+/// Critique 2026-12-01 #1: authors put the answer first in ~70% of BIPA 1–2
+/// and J1–J2 items. Shown, the right option lands anywhere about evenly.
+#[test]
+fn the_first_showing_spreads_the_right_option_over_every_position() {
+    let written: Vec<Exercise> = (0..600)
+        .map(|i| Exercise {
+            id: format!("e{i:03}"),
+            kind: ExerciseKind::MultipleChoice {
+                question: "Apa kabar?".into(),
+                question_meaning: None,
+                options: vec!["Baik.".into(), "Pagi.".into(), "Sore.".into()],
+                options_meaning: Vec::new(),
+                answer: 0,
+            },
+            explain: None,
+            words: Vec::new(),
+        })
+        .collect();
+    assert_eq!(answer_positions(&written), vec![600]);
+    let seed = seed_of("bipa1.u01.l01");
+    let shown: Vec<Exercise> = written.iter().map(|e| shown_options(e, seed).unwrap()).collect();
+    let at = answer_positions(&shown);
+    assert_eq!(at.len(), 3, "{at:?}");
+    for n in &at {
+        let share = *n as f64 / 600.0;
+        assert!((0.25..=0.42).contains(&share), "{at:?}");
+    }
+    // Same order on every device and on resume.
+    assert_eq!(shown_options(&written[7], seed), Some(shown[7].clone()));
+}
+
+/// The shown copy grades exactly like the written item, picked by text, for
+/// every choice kind (multiple choice, listen, fill-in chips, reading).
+#[test]
+fn the_shown_order_keeps_every_answer_index_right() {
+    let mut checked = 0;
+    for l in [l01(), l02(), long()] {
+        let seed = seed_of(&l.id);
+        for ex in &l.exercises {
+            let Some(view) = shown_options(ex, seed) else {
+                assert!(
+                    option_texts(ex).len() < 2 && !matches!(ex.kind, ExerciseKind::Reading { .. }),
+                    "{}",
+                    ex.id
+                );
+                continue;
+            };
+            assert_eq!(display_answer(&view, EG), display_answer(ex, EG), "{}", ex.id);
+            if let (ExerciseKind::Reading { questions: a, .. }, ExerciseKind::Reading { questions: b, .. }) =
+                (&ex.kind, &view.kind)
+            {
+                for (qa, qb) in a.iter().zip(b) {
+                    assert_eq!(qa.options[qa.answer], qb.options[qb.answer]);
+                }
+                let right = Answer::Choices(b.iter().map(|q| q.answer).collect());
+                assert_eq!(grade(&view, &right, EG), Grade::Correct);
+                checked += 1;
+                continue;
+            }
+            let (before, after) = (option_texts(ex), option_texts(&view));
+            for (k, t) in after.iter().enumerate() {
+                let j = before.iter().position(|x| x == t).unwrap();
+                assert_eq!(
+                    grade(&view, &Answer::Choice(k), EG),
+                    grade(ex, &Answer::Choice(j), EG),
+                    "{}",
+                    ex.id
+                );
+            }
+            checked += 1;
+        }
+    }
+    assert!(checked >= 8, "{checked}");
+}
+
+/// Level tests show choice items reordered too, and grade in that order.
+#[test]
+fn a_level_test_shows_and_grades_the_shown_order() {
+    use kabar_protocol::test::{TestContent, TestItem, TestItemKind, TestKind, TestSection, TestSkill};
+    let ex = ex(&l01(), "e03").clone();
+    let test = TestContent {
+        schema: kabar_protocol::test::TEST_SCHEMA.into(),
+        id: "bipa1.test".into(),
+        language: "id".into(),
+        kind: TestKind::Level,
+        title: Localized::default(),
+        intro: None,
+        minutes: 5,
+        pass_mark: Some(0.5),
+        scoring: None,
+        sections: vec![TestSection {
+            id: "s".into(),
+            skill: TestSkill::Reading,
+            level: None,
+            title: Localized::default(),
+            instructions: None,
+            items: vec![TestItem {
+                id: ex.id.clone(),
+                points: None,
+                skill: None,
+                level: None,
+                unit: None,
+                grammar: Vec::new(),
+                kind: TestItemKind::Exercise(ex.kind.clone()),
+                explain: None,
+                words: Vec::new(),
+            }],
+        }],
+        review: Default::default(),
+    };
+    let mut r = level_test::TestRunner::new(test);
+    r.start();
+    let shown = r.exercise().unwrap();
+    let written = r.item().and_then(TestItem::exercise).unwrap();
+    assert_eq!(Some(shown.clone()), shown_options(&written, seed_of("bipa1.test")));
+    let right = order::right_option(&shown).unwrap();
+    r.answer(&Answer::Choice(right), EG);
+    assert_eq!(r.records()[0].scored, level_test::Scored::Earned(1.0));
+}
+
+#[test]
+fn a_reading_is_right_only_when_every_question_is() {
+    let l = long();
+    let e01 = ex(&l, "e01");
+    let ExerciseKind::Reading { questions, .. } = &e01.kind else { panic!("e01 is a reading") };
+    let right: Vec<usize> = questions.iter().map(|q| q.answer).collect();
+    assert_eq!(grade(e01, &Answer::Choices(right.clone()), EG), Grade::Correct);
+    let mut one_wrong = right.clone();
+    one_wrong[1] = (one_wrong[1] + 1) % questions[1].options.len();
+    assert_eq!(grade(e01, &Answer::Choices(one_wrong), EG), Grade::Wrong);
+    assert_eq!(
+        grade(e01, &Answer::Choices(right[..1].to_vec()), EG),
+        Grade::Wrong,
+        "every question answered"
+    );
+    assert_eq!(grade(e01, &Answer::Choice(0), EG), Grade::Wrong);
+    // The feedback shows each question with its answer.
+    let refs = references(e01, UiLanguage::En);
+    assert_eq!(refs.len(), questions.len());
+    assert!(refs[0].ends_with("Reading a book"), "{refs:?}");
+    // A whole text never goes to review as one word: only its `words`.
+    assert_eq!(mistake_words(e01), e01.words);
+    assert!(mistake_words(ex(&l, "e02")).is_empty());
+}
+
+#[test]
+fn writing_asks_for_the_self_check_and_a_speaking_prompt_is_practice() {
+    let l = long();
+    let w = ex(&l, "e03");
+    assert_eq!(grade(w, &text("Saya sedang membaca."), EG), Grade::NeedsReview);
+    assert_eq!(grade(w, &text("  ... "), EG), Grade::Wrong);
+    assert_eq!(references(w, EG), vec![display_answer(w, EG)]);
+    assert!(display_answer(w, EG).starts_with("Hari Minggu"));
+    assert_eq!(grade(ex(&l, "e05"), &Answer::Practiced, EG), Grade::Practiced);
+    assert_eq!(long_form::word_count("Saya — sedang membaca, buku."), 4);
+
+    // Through the player: the learner's self-check decides, and a miss sends
+    // only the exercise's words to review.
+    let mut p = Player::new(l.clone());
+    walk_to(&mut p, "e03");
+    assert_eq!(p.check(&text("Saya sedang membaca buku di rumah."), EG), Grade::NeedsReview);
+    p.self_assess(false);
+    let r = p.completed().results.into_iter().find(|r| r.id == "e03").unwrap();
+    assert_eq!(r.first, Outcome::Missed);
+    assert_eq!(r.mistakes, vec!["sedang".to_owned(), "dibersihkan".to_owned()]);
+    let mut done = Player::new(l);
+    while !matches!(done.step(), Step::Summary) {
+        if done.exercise().is_some() {
+            answer(&mut done, &[]);
+        }
+        done.advance();
+    }
+    // Two readings graded; writing self-checked as missed by `answer`; speaking ungraded.
+    assert_eq!(done.summary().graded, 4);
+}
+
+#[test]
+fn validate_catches_broken_long_forms() {
+    let mut l = long();
+    if let ExerciseKind::Reading { questions, text, .. } = &mut l.exercises[0].kind {
+        text.clear();
+        questions[0].answer = 9;
+        questions[1].options.truncate(1);
+    }
+    if let ExerciseKind::Writing { sample, checklist, .. } = &mut l.exercises[2].kind {
+        sample.clear();
+        checklist.truncate(1);
+    }
+    if let ExerciseKind::SpeakingPrompt { prompt, .. } = &mut l.exercises[4].kind {
+        prompt.en.clear();
+    }
+    let issues = validate(&l);
+    let has = |needle: &str| issues.iter().any(|i| i.to_string().contains(needle));
+    assert!(has("empty text"), "{issues:#?}");
+    assert!(has("answer 9 is out of range"));
+    assert!(has("1 options; use 2–4"));
+    assert!(has("needs a sample answer"));
+    assert!(has("1 self-check points"));
+    assert!(has("prompt"));
+}
+
+#[test]
+fn long_forms_take_their_reading_and_writing_time() {
+    let l = long();
+    let secs = |id: &str| pacing::exercise_seconds_for(&ex(&l, id).kind);
+    // e01: 2 questions + about 50 words read.
+    assert!(secs("e01") > 30 + 40 && secs("e01") < 30 + 40 + 30, "{}", secs("e01"));
+    assert_eq!(secs("e03"), 120 + 15 * 4);
+    assert_eq!(secs("e05"), 90);
 }

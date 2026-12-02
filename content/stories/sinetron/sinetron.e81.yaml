@@ -150,16 +150,16 @@ questions:
       ar_eg: أنهي واحد من دول من أيام السوق الخمسة؟
       ar: أيّ هذه من أيّام السوق الخمسة؟
       en: Which of these is one of the five market days?
-    options: ["Setu", "Kliwon", "Minggu"]
-    answer: 1
+    options: ["Kliwon", "Setu", "Minggu"]
+    answer: 0
   - id: q02
     type: multiple_choice
     question_meaning:
       ar_eg: «setengah wolu» الساعة كام؟
       ar: كم الساعة «setengah wolu»؟
       en: What time is "setengah wolu"?
-    options: ["8:30", "7:30", "8:00"]
-    answer: 1
+    options: ["7:30", "8:30", "8:00"]
+    answer: 0
   - id: q03
     type: fill_blank
     sentence: Jok, jam ___ saiki?
@@ -168,7 +168,7 @@ questions:
       ar: يا جوكو، كم الساعة الآن؟
       en: Jok, what time is it now?
     answers: [pira]
-    options: ["pira", "sapa", "ngendi"]
+    options: ["sapa", "pira", "ngendi"]
   - id: q04
     type: translate
     direction: from_target

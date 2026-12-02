@@ -17,7 +17,8 @@ pattern:
   - "men- before d, t (t drops), c, j, z: tulis → menulis, cari → mencari"
   - "meny- for s (s drops): sapu → menyapu"
   - "meng- before vowels, g, h, k (k drops): ambil → mengambil, kirim → mengirim"
-  - "menge- before one-syllable roots: cat → mengecat"
+  - "menge- before one-syllable roots: cat → mengecat, bom → mengebom"
+  - "exceptions: borrowed clusters keep their first sound (kritik → mengkritik, produksi → memproduksi, traktir → mentraktir); punya → mempunyai"
 explanation:
   ar_eg: |
     الـ N في meN- معناها «نون بتتشكل»: بتتغير على حسب أول حرف عشان النطق يبقى سهل.
@@ -26,7 +27,9 @@ explanation:
     - men-: dengar → mendengar (يسمع)، tulis → menulis (يكتب) — الـ t بتقع، cari → mencari (يدوّر)، jual → menjual (يبيع).
     - meny-: sapu → menyapu (يكنس) — الـ s بتقع وتبقى ny.
     - meng-: ambil → mengambil (ياخد)، goreng → menggoreng (يقلي)، kirim → mengirim (يبعت) — الـ k بتقع.
-    - menge-: لكلمات مقطع واحد: cat → mengecat (يدهن).
+    - menge-: لكلمات مقطع واحد: cat → mengecat (يدهن)، bom → mengebom (يقصف).
+    استثناءات: الكلمات الأجنبية اللي بتبدأ بحرفين ساكنين مابتوقعش أول حرف: kritik → mengkritik (ينتقد)، produksi → memproduksi (ينتج)، traktir → mentraktir (يعزم على حسابه). وpunya → mempunyai (يملك) الـ p فيها مابتقعش.
+    وخلي بالك: mendengar = يسمع (من غير قصد)، وmendengarkan = يسمع لـ / يستمع (بقصد): mendengarkan radio.
     الحيلة: لو شفت كلمة بتبدأ بـ meny- جرّب s، men- + حرف متحرك جرّب t، mem- + متحرك جرّب p، meng- + متحرك جرّب k أو متحرك. ده بالظبط اللي محلّل الكلمات في Kabar بيعمله.
     في الكلام العادي: «Saya baca buku» من غير me- مقبولة، وفي جاكرتا بيقولوا nulis، nyapu، ngirim.
   ar: |
@@ -36,7 +39,9 @@ explanation:
     - men-: dengar → mendengar (يسمع)، tulis → menulis (يكتب) وتسقط t، cari → mencari (يبحث)، jual → menjual (يبيع).
     - meny-: sapu → menyapu (يكنس) وتسقط s.
     - meng-: ambil → mengambil (يأخذ)، goreng → menggoreng (يقلي)، kirim → mengirim (يرسل) وتسقط k.
-    - menge-: مع الجذور أحادية المقطع: cat → mengecat (يطلي).
+    - menge-: مع الجذور أحادية المقطع: cat → mengecat (يطلي)، bom → mengebom (يقصف).
+    ومن الاستثناءات: الكلمات الدخيلة المبدوءة بساكنين لا يسقط أولها: kritik → mengkritik (ينتقد)، produksi → memproduksi (يُنتج)، traktir → mentraktir (يدعو على نفقته)؛ وكذلك punya → mempunyai (يملك) لا تسقط فيها p.
+    وmendengar = يسمع، أما mendengarkan = يستمع إلى: mendengarkan radio.
     ولاستخراج الجذر: meny- + صائت → s، men- + صائت → t، mem- + صائت → p، meng- + صائت → k أو صائت.
     وفي العامية تُحذف السابقة أحيانًا أو تُختصر (nulis, nyapu, ngirim).
   en: |
@@ -46,7 +51,9 @@ explanation:
     - men-: dengar → mendengar (hear), tulis → menulis (write) — t drops; cari → mencari (look for), jual → menjual (sell).
     - meny-: sapu → menyapu (sweep) — s drops.
     - meng-: ambil → mengambil (take), goreng → menggoreng (fry), kirim → mengirim (send) — k drops.
-    - menge-: one-syllable roots: cat → mengecat (paint).
+    - menge-: one-syllable roots: cat → mengecat (paint), bom → mengebom (bomb).
+    Exceptions: borrowed words starting with a consonant cluster keep their first sound: kritik → mengkritik (criticise), produksi → memproduksi (produce), traktir → mentraktir (treat someone). punya → mempunyai (own) keeps its p too.
+    And mendengar = hear; mendengarkan = listen to: mendengarkan radio.
     Root-finding trick: meny- + vowel → try s; men- + vowel → t; mem- + vowel → p; meng- + vowel → k or a vowel. This is exactly what Kabar's morphology analyser does.
     Casual speech drops or shortens it: "Saya baca buku"; Jakarta says nulis, nyapu, ngirim.
 examples:
@@ -85,6 +92,12 @@ mistakes:
       ar_eg: الـ p بتقع بعد mem-.
       ar: تسقط p بعد mem-.
       en: p drops after mem-.
+  - wrong: mengritik
+    right: mengkritik
+    why:
+      ar_eg: kritik كلمة أجنبية أولها حرفين ساكنين (kr)، فالـ k مابتقعش.
+      ar: kritik دخيلة تبدأ بساكنين (kr)، فلا تسقط k.
+      en: kritik is a loanword starting with a cluster (kr), so k stays.
 arabic_bridge:
   ar_eg: "زي ما في العربي بندوّر على الجذر (ك ت ب) جوه «يكتب / مكتوب»، في الإندونيسي بتشيل البادئة وتشوف الجذر: menulis ← tulis. وتغير النون شبه «النون الساكنة» في التجويد: إخفاء وإقلاب حسب الحرف اللي بعدها!"
   ar: "كما نستخرج الجذر العربي من «يكتب»، نستخرج الجذر الإندونيسي بنزع السابقة: menulis ← tulis. وتغيّر النون هنا يذكّر بأحكام النون الساكنة في التجويد (الإقلاب والإخفاء)."

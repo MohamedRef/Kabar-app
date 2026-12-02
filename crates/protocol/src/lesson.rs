@@ -215,6 +215,57 @@ pub enum ExerciseKind {
     /// Say it aloud. Phased: shown as listen-and-repeat until speech
     /// recognition lands (SPEC §20).
     Speaking { text: String, meaning: Localized },
+    /// Long reading (BIPA 4+, J5): one longer target-language text, then
+    /// several comprehension or inference questions answered on one screen.
+    /// Right only when every question is.
+    Reading {
+        /// Target-language heading of the text.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        title: Option<String>,
+        text: String,
+        /// Pre-generated audio of the whole text (else system TTS).
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        audio: Option<String>,
+        /// The whole text's meaning, shown after checking.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        meaning: Option<Localized>,
+        questions: Vec<ReadingQuestion>,
+    },
+    /// Write a short text, then compare it with a model answer and go
+    /// through a self-check list (AI grading may come later).
+    Writing {
+        /// What to write, in the learner's language.
+        prompt: Localized,
+        /// The Check button waits for at least this many words (0: any).
+        #[serde(default)]
+        min_words: u32,
+        /// A model answer in the target language.
+        sample: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        sample_meaning: Option<Localized>,
+        /// What a good answer does, ticked by the learner after writing.
+        checklist: Vec<Localized>,
+    },
+    /// Talk freely about a prompt (no recording or checking yet), then
+    /// compare with a model answer and the self-check list. Practice, like
+    /// `speaking`.
+    SpeakingPrompt {
+        prompt: Localized,
+        sample: String,
+        #[serde(default, skip_serializing_if = "Option::is_none")]
+        sample_meaning: Option<Localized>,
+        checklist: Vec<Localized>,
+    },
+}
+
+/// One question about a [`ExerciseKind::Reading`] text, answered in the
+/// learner's language.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ReadingQuestion {
+    pub question: Localized,
+    pub options: Vec<Localized>,
+    /// Index into `options`.
+    pub answer: usize,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -306,6 +357,10 @@ pub struct SavedResponse {
     /// `options_meaning` for meaning choices).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub choice: Option<String>,
+    /// Long reading: the English of the option picked for each question, in
+    /// question order (empty for an unanswered one).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub choices: Vec<String>,
     /// Typed text.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub text: String,

@@ -98,6 +98,13 @@ jobs:
       # Arabic-only options) must not slip back; content/demand-limits.tsv.
       - name: Lesson demand per level
         run: cargo run -q -p kabar-tools -- demand --check
+      # Critique 2026-12-01: choice answers shown near chance (fails), plus
+      # advisory warnings for written answer skew, words used before the
+      # lesson that teaches them, and texts that get shorter with the level.
+      - name: Level progression lint
+        shell: bash
+        run: |
+          { echo '```'; cargo run -q -p kabar-tools -- lint --warn --check; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
       # Javanese is Jogja + Madiun only (#636): a Surabaya or Semarang form
       # outside the guard's allow list fails the check.
       - name: Javanese dialect

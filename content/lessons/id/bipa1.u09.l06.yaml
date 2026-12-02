@@ -36,20 +36,27 @@ slides:
         jadi = «فـ / عشان كده»، بتقول النتيجة:
         Monas jauh, jadi kita naik bus = موناس بعيد، فهنركب أتوبيس.
         وفي الشات: dn = dan، atw = atau، tp = tapi، jd = jadi.
+        والشرط: kalau = لو: Kalau jauh, kita naik bus = لو بعيد، نركب أتوبيس. وjika = لو برضه، بس أرسمي (في الكتابة).
       ar: |
         jadi = «لذلك / فـ» للنتيجة:
         Monas jauh, jadi kita naik bus = موناس بعيد، لذا سنركب الحافلة.
         وفي المحادثات: dn، atw، tp، jd.
+        وللشرط: kalau = إذا، لو: Kalau jauh, kita naik bus = إذا كان بعيدًا ركبنا الحافلة. وjika بالمعنى نفسه لكنها أكثر رسمية.
       en: |
         jadi = so, for a result:
         Monas jauh, jadi kita naik bus = Monas is far, so we'll take the bus.
         Chat spelling: dn, atw, tp, jd.
+        For a condition: kalau = if: Kalau jauh, kita naik bus = If it's far, we'll take the bus. jika = if too, more formal (writing).
     grammar: id.conjunction.basic
     examples:
       - text: Saya lapar, jadi saya makan dulu.
         ar_eg: أنا جعان، فهاكل الأول.
         ar: أنا جائع، لذا سآكل أولًا.
         en: I'm hungry, so I'll eat first.
+      - text: Kalau jauh, kita naik bus.
+        ar_eg: لو بعيد، نركب أتوبيس.
+        ar: إذا كان بعيدًا، نركب الحافلة.
+        en: If it's far, we'll take the bus.
 exercises:
   - id: e01
     type: match_pairs
@@ -66,15 +73,19 @@ exercises:
         ar_eg: بس، لكن
         ar: لكن
         en: but
-      - text: lalu
-        ar_eg: وبعدين
-        ar: ثم
-        en: then
       - text: jadi
         ar_eg: فـ، عشان كده
         ar: لذلك
         en: so
-    words: [dan, atau, tetapi, lalu, jadi]
+      - text: kalau
+        ar_eg: لو
+        ar: إذا، لو
+        en: if
+      - text: jika
+        ar_eg: لو (رسمي)
+        ar: إذا، إنْ
+        en: if (formal)
+    words: [dan, atau, tetapi, jadi, kalau, jika]
   - id: e02
     type: multiple_choice
     question: Mau naik bus ___ jalan kaki?
@@ -112,39 +123,38 @@ exercises:
   - id: e05
     type: build_sentence
     source:
-      ar_eg: قريب، بس الجو حر.
-      ar: قريب، لكن الجو حار.
-      en: It's close, but it's hot.
-    answer: Dekat, tetapi panas.
-    alternatives: [Dekat tetapi panas.]
-    distractors: [jauh, jadi]
-    words: [dekat, tetapi, panas]
+      ar_eg: لو المتحف بعيد، هنركب الأتوبيس. (رسمي)
+      ar: إذا كان المتحف بعيدًا، فسنركب الحافلة.
+      en: If the museum is far, we'll take the bus. (formal)
+    answer: Jika museumnya jauh, kita naik bus.
+    distractors: [tetapi, jadi]
+    words: [jika, jauh]
     explain:
-      ar_eg: Dekat (قريب) + tetapi (بس) + panas (حر). jauh وjadi زيادة.
-      ar: Dekat، tetapi panas. jauh وjadi زائدتان.
-      en: Dekat, + tetapi + panas. jauh and jadi are extra.
+      ar_eg: Jika (لو) + museumnya jauh + kita naik bus. tetapi وjadi زيادة.
+      ar: Jika museumnya jauh، kita naik bus. tetapi وjadi زائدتان.
+      en: Jika (if) + museumnya jauh, + kita naik bus. tetapi and jadi are extra.
   - id: e06
     type: translate
     direction: to_target
     source_meaning:
-      ar_eg: قهوة ولا شاي؟
-      ar: قهوة أم شاي؟
-      en: Coffee or tea?
-    answers: ['Kopi atau teh?', Kopi atau teh, 'Mau kopi atau teh?', 'Teh atau kopi?']
+      ar_eg: لو بعيد، هنركب أتوبيس.
+      ar: إذا كان بعيدًا، سنركب الحافلة.
+      en: If it's far, we'll take the bus.
+    answers: ['Kalau jauh, kita naik bus.', Kalau jauh kita naik bus., 'Jika jauh, kita naik bus.', 'Kalau jauh, kami naik bus.', 'Kita naik bus kalau jauh.']
     explain:
-      ar_eg: «ولا» في السؤال = atau، مش dan.
-      ar: «أم» في السؤال = atau لا dan.
-      en: '"Or" in a question is atau, not dan.'
-    words: [atau]
+      ar_eg: «لو» = kalau (أو jika في الرسمي)، والنتيجة بعدها على طول.
+      ar: «إذا» = kalau (وjika أكثر رسمية)، ثم جواب الشرط.
+      en: '"If" is kalau (formal jika), then the result.'
+    words: [kalau, jika, jauh]
   - id: e07
     type: translate
     direction: from_target
-    source_text: Saya lapar, jadi saya makan.
+    source_text: Kalau hujan, saya tidak pergi.
     answers_meaning:
-      ar_eg: [أنا جعان، فهاكل., أنا جعان عشان كده هاكل, أنا جعان فهاكل]
-      ar: [أنا جائع، لذا سآكل., أنا جائع فسآكل]
-      en: ['I''m hungry, so I''ll eat.', 'I am hungry, so I will eat', I'm hungry so I'll eat]
-    words: [jadi, lapar]
+      ar_eg: [لو الدنيا مطرت، مش هروح., لو بتمطر مش هخرج, لو فيه مطر مش هروح]
+      ar: [إذا أمطرت، لن أذهب., إن نزل المطر فلن أخرج]
+      en: ['If it rains, I won''t go.', 'If it rains, I''m not going', If it's raining I won't go]
+    words: [kalau, hujan, pergi]
   - id: e08
     type: listen
     text: Jalannya jauh. Pelan-pelan, ya!
@@ -230,6 +240,16 @@ new_words:
     ar_eg: على مهلك
     ar: ببطء، على مهل
     en: slowly, take it easy
+  - word: kalau
+    pos: conjunction
+    ar_eg: لو
+    ar: إذا، لو
+    en: if; when (future)
+  - word: jika
+    pos: conjunction
+    ar_eg: لو (رسمي)
+    ar: إذا، إنْ
+    en: if (formal)
 review:
   status: draft
   verified: false

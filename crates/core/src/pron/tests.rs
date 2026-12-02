@@ -53,19 +53,20 @@ fn affixed_forms_borrow_the_root_e() {
 
 #[test]
 fn spec_morphology_sentences() {
-    assert_eq!(id("Apa kabar?"), "آبَا كَابَارْ؟");
-    assert_eq!(id("Saya sedang membaca buku."), "سَايَا سِدَانْجْ مِمْبَاتْشَا بُوكُو.");
+    assert_eq!(id("Apa kabar?"), "آپَا كَابَارْ؟");
+    assert_eq!(id("Saya sedang membaca buku."), "سَايَا سِدَانْغْ مِمْبَاتْشَا بُوكُو.");
     assert_eq!(id("Anak-anak bermain di taman."), "آنَاءْ-آنَاءْ بِرْمَائِينْ دِي تَامَانْ.");
-    assert_eq!(id("Kesehatan itu penting."), "كِسَيْهَاتَانْ إِيتُو بِنْتِينْجْ.");
+    assert_eq!(id("Kesehatan itu penting."), "كِسَيْهَاتَانْ إِيتُو پِنْتِينْغْ.");
 }
 
 #[test]
 fn letters_arabic_lacks() {
-    assert_eq!(id("pagi"), "بَاجِي");
+    assert_eq!(id("pagi"), "پَاجِي");
+    assert_eq!(id("bagi"), "بَاجِي");
     assert_eq!(id("cari"), "تْشَارِي");
     assert_eq!(id("jalan"), "دْجَالَانْ");
     assert_eq!(id("sore"), "سَوْرَيْ");
-    assert_eq!(id("orang"), "أَوْرَانْجْ");
+    assert_eq!(id("orang"), "أَوْرَانْغْ");
     assert_eq!(id("tanggal"), "تَانْجَالْ");
     assert_eq!(id("toko"), "تَوْكَوْ");
     assert_eq!(id("ekor"), "أَيْكَوْرْ");
@@ -75,16 +76,16 @@ fn letters_arabic_lacks() {
 fn glides_and_diphthongs() {
     assert_eq!(id("dia"), "دِيَا");
     assert_eq!(id("buah"), "بُوَاهْ");
-    assert_eq!(id("pantai"), "بَانْتَايْ");
+    assert_eq!(id("pantai"), "پَانْتَايْ");
     assert_eq!(id("kalau"), "كَالَاوْ");
     assert_eq!(id("survei"), "سُورْفَيْ");
-    assert_eq!(jv("piye"), "بِيَيْ");
+    assert_eq!(jv("piye"), "پِيَيْ");
 }
 
 #[test]
 fn bridge_words() {
     assert_eq!(id("selamat"), "سِلَامَاتْ");
-    assert_eq!(id("pikir"), "بِيكِيرْ");
+    assert_eq!(id("pikir"), "پِيكِيرْ");
     assert_eq!(id("kursi"), "كُورْسِي");
 }
 
@@ -103,9 +104,9 @@ fn javanese_open_o_and_heavy_consonants() {
 
 #[test]
 fn spec_javanese_speech_levels() {
-    assert_eq!(jv("Kowe wis mangan?"), "كَوْوَيْ وِيسْ مَانْجَانْ؟");
-    assert_eq!(jv("Sampeyan sampun nedha?"), "سَامْبَيْيَانْ سَامْبُونْ نِضَوْ؟");
-    assert_eq!(jv("Panjenengan sampun dhahar?"), "بَانْدْجِنِنْجَانْ سَامْبُونْ ضَاهَارْ؟");
+    assert_eq!(jv("Kowe wis mangan?"), "كَوْوَيْ وِيسْ مَانْغَانْ؟");
+    assert_eq!(jv("Sampeyan sampun nedha?"), "سَامْپَيْيَانْ سَامْپُونْ نِضَوْ؟");
+    assert_eq!(jv("Panjenengan sampun dhahar?"), "پَانْدْجِنِنْغَانْ سَامْپُونْ ضَاهَارْ؟");
 }
 
 #[test]
@@ -116,14 +117,14 @@ fn overrides_must_match_their_word() {
     assert!(PronDict::parse("besar\tbəsar\nbesar\tbesar\n", "").is_err());
 }
 
-/// Only the original Arabic letters (hamza to ya) and the vowel marks: no
-/// Persian or Kurdish extras such as پ چ ڠ ێ ۆ.
+/// Only the original Arabic letters (hamza to ya), the vowel marks and پ
+/// for p: no other Persian or Kurdish extras such as چ ڠ ێ ۆ.
 fn pure_arabic(c: char) -> bool {
-    ('\u{0621}'..='\u{064A}').contains(&c) || ('\u{064E}'..='\u{0652}').contains(&c) || c == '-'
+    ('\u{0621}'..='\u{064A}').contains(&c) || ('\u{064E}'..='\u{0652}').contains(&c) || c == '-' || c == 'پ'
 }
 
 #[test]
-fn every_lexicon_word_renders_in_original_arabic_letters() {
+fn every_lexicon_word_renders_in_arabic_letters() {
     let d = PronDict::builtin();
     for (word, phones) in &d.id {
         let a = arabic(phones);
@@ -133,11 +134,184 @@ fn every_lexicon_word_renders_in_original_arabic_letters() {
 }
 
 #[test]
-fn every_phone_renders_in_original_arabic_letters() {
+fn every_phone_renders_in_arabic_letters() {
     for (p, _) in CODES {
         for seg in [vec![*p], vec![*p, Ph::A], vec![Ph::B, *p], vec![Ph::B, *p, Ph::A, Ph::I]] {
             let a = arabic(&seg);
             assert!(a.chars().all(pure_arabic), "{seg:?} → {a}");
         }
     }
+}
+
+/// ŋ is نْغ and ŋg is نْج, so dengan and tanggal no longer share a pattern
+/// (critique 2026-12-01: an Egyptian reads ج as g, so «نْج» for ŋ taught *denggan*).
+#[test]
+fn ng_and_ngg_stay_apart() {
+    assert_eq!(id("dengan"), "دِنْغَانْ");
+    assert_eq!(id("tanggal"), "تَانْجَالْ");
+    assert_eq!(id("yang"), "يَانْغْ");
+    assert_eq!(id("minggu"), "مِينْجُو");
+    assert_eq!(id("mengerti"), "مِنْغِرْتِي");
+    assert_eq!(id("angkringan"), "آنْكْرِينْغَانْ");
+    assert_eq!(jv("ngombe"), "نْغَوْمْبَيْ");
+}
+
+/// p is پ, b stays ب: pagi/bagi, parang/barang, paku/baku differ on the page.
+#[test]
+fn p_and_b_stay_apart() {
+    for (p, b) in [("pagi", "bagi"), ("parang", "barang"), ("paku", "baku")] {
+        let (p, b) = (id(p), id(b));
+        assert_ne!(p, b);
+        assert!(p.starts_with('پ') && b.starts_with('ب'), "{p} {b}");
+    }
+}
+
+/// The weak e is its own run, so the app can fade it; the rest is plain.
+#[test]
+fn the_weak_e_is_a_run_of_its_own() {
+    let d = PronDict::builtin();
+    let runs = d.text_runs("besar", Lang::Indonesian);
+    assert_eq!(
+        runs,
+        vec![PronRun { text: "بِ".into(), weak: true }, PronRun { text: "سَارْ".into(), weak: false },]
+    );
+    assert!(d.text_runs("bisa", Lang::Indonesian).iter().all(|r| !r.weak));
+    // A sentence keeps its spaces and punctuation, and text() is the runs joined.
+    let s = "Saya sedang membaca buku.";
+    let runs = d.text_runs(s, Lang::Indonesian);
+    assert_eq!(runs.iter().filter(|r| r.weak).count(), 2);
+    assert_eq!(runs.iter().map(|r| r.text.as_str()).collect::<String>(), d.text(s, Lang::Indonesian));
+    // A word-initial weak e takes its carrier with it (enam).
+    assert_eq!(d.text_runs("enam", Lang::Indonesian)[0], PronRun { text: "إِ".into(), weak: true });
+}
+
+#[test]
+fn joined_runs_carry_a_zwj_only_where_letters_join() {
+    let d = PronDict::builtin();
+    // بِ joins the س after it.
+    let runs = join_runs(d.text_runs("besar", Lang::Indonesian));
+    assert!(runs[0].text.ends_with(ZWJ) && runs[1].text.starts_with(ZWJ), "{runs:?}");
+    // دِ never joins the next letter, so nothing is added (dengan).
+    let runs = join_runs(d.text_runs("dengan", Lang::Indonesian));
+    assert!(runs.iter().all(|r| !r.text.contains(ZWJ)), "{runs:?}");
+    // The space between words is never joined across.
+    let runs = join_runs(d.text_runs("apa besar", Lang::Indonesian));
+    assert!(!runs[0].text.contains(ZWJ), "{runs:?}");
+}
+
+/// Words the learner meets every day that must have an open e (é/è), not the
+/// weak one: names, months, countries, loanwords (critique 2026-12-01 #2).
+#[test]
+fn must_be_open_e_indonesian() {
+    let words = [
+        ("Indonesia", "indonesia"),
+        ("Mesir", "mesir"),
+        ("Eropa", "eropa"),
+        ("Amerika", "amerika"),
+        ("Korea", "korea"),
+        ("Aceh", "aceh"),
+        ("Sulawesi", "sulawesi"),
+        ("Palembang", "palembaŋ"),
+        ("Bengkulu", "beŋkulu"),
+        ("Denpasar", "denpasar"),
+        ("Merauke", "merauke"),
+        ("Mohamed", "mohamed"),
+        ("Februari", "februari"),
+        ("Maret", "maret"),
+        ("Mei", "mei"),
+        ("September", "septembər"),
+        ("Oktober", "oʔtobər"),
+        ("November", "novembər"),
+        ("Desember", "desembər"),
+        ("internet", "internet"),
+        ("email", "email"),
+        ("hotel", "hotel"),
+        ("ojek", "ojeʔ"),
+        ("belok", "beloʔ"),
+        ("presentasi", "presentasi"),
+        ("toilet", "toilet"),
+        ("ponsel", "ponsel"),
+        ("kabel", "kabel"),
+        ("lemon", "lemon"),
+        ("teras", "teras"),
+        ("terapi", "terapi"),
+        ("semen", "səmen"),
+        ("imlek", "imleʔ"),
+        ("karkadeh", "karkadeh"),
+        ("eksklusif", "eksklusif"),
+        ("fenomena", "fenomena"),
+        ("kode", "kode"),
+        ("tempe", "tempe"),
+        ("enak", "enaʔ"),
+        ("sore", "sore"),
+        ("meja", "meja"),
+        ("desa", "desa"),
+        ("becak", "becaʔ"),
+        ("sehat", "sehat"),
+        ("lele", "lele"),
+        ("kecap", "kecap"),
+        ("mending", "mendiŋ"),
+        ("kepo", "kepo"),
+        ("ekor", "ekor"),
+        ("goreng", "goreŋ"),
+    ];
+    let wrong: Vec<String> = words
+        .iter()
+        .filter(|(w, want)| id_codes(w) != *want)
+        .map(|(w, want)| format!("{w}: {} (want {want})", id_codes(w)))
+        .collect();
+    assert!(wrong.is_empty(), "{wrong:#?}");
+    // g2p_id slips fixed by hand (critique #8), and pelan, which borrowed pél.
+    assert_eq!(id_codes("serangan"), "səraŋan");
+    assert_eq!(id_codes("tempel"), "tempəl");
+    assert_eq!(id_codes("pelan"), "pəlan");
+}
+
+/// Javanese (Yogyakarta, unverified): e taling where the rules said pepet,
+/// and the closed-final default with its pepet exceptions (critique #3, #4).
+#[test]
+fn javanese_open_and_weak_e() {
+    let words = [
+        ("ewu", "ewu"),
+        ("esuk", "esuʔ"),
+        ("enjing", "enjiŋ"),
+        ("yen", "yen"),
+        ("enak", "enaʔ"),
+        ("seket", "seket"),
+        ("dheweke", "ɖeweke"),
+        ("melu", "melu"),
+        ("tempe", "tempe"),
+        ("meja", "mejɔ"),
+        ("beda", "bedɔ"),
+        ("desa", "desɔ"),
+        ("Rebo", "rebo"),
+        ("sedhela", "səɖelɔ"),
+        ("Indonesia", "indonesia"),
+        ("benteng", "benteŋ"),
+        ("biyen", "biyen"),
+        ("goreng", "goreŋ"),
+        ("kabeh", "kabeh"),
+        // Closed final syllable: open by default …
+        ("senen", "sənen"),
+        ("gladhen", "glaɖen"),
+        // … weak in the listed words and in krama -aken.
+        ("wonten", "wontən"),
+        ("mboten", "mbotən"),
+        ("seneng", "sənəŋ"),
+        ("sanget", "saŋət"),
+        ("saged", "sagəd"),
+        ("ireng", "irəŋ"),
+        ("ngaturaken", "ŋaturakən"),
+        // Affixed forms borrow the root's e.
+        ("jenengku", "jənəŋku"),
+        ("dipundamel", "dipundaməl"),
+        ("duweke", "duweke"),
+        ("nelpon", "nelpon"),
+    ];
+    let wrong: Vec<String> = words
+        .iter()
+        .filter(|(w, want)| jv_codes(w) != *want)
+        .map(|(w, want)| format!("{w}: {} (want {want})", jv_codes(w)))
+        .collect();
+    assert!(wrong.is_empty(), "{wrong:#?}");
 }

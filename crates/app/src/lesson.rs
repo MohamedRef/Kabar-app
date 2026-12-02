@@ -31,6 +31,7 @@ pub use reading::{arabic_runs, latin_runs};
 
 mod decision;
 pub(crate) mod fingerprint;
+mod long_form;
 mod notes;
 use decision::{ChoiceMark, blank_hugs_next, choice_mark, show_voice_note, voice_note_step};
 mod test_player;
@@ -184,6 +185,8 @@ pub struct Draft {
     pub missed: Vec<String>,
     /// Match pairs: the pair (left, right) just tapped wrong, for a short shake.
     pub wrong: Option<(usize, usize)>,
+    /// Long reading: the option picked for each question.
+    pub choices: Vec<Option<usize>>,
 }
 
 /// The answer the Check button would send; None while there's nothing to check.
@@ -198,8 +201,12 @@ pub fn draft_answer(ex: &Exercise, d: &Draft, tiles: &[String]) -> Option<Answer
         }
         K::BuildSentence { .. } => (!d.picked.is_empty())
             .then(|| Answer::Text(d.picked.iter().map(|&i| tiles[i].as_str()).collect::<Vec<_>>().join(" "))),
-        K::Speaking { .. } => Some(Answer::Practiced),
+        K::Speaking { .. } | K::SpeakingPrompt { .. } => Some(Answer::Practiced),
         K::Translate { .. } | K::Listen { .. } | K::FillBlank { .. } | K::Dictation { .. } => typed(),
+        K::Reading { questions, .. } => long_form::picks(questions, &d.choices).map(Answer::Choices),
+        K::Writing { min_words, .. } => {
+            (long_form::enough_words(&d.text, *min_words)).then(|| Answer::Text(d.text.clone()))
+        }
     }
 }
 
@@ -226,6 +233,7 @@ pub(crate) fn save_draft(ex: &Exercise, d: &Draft, tiles: &[String]) -> SavedRes
     };
     SavedResponse {
         choice: d.choice.and_then(|i| option_key(ex, i)),
+        choices: long_form::save_choices(ex, &d.choices),
         text: d.text.clone(),
         tiles: d.picked.iter().filter_map(|&i| tiles.get(i).cloned()).collect(),
         matched: d.matched.iter().filter_map(pair_word).collect(),
@@ -254,7 +262,15 @@ pub(crate) fn restore_draft(ex: &Exercise, r: &SavedResponse, tiles: &[String]) 
         }
         _ => Vec::new(),
     };
-    Draft { choice, text: r.text.clone(), picked, matched, missed: r.missed.clone(), ..Draft::default() }
+    Draft {
+        choice,
+        text: r.text.clone(),
+        picked,
+        matched,
+        missed: r.missed.clone(),
+        choices: long_form::restore_choices(ex, &r.choices),
+        ..Draft::default()
+    }
 }
 
 /// What the Check button waits for, said under it while it's disabled.
@@ -265,6 +281,8 @@ fn check_hint(ex: &Exercise) -> L {
         K::BuildSentence { .. } => L::HintTiles,
         K::MultipleChoice { .. } => L::HintChoose,
         K::Listen { options, .. } | K::FillBlank { options, .. } if !options.is_empty() => L::HintChoose,
+        K::Reading { .. } => L::HintAnswerAll,
+        K::Writing { .. } => L::HintMoreWords,
         _ => L::HintType,
     }
 }
@@ -327,6 +345,9 @@ pub(crate) fn instruction(ex: &Exercise, language: &str) -> L {
         K::FillBlank { .. } => L::FillBlank,
         K::Dictation { .. } => L::Dictation,
         K::Speaking { .. } => L::Speaking,
+        K::Reading { .. } => L::ReadText,
+        K::Writing { .. } => L::WriteText,
+        K::SpeakingPrompt { .. } => L::TalkFreely,
     }
 }
 

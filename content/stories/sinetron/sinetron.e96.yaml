@@ -101,6 +101,31 @@ scenes:
           ar_eg: minangka = «بصفته / كـ»، كلمة كتابة رسمية.
           ar: minangka = «بوصفه / كـ»، كلمة كتابة رسمية.
           en: minangka = "as, in the role of", a formal written word.
+      - speaker: Mbak Ayu
+        text: "Mas, Kali Nil karo Kali Madiun, endi sing luwih gedhe?"
+        ar_eg: "يا ماس، النيل ولّا نهر ماديون، مين أكبر؟"
+        ar: "يا ماس، أيّهما أكبر: النيل أم نهر ماديون؟"
+        en: "Mas, the Nile or the Madiun river, which is bigger?"
+      - speaker: Karim
+        text: "Kali Nil, mesthi! Nanging Kali Madiun luwih adem, amarga ana wit-witan akeh ing pinggire."
+        ar_eg: "النيل طبعًا! بس نهر ماديون أبرد، عشان فيه شجر كتير على شطّه."
+        ar: "النيل طبعًا! لكنّ نهر ماديون أبرد، لأنّ على ضفّتيه أشجارًا كثيرة."
+        en: "The Nile, of course! But the Madiun river is cooler, because there are lots of trees on its banks."
+      - speaker: Mbak Ayu
+        text: "Wah, ukaramu dawa lan pener. Sesuk awake dhewe maca babagan Madiun, ya."
+        ar_eg: "الله! جملتك طويلة ومظبوطة. بكرة نقرا عن ماديون، ماشي؟"
+        ar: "رائع! جملتك طويلة وصحيحة. غدًا نقرأ عن ماديون."
+        en: "Wow, your sentence is long and correct. Tomorrow we'll read about Madiun, okay?"
+      - speaker: Karim
+        text: "Iya, Mbak. Nanging kopi sing anget, ya. Sing iki wis adhem."
+        ar_eg: "ماشي يا مباك. بس قهوة سخنة المرّة الجاية. دي بردت خلاص."
+        ar: "حسنًا يا مباك، لكن قهوة ساخنة هذه المرّة، فهذه بردت."
+        en: "Deal, Mbak. But hot coffee next time. This one's gone cold."
+      - speaker: Mbak Ayu
+        text: "Hahaha! Iku salahe sampeyan, kakehan maca!"
+        ar_eg: "هههه! دي غلطتك، قريت كتير!"
+        ar: "ههه! هذا ذنبك، أكثرت من القراءة!"
+        en: "Hahaha! That's your fault, too much reading!"
 new_words:
   - word: iku
     pos: particle
@@ -139,8 +164,8 @@ questions:
       ar_eg: حسب المقالة، القاهرة واقعة فين؟
       ar: بحسب المقالة، أين تقع القاهرة؟
       en: According to the article, where is Cairo?
-    options: ["ing pinggir Kali Nil", "ing pinggir segara", "ing gunung"]
-    answer: 0
+    options: ["ing pinggir segara", "ing gunung", "ing pinggir Kali Nil"]
+    answer: 2
   - id: q02
     type: fill_blank
     sentence: Kairo iku kutha ___ dadi ibukutha Mesir.
@@ -149,14 +174,14 @@ questions:
       ar: القاهرة هي المدينة التي هي عاصمة مصر.
       en: Cairo is the city that is the capital of Egypt.
     answers: [kang]
-    options: ["kang", "yaiku", "ing"]
+    options: ["yaiku", "ing", "kang"]
   - id: q03
     type: multiple_choice
     question_meaning:
       ar_eg: «yaiku» معناها إيه؟
       ar: ما معنى «yaiku»؟
       en: What does "yaiku" mean?
-    options: ["namely, that is", "but", "because"]
+    options: ["namely, that is", "but", "because, since"]
     answer: 0
   - id: q04
     type: translate

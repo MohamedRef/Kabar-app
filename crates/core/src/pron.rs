@@ -1,30 +1,37 @@
 //! Pronunciation in Arabic script (تعريب النطق) for Indonesian and Javanese.
 //!
 //! Words become phones first, then Arabic letters with full vowel marks, so
-//! an Egyptian reader can say a word before hearing it. Only the original
-//! Arabic letters are used, no Persian or Kurdish extras (Mohamed,
-//! 2026-10-29). The scheme:
+//! an Egyptian reader can say a word before hearing it. Arabic letters only,
+//! with one extra: پ for p (Mohamed, 2026-12-02, after the 2026-12-01
+//! critique; before that p was ب, so pagi and bagi looked the same). The
+//! scheme:
 //!
 //! - every full vowel is a mark plus a letter: a `ـَا`, i `ـِي`, u `ـُو`.
 //!   The letter only names the vowel; Indonesian vowels are short.
 //! - é is `ـَيْ` and o is `ـَوْ`, read the way Egyptian Arabic reads بَيْت
 //!   (bēt) and يَوْم (yōm).
-//! - the weak e (pepet, ə) is a bare kasra, nothing after it.
+//! - the weak e (pepet, ə) is a bare kasra, nothing after it. Its syllable is
+//!   a `weak` run (`PronRun`), which the app shows faded so it is not read
+//!   as i (besar بِسَارْ, not bisar).
 //! - letters read the Egyptian way: g is `ج` (the Egyptian g), and j is `دْج`
 //!   (as Egyptians write "bridge" بريدج). Sounds Arabic lacks get one fixed
-//!   spelling each: p `ب` (how Egyptians say it), c `تْش`, ng `نْج` (just
-//!   `ن` before g or k), ny `نْي`.
+//!   spelling each: p `پ`, c `تْش`, ny `نْي`, and ng (ŋ) `نْغ`, the base of
+//!   Jawi ڠ, which an Egyptian never reads as a hard g. ŋ before g or k is a
+//!   plain `ن`, so ngg (ŋg) is `نْج` and nk is `نْك`: dengan دِنْغَانْ is not
+//!   tanggal تَانْجَالْ.
 //! - a final or pre-consonant k is a glottal stop, written `ء`.
 //! - Javanese dh/th are `ض`/`ط`, and a final open-syllable a reads like o
 //!   (apa → أَوْبَوْ).
 //!
 //! Indonesian spelling is regular except for e (ə or é) and some k (k or ʔ).
 //! Those come from a pronunciation lexicon (`content/pron/id.tsv`, from
-//! g2p_id, Apache-2.0) and hand overrides (`content/pron/overrides.tsv`);
-//! words outside both fall back to the rules, borrowing the e-pattern of a
-//! known root when the word is an affixed form of it (kesorean ← sore).
-//! Javanese has no lexicon yet, so it is rules plus overrides and stays
-//! unverified.
+//! g2p_id, Apache-2.0) and hand overrides (`content/pron/overrides.tsv`, which
+//! also hold the names, months and loanwords g2p_id lacks: Indonesia, Mesir,
+//! Desember); words outside both fall back to the rules, borrowing the
+//! e-pattern of a known root when the word is an affixed form of it
+//! (kesorean ← sore). Javanese has no lexicon yet: rules (a final e, and an
+//! e in a closed final syllable, are open: kowé, yèn) plus overrides, and it
+//! stays unverified.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -243,7 +250,13 @@ impl PronDict {
     /// A phrase or sentence: words transliterated, punctuation turned Arabic
     /// (، ؟ ؛), everything else kept.
     pub fn text(&self, text: &str, lang: Lang) -> String {
-        let mut out = String::new();
+        self.text_runs(text, lang).into_iter().map(|r| r.text).collect()
+    }
+
+    /// `text`, split into runs so the weak e can be styled (see `PronRun`).
+    /// No ZWJ yet: `join_runs` adds them for display.
+    pub fn text_runs(&self, text: &str, lang: Lang) -> Vec<PronRun> {
+        let mut out = Vec::new();
         let mut word = String::new();
         let chars: Vec<char> = text.chars().collect();
         for (k, &c) in chars.iter().enumerate() {
@@ -255,20 +268,27 @@ impl PronDict {
                 continue;
             }
             if !word.is_empty() {
-                out.push_str(&self.word(&word, lang));
+                self.word_runs(&word, lang, &mut out);
                 word.clear();
             }
-            out.push(match c {
+            let p = match c {
                 ',' => '،',
                 '?' => '؟',
                 ';' => '؛',
                 c => c,
-            });
+            };
+            push_run(&mut out, &p.to_string(), false);
         }
         if !word.is_empty() {
-            out.push_str(&self.word(&word, lang));
+            self.word_runs(&word, lang, &mut out);
         }
         out
+    }
+
+    fn word_runs(&self, word: &str, lang: Lang, out: &mut Vec<PronRun>) {
+        for r in arabic_runs(&self.phones(word, lang)) {
+            push_run(out, &r.text, r.weak);
+        }
     }
 
     /// For an affixed word missing from the lexicon: the é/ə of each `e`
@@ -491,14 +511,21 @@ fn rules(word: &str, jv: bool, forced_e: &HashMap<usize, Ph>) -> Vec<Ph> {
     }
 
     let seg_end = |out: &[Ph], k: usize| out.get(k + 1).is_none_or(|p| *p == Ph::Sep);
-    // A final e is open (soré, kowé), except the ə of -isme; Javanese e
-    // before a final h is open too (kabèh, akèh).
+    // A final e is open (soré, kowé), except the ə of -isme. In Javanese an e
+    // in a closed final syllable is open too (kabèh, yèn, ombèn), except the
+    // ə of krama -aken; the words that keep ə there (sênêng, mbotên, wontên)
+    // are overrides.
     let long = chars.len() > 2;
     let isme = word.ends_with("isme");
+    let last_e = open_e.last().copied();
+    let aken = word.ends_with("aken");
     for &k in &open_e {
         let final_e = seg_end(&out, k) && long && !isme;
-        let before_final_h = jv && out.get(k + 1) == Some(&Ph::H) && seg_end(&out, k + 1);
-        if final_e || before_final_h {
+        let closed_final = jv
+            && !(aken && Some(k) == last_e)
+            && out.get(k + 1).is_some_and(|p| !p.is_vowel() && *p != Ph::Sep)
+            && out[k + 1..].iter().take_while(|p| **p != Ph::Sep).all(|p| !p.is_vowel());
+        if final_e || closed_final {
             out[k] = Ph::E;
         }
     }
@@ -549,7 +576,7 @@ const SHADDA: char = '\u{0651}';
 fn letter(p: Ph) -> &'static str {
     match p {
         Ph::B => "ب",
-        Ph::P => "ب",
+        Ph::P => "پ",
         Ph::T => "ت",
         Ph::D => "د",
         Ph::K => "ك",
@@ -565,7 +592,7 @@ fn letter(p: Ph) -> &'static str {
         Ph::H => "ه",
         Ph::M => "م",
         Ph::N => "ن",
-        Ph::Ng => "نْج",
+        Ph::Ng => "نْغ",
         Ph::Ny => "نْي",
         Ph::L => "ل",
         Ph::R => "ر",
@@ -596,17 +623,80 @@ fn vowel_marks(v: Ph, glide: bool) -> String {
 
 /// Phones → Arabic script with full vowel marks.
 pub fn arabic(phones: &[Ph]) -> String {
-    phones.split(|p| *p == Ph::Sep).map(arabic_segment).collect::<Vec<_>>().join("-")
+    arabic_runs(phones).into_iter().map(|r| r.text).collect()
 }
 
-fn arabic_segment(seg: &[Ph]) -> String {
-    let mut s = String::new();
+/// A stretch of pronunciation. `weak` marks a syllable with the weak e
+/// (pepet, ə): a consonant and a bare kasra, shown faded so it is not read as i.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PronRun {
+    pub text: String,
+    pub weak: bool,
+}
+
+/// Phones → Arabic script, split where the weak e starts and ends.
+pub fn arabic_runs(phones: &[Ph]) -> Vec<PronRun> {
+    let mut runs = Vec::new();
+    for (n, seg) in phones.split(|p| *p == Ph::Sep).enumerate() {
+        if n > 0 {
+            push_run(&mut runs, "-", false);
+        }
+        arabic_segment(seg, &mut runs);
+    }
+    runs
+}
+
+fn push_run(runs: &mut Vec<PronRun>, text: &str, weak: bool) {
+    if text.is_empty() {
+        return;
+    }
+    match runs.last_mut() {
+        Some(last) if last.weak == weak => last.text.push_str(text),
+        _ => runs.push(PronRun { text: text.to_string(), weak }),
+    }
+}
+
+/// Zero-width joiner: written on both sides of a run boundary inside a word,
+/// so the letters stay joined even where a browser shapes each styled span
+/// on its own.
+pub const ZWJ: char = '\u{200D}';
+
+/// Letters that join on both sides (the rest join only to the letter before
+/// them, or not at all).
+fn joins_both(c: char) -> bool {
+    "بپتثجحخسشصضطظعغفقكلمنهيئ".contains(c)
+}
+
+fn joins_before(c: char) -> bool {
+    joins_both(c) || "اآأإدذرزوؤ".contains(c)
+}
+
+fn is_mark(c: char) -> bool {
+    ('\u{064B}'..='\u{0652}').contains(&c) || c == '\u{0670}' || c == ZWJ
+}
+
+/// Adds a ZWJ at each run boundary where the letters join.
+pub fn join_runs(mut runs: Vec<PronRun>) -> Vec<PronRun> {
+    for k in 1..runs.len() {
+        let last = runs[k - 1].text.chars().rev().find(|c| !is_mark(*c));
+        let first = runs[k].text.chars().find(|c| !is_mark(*c));
+        if last.is_some_and(joins_both) && first.is_some_and(joins_before) {
+            runs[k - 1].text.push(ZWJ);
+            runs[k].text.insert(0, ZWJ);
+        }
+    }
+    runs
+}
+
+fn arabic_segment(seg: &[Ph], runs: &mut Vec<PronRun>) {
     let mut k = 0;
     while k < seg.len() {
+        let mut s = String::new();
         let p = seg[k];
         let next = seg.get(k + 1).copied();
         if !p.is_vowel() {
-            // ng before g or k is a plain n: the g or k is written next (tanggal → تَانْجَالْ).
+            // ng before g or k is a plain n: the g or k is written next, so
+            // ŋg is نْج and ŋk is نْك (tanggal → تَانْجَالْ, dengan → دِنْغَانْ).
             let nasal_before_stop = p == Ph::Ng && matches!(next, Some(Ph::G | Ph::K));
             s.push_str(if nasal_before_stop { "ن" } else { letter(p) });
             k += 1;
@@ -615,12 +705,14 @@ fn arabic_segment(seg: &[Ph]) -> String {
                 s.push(SHADDA);
                 k += 1;
             }
+            let weak = seg.get(k) == Some(&Ph::Schwa);
             match seg.get(k).copied() {
                 Some(v) if v.is_vowel() => {
                     k += write_vowel(&mut s, seg, k);
                 }
                 _ => s.push(SUKUN),
             }
+            push_run(runs, &s, weak);
             continue;
         }
         // A vowel with no consonant before it needs a carrier.
@@ -629,6 +721,7 @@ fn arabic_segment(seg: &[Ph]) -> String {
                 s.push('آ');
                 k += 1;
                 k += diphthong(&mut s, seg, k);
+                push_run(runs, &s, false);
                 continue;
             }
             s.push(match p {
@@ -647,9 +740,10 @@ fn arabic_segment(seg: &[Ph]) -> String {
                 },
             });
         }
+        let weak = p == Ph::Schwa;
         k += write_vowel(&mut s, seg, k);
+        push_run(runs, &s, weak);
     }
-    s
 }
 
 /// Writes the vowel at `k` (and a final diphthong glide); returns phones used.

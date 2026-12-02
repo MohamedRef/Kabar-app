@@ -148,6 +148,9 @@ impl Check<'_> {
             "fill_blank" => (&["sentence", "meaning", "answers"], &["options"]),
             "dictation" => (&["text", "meaning"], &["audio"]),
             "speaking" => (&["text", "meaning"], &[]),
+            "reading" => (&["text", "questions"], &["title", "audio", "meaning"]),
+            "writing" => (&["prompt", "sample", "checklist"], &["min_words", "sample_meaning"]),
+            "speaking_prompt" => (&["prompt", "sample", "checklist"], &["sample_meaning"]),
             "writing_task" | "speaking_task" if in_test => (&["prompt", "rubric", "sample"], &[]),
             other => {
                 self.push(format_args!("{at}: unknown exercise type '{other}'"));
@@ -311,6 +314,48 @@ impl Check<'_> {
             "dictation" | "speaking" => {
                 self.text(&format!("{at}.text"), m.get("text"));
                 self.localized(&format!("{at}.meaning"), m.get("meaning"), &[], &[]);
+            }
+            "reading" => {
+                self.text(&format!("{at}.text"), m.get("text"));
+                if m.contains_key("meaning") {
+                    self.localized(&format!("{at}.meaning"), m.get("meaning"), &[], &[]);
+                }
+                let questions = m.get("questions").and_then(Value::as_array).cloned().unwrap_or_default();
+                if !(2..=6).contains(&questions.len()) {
+                    self.push(format_args!("{at}.questions: use 2-6 questions"));
+                }
+                for (i, q) in questions.iter().enumerate() {
+                    let qa = format!("{at}.questions[{i}]");
+                    let Some(qm) = self.fields(&qa, q, &["question", "options", "answer"], &[]) else {
+                        continue;
+                    };
+                    self.localized(&format!("{qa}.question"), qm.get("question"), &[], &[]);
+                    let options = qm.get("options").and_then(Value::as_array).cloned().unwrap_or_default();
+                    if !(2..=4).contains(&options.len()) {
+                        self.push(format_args!("{qa}.options: use 2-4 options"));
+                    }
+                    for (j, o) in options.iter().enumerate() {
+                        self.localized(&format!("{qa}.options[{j}]"), Some(o), &[], &[]);
+                    }
+                    self.index(&qa, qm.get("answer"), options.len());
+                }
+            }
+            "writing" | "speaking_prompt" => {
+                self.localized(&format!("{at}.prompt"), m.get("prompt"), &[], &[]);
+                self.text(&format!("{at}.sample"), m.get("sample"));
+                if m.contains_key("sample_meaning") {
+                    self.localized(&format!("{at}.sample_meaning"), m.get("sample_meaning"), &[], &[]);
+                }
+                let checklist = m.get("checklist").and_then(Value::as_array).cloned().unwrap_or_default();
+                if !(2..=6).contains(&checklist.len()) {
+                    self.push(format_args!("{at}.checklist: use 2-6 points"));
+                }
+                for (j, c) in checklist.iter().enumerate() {
+                    self.localized(&format!("{at}.checklist[{j}]"), Some(c), &[], &[]);
+                }
+                if m.contains_key("min_words") && m.get("min_words").and_then(Value::as_u64).is_none() {
+                    self.push(format_args!("{at}.min_words: must be a whole number"));
+                }
             }
             _ => {
                 self.localized(&format!("{at}.prompt"), m.get("prompt"), &[], &[]);

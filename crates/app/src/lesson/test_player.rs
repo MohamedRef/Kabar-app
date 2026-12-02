@@ -422,7 +422,9 @@ fn TestView(test: TestContent) -> Element {
         TestStep::Intro => (lt(lang, L::TestStart), true),
         TestStep::Item { .. } => match item.as_ref().map(|i| &i.kind) {
             Some(TestItemKind::SpeakingTask(_)) => (lt(lang, L::ISpoke), true),
-            Some(TestItemKind::Exercise(ExerciseKind::Speaking { .. })) => (lt(lang, L::ISaidIt), true),
+            Some(TestItemKind::Exercise(
+                ExerciseKind::Speaking { .. } | ExerciseKind::SpeakingPrompt { .. },
+            )) => (lt(lang, L::ISaidIt), true),
             _ => (lt(lang, L::TestNext), can_next),
         },
         TestStep::SelfCheck => (lt(lang, L::SeeResults), self_check_done),
@@ -677,6 +679,10 @@ pub(crate) fn item_prompt(item: &TestItem, lang: UiLanguage) -> String {
             K::Translate { source_text, .. } => source_text.clone().unwrap_or_default(),
             K::BuildSentence { source, .. } => pick(source, lang).to_string(),
             K::MatchPairs { pairs } => pairs.iter().map(|p| p.text.as_str()).collect::<Vec<_>>().join(" · "),
+            K::Reading { title, text, .. } => title.clone().unwrap_or_else(|| text.clone()),
+            K::Writing { prompt, .. } | K::SpeakingPrompt { prompt, .. } => {
+                pick(prompt, lang).trim().to_string()
+            }
         },
     }
 }

@@ -225,7 +225,11 @@ pub fn lesson_lines(lesson: &LessonContent) -> Vec<AudioLine> {
             ExerciseKind::Translate { source_text: Some(t), .. } => push(t, narrator),
             ExerciseKind::Listen { text, .. }
             | ExerciseKind::Dictation { text, .. }
-            | ExerciseKind::Speaking { text, .. } => push(text, narrator),
+            | ExerciseKind::Speaking { text, .. }
+            | ExerciseKind::Reading { text, .. } => push(text, narrator),
+            ExerciseKind::Writing { sample, .. } | ExerciseKind::SpeakingPrompt { sample, .. } => {
+                push(sample, narrator)
+            }
             _ => {}
         }
     }

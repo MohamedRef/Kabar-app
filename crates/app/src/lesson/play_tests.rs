@@ -75,6 +75,12 @@ fn pick_option(sim: &mut Sim, i: usize) {
     sim.click(move |n| n.has_class("lp-choice") && n.text == label);
 }
 
+/// Exercise `id` of `l` as the player shows it: choice items reordered.
+fn shown(l: &LessonContent, id: &str) -> Exercise {
+    let ex = l.exercises.iter().find(|e| e.id == id).unwrap();
+    kabar_core::lesson::shown_options(ex, kabar_core::lesson::seed_of(&l.id)).unwrap_or_else(|| ex.clone())
+}
+
 /// What a wrong answer looks like for each kind (None: no wrong answer
 /// exists, as for speaking or matching).
 fn wrong_option(count: usize, right: usize) -> usize {
@@ -161,7 +167,24 @@ fn answer(sim: &mut Sim, ex: &Exercise, wrong: bool) -> bool {
             }
             wrong && pairs.len() > 1
         }
-        K::Speaking { .. } => {
+        K::Speaking { .. } | K::SpeakingPrompt { .. } => {
+            sim.click(primary);
+            false
+        }
+        K::Reading { questions, .. } => {
+            for (k, q) in questions.iter().enumerate() {
+                let i = if wrong && k == 0 { wrong_option(q.options.len(), q.answer) } else { q.answer };
+                let label = pick(&q.options[i], lang).to_string();
+                sim.click(move |n| {
+                    n.has_class("lp-choice") && n.text == label && n.attr("aria-pressed") == Some("false")
+                });
+            }
+            sim.click(primary);
+            wrong
+        }
+        K::Writing { sample, .. } => {
+            let text = if wrong { "zzz".to_string() } else { sample.clone() };
+            sim.input(|n| n.has_class("lp-essay"), &text);
             sim.click(primary);
             false
         }
@@ -284,6 +307,9 @@ fn features(l: &LessonContent) -> std::collections::BTreeSet<String> {
             K::FillBlank { .. } => "blank-chips",
             K::Dictation { .. } => "dictation",
             K::Speaking { .. } => "speaking",
+            K::Reading { .. } => "reading",
+            K::Writing { .. } => "writing",
+            K::SpeakingPrompt { .. } => "speaking-prompt",
         });
         if ex.explain.is_some() {
             add("explain");
@@ -689,7 +715,7 @@ fn an_episode_quiz_finishes_without_saving_a_position() {
             break;
         }
         if sim.find(|n| n.has_class("lp-choice")).is_some() {
-            let ex = &l.exercises[answered];
+            let ex = shown(&l, &l.exercises[answered].id);
             let ExerciseKind::MultipleChoice { answer, .. } = ex.kind else { unreachable!() };
             pick_option(&mut sim, answer);
             sim.click(primary);
@@ -982,7 +1008,9 @@ fn keys_continue_pick_and_check() {
     while !matches!(position(&mut sim).unwrap().step, LessonStep::Exercise { .. }) {
         sim.page_sends("__kabarLessonKeys", serde_json::json!("enter"));
     }
-    let ExerciseKind::MultipleChoice { answer, .. } = l.exercises[0].kind else { unreachable!() };
+    let ExerciseKind::MultipleChoice { answer, .. } = shown(&l, &l.exercises[0].id).kind else {
+        unreachable!()
+    };
     // A number beyond the options does nothing; a real one picks.
     sim.page_sends("__kabarLessonKeys", serde_json::json!("9"));
     assert!(sim.find(|n| n.has_class("lp-choice") && n.attr("aria-pressed") == Some("true")).is_none());
@@ -1553,14 +1581,11 @@ fn a_planned_lesson_test_saves_practice_and_keeps_the_regular_lesson_position() 
     };
     store.0.borrow_mut().save_position(&place).unwrap();
     let content = lesson("bipa1.u01.l01");
-    let correct = content
-        .exercises
-        .iter()
-        .find_map(|ex| match ex.kind {
-            ExerciseKind::MultipleChoice { answer, .. } => Some(answer),
-            _ => None,
-        })
-        .unwrap();
+    let first =
+        content.exercises.iter().find(|ex| matches!(ex.kind, ExerciseKind::MultipleChoice { .. })).unwrap();
+    let ExerciseKind::MultipleChoice { answer: correct, .. } = shown(&content, &first.id).kind else {
+        unreachable!()
+    };
     for _ in 0..10 {
         if sim.html().contains("class=\"lp-summary\"") {
             break;

@@ -74,16 +74,19 @@ slides:
         Mohon perhatian. Penerbangan GA 402 tujuan Jakarta terlambat tiga puluh menit. Mohon maaf atas keterlambatan ini.
         - penerbangan = رحلة طيران، tujuan = متجهة لـ
         - keterlambatan = التأخير (احفظها كده جملة جاهزة)
+        - dapat = bisa بس رسمية، بتسمعها في الإعلانات: Penumpang dapat bertanya di loket = الركاب يقدروا يسألوا في الشباك.
       ar: |
         هكذا يبدو إعلان التأخير:
         Mohon perhatian. Penerbangan GA 402 tujuan Jakarta terlambat tiga puluh menit. Mohon maaf atas keterlambatan ini.
         - penerbangan = رحلة جوية، tujuan = المتجهة إلى
         - keterlambatan = التأخير (احفظها عبارةً جاهزة)
+        - dapat = bisa في السياق الرسمي، وتكثر في الإعلانات: Penumpang dapat bertanya di loket = يمكن للركاب السؤال عند الشباك.
       en: |
         A delay announcement looks like this:
         Mohon perhatian. Penerbangan GA 402 tujuan Jakarta terlambat tiga puluh menit. Mohon maaf atas keterlambatan ini.
         - penerbangan = flight, tujuan = bound for
         - keterlambatan = the delay (learn it as a set phrase)
+        - dapat = bisa (can) in formal language, common in announcements: Penumpang dapat bertanya di loket = Passengers can ask at the counter.
     grammar: id.frequency.adverbs
     examples:
       - text: Mohon maaf atas keterlambatan ini.
@@ -159,8 +162,8 @@ exercises:
       ar: هذا القطار يتأخر كثيرًا.
       en: This train is often late.
     answer: Kereta ini sering terlambat.
-    distractors: [selalu, waktu]
-    words: [sering, terlambat]
+    distractors: [selalu, dapat]
+    words: [sering, terlambat, dapat]
     explain:
       ar_eg: "«كتير» = sering، وبتيجي قبل الفعل: sering terlambat. selalu = دايمًا، وده أقوى من «كتير»."
       ar: "«كثيرًا» = sering قبل الفعل: sering terlambat. أما selalu فـ«دائمًا»، وهي أقوى."
@@ -177,18 +180,22 @@ exercises:
     words: [jadwal, penerbangan, tujuan]
   - id: e07
     type: listen
-    text: Jadwal pesawat ada di sana.
-    options: [Jadwal pesawat ada di sana., Jadwal kereta ada di sana., Jadwal pesawat ada di sini.]
+    text: Penumpang dapat melihat jadwal pesawat di sana.
+    options: [Penumpang dapat melihat jadwal pesawat di sana., Penumpang dapat melihat jadwal kereta di sana., Penumpang dapat melihat jadwal pesawat di sini.]
     answer: 0
-    words: [jadwal]
+    meaning:
+      ar_eg: الركاب يقدروا يشوفوا مواعيد الطيارات هناك.
+      ar: يمكن للركاب رؤية جدول الطائرات هناك.
+      en: Passengers can see the flight timetable over there.
+    words: [jadwal, dapat]
   - id: e08
     type: speaking
-    text: Mohon perhatian. Penerbangan tujuan Jakarta terlambat tiga puluh menit.
+    text: Mohon perhatian. Penerbangan tujuan Jakarta terlambat tiga puluh menit. Penumpang dapat bertanya di loket.
     meaning:
-      ar_eg: انتباه من فضلكم. رحلة جاكرتا متأخرة تلاتين دقيقة.
-      ar: انتباه من فضلكم. رحلة جاكرتا متأخرة ثلاثين دقيقة.
-      en: Attention please. The flight to Jakarta is thirty minutes late.
-    words: [penerbangan, tujuan, terlambat, menit]
+      ar_eg: انتباه من فضلكم. رحلة جاكرتا متأخرة تلاتين دقيقة. الركاب يقدروا يسألوا في الشباك.
+      ar: انتباه من فضلكم. رحلة جاكرتا متأخرة ثلاثين دقيقة. يمكن للركاب السؤال عند الشباك.
+      en: Attention please. The flight to Jakarta is thirty minutes late. Passengers can ask at the counter.
+    words: [penerbangan, tujuan, terlambat, menit, dapat]
   - id: e09
     type: fill_blank
     sentence: Mohon maaf atas ___ tiga puluh menit ini.
@@ -263,6 +270,11 @@ new_words:
     ar_eg: دقيقة
     ar: دقيقة
     en: minute
+  - word: dapat
+    pos: verb
+    ar_eg: يقدر (رسمي)؛ ياخد، يجيله
+    ar: يستطيع؛ يحصل على
+    en: can (formal); to get
 review:
   status: draft
   verified: false

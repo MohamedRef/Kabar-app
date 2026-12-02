@@ -11,6 +11,7 @@
 pub mod cast;
 pub mod core_words;
 pub mod coverage;
+pub mod early;
 pub mod false_friends;
 pub mod lessons;
 pub mod model;

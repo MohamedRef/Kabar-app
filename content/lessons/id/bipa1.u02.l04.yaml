@@ -39,12 +39,15 @@ slides:
       ar_eg: |
         أهم حاجة: اللقب هو نفسه «إنت». بدل «إنت عايز إيه؟» تقول «Bapak mau apa?» زي «حضرتك عايز إيه؟».
         وماتجمعش kamu مع اللقب: «Kamu mau apa, Pak?» غلط؛ قول «Bapak mau apa?».
+        وعشان تسأل بأدب: «Permisi, Pak. Saya mau bertanya.» = «لو سمحت يا أستاذ، عايز أسأل» (bertanya = يسأل).
       ar: |
         الأهم أن اللقب نفسه يقوم مقام «أنت». فبدل «ماذا تريد؟» تقول «Bapak mau apa?» كقولنا «حضرتك تريد ماذا؟».
         ولا تجمع kamu مع اللقب: «Kamu mau apa, Pak?» خطأ، والصواب «Bapak mau apa?».
+        وللسؤال بأدب: «Permisi, Pak. Saya mau bertanya.» = «عفوًا يا سيدي، أريد أن أسأل» (bertanya = يسأل).
       en: |
         Key point: the title is the "you". Instead of "What do you want?" say "Bapak mau apa?" — like «حضرتك عايز إيه؟».
         Don't add kamu to a title: "Kamu mau apa, Pak?" is wrong; say "Bapak mau apa?".
+        To ask politely: "Permisi, Pak. Saya mau bertanya." = "Excuse me, sir, I'd like to ask something." (bertanya = to ask)
     grammar: id.address.terms
     examples:
       - text: Bapak mau apa?
@@ -71,18 +74,18 @@ exercises:
     words: [Bapak, mau]
   - id: e02
     type: fill_blank
-    sentence: Pak, ___ mau kopi?
+    sentence: Pak, ___ mau bertanya?
     meaning:
-      ar_eg: حضرتك عايز قهوة يا أستاذ؟
-      ar: هل تريد قهوة يا سيدي؟
-      en: Would you like coffee, sir?
+      ar_eg: حضرتك عايز تسأل يا أستاذ؟
+      ar: هل تريد أن تسأل يا سيدي؟
+      en: Would you like to ask something, sir?
     options: [Bapak, Kamu, Aku]
     answers: [Bapak]
     explain:
       ar_eg: مع Pak اللقب نفسه هو «إنت»، يبقى Bapak.
       ar: مع Pak يكون اللقب هو الضمير، فالصواب Bapak.
       en: With Pak, the title itself is the "you", so it is Bapak.
-    words: [Bapak, mau, kopi]
+    words: [Bapak, mau, bertanya]
   - id: e03
     type: build_sentence
     source:
@@ -107,12 +110,12 @@ exercises:
     words: [permisi, Bapak, di mana]
   - id: e05
     type: speaking
-    text: Ibu mau apa?
+    text: Ibu mau bertanya?
     meaning:
-      ar_eg: حضرتك عايزة إيه؟
-      ar: ماذا تريدين يا سيدتي؟
-      en: What would you like, ma'am?
-    words: [Ibu, mau]
+      ar_eg: حضرتك عايزة تسألي؟
+      ar: هل تريدين أن تسألي يا سيدتي؟
+      en: Would you like to ask something, ma'am?
+    words: [Ibu, mau, bertanya]
   - id: e06
     type: listen
     text: Ibu mau kopi?
@@ -140,7 +143,7 @@ exercises:
   - id: e08
     type: listen
     text: Oke, Bu. Saya mau kopi.
-    options: ['Oke, Pak. Saya mau kopi.', 'Oke, Bu. Saya mau kopi.', 'Ya, Bu. Saya mau kopi.']
+    options: ['Oke, Pak. Saya mau kopi.', 'Oke, Bu. Saya mau kopi.', 'Iya, Bu. Saya mau kopi.']
     answer: 1
     meaning:
       ar_eg: ماشي يا مدام. أنا عايز قهوة.
@@ -155,6 +158,16 @@ exercises:
       ar: حسنًا يا سيدي. أريد قهوة أيضًا.
       en: OK, sir. I'd like a coffee too.
     words: [oke, mau, kopi]
+  - id: e10
+    type: listen
+    text: Permisi, Pak. Saya mau bertanya.
+    options: ['Permisi, Pak. Saya mau bertanya.', 'Permisi, Pak. Saya mau kopi.', 'Permisi, Bu. Saya mau bertanya.']
+    answer: 0
+    meaning:
+      ar_eg: لو سمحت يا أستاذ، عايز أسأل.
+      ar: عفوًا يا سيدي، أريد أن أسأل.
+      en: Excuse me, sir. I'd like to ask something.
+    words: [bertanya, Bapak, mau]
 dialogue:
   lines:
     - speaker: Pak Irwan
@@ -203,6 +216,11 @@ new_words:
     ar_eg: أوكيه، ماشي
     ar: حسنًا
     en: OK
+  - word: bertanya
+    pos: verb
+    ar_eg: يسأل
+    ar: يسأل
+    en: to ask (a question)
 review:
   status: draft
   verified: false

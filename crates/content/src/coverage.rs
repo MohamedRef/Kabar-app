@@ -104,16 +104,16 @@ fn top(words: &[String], n: usize) -> Vec<(String, usize)> {
 }
 
 /// What a track has taught, lesson by lesson.
-struct Track {
-    lang: String,
+pub(crate) struct Track {
+    pub(crate) lang: String,
     /// Lesson ids in curriculum order (only lessons that exist).
-    order: Vec<String>,
+    pub(crate) order: Vec<String>,
     /// Word form -> position of the first lesson teaching it.
     taught: BTreeMap<String, usize>,
     /// Unit id -> (position of its last lesson, level index).
     units: BTreeMap<String, (usize, usize)>,
     /// Lesson id -> level index.
-    lesson_level: BTreeMap<String, usize>,
+    pub(crate) lesson_level: BTreeMap<String, usize>,
     exclude: BTreeSet<String>,
     dictionary: BTreeSet<String>,
     /// Indonesian root -> first position a taught word built on it appears
@@ -134,7 +134,7 @@ fn inflected_root(w: &str) -> Option<String> {
 }
 
 impl Track {
-    fn known(&self, w: &str, pos: usize) -> bool {
+    pub(crate) fn known(&self, w: &str, pos: usize) -> bool {
         let at = |w: &str| self.taught.get(w).is_some_and(|&p| p <= pos);
         if at(w) || self.exclude.contains(w) {
             return true;
@@ -275,9 +275,17 @@ fn measure(
     text: &str,
     explained: &BTreeSet<String>,
 ) -> (usize, Vec<String>) {
+    let words = vocabulary(track, names, pos, text);
+    let unknown = words.iter().filter(|w| !track.known(w, pos) && !explained.contains(*w)).cloned().collect();
+    (words.len(), unknown)
+}
+
+/// The lowercased words of `text` that count as vocabulary at `pos`: taught
+/// phrases are masked out, and names, numbers, single letters and words in
+/// Javanese or Arabic script are left out.
+pub(crate) fn vocabulary(track: &Track, names: &BTreeSet<String>, pos: usize, text: &str) -> Vec<String> {
     let text = track.phrases(pos).iter().fold(text.to_owned(), |t, p| mask_any_case(&t, p));
-    let mut count = 0;
-    let mut unknown = Vec::new();
+    let mut out = Vec::new();
     let sentences = text.split(['.', '!', '?', '…', ':', ';', '"', '“', '”', '(', ')', '\n']);
     let words = sentences.flat_map(|s| tokens(s).into_iter().enumerate());
     for (at, tok) in words {
@@ -294,15 +302,12 @@ fn measure(
         if name && !track.known(&w, pos) {
             continue;
         }
-        count += 1;
-        if !track.known(&w, pos) && !explained.contains(&w) {
-            unknown.push(w);
-        }
+        out.push(w);
     }
-    (count, unknown)
+    out
 }
 
-fn tracks(root: &Path) -> Result<Vec<Track>, LoadError> {
+pub(crate) fn tracks(root: &Path) -> Result<Vec<Track>, LoadError> {
     let mut files = Vec::new();
     yaml_files(&root.join("curriculum"), &mut files)?;
     let mut out = Vec::new();
@@ -402,7 +407,7 @@ fn dictionary(path: &Path) -> BTreeSet<String> {
 }
 
 /// The words of every cast name ("Pak Budi" -> pak, budi).
-fn cast_names(root: &Path) -> Result<BTreeSet<String>, LoadError> {
+pub(crate) fn cast_names(root: &Path) -> Result<BTreeSet<String>, LoadError> {
     let path = root.join("content/cast.yaml");
     if !path.exists() {
         return Ok(BTreeSet::new());

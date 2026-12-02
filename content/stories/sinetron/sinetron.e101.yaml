@@ -110,6 +110,31 @@ scenes:
         ar_eg: باك سلامت! أنا أعرفه. هو عزمني!
         ar: باك سلامت! أعرفه. لقد دعاني!
         en: Pak Slamet! I know him. He invited me!
+      - speaker: Mbak Ayu
+        text: "Tenan? Kapan arep menyang Kotagede?"
+        ar_eg: "بجد؟ هتروح كوتاجيدي إمتى؟"
+        ar: "حقًّا؟ متى ستذهب إلى كوتاغيدي؟"
+        en: "Really? When are you going to Kotagede?"
+      - speaker: Karim
+        text: "Minggu ngarep. Aku arep sinau aksara Jawa saben dina, saka ha nganti nga."
+        ar_eg: "الأسبوع الجاي. هتعلّم الحروف الجاوي كل يوم، من ha لحدّ nga."
+        ar: "الأسبوع القادم. سأتعلّم الأبجدية الجاوية كلّ يوم، من ha إلى nga."
+        en: "Next week. I'm going to learn Javanese script every day, from ha to nga."
+      - speaker: Mbak Ayu
+        text: "Rong puluh aksara, Mas. Gampang yen saben dina."
+        ar_eg: "عشرين حرف يا ماس. سهلة لو كل يوم."
+        ar: "عشرون حرفًا يا ماس، وهي سهلة إن تدرّبت كلّ يوم."
+        en: "Twenty letters, Mas. Easy if you do it every day."
+      - speaker: Karim
+        text: "Rong puluh? Basa Arab wolulikur. Iki luwih gampang!"
+        ar_eg: "عشرين؟ العربي تمانية وعشرين. ده أسهل!"
+        ar: "عشرون؟ العربية ثمانية وعشرون حرفًا، فهذه أسهل!"
+        en: "Twenty? Arabic has twenty-eight. This is easier!"
+      - speaker: Mbak Ayu
+        text: "Enteni dhisik, Mas. Isih ana sandhangan lan pasangan. Hehe."
+        ar_eg: "استنّى بس يا ماس. لسه فيه العلامات والحروف المركّبة. هههه."
+        ar: "تمهّل يا ماس، فما زالت هناك العلامات والحروف المركّبة. ههه."
+        en: "Hold on, Mas. There are still the vowel marks and the stacked letters. Hehe."
 new_words:
   - word: tembang
     pos: noun
@@ -143,8 +168,8 @@ questions:
       ar_eg: بيقولوا إن مين اللي ألّف «ليرـإيلير»؟
       ar: من يقال إنّه ألّف «لير-إيلير»؟
       en: Who is said to have composed "Lir-ilir"?
-    options: ["Sunan Kalijaga", "Sunan Kudus", "Mbak Ayu"]
-    answer: 0
+    options: ["Sunan Kudus", "Sunan Kalijaga", "Mbak Ayu saka Madiun"]
+    answer: 1
   - id: q02
     type: fill_blank
     sentence: Wali Sanga mulang nganggo ___ lan wayang.
@@ -153,7 +178,7 @@ questions:
       ar: علّم الأولياء التسعة بالأغاني والواينغ.
       en: The Wali Sanga taught with songs and wayang.
     answers: [tembang]
-    options: ["tembang", "buku", "warta"]
+    options: ["buku", "warta", "tembang"]
   - id: q03
     type: multiple_choice
     question_meaning:

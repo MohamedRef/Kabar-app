@@ -14,20 +14,27 @@ slides:
         Masjid Istiqlal di sebelah kiri = جامع الاستقلال على الشمال.
         ومع الحركة غيّر di بـ ke أو dari: masuk ke dalam = يدخل جوه، dari belakang = من ورا.
         والشارع = jalan: di sebelah kanan jalan = على يمين الشارع.
+        وكمان: di tengah = في النص (di tengah kota = في وسط المدينة)، وjalan terus = امشي على طول. sekolah = مدرسة، kota = مدينة.
       ar: |
         وتأتي sebelah مع اليمين واليسار: di sebelah kanan = على اليمين، di sebelah kiri = على اليسار.
         ومع الحركة تُستبدل di بـ ke أو dari: masuk ke dalam = يدخل إلى الداخل، dari belakang = من الخلف.
         والشارع = jalan: di sebelah kanan jalan = على يمين الشارع.
+        وأيضًا: di tengah = في الوسط (di tengah kota = وسط المدينة)، وjalan terus = امشِ مباشرة. sekolah = مدرسة، kota = مدينة.
       en: |
         sebelah also goes with left and right: di sebelah kanan = on the right, di sebelah kiri = on the left.
         With movement, swap di for ke or dari: masuk ke dalam = go inside, dari belakang = from behind.
         Street = jalan: di sebelah kanan jalan = on the right side of the street.
+        Also: di tengah = in the middle (di tengah kota = in the city centre); jalan terus = go straight on. sekolah = school, kota = city, town.
     grammar: id.location.words
     examples:
       - text: Kamar mandinya di sebelah kanan.
         ar_eg: الحمّام على اليمين.
         ar: الحمّام على اليمين.
         en: The bathroom is on the right.
+      - text: Jalan terus. Sekolahnya di tengah kota.
+        ar_eg: امشي على طول. المدرسة في وسط المدينة.
+        ar: امشِ مباشرة. المدرسة في وسط المدينة.
+        en: Go straight on. The school is in the city centre.
 exercises:
   - id: e01
     type: fill_blank
@@ -77,29 +84,37 @@ exercises:
         ar_eg: بين
         ar: بين
         en: between
-    words: [kanan, kiri, sebelah]
+      - text: di tengah
+        ar_eg: في النص، في الوسط
+        ar: في الوسط
+        en: in the middle
+      - text: kota
+        ar_eg: مدينة
+        ar: مدينة
+        en: city, town
+    words: [kanan, kiri, sebelah, di tengah, kota]
   - id: e05
     type: fill_blank
-    sentence: Pintunya di sebelah ___.
+    sentence: Jalan terus. Pintunya di sebelah ___.
     meaning:
-      ar_eg: الباب على الشمال.
-      ar: الباب على اليسار.
-      en: The door is on the left.
+      ar_eg: امشي على طول. الباب على الشمال.
+      ar: امشِ مباشرة. الباب على اليسار.
+      en: Go straight on. The door is on the left.
     options: [kanan, kiri, atas]
     answers: [kiri]
-    words: [sebelah, kiri]
+    words: [sebelah, kiri, terus]
     explain:
       ar_eg: الشمال = kiri، واليمين kanan. atas = فوق.
       ar: اليسار kiri واليمين kanan.
       en: Left is kiri; right is kanan.
   - id: e06
     type: speaking
-    text: Kamar mandinya di sebelah kanan.
+    text: Sekolahnya di tengah kota, di sebelah kanan jalan.
     meaning:
-      ar_eg: الحمام على اليمين.
-      ar: الحمّام على اليمين.
-      en: The bathroom is on the right.
-    words: [sebelah, kanan]
+      ar_eg: المدرسة في وسط المدينة، على يمين الشارع.
+      ar: المدرسة في وسط المدينة، على يمين الشارع.
+      en: The school is in the city centre, on the right side of the street.
+    words: [sekolah, di tengah, kota, sebelah, kanan, jalan]
   - id: e07
     type: listen
     text: Pasar di sebelah kanan jalan.
@@ -112,12 +127,36 @@ exercises:
     words: [sebelah, kanan, jalan, kiri]
   - id: e08
     type: speaking
-    text: Rumah saya di sebelah kanan jalan.
+    text: Jalan terus. Rumah saya di sebelah kanan jalan.
     meaning:
-      ar_eg: بيتي على يمين الشارع.
-      ar: بيتي على يمين الشارع.
-      en: My house is on the right side of the street.
-    words: [sebelah, kanan, jalan]
+      ar_eg: امشي على طول. بيتي على يمين الشارع.
+      ar: امشِ مباشرة. بيتي على يمين الشارع.
+      en: Go straight on. My house is on the right side of the street.
+    words: [terus, sebelah, kanan, jalan]
+  - id: e09
+    type: listen
+    text: Jalan terus, sekolahnya di sebelah kiri.
+    options: ['Jalan terus, sekolahnya di sebelah kiri.', 'Jalan terus, sekolahnya di sebelah kanan.', 'Jalan terus, sekolahnya di tengah kota.']
+    answer: 0
+    meaning:
+      ar_eg: امشي على طول، المدرسة على الشمال.
+      ar: امشِ مباشرة، المدرسة على اليسار.
+      en: Go straight on; the school is on the left.
+    words: [terus, sekolah, kiri, di tengah, kota]
+  - id: e10
+    type: fill_blank
+    sentence: Sekolah saya di ___ kota.
+    meaning:
+      ar_eg: مدرستي في وسط المدينة.
+      ar: مدرستي في وسط المدينة.
+      en: My school is in the middle of the city.
+    options: [tengah, terus, kiri]
+    answers: [tengah]
+    words: [sekolah, di tengah, kota]
+    explain:
+      ar_eg: di tengah kota = في وسط المدينة. terus = على طول، وdi kiri kota مش بتتقال.
+      ar: di tengah kota = في وسط المدينة. terus = مباشرة.
+      en: di tengah kota = in the city centre. terus = straight on.
 dialogue:
   lines:
     - speaker: Mohamed
@@ -161,6 +200,26 @@ new_words:
     ar_eg: شارع، طريق
     ar: شارع، طريق
     en: street, road
+  - word: di tengah
+    pos: phrase
+    ar_eg: في النص، في الوسط
+    ar: في الوسط
+    en: in the middle
+  - word: terus
+    pos: adverb
+    ar_eg: على طول؛ وبعدين
+    ar: مباشرة، باستمرار؛ ثم
+    en: straight on; on and on; then
+  - word: sekolah
+    pos: noun
+    ar_eg: مدرسة
+    ar: مدرسة
+    en: school
+  - word: kota
+    pos: noun
+    ar_eg: مدينة
+    ar: مدينة
+    en: city, town
 review:
   status: draft
   verified: false

@@ -106,6 +106,21 @@ scenes:
           ar_eg: عن مراته هو، باك هارجو بيقول «semah kula» مش «garwa kula»، عشان الكراما إنجيل عمرها ما تتقال على نفسك ولا عيلتك. وparang موتيف باتيك قديم على شكل موج مايل، مرتبط بقصور جاوة الوسطى.
           ar: عن زوجته هو يقول باك هارجو «semah kula» لا «garwa kula»، لأنّ الكراما إنغيل لا تُقال عن النفس ولا عن الأهل. وparang نقشة باتيك قديمة على شكل موج مائل، مرتبطة بقصور جاوة الوسطى.
           en: For his own wife Pak Harjo says semah kula, not garwa kula, because krama inggil is never used for yourself or your own family. parang is an old batik pattern of slanting waves, linked to the courts of Central Java.
+      - speaker: Karim
+        text: "Inggih, Pak. Batik punika saking Jogja asli."
+        ar_eg: "أيوه يا أستاذ. الباتيك ده من جوجا أصلي."
+        ar: "نعم يا سيّدي. هذا الباتيك من جوجا أصلي."
+        en: "Yes, sir. This batik is genuinely from Jogja."
+      - speaker: Pak Harjo
+        text: "Sae. Bu Rahayu mesthi remen, Nak."
+        ar_eg: "كويس. بو راهايو أكيد هتفرح يا ابني."
+        ar: "جيّد. ستفرح بو راهايو بالتأكيد يا بنيّ."
+        en: "Good. Bu Rahayu will surely be happy, son."
+      - speaker: Karim
+        text: "Matur nuwun, Pak!"
+        ar_eg: "متشكر يا أستاذ!"
+        ar: "شكرًا يا سيّدي!"
+        en: "Thank you, sir!"
 new_words:
   - word: setunggal
     pos: number
@@ -144,8 +159,8 @@ questions:
       ar_eg: كريم دفع كام في الآخر؟
       ar: كم دفع كريم في النهاية؟
       en: How much did Karim pay in the end?
-    options: ["tigang atus ewu", "tigang atus kalih dasa ewu", "tigang atus sekawan dasa ewu"]
-    answer: 1
+    options: ["tigang atus kalih dasa ewu", "tigang atus ewu", "tigang atus sekawan dasa ewu"]
+    answer: 0
   - id: q02
     type: fill_blank
     sentence: Ingkang cap, ___ pinten?
@@ -154,15 +169,15 @@ questions:
       ar: المطبوع، كم سعره؟
       en: The stamped one, what's the price?
     answers: [regi]
-    options: ["regi", "rega", "kalih"]
+    options: ["rega", "kalih", "regi"]
   - id: q03
     type: multiple_choice
     question_meaning:
       ar_eg: «kalih» يعني كام؟
       ar: كم تعني «kalih»؟
       en: What number is "kalih"?
-    options: ["1", "2", "4", "5"]
-    answer: 1
+    options: ["2", "1", "4", "5"]
+    answer: 0
   - id: q04
     type: translate
     direction: from_target

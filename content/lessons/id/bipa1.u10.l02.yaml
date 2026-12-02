@@ -14,16 +14,19 @@ slides:
         - Kamu pernah ke Bali? = عمرك رحت بالي؟
         - Kamu pernah makan durian? = عمرك كلت دوريان؟
         وفي الإثبات معناها «قبل كده»: Saya pernah tinggal di Jakarta = عشت في جاكرتا قبل كده.
+        وsendiri = لوحدي / لوحدك: Saya ke Bali sendiri = رحت بالي لوحدي.
       ar: |
         pernah للسؤال عن التجربة ولو مرة واحدة، كـ«هل سبق أن…؟».
         - Kamu pernah ke Bali؟ = هل سبق أن زرت بالي؟
         - Kamu pernah makan durian؟ = هل سبق أن أكلت الدوريان؟
         وفي الإثبات تعني «سبق أن»: Saya pernah tinggal di Jakarta.
+        وsendiri = وحدي، بمفردي: Saya ke Bali sendiri = ذهبت إلى بالي وحدي.
       en: |
         pernah asks about experience — has it happened even once? Like Egyptian «عمرك…؟».
         - Kamu pernah ke Bali? = Have you ever been to Bali?
         - Kamu pernah makan durian? = Have you ever eaten durian?
         In statements it means "once / before": Saya pernah tinggal di Jakarta = I once lived in Jakarta.
+        sendiri = alone, by yourself: Saya ke Bali sendiri = I went to Bali on my own.
     grammar: id.aspect.pernah
     examples:
       - text: Kamu pernah ke Mesir?
@@ -42,18 +45,21 @@ slides:
         - Belum (pernah). = لسه ماحصلش (بس ممكن يحصل). ده الرد المؤدب والحلو.
         - Tidak pernah = عمري ما (أبدًا): Dia tidak pernah terlambat = عمره ما بيتأخر.
         فلو حد سألك «Pernah makan durian?» ولسه مادقتهوش، قول Belum! مش Tidak.
+        ولو متأكد إنك هتجرب: Pasti! = أكيد!
       ar: |
         الجواب:
         - Pernah = نعم، سبق.
         - Belum (pernah) = لم يسبق بعدُ (وقد يحدث)، وهو الجواب المهذب.
         - Tidak pernah = لم يحدث قط: Dia tidak pernah terlambat = لا يتأخر أبدًا.
         فإن سُئلت «Pernah makan durian؟» ولم تذقه بعد، فقل Belum لا Tidak.
+        وإن كنت واثقًا أنك ستجرّب: Pasti! = بالتأكيد!
       en: |
         Answers:
         - Pernah. = Yes, I have.
         - Belum (pernah). = Not yet (but maybe one day) — the friendly, polite answer.
         - Tidak pernah = never: Dia tidak pernah terlambat = He's never late.
         So if asked "Pernah makan durian?" and you haven't yet, say Belum, not Tidak.
+        Sure you'll try it one day? Pasti! = Definitely!
     grammar: id.aspect.pernah
     examples:
       - text: Saya belum pernah naik kapal.
@@ -112,7 +118,7 @@ exercises:
       ar_eg: لسه مادقتش الدوريان بس نفسك تجربه. ترد بإيه؟
       ar: لم تذق الدوريان بعد لكنك تودّ تجربته. بماذا تجيب؟
       en: You haven't tried durian yet but you'd like to. What do you answer?
-    options: [Belum pernah., Tidak., Pernah.]
+    options: [Belum pernah., Tidak., Pernah., Pasti.]
     answer: 0
     explain:
       ar_eg: Belum pernah = لسه، وده الرد المؤدب اللي بيسيب الباب مفتوح.
@@ -122,7 +128,7 @@ exercises:
   - id: e03
     type: listen
     text: Saya belum pernah naik kapal.
-    options: [Saya pernah naik kapal., Saya belum pernah naik kapal., Saya tidak mau naik kapal.]
+    options: [Saya pernah naik kapal., Saya belum pernah naik kapal., Saya belum pernah naik kapal sendiri.]
     answer: 1
     words: [belum pernah, kapal]
   - id: e04
@@ -142,42 +148,42 @@ exercises:
   - id: e05
     type: build_sentence
     source:
-      ar_eg: عمرك جربت السنوركلنج؟
-      ar: هل سبق أن جرّبت الغطس السطحي؟
-      en: Have you ever tried snorkeling?
-    answer: Kamu pernah mencoba snorkeling?
+      ar_eg: عمرك جربت السنوركلنج لوحدك؟
+      ar: هل سبق أن جرّبت الغطس السطحي وحدك؟
+      en: Have you ever tried snorkeling on your own?
+    answer: Kamu pernah mencoba snorkeling sendiri?
     distractors: [belum, tidak]
-    words: [pernah, mencoba]
+    words: [pernah, mencoba, sendiri]
     explain:
-      ar_eg: Kamu pernah (سبق لك) + mencoba (تجرب) + snorkeling? belum وtidak زيادة.
-      ar: Kamu pernah mencoba snorkeling؟ belum وtidak زائدتان.
-      en: Kamu pernah + mencoba + snorkeling? belum and tidak are extra.
+      ar_eg: Kamu pernah (سبق لك) + mencoba (تجرب) + snorkeling + sendiri (لوحدك)؟ belum وtidak زيادة.
+      ar: Kamu pernah mencoba snorkeling sendiri؟ belum وtidak زائدتان.
+      en: Kamu pernah + mencoba + snorkeling + sendiri (alone)? belum and tidak are extra.
   - id: e06
     type: dictation
-    text: Ini pertama kali saya snorkeling.
+    text: Ini pertama kali saya snorkeling sendiri.
     meaning:
-      ar_eg: دي أول مرة أعمل سنوركلنج.
-      ar: هذه أول مرة أمارس فيها الغطس السطحي.
-      en: This is my first time snorkelling.
-    words: [pertama kali, snorkeling]
+      ar_eg: دي أول مرة أعمل سنوركلنج لوحدي.
+      ar: هذه أول مرة أمارس فيها الغطس السطحي وحدي.
+      en: This is my first time snorkelling on my own.
+    words: [pertama kali, snorkeling, sendiri]
   - id: e07
     type: speaking
-    text: Belum pernah, tapi saya mau mencoba!
+    text: Belum pernah, tapi saya pasti mau mencoba!
     meaning:
-      ar_eg: لسه، بس عايز أجرّب!
-      ar: لم يسبق بعد، لكني أريد أن أجرّب!
-      en: Not yet, but I want to try!
-    words: [belum pernah, mencoba]
+      ar_eg: لسه، بس أكيد عايز أجرّب!
+      ar: لم يسبق بعد، لكني أريد أن أجرّب بالتأكيد!
+      en: Not yet, but I definitely want to try!
+    words: [belum pernah, mencoba, pasti]
   - id: e08
     type: listen
-    text: Saya mau mencoba durian.
-    options: ['Saya mau mencoba durian.', 'Saya mau mencoba snorkeling.', 'Saya belum pernah makan durian.']
+    text: Saya pasti mau mencoba durian.
+    options: ['Saya pasti mau mencoba durian.', 'Saya pasti mau mencoba snorkeling.', 'Saya belum pernah makan durian.']
     answer: 0
     meaning:
-      ar_eg: عايز أجرّب الدوريان.
-      ar: أريد أن أجرّب الدوريان.
-      en: I want to try durian.
-    words: [mencoba, durian, snorkeling]
+      ar_eg: أكيد عايز أجرّب الدوريان.
+      ar: أريد بالتأكيد أن أجرّب الدوريان.
+      en: I definitely want to try durian.
+    words: [mencoba, durian, snorkeling, pasti]
 dialogue:
   title: Sebelum naik kapal
   lines:
@@ -237,6 +243,16 @@ new_words:
     ar_eg: سنوركلنج (غطس خفيف بنضارة)
     ar: الغطس السطحي
     en: snorkeling
+  - word: sendiri
+    pos: adverb
+    ar_eg: لوحدي، بنفسي
+    ar: وحده، بنفسه
+    en: alone, by oneself; own
+  - word: pasti
+    pos: adverb
+    ar_eg: أكيد
+    ar: بالتأكيد، حتمًا
+    en: definitely, surely; certain
 review:
   status: draft
   verified: false

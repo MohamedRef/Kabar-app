@@ -382,7 +382,9 @@ pub(super) fn PlayerView(
         (Step::Exercise { .. }, Some(Grade::NeedsReview)) => (lt(lang, L::Continue), false),
         (Step::Exercise { .. }, Some(_)) => (lt(lang, L::Continue), true),
         (Step::Exercise { .. }, None) => match exercise.as_ref().map(|e| &e.kind) {
-            Some(ExerciseKind::Speaking { .. }) => (lt(lang, L::ISaidIt), true),
+            Some(ExerciseKind::Speaking { .. } | ExerciseKind::SpeakingPrompt { .. }) => {
+                (lt(lang, L::ISaidIt), true)
+            }
             Some(ExerciseKind::MatchPairs { .. }) => (lt(lang, L::Check), false),
             _ => (lt(lang, L::Check), can_check),
         },

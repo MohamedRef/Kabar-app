@@ -30,10 +30,6 @@ slides:
         ar_eg: بكام؟
         ar: بكم ثمنه؟
         en: How much is it?
-      - text: Kowe ngapa?
-        ar_eg: مالك؟ / بتعمل إيه؟
-        ar: ما بك؟ / ماذا تفعل؟
-        en: What's up with you? / What are you doing?
   - title: Ki apa? Omahmu endi?
     body:
       ar_eg: |
@@ -55,19 +51,45 @@ slides:
         - ngapa is said and typed ngopo: Ngopo kowe? = What's up? / What are you doing?
         The full forms (ngendi, iki) are always right; you'll hear the short ones all the time.
     grammar: jv.question.words
+  - title: Pinten, Bu? — kanggo Pak lan Bu
+    body:
+      ar_eg: |
+        الأسئلة اللي فاتت للصحاب ولحد في سنك. مع بياع كبير، أو أبو صاحبك وأمه، أو راجل كبير في الشارع: نفس الجاوي السهل، بس بتبدّل كام كلمة بكلمات مؤدبة (krama). الجاوي الكامل المؤدب في J3، ودي «شنطة السوق» من دلوقتي:
+        - pira ← pinten: Pinten, Bu? = بكام يا حاجة؟
+        - iya ← nggih، وora ← mboten
+        - ana ← wonten: Tempe wonten, Bu? = فيه تمبيه؟
+        - ngendi ← pundi، و«لو سمحت» = nyuwun sewu
+        - ماتقولش kowe ولا aku: Pak / Bu مكان «إنت»، و«أنا» شيلها خالص.
+        ⚠️ لسه محتاجة مراجعة من متكلم جاوي (unverified).
+      ar: |
+        الأسئلة السابقة للأقران. أما مع البائع الكبير، أو والد صديقك ووالدته، أو الرجل المسنّ في الطريق، فاستعمل الجاوية البسيطة نفسها مع إبدال كلمات قليلة بألفاظ مهذبة (krama). والكراما الكاملة في J3، وهذه «حقيبة السوق» من الآن:
+        - pira ← pinten: Pinten, Bu? = بكم يا سيدتي؟
+        - iya ← nggih، وora ← mboten
+        - ana ← wonten: Tempe wonten, Bu? = أعندكِ تمبيه؟
+        - ngendi ← pundi، و«من فضلك» = nyuwun sewu
+        - لا kowe ولا aku: Pak / Bu مكان «أنت»، ويُحذف «أنا».
+        ⚠️ تنتظر مراجعة متحدث جاوي (unverified).
+      en: |
+        Those questions are for friends and people your age. With an older seller, a friend's parents or an older man in the street, keep the same simple Javanese but swap in a few polite (krama) words. Full krama is J3; this is your market kit from today:
+        - pira → pinten: Pinten, Bu? = How much, ma'am?
+        - iya → nggih, ora → mboten
+        - ana → wonten: Tempe wonten, Bu? = Do you have tempe?
+        - ngendi → pundi, and "excuse me" = nyuwun sewu
+        - No kowe, no aku: Pak / Bu takes the place of "you", and just leave out "I".
+        ⚠️ Awaiting a native speaker's check (unverified).
     examples:
-      - text: Ki apa, Mas?
-        ar_eg: إيه ده يا ماس؟
-        ar: ما هذا يا أخي؟
-        en: What's this, Mas?
+      - text: Nyuwun sewu, Bu, tempe pinten?
+        ar_eg: لو سمحتي يا حاجة، التمبيه بكام؟
+        ar: من فضلكِ يا سيدتي، بكم التمبيه؟
+        en: Excuse me, ma'am, how much is the tempe?
 exercises:
   - id: e01
     type: match_pairs
     pairs:
-      - text: apa
-        ar_eg: إيه
-        ar: ماذا
-        en: what
+      - text: wonten
+        ar_eg: فيه، موجود (للكبير)
+        ar: يوجد (للكبير)
+        en: there is (to an elder)
       - text: sapa
         ar_eg: مين
         ar: مَن
@@ -76,10 +98,10 @@ exercises:
         ar_eg: فين
         ar: أين
         en: where
-      - text: kapan
-        ar_eg: إمتى
-        ar: متى
-        en: when
+      - text: mboten
+        ar_eg: لأ (للكبير)
+        ar: لا (للكبير)
+        en: no (to an elder)
       - text: pira
         ar_eg: كام / بكام
         ar: كم / بكم
@@ -88,7 +110,7 @@ exercises:
         ar_eg: ليه
         ar: لماذا
         en: why
-    words: [apa, sapa, ngendi, kapan, pira, ngapa]
+    words: [wonten, sapa, ngendi, mboten, pira, ngapa]
   - id: e02
     type: match_pairs
     pairs:
@@ -120,30 +142,30 @@ exercises:
   - id: e03
     type: multiple_choice
     question_meaning:
-      ar_eg: في الشات حد كتب «piro?». يقصد إيه؟
-      ar: كتب أحدهم في الدردشة «piro?». ماذا يقصد؟
-      en: Someone types "piro?" in a chat. What do they mean?
-    options: [pira, piye, apa]
+      ar_eg: بتسأل ست كبيرة في سوق Beringharjo عن سعر التمبيه. تقول «بكام» بأنهي كلمة؟
+      ar: تسأل بائعة مسنّة في سوق Beringharjo عن ثمن التمبيه. بأيّ كلمة تقول «بكم»؟
+      en: You're asking an older woman at Beringharjo market the price of tempe. Which word for "how much"?
+    options: [pinten, pira, piye]
     answer: 0
     explain:
-      ar_eg: الـ a الأخيرة بتتنطق وتتكتب في الشات o، فـ piro = pira = بكام / كام.
-      ar: تُنطق a الأخيرة وتُكتب في الدردشة o، فـ piro = pira.
-      en: Final a is said and typed o, so piro = pira (how much).
-    words: [pira]
+      ar_eg: pinten هي pira المؤدبة، للبياع الكبير. pira للصحاب ولحد في سنك (وفي الشات piro)، وpiye = إزاي.
+      ar: pinten هي pira المهذبة للبائع الكبير، وpira للأقران (وفي الدردشة piro)، وpiye = كيف.
+      en: pinten is polite pira, for an older seller. pira is for friends and people your age (chat piro); piye = how.
+    words: [pinten, pira]
   - id: e04
     type: fill_blank
-    sentence: Regane ___?
+    sentence: Tempe wonten, Bu? Regane ___?
     meaning:
-      ar_eg: بكام؟
-      ar: بكم ثمنه؟
-      en: How much is it?
-    options: [pira, kapan, sapa]
-    answers: [pira]
-    words: [rega, pira]
+      ar_eg: فيه تمبيه يا حاجة؟ بكام؟
+      ar: أعندكِ تمبيه يا سيدتي؟ بكم ثمنه؟
+      en: Do you have tempe, ma'am? How much is it?
+    options: [pinten, kapan, sapa]
+    answers: [pinten]
+    words: [rega, pinten, wonten]
     explain:
-      ar_eg: السعر بيتسأل عنه بـ pira (كام). kapan = إمتى، وsapa = مين.
-      ar: يُسأل عن السعر بـ pira (كم)؛ أما kapan فمتى، وsapa من.
-      en: Prices are asked with pira (how much). kapan = when, sapa = who.
+      ar_eg: مع Bu بتسأل عن السعر بـ pinten (كام، المؤدبة). kapan = إمتى، وsapa = مين.
+      ar: مع Bu يُسأل عن الثمن بـ pinten (كم، المهذبة)؛ أما kapan فمتى، وsapa من.
+      en: With Bu, ask the price with pinten (polite how much). kapan = when, sapa = who.
   - id: e05
     type: listen
     text: Omahmu endi, cah?
@@ -157,16 +179,16 @@ exercises:
   - id: e06
     type: translate
     direction: from_target
-    source_text: Ngapa kowe?
+    source_text: Mboten, Bu. Tempe wonten?
     answers_meaning:
-      ar_eg: [مالك؟, بتعمل إيه؟, إنت مالك؟, إنت بتعمل إيه؟, مالك, بتعمل إيه]
-      ar: [ما بك؟, ماذا تفعل؟, ما بالك؟]
-      en: ['What''s up with you?', 'What are you doing?', 'What''s wrong?', 'What''s up?', 'What are you up to?']
+      ar_eg: [لأ يا حاجة. فيه تمبيه؟, لأ يا حاجة، فيه تمبيه؟, لأ يا طنط. فيه تمبيه؟, لأ. فيه تمبيه؟, لأ يا حاجة. عندك تمبيه؟]
+      ar: [لا يا سيدتي. أعندكِ تمبيه؟, لا يا سيدتي، هل يوجد تمبيه؟, لا. هل يوجد تمبيه؟]
+      en: ['No, ma''am. Do you have tempe?', 'No, ma''am. Is there any tempe?', 'No, ma''am. Is there tempe?', 'No. Do you have tempe?', 'No thanks, ma''am. Do you have tempe?']
     explain:
-      ar_eg: ngapa = ليه / بتعمل إيه، وفي الشات ngopo. Ngapa kowe? = مالك؟
-      ar: ngapa = لماذا / ماذا تفعل، وفي الدردشة ngopo. Ngapa kowe? = ما بك؟
-      en: ngapa = why / what doing, typed ngopo in chats. Ngapa kowe? = What's up?
-    words: [ngapa, kowe]
+      ar_eg: mboten = ora (لأ) وwonten = ana (فيه)، بس مؤدبين، للبياعة الكبيرة.
+      ar: mboten = ora (لا) وwonten = ana (يوجد)، لكنهما مهذبتان للبائعة الكبيرة.
+      en: mboten = ora (no) and wonten = ana (there is), the polite forms for an older seller.
+    words: [mboten, wonten]
   - id: e07
     type: dictation
     text: Ki apa, Mas?
@@ -191,14 +213,14 @@ exercises:
     words: [endi, omah]
   - id: e09
     type: listen
-    text: Regane pira, Mas?
-    options: ['Regane pira, Mas?', 'Jenenge sapa, Mas?', 'Ki apa, Mas?']
+    text: Regane pinten, Bu?
+    options: ['Regane pinten, Bu?', 'Mboten, Bu, matur nuwun.', 'Ki apa, Mas?']
     answer: 0
     meaning:
-      ar_eg: بكام يا معلم؟
-      ar: بكم السعر يا أخي؟
-      en: How much is it, Mas?
-    words: [rega, pira, ki]
+      ar_eg: بكام يا حاجة؟
+      ar: بكم ثمنه يا سيدتي؟
+      en: How much is it, ma'am?
+    words: [rega, pinten, mboten, ki]
 dialogue:
   lines:
     - speaker: Mas Heru
@@ -247,6 +269,21 @@ new_words:
     ar_eg: سعر (= harga)
     ar: ثمن، سعر (= harga)
     en: price (= harga)
+  - word: pinten
+    pos: question word
+    ar_eg: كام / بكام، المؤدبة (krama؛ ngoko pira) لبياع كبير أو حد أكبر منك
+    ar: كم / بكم، مهذبة (krama؛ ngoko pira) للبائع الكبير ومن هو أكبر منك
+    en: how much, how many, polite (krama; ngoko pira) for an older seller or anyone older
+  - word: mboten
+    pos: particle
+    ar_eg: لأ، مش (krama؛ ngoko ora)
+    ar: لا، ليس (krama؛ ngoko ora)
+    en: no, not (krama; ngoko ora)
+  - word: wonten
+    pos: verb
+    ar_eg: فيه، موجود (krama؛ ngoko ana)
+    ar: يوجد، موجود (krama؛ ngoko ana)
+    en: there is, to be there (krama; ngoko ana)
 review:
   status: draft
   verified: false

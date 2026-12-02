@@ -105,6 +105,21 @@ scenes:
         ar_eg: عشان على نفسك ماينفعش كراما إنجيل. أنا اتعلّمت الدرس ده إمبارح!
         ar: لأنّه لا تجوز الكراما إنغيل عن النفس. تعلّمت هذا الدرس أمس!
         en: Because you can't use krama inggil about yourself. I learned that lesson yesterday!
+      - speaker: Mbah Putri
+        text: "Leres sanget, Nak. Pinter sanget."
+        ar_eg: "صح جدًّا يا ابني. شاطر أوي."
+        ar: "صحيح جدًّا يا بنيّ. ماهر جدًّا."
+        en: "Quite right, son. Very clever."
+      - speaker: Karim
+        text: "Matur nuwun, Mbah. Mas Dimas guru kula."
+        ar_eg: "متشكّر يا جدّة. ماس ديماس هو مدرّسي."
+        ar: "شكرًا يا جدّة. ماس ديماس معلّمي."
+        en: "Thank you, Mbah. Mas Dimas is my teacher."
+      - speaker: Mas Dimas
+        text: "Hehe, guru ngoko wae, Mbah!"
+        ar_eg: "هههه، مدرّس نجوكو بس يا جدّة!"
+        ar: "ههه، معلّم نغوكو فقط يا جدّة!"
+        en: "Hehe, only a ngoko teacher, Mbah!"
 new_words:
   - word: asma
     pos: noun
@@ -143,8 +158,8 @@ questions:
       ar_eg: باك سلامت بيبيع إيه؟
       ar: ماذا يبيع باك سلامت؟
       en: What does Pak Slamet sell?
-    options: ["batik", "slaka", "tempe"]
-    answer: 1
+    options: ["slaka", "batik", "tempe"]
+    answer: 0
   - id: q02
     type: fill_blank
     sentence: Nuwun sewu, Mbah. ___ panjenengan sinten?
@@ -153,15 +168,15 @@ questions:
       ar: عذرًا يا جدّة. ما اسمكِ الكريم؟
       en: Excuse me, Grandma. What is your name?
     answers: [Asmanipun]
-    options: ["Asmanipun", "Jenengmu", "Namanipun"]
+    options: ["Jenengmu", "Asmanipun", "Namanipun"]
   - id: q03
     type: multiple_choice
     question_meaning:
       ar_eg: مباه بوتري قالت «umur kula» مش «yuswa kula» ليه؟
       ar: لماذا قالت مباه بوتري «umur kula» لا «yuswa kula»؟
       en: Why did Mbah Putri say "umur kula", not "yuswa kula"?
-    options: ["Krama inggil is never used about yourself.", "Yuswa is ngoko.", "She forgot the word."]
-    answer: 0
+    options: ["Yuswa is ngoko, so it sounds rude to an elder.", "Krama inggil is never used about yourself.", "She forgot the word."]
+    answer: 1
   - id: q04
     type: translate
     direction: from_target

@@ -337,6 +337,13 @@ impl Validator {
                 }
                 self.localized(&format!("{p}.meaning"), meaning);
             }
+            ExerciseKind::Reading { text, meaning, questions, .. } => {
+                self.reading(p, text, meaning.as_ref(), questions)
+            }
+            ExerciseKind::Writing { prompt, sample, sample_meaning, checklist, .. }
+            | ExerciseKind::SpeakingPrompt { prompt, sample, sample_meaning, checklist } => {
+                self.open_task(p, prompt, sample, sample_meaning.as_ref(), checklist)
+            }
         }
     }
 
@@ -386,6 +393,8 @@ pub enum Answer {
     Matched { missed: Vec<String> },
     /// Speaking practice done (no checking yet).
     Practiced,
+    /// Long reading: the option picked for each question, in order.
+    Choices(Vec<usize>),
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -639,7 +648,9 @@ pub fn grade(ex: &Exercise, answer: &Answer, lang: UiLanguage, lesson_language: 
             }
         }
         (K::MatchPairs { .. }, Answer::Matched { .. }) => Grade::Correct,
-        (K::Speaking { .. }, _) => Grade::Practiced,
+        (K::Speaking { .. } | K::SpeakingPrompt { .. }, _) => Grade::Practiced,
+        (K::Reading { questions, .. }, a) => long_form::grade_reading(questions, a),
+        (K::Writing { .. }, a) => long_form::grade_writing(a),
         (K::Listen { options, answer: Some(right), .. }, Answer::Choice(i)) if !options.is_empty() => {
             if i == right { Grade::Correct } else { Grade::Wrong }
         }
@@ -725,6 +736,13 @@ pub fn references(ex: &Exercise, lang: UiLanguage) -> Vec<String> {
         K::FillBlank { sentence, answers, .. } => {
             answers.iter().map(|a| sentence.replacen("___", a, 1)).collect()
         }
+        K::Reading { questions, .. } => questions
+            .iter()
+            .filter_map(|q| {
+                q.options.get(q.answer).map(|o| format!("{} {}", pick(&q.question, lang), pick(o, lang)))
+            })
+            .collect(),
+        K::Writing { sample, .. } | K::SpeakingPrompt { sample, .. } => vec![sample.clone()],
     }
 }
 
@@ -808,10 +826,11 @@ pub struct Player {
     progress: LessonProgress,
     /// The grade of the current exercise once checked, until Continue.
     pending: Option<Grade>,
-    /// On a retry of a choice item: the exercise with its options in a new
-    /// order (see [`retry_options`]), shown and graded in place of the
-    /// original so a remembered position isn't the answer.
-    retry_view: Option<Exercise>,
+    /// A choice item as shown: its options in the order of
+    /// [`shown_options`] (first try) or [`retry_options`] (retry), shown and
+    /// graded in place of the written exercise, so neither the written order
+    /// nor a remembered position gives the answer away.
+    view: Option<Exercise>,
     /// "Try again" on a checked exercise: answering it once more is
     /// practice, graded on screen but never recorded over the first grade.
     practice: bool,
@@ -832,21 +851,21 @@ impl Player {
             step: Step::Summary,
             progress: LessonProgress::default(),
             pending: None,
-            retry_view: None,
+            view: None,
             practice: false,
         };
         p.go(p.first_step());
         p
     }
 
-    /// Moves to `step`, preparing the reshuffled options of a retry.
+    /// Moves to `step`, preparing the shown order of a choice item's options.
     fn go(&mut self, step: Step) {
         self.step = step;
         self.practice = false;
-        self.retry_view = match step {
-            Step::Exercise { index, retry: true } => {
-                self.lesson.exercises.get(index).and_then(|ex| retry_options(ex, self.seed))
-            }
+        self.view = match step {
+            Step::Exercise { index, retry } => self.lesson.exercises.get(index).and_then(|ex| {
+                if retry { retry_options(ex, self.seed) } else { shown_options(ex, self.seed) }
+            }),
             _ => None,
         };
     }
@@ -924,13 +943,11 @@ impl Player {
         self.pending.as_ref()
     }
 
-    /// The current exercise as shown: on a retry of a choice item, with its
-    /// options reshuffled (answers and grading refer to this order).
+    /// The current exercise as shown: a choice item with its options in the
+    /// shown order (answers and grading refer to this order).
     pub fn exercise(&self) -> Option<&Exercise> {
         match self.step {
-            Step::Exercise { index, .. } => {
-                self.retry_view.as_ref().or_else(|| self.lesson.exercises.get(index))
-            }
+            Step::Exercise { index, .. } => self.view.as_ref().or_else(|| self.lesson.exercises.get(index)),
             _ => None,
         }
     }
@@ -984,7 +1001,7 @@ impl Player {
         if let Some(g) = &self.pending {
             return g.clone();
         }
-        let ex = self.retry_view.as_ref().unwrap_or(&self.lesson.exercises[index]);
+        let ex = self.view.as_ref().unwrap_or(&self.lesson.exercises[index]);
         let g = grade(ex, answer, lang, &self.lesson.language);
         if self.practice {
             self.pending = Some(g.clone());
@@ -1244,60 +1261,6 @@ pub fn tiles(ex: &Exercise, seed: u64) -> Vec<String> {
     }
 }
 
-/// A missed choice item coming back as a retry, with its options in another
-/// order (never the same one), fixed by `seed` and the exercise id so a
-/// resumed lesson shows the same order. The answer index follows its option,
-/// so grading the copy is exactly grading the original. `None` for items
-/// without options to pick from.
-pub fn retry_options(ex: &Exercise, seed: u64) -> Option<Exercise> {
-    use ExerciseKind as K;
-    let order = |n: usize| shuffled(n, seed ^ seed_of(&ex.id) ^ 2);
-    fn apply<T: Clone>(items: &[T], order: &[usize]) -> Vec<T> {
-        order.iter().map(|&i| items[i].clone()).collect()
-    }
-    let moved = |order: &[usize], answer: usize| order.iter().position(|&i| i == answer).unwrap_or(answer);
-    // A retry never leaves the right option where it was: a remembered
-    // position isn't the answer.
-    fn moving(mut order: Vec<usize>, right: Option<usize>) -> Vec<usize> {
-        if let Some(r) = right
-            && order.get(r) == Some(&r)
-        {
-            order.rotate_left(1);
-        }
-        order
-    }
-    let mut out = ex.clone();
-    match &mut out.kind {
-        K::MultipleChoice { options, options_meaning, answer, .. } => {
-            let n = options.len().max(options_meaning.len());
-            if n < 2 {
-                return None;
-            }
-            let o = moving(order(n), Some(*answer));
-            if options.len() == n {
-                *options = apply(options, &o);
-            }
-            if options_meaning.len() == n {
-                *options_meaning = apply(options_meaning, &o);
-            }
-            *answer = moved(&o, *answer);
-        }
-        K::Listen { options, answer, .. } if options.len() > 1 => {
-            let o = moving(order(options.len()), *answer);
-            *options = apply(options, &o);
-            *answer = answer.map(|a| moved(&o, a));
-        }
-        // Graded by the picked text, so only the order changes.
-        K::FillBlank { options, answers, .. } if options.len() > 1 => {
-            let right = options.iter().position(|o| answers.iter().any(|a| normalize(a) == normalize(o)));
-            let o = moving(order(options.len()), right);
-            *options = apply(options, &o);
-        }
-        _ => return None,
-    }
-    Some(out)
-}
-
 /// Order of the meanings column in match pairs, fixed by `seed`.
 pub fn pair_order(ex: &Exercise, seed: u64) -> Vec<usize> {
     match &ex.kind {
@@ -1326,12 +1289,19 @@ pub fn mistake_words(ex: &Exercise) -> Vec<String> {
                 options.get(*answer).cloned().into_iter().collect()
             }
         }
-        K::MatchPairs { .. } => Vec::new(),
+        // A whole text or a free answer is not one word to review: these
+        // send only their `words`.
+        K::MatchPairs { .. } | K::Reading { .. } | K::Writing { .. } | K::SpeakingPrompt { .. } => Vec::new(),
     }
 }
 
 pub mod level_test;
+mod long_form;
+pub mod order;
 pub mod pacing;
+
+pub use long_form::word_count;
+pub use order::{answer_positions, retry_options, shown_options};
 
 #[cfg(test)]
 mod tests;

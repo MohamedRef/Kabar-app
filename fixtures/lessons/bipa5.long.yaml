@@ -1,0 +1,160 @@
+# Fixture for the upper-level exercise kinds (reading, writing, speaking_prompt),
+# built on the SPEC §24 test sentences. Draft: waiting for the learner's review.
+schema: kabar.lesson/v1
+id: bipa5.long
+language: id
+title: Hari Minggu di rumah
+can_do:
+  ar_eg: تقرا نص طويل عن يوم في البيت وتكتب وتتكلم عن يومك انت.
+  ar: أن تقرأ نصًّا طويلًا عن يوم في البيت وتكتب وتتحدث عن يومك.
+  en: Read a longer text about a day at home, then write and talk about your own day.
+
+exercises:
+  - id: e01
+    type: reading
+    title: Hari Minggu
+    text: >-
+      Hari Minggu pagi, saya sedang membaca buku di teras. Rumahnya dibersihkan
+      kemarin, jadi hari ini kami bisa santai. Anak-anak bermain di taman dekat
+      rumah sampai siang. Ibu bilang, "Kesehatan itu penting," lalu dia mengajak
+      semua orang berjalan kaki sore nanti.
+    meaning:
+      ar_eg: يوم الحد الصبح كنت بقرا كتاب في البلكونة. البيت اتنضف امبارح، فالنهارده قدرنا نرتاح. العيال لعبوا في الجنينة جنب البيت لحد الضهر. ماما قالت «الصحة مهمة»، وبعدين عزمت الكل يتمشوا العصر.
+      ar: صباح يوم الأحد كنت أقرأ كتابًا في الشرفة. نُظّف البيت أمس، فاستطعنا اليوم أن نرتاح. لعب الأطفال في الحديقة قرب البيت حتى الظهر. قالت الأم «الصحة مهمة»، ثم دعت الجميع إلى المشي عصرًا.
+      en: On Sunday morning I was reading a book on the porch. The house was cleaned yesterday, so today we could relax. The children played in the park near the house until noon. Mother said, "Health is important," then invited everyone for a walk later in the afternoon.
+    questions:
+      - question:
+          ar_eg: الكاتب كان بيعمل إيه الصبح؟
+          ar: ماذا كان الكاتب يفعل في الصباح؟
+          en: What was the writer doing in the morning?
+        options:
+          - ar_eg: بيقرا كتاب
+            ar: يقرأ كتابًا
+            en: Reading a book
+          - ar_eg: بينضّف البيت
+            ar: ينظّف البيت
+            en: Cleaning the house
+          - ar_eg: بيلعب في الجنينة
+            ar: يلعب في الحديقة
+            en: Playing in the park
+        answer: 0
+      - question:
+          ar_eg: ليه قدروا يرتاحوا النهارده؟
+          ar: لماذا استطاعوا أن يرتاحوا اليوم؟
+          en: Why could they relax today?
+        options:
+          - ar_eg: علشان البيت اتنضف امبارح
+            ar: لأن البيت نُظّف أمس
+            en: Because the house was cleaned yesterday
+          - ar_eg: علشان العيال كانوا في المدرسة
+            ar: لأن الأطفال كانوا في المدرسة
+            en: Because the children were at school
+          - ar_eg: علشان ماما كانت مسافرة
+            ar: لأن الأم كانت مسافرة
+            en: Because Mother was away
+        answer: 0
+    words: [membaca, dibersihkan, kesehatan]
+  - id: e02
+    type: reading
+    text: >-
+      Apa kabar? Saya sedang membaca buku tentang kesehatan. Buku itu bilang
+      anak-anak perlu bermain di luar setiap hari, bukan hanya di dalam rumah.
+    questions:
+      - question:
+          ar_eg: الكتاب عن إيه؟
+          ar: عمَّ يتحدث الكتاب؟
+          en: What is the book about?
+        options:
+          - ar_eg: الصحة
+            ar: الصحة
+            en: Health
+          - ar_eg: الطبخ
+            ar: الطبخ
+            en: Cooking
+        answer: 0
+      - question:
+          ar_eg: العيال محتاجين يعملوا إيه كل يوم؟
+          ar: ماذا يحتاج الأطفال أن يفعلوا كل يوم؟
+          en: What do children need to do every day?
+        options:
+          - ar_eg: يلعبوا برّه
+            ar: أن يلعبوا في الخارج
+            en: Play outside
+          - ar_eg: يناموا بدري
+            ar: أن يناموا مبكرًا
+            en: Sleep early
+          - ar_eg: يقروا كتب
+            ar: أن يقرؤوا الكتب
+            en: Read books
+        answer: 0
+  - id: e03
+    type: writing
+    prompt:
+      ar_eg: اكتب ٣–٤ جمل عن يوم الحد بتاعك. استعمل sedang ومرة المبني للمجهول بـ di-.
+      ar: اكتب ٣–٤ جمل عن يوم الأحد عندك. استعمل sedang ومرة المبني للمجهول بـ di-.
+      en: Write 3–4 sentences about your Sunday. Use sedang, and a di- passive once.
+    min_words: 15
+    sample: >-
+      Hari Minggu saya sedang membaca buku di rumah. Rumah saya dibersihkan
+      kemarin. Sore nanti saya mau berjalan kaki di taman.
+    sample_meaning:
+      ar_eg: يوم الحد بكون بقرا كتاب في البيت. بيتي اتنضف امبارح. العصر هتمشى في الجنينة.
+      ar: يوم الأحد أكون أقرأ كتابًا في البيت. نُظّف بيتي أمس. سأمشي في الحديقة عصرًا.
+      en: On Sunday I'm reading a book at home. My house was cleaned yesterday. This afternoon I'll walk in the park.
+    checklist:
+      - ar_eg: استعملت sedang لحاجة بتحصل دلوقتي.
+        ar: استعملتُ sedang لفعل يحدث الآن.
+        en: I used sedang for something happening now.
+      - ar_eg: كتبت جملة مبني للمجهول بـ di-.
+        ar: كتبتُ جملة مبنية للمجهول بـ di-.
+        en: I wrote a di- passive sentence.
+      - ar_eg: قلت إمتى (pagi، kemarin، sore).
+        ar: ذكرتُ الوقت (pagi، kemarin، sore).
+        en: I said when (pagi, kemarin, sore).
+    words: [sedang, dibersihkan]
+  - id: e04
+    type: writing
+    prompt:
+      ar_eg: اكتب رسالة قصيرة لصاحبك تسأله أخباره وتحكيله انت بتعمل إيه.
+      ar: اكتب رسالة قصيرة لصديقك تسأله عن حاله وتخبره بما تفعله.
+      en: Write a short message to a friend asking how they are and saying what you are doing.
+    sample: Apa kabar? Saya sedang membaca buku. Kesehatan itu penting, jadi nanti saya jalan-jalan.
+    checklist:
+      - ar_eg: سألت عن أخباره (Apa kabar?).
+        ar: سألتُ عن حاله (Apa kabar?).
+        en: I asked how they are (Apa kabar?).
+      - ar_eg: قلت انت بتعمل إيه دلوقتي.
+        ar: ذكرتُ ما أفعله الآن.
+        en: I said what I am doing now.
+  - id: e05
+    type: speaking_prompt
+    prompt:
+      ar_eg: "اتكلم دقيقة عن يوم الإجازة بتاعك: بتعمل إيه الصبح، والعيلة بتعمل إيه."
+      ar: "تحدّث دقيقة عن يوم إجازتك: ماذا تفعل صباحًا، وماذا تفعل العائلة."
+      en: "Talk for a minute about your day off: what you do in the morning and what the family does."
+    sample: Pagi hari saya sedang membaca buku. Anak-anak bermain di taman. Rumahnya dibersihkan kemarin.
+    checklist:
+      - ar_eg: اتكلمت عن الصبح وعن العيلة.
+        ar: تحدثتُ عن الصباح وعن العائلة.
+        en: I talked about the morning and the family.
+      - ar_eg: قلت جملتين على الأقل من غير ما أقف.
+        ar: قلتُ جملتين على الأقل دون توقف.
+        en: I said at least two sentences without stopping.
+  - id: e06
+    type: speaking_prompt
+    prompt:
+      ar_eg: قول لصاحبك ليه الصحة مهمة، بجملتين أو تلاتة.
+      ar: قل لصديقك لماذا الصحة مهمة، في جملتين أو ثلاث.
+      en: Tell a friend why health is important, in two or three sentences.
+    sample: Kesehatan itu penting. Saya berjalan kaki setiap sore.
+    checklist:
+      - ar_eg: استعملت Kesehatan itu penting.
+        ar: استعملتُ Kesehatan itu penting.
+        en: I used Kesehatan itu penting.
+      - ar_eg: قلت حاجة بتعملها علشان صحتك.
+        ar: ذكرتُ شيئًا تفعله لصحتك.
+        en: I said something I do for my health.
+
+review:
+  status: draft
+  verified: false

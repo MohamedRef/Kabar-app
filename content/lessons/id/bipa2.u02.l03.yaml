@@ -89,15 +89,15 @@ slides:
       ar_eg: |
         kenapa في آخر الجملة ليها معنى تاني لطيف:
         Kamu kenapa? = مالك؟ (حرفيًا: إنت ليه؟)
-        بتسألها لما حد شكله تعبان أو زعلان.
+        بتسألها لما حد شكله تعبان أو زعلان. وممكن تكمّل: Ada masalah? = فيه مشكلة؟ (masalah من العربي «مسألة»).
       ar: |
         وإذا جاءت kenapa في آخر الجملة فلها معنى آخر:
         Kamu kenapa؟ = ما بك؟
-        وتُقال لمن يبدو متعبًا أو حزينًا.
+        وتُقال لمن يبدو متعبًا أو حزينًا، ويُتبع غالبًا بـ Ada masalah? = هل من مشكلة؟ (وmasalah من العربية «مسألة»).
       en: |
         kenapa at the end has a special meaning:
         Kamu kenapa? = What's wrong? (literally "you why?")
-        Ask it when someone looks tired or upset.
+        Ask it when someone looks tired or upset, often followed by Ada masalah? = Is there a problem? (masalah is Arabic «مسألة».)
     grammar: id.question.mengapa
     examples:
       - text: Kamu kenapa? Sakit?
@@ -120,24 +120,24 @@ exercises:
       en: A formal interview uses Mengapa with Anda. Kapan is "when", and Kamu kenapa? is casual "what's wrong?".
   - id: e02
     type: listen
-    text: Kenapa? Soalnya saya capek.
-    options: ['Kenapa? Soalnya saya capek.', 'Mengapa? Sebab saya capek.', 'Mengapa? Karena saya capek.']
+    text: Kenapa? Soalnya ada masalah.
+    options: ['Kenapa? Soalnya ada masalah.', 'Mengapa? Sebab ada masalah.', 'Mengapa? Karena ada masalah.']
     answer: 0
     meaning:
-      ar_eg: ليه؟ أصلي تعبان.
-      ar: لماذا؟ لأني متعب.
-      en: Why? 'Cause I'm tired.
-    words: [kenapa, soalnya, mengapa, sebab, karena]
+      ar_eg: ليه؟ أصل فيه مشكلة.
+      ar: لماذا؟ لأن هناك مشكلة.
+      en: Why? 'Cause there's a problem.
+    words: [kenapa, soalnya, mengapa, sebab, karena, masalah]
   - id: e03
     type: fill_blank
-    sentence: Saya tidak datang, ___ saya capek.
+    sentence: Saya tidak datang, ___ ada masalah di rumah.
     meaning:
-      ar_eg: مجيتش، أصلي كنت تعبان.
-      ar: لم آتِ لأني كنت متعبًا.
-      en: I didn't come, 'cause I was tired.
+      ar_eg: مجيتش، أصل كان فيه مشكلة في البيت.
+      ar: لم آتِ لأنه كانت هناك مشكلة في البيت.
+      en: I didn't come, 'cause there was a problem at home.
     options: [soalnya, mengapa, memilih]
     answers: [soalnya]
-    words: [soalnya]
+    words: [soalnya, masalah]
     explain:
       ar_eg: soalnya = «أصل…» في الكلام العادي، بتشرح السبب. mengapa سؤال «ليه؟»، وmemilih فعل «يختار».
       ar: soalnya = «لأنّ» في الكلام اليومي، تشرح السبب. أما mengapa فسؤال، وmemilih فعل «يختار».
@@ -193,12 +193,12 @@ exercises:
       en: "The sentence needs a verb after Saya: memilih = chose. sebab means because, mengapa means why."
   - id: e08
     type: speaking
-    text: Kenapa? Sebab saya suka bahasa Indonesia.
+    text: Kenapa kamu terlambat? Sebab ada masalah di jalan.
     meaning:
-      ar_eg: ليه؟ عشان بحب الإندونيسي.
-      ar: لماذا؟ لأني أحب اللغة الإندونيسية.
-      en: Why? Because I love Indonesian.
-    words: [kenapa, sebab]
+      ar_eg: إتأخرت ليه؟ عشان كان فيه مشكلة في الطريق.
+      ar: لماذا تأخرت؟ لأنه كانت هناك مشكلة في الطريق.
+      en: Why are you late? Because there was a problem on the road.
+    words: [kenapa, sebab, masalah]
 dialogue:
   title: Kenapa bahasa Indonesia?
   lines:
@@ -264,6 +264,13 @@ new_words:
     ar_eg: يختار
     ar: يختار
     en: to choose
+  - word: masalah
+    pos: noun
+    ar_eg: مشكلة
+    ar: مشكلة، مسألة
+    en: problem
+    arabic: مسألة
+    bridge: masalah
 review:
   status: draft
   verified: false

@@ -1,0 +1,86 @@
+schema: kabar.grammar/v1
+id: id.register.basic
+language: id
+level: bipa3
+title:
+  target: Bahasa resmi dan bahasa santai (tidak / nggak, saja / aja)
+  en: "Register basics: formal and casual pairs"
+  ar_eg: "الرسمي والعامي: tidak / nggak، saja / aja"
+  ar: "المستوى الرسمي والدارج: tidak / nggak، saja / aja"
+summary:
+  ar_eg: "نفس الجملة ليها شكلين: رسمي للجوابات والشكاوى والأخبار والموظفين والكبار (saya، tidak، sudah، saja، -kan)، وعامي للصحاب (aku، nggak، udah، aja، -in). اختار حسب اللي قدامك وحسب الكتابة ولا الكلام."
+  ar: "للجملة صورتان: رسمية للرسائل والشكاوى والأخبار والموظفين والكبار (saya، tidak، sudah، saja، -kan)، ودارجة للأصدقاء (aku، nggak، udah، aja، -in)، ويُختار المستوى بحسب المخاطَب والكتابة أو الكلام."
+  en: "Every sentence has a formal shape for letters, complaints, news, staff and elders (saya, tidak, sudah, saja, -kan) and a casual one for friends (aku, nggak, udah, aja, -in). Choose by who you're talking to and whether you're writing or speaking."
+pattern:
+  - "formal ↔ casual: tidak ↔ nggak · sudah ↔ udah · saja ↔ aja · sekali ↔ banget · bagaimana ↔ gimana"
+  - "verbs: membelikan ↔ beliin · menyemangati ↔ nyemangatin (-kan / -i ↔ -in, meN- dropped)"
+  - "I: saya (formal) ↔ aku (friends)"
+  - "you: Anda (writing, strangers) · Bapak / Ibu (elders, staff) · kamu (friends)"
+explanation:
+  ar_eg: |
+    زي الفرق بين الفصحى والمصري، بس أقرب لبعض: نفس الكلام، كلمات صغيرة بتتغير.
+    1) الكلمات الصغيرة: tidak → nggak، sudah → udah، saja → aja، sekali → banget، bagaimana → gimana.
+    2) الأفعال: في العامي بيشيلوا meN- و-kan / -i بتبقى -in: membelikan → beliin، menyemangati → nyemangatin.
+    3) الضماير: saya رسمي وaku للصحاب. و«إنت»: Anda في الكتابة ومع الغريب، Bapak / Ibu للكبير والموظف (Anda في الكلام مع كبير بتبان باردة)، kamu للصاحب.
+    4) الأنواع الرسمية: جواب الشكوى، رسالة للجرنال، الخبر، الإعلان = رسمي من أوله لآخره. ما تخلطش: Saya nggak menyukai… فيها saya رسمي وnggak عامي.
+    5) بنفهم الاتنين: في الشات والحوار هتسمع العامي، وفي الكتابة اكتب الرسمي.
+  ar: |
+    كالفرق بين الفصحى والعامية، لكن أقرب: الكلام واحد وتتغير الكلمات الصغيرة.
+    1) الأدوات: tidak → nggak، sudah → udah، saja → aja، sekali → banget، bagaimana → gimana.
+    2) الأفعال: تُحذف meN- في الدارجة وتصير -kan / -i ‏-in: membelikan → beliin، menyemangati → nyemangatin.
+    3) الضمائر: saya للرسمي وaku للأصدقاء، وللمخاطَب Anda في الكتابة ومع الغرباء، وBapak / Ibu للكبير والموظف (Anda معه في الكلام فاترة)، وkamu للصديق.
+    4) الأجناس الرسمية (الشكوى، رسالة القارئ، الخبر، الإعلان) رسمية كلها، ولا يُخلط: Saya nggak menyukai… فيها saya رسمية وnggak دارجة.
+    5) افهم المستويين، واكتب بالرسمي.
+  en: |
+    Like Fusha and Egyptian, but much closer: the same sentence, with the small words swapped.
+    1) Small words: tidak → nggak, sudah → udah, saja → aja, sekali → banget, bagaimana → gimana.
+    2) Verbs: casual speech drops meN- and turns -kan / -i into -in: membelikan → beliin, menyemangati → nyemangatin.
+    3) Pronouns: saya is formal, aku is for friends. "You": Anda in writing and to strangers, Bapak / Ibu to elders and staff (Anda to an elder in conversation sounds cold), kamu to friends.
+    4) Formal genres (complaint letters, letters to the editor, news, announcements) stay formal all the way through. Don't mix: *Saya nggak menyukai… pairs formal saya with casual nggak.
+    5) Understand both; write the formal one.
+examples:
+  - text: Mohon maaf, AC di kamar saya tidak berfungsi.
+    breakdown: formal — to the receptionist
+    en: Excuse me, the AC in my room isn't working.
+    ar_eg: لو سمحت، التكييف في أوضتي مش شغال.
+    ar: عذرًا، المكيّف في غرفتي لا يعمل.
+    register: formal
+  - text: AC-nya rusak, kamarnya berisik banget!
+    breakdown: casual — to a friend on the phone
+    en: The AC's broken and the room's super noisy!
+    ar_eg: التكييف بايظ والأوضة دوشة أوي!
+    ar: المكيّف معطّل والغرفة صاخبة جدًا!
+    register: informal
+  - text: Saya sudah membelikan Ibu oleh-oleh. / Aku udah beliin Ibu oleh-oleh.
+    breakdown: sudah ↔ udah · membelikan ↔ beliin
+    en: I've already bought Mum some souvenirs.
+    ar_eg: أنا اشتريت لماما هدايا خلاص.
+    ar: اشتريتُ لأمي هدايا بالفعل.
+  - text: Bapak sudah makan? / Kamu udah makan?
+    breakdown: Bapak (elder) ↔ kamu (friend) — not Anda in conversation with an elder
+    en: Have you eaten, sir? / Have you eaten?
+    ar_eg: حضرتك كلت؟ / إنت كلت؟
+    ar: هل أكلتَ يا سيدي؟ / هل أكلتَ؟
+mistakes:
+  - wrong: Saya nggak menyukai film horor.
+    right: Saya tidak menyukai film horor. / Aku nggak suka film horor.
+    why:
+      ar_eg: saya وmenyukai رسميين، وnggak عامي. خليك في مستوى واحد.
+      ar: saya وmenyukai رسميتان وnggak دارجة، فالزم مستوى واحدًا.
+      en: saya and menyukai are formal, nggak is casual; keep one register.
+  - wrong: Anda sudah makan, Pak? (to an older man, in conversation)
+    right: Bapak sudah makan?
+    why:
+      ar_eg: مع الكبير في الكلام استعمل Bapak / Ibu بدل «إنت».
+      ar: يُخاطَب الكبير بـBapak / Ibu لا بـAnda.
+      en: Address an elder as Bapak / Ibu instead of "you".
+arabic_bridge:
+  ar_eg: "إنت عارف الحكاية دي كويس: «إزيك؟» للصاحب و«إزي حضرتك؟» للكبير، و«مش» في الكلام و«ليس» في الجواب الرسمي. Bapak / Ibu في الإندونيسي هي «حضرتك» بتاعتنا."
+  ar: "الأمر مألوف لك: «كيف حالك؟» و«كيف حال حضرتك؟»، و«مش» في الكلام و«ليس» في الرسالة الرسمية. وBapak / Ibu تقابل «حضرتك»."
+  en: "You already do this in Arabic: «إزيك؟» to a friend, «إزي حضرتك؟» to an elder; «مش» in speech, «ليس» in a formal letter. Bapak / Ibu is Indonesian's «حضرتك»."
+tags: [register, pragmatics, politeness]
+prerequisites: [id.pronoun.personal]
+see_also: [id.prefix.se, id.register.formal-informal]
+review:
+  status: draft
+  verified: false
