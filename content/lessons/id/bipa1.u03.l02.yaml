@@ -13,14 +13,17 @@ slides:
         suami = جوز، istri = زوجة (مرات فلان)، anak = ابن أو بنت (طفل).
         الكلمات دي مش بتقول ولد ولا بنت. عشان تحدد، حط laki-laki (ذكر) أو perempuan (أنثى) بعد الاسم:
         anak laki-laki = ابن، anak perempuan = بنت، kakak perempuan = أخت كبيرة.
+        وعشان تقول اسم حد: bernama = اسمه/اسمها (Anak saya bernama Putri = بنتي اسمها بوتري).
       ar: |
         suami = الزوج، istri = الزوجة، anak = الابن أو البنت (الولد).
         هذه الكلمات لا تحدد الجنس، فإن أردت التحديد فضع laki-laki (ذكر) أو perempuan (أنثى) بعد الاسم:
         anak laki-laki = ابن، anak perempuan = ابنة، kakak perempuan = أخت كبرى.
+        وللتسمية: bernama = يُدعى، اسمه (Anak saya bernama Putri = ابنتي اسمها بوتري).
       en: |
         suami = husband, istri = wife, anak = child (son or daughter).
         These words don't say male or female. To be specific, put laki-laki (male) or perempuan (female) after the noun:
         anak laki-laki = son, anak perempuan = daughter, kakak perempuan = older sister.
+        To give a name: bernama = is called (Anak saya bernama Putri = My daughter is called Putri).
     examples:
       - text: Ini suami saya.
         ar_eg: ده جوزي.
@@ -38,17 +41,16 @@ exercises:
   - id: e01
     type: build_sentence
     source:
-      ar_eg: ده (هنا) أخويا الصغير، فاضل.
-      ar: هذا أخي الأصغر، فاضل.
-      en: This is my younger brother, Fadil.
-    answer: Ini adik laki-laki saya, Fadil.
-    alternatives: ['Ini Fadil, adik laki-laki saya.']
+      ar_eg: أخويا الصغير اسمه فاضل.
+      ar: أخي الأصغر اسمه فاضل.
+      en: My younger brother is called Fadil.
+    answer: Adik laki-laki saya bernama Fadil.
     distractors: [itu, kakak]
-    words: [ini, adik, laki-laki]
+    words: [adik, laki-laki, bernama]
     explain:
-      ar_eg: Ini (ده، هنا) + adik laki-laki saya (أخويا الصغير) + الاسم. itu وkakak زيادة.
-      ar: Ini adik laki-laki saya، Fadil. itu وkakak زائدتان.
-      en: Ini + adik laki-laki saya, + Fadil. itu and kakak are extra.
+      ar_eg: adik laki-laki saya (أخويا الصغير) + bernama (اسمه) + الاسم. itu وkakak زيادة.
+      ar: adik laki-laki saya + bernama (اسمه) + Fadil. itu وkakak زائدتان.
+      en: adik laki-laki saya + bernama (is called) + Fadil. itu and kakak are extra.
   - id: e02
     type: translate
     direction: to_target
@@ -61,12 +63,12 @@ exercises:
   - id: e03
     type: translate
     direction: from_target
-    source_text: Itu kakak perempuan saya. Dia dokter.
+    source_text: Itu kakak perempuan saya. Dia bernama Sari.
     answers_meaning:
-      ar_eg: [دي أختي الكبيرة. هي دكتورة., دي أختي الكبيرة، دكتورة]
-      ar: [تلك أختي الكبرى. هي طبيبة., هذه أختي الكبرى، وهي طبيبة]
-      en: [That's my older sister. She's a doctor., That is my older sister; she is a doctor]
-    words: [itu, kakak, perempuan]
+      ar_eg: [دي أختي الكبيرة. اسمها ساري., دي أختي الكبيرة، اسمها ساري]
+      ar: [تلك أختي الكبرى. اسمها ساري., هذه أختي الكبرى، واسمها ساري]
+      en: [That's my older sister. She's called Sari., That is my older sister; her name is Sari]
+    words: [itu, kakak, perempuan, bernama]
   - id: e04
     type: match_pairs
     pairs:
@@ -116,12 +118,12 @@ exercises:
     words: [suami]
   - id: e07
     type: speaking
-    text: Itu suami Bu Sari, dan itu anak laki-laki mereka.
+    text: Itu suami Bu Sari. Anak laki-laki mereka bernama Bima.
     meaning:
-      ar_eg: ده جوز مدام ساري، وده ابنهم.
-      ar: ذاك زوج السيدة ساري، وذاك ابنهما.
-      en: That's Bu Sari's husband, and that's their son.
-    words: [suami, anak, laki-laki]
+      ar_eg: ده جوز مدام ساري. ابنهم اسمه بيما.
+      ar: ذاك زوج السيدة ساري. ابنهما اسمه بيما.
+      en: That's Bu Sari's husband. Their son is called Bima.
+    words: [suami, anak, laki-laki, bernama]
 dialogue:
   lines:
     - speaker: Bu Yanti
@@ -135,10 +137,10 @@ dialogue:
       ar: طاب نهارك يا أستاذ. تشرفنا.
       en: Good afternoon, sir. Nice to meet you.
     - speaker: Pak Haris
-      text: Salam kenal. Itu anak kami, Putri.
-      ar_eg: فرصة سعيدة. دي بنتنا، بوتري.
-      ar: تشرفنا. تلك ابنتنا، بوتري.
-      en: Nice to meet you. That's our child, Putri.
+      text: Salam kenal. Itu anak kami. Dia bernama Putri.
+      ar_eg: فرصة سعيدة. دي بنتنا. اسمها بوتري.
+      ar: تشرفنا. تلك ابنتنا، واسمها بوتري.
+      en: Nice to meet you. That's our child. She's called Putri.
     - speaker: Mohamed
       text: Anak perempuan Bapak? Hai, Putri!
       ar_eg: بنت حضرتك؟ أهلًا يا بوتري!
@@ -170,6 +172,11 @@ new_words:
     ar_eg: ست، أنثى
     ar: أنثى، امرأة
     en: female, woman
+  - word: bernama
+    pos: verb
+    ar_eg: اسمه / اسمها
+    ar: يُدعى، اسمه
+    en: to be called, be named
 review:
   status: draft
   verified: false

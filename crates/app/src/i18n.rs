@@ -1722,13 +1722,13 @@ fn msg_text(lang: UiLanguage, msg: Msg) -> &'static str {
         (PronHowToRead, Ar) => "كيف أقرأ النطق العربي؟",
         (PronHowToRead, En) => "How to read the Arabic pronunciation",
         (PronGuideIntro, ArEg) => {
-            "تحت كل كلمة إندونيسي أو جاوي هتلاقي نطقها بالحروف العربي بالتشكيل. كل الحروف عربي أصلي، بس فيه أصوات مش في العربي ليها كتابة ثابتة؛ دي اللي محتاج تاخد بالك منها:"
+            "تحت كل كلمة إندونيسي أو جاوي هتلاقي نطقها بالحروف العربي بالتشكيل. الحروف عربي (ومعاها پ للـ p)، وفيه أصوات مش في العربي ليها كتابة ثابتة؛ دي اللي محتاج تاخد بالك منها:"
         }
         (PronGuideIntro, Ar) => {
-            "تحت كل كلمة إندونيسية أو جاوية نطقها بالحروف العربية مشكولة. والحروف كلها عربية أصلية، وهذه الأصوات التي لها كتابة خاصة:"
+            "تحت كل كلمة إندونيسية أو جاوية نطقها بالحروف العربية مشكولة. والحروف عربية (ومعها پ للـ p)، وهذه الأصوات التي لها كتابة خاصة:"
         }
         (PronGuideIntro, En) => {
-            "Under each Indonesian or Javanese word you'll see how to say it, in fully vowelled Arabic script. Every letter is plain Arabic; these are the sounds with a special spelling:"
+            "Under each Indonesian or Javanese word you'll see how to say it, in fully vowelled Arabic script. The letters are Arabic (plus پ for p); these are the sounds with a special spelling:"
         }
         (PronGuideNote, ArEg) => {
             "الراء ملفوفة زي العربي، والهاء في آخر الكلمة بتتقال خفيفة. التعريب تقريب يساعدك تبدأ: اسمع الصوت، ولو اختلفوا صدّق ودنك. نطق الجاوي لسه محتاج مراجعة."

@@ -14,6 +14,7 @@ slides:
         - tolong + فعل = لو سمحت اعملّي الحاجة دي (إنت بتطلب خدمة): Tolong tutup pintunya = لو سمحت اقفل الباب.
         - silakan + فعل = اتفضل اعمل (إنت بتعزم أو بتسمح): Silakan masuk = اتفضل ادخل.
         silakan هي «اتفضل» بتاعتنا بالظبط.
+        وbantu = ساعد؛ الفعل الكامل membantu: Bu Yanti membantu saya = طنط يانتي بتساعدني.
         في الشارع بيقولوا:
         - banget = sekali (أوي)، وبتيجي بعد الصفة زيها
       ar: |
@@ -21,6 +22,7 @@ slides:
         - tolong + فعل = افعل لي هذا من فضلك (طلب خدمة): Tolong tutup pintunya = أغلق الباب من فضلك.
         - silakan + فعل = تفضّل افعل (دعوة أو إذن): Silakan masuk = تفضّل بالدخول.
         فـ silakan تقابل «تفضّل» تمامًا.
+        وbantu = ساعِد، والفعل التام membantu: Bu Yanti membantu saya = السيدة يانتي تساعدني.
         في كلام الشارع:
         - banget = sekali (جدًّا)، وتأتي بعد الصفة مثلها
       en: |
@@ -28,6 +30,7 @@ slides:
         - tolong + verb = please do this for me (asking a favour): Tolong tutup pintunya = Please close the door.
         - silakan + verb = please go ahead (offering / permitting): Silakan masuk = Please come in.
         silakan is exactly Arabic «اتفضل».
+        bantu = help; the full verb is membantu: Bu Yanti membantu saya = Bu Yanti helps me.
         On the street:
         - banget = sekali (very), after the adjective just like sekali
     grammar: id.request.tolong-silakan
@@ -131,20 +134,24 @@ exercises:
     words: [silakan]
   - id: e03
     type: listen
-    text: Boleh minta air putih?
-    options: ['Boleh minta air putih?', Tolong minum air putih., 'Boleh minta teh manis?']
+    text: Tolong bantu saya, Pak.
+    options: ['Tolong bantu saya, Pak.', 'Tolong tunggu saya, Pak.', 'Silakan bantu saya, Pak.']
     answer: 0
-    words: [minta, air putih]
+    meaning:
+      ar_eg: لو سمحت ساعدني يا أستاذ.
+      ar: ساعدني من فضلك يا سيدي.
+      en: Please help me, sir.
+    words: [tolong, bantu, tunggu]
   - id: e04
     type: fill_blank
-    sentence: Bisa bantu saya? — ___ bisa!
+    sentence: Bisa membantu saya? — ___ bisa!
     meaning:
       ar_eg: ممكن تساعدني؟ — أكيد!
       ar: هل يمكنك مساعدتي؟ — بالتأكيد!
       en: Can you help me? — Of course!
     options: [Tentu, Tunggu, Tolong]
     answers: [Tentu]
-    words: [bantu, tentu]
+    words: [membantu, tentu]
     explain:
       ar_eg: Tentu bisa! = أكيد! Tunggu = استنى، وTolong = لو سمحت (طلب).
       ar: Tentu bisa! = بالتأكيد. أما Tunggu فـ«انتظر» وTolong للطلب.
@@ -172,12 +179,26 @@ exercises:
     words: [mohon, tunggu, sebentar]
   - id: e07
     type: speaking
-    text: Tentu! Tunggu sebentar, ya.
+    text: Tentu! Saya bisa membantu. Tunggu sebentar, ya.
     meaning:
-      ar_eg: أكيد! استنى لحظة.
-      ar: بالتأكيد! انتظر لحظة.
-      en: Of course! Just a moment.
-    words: [tentu, tunggu, sebentar]
+      ar_eg: أكيد! أقدر أساعد. استنى لحظة.
+      ar: بالتأكيد! أستطيع المساعدة. انتظر لحظة.
+      en: Of course! I can help. Just a moment.
+    words: [tentu, membantu, tunggu, sebentar]
+  - id: e08
+    type: multiple_choice
+    question: Bu Yanti ___ Mohamed. Dia baik sekali.
+    question_meaning:
+      ar_eg: «طنط يانتي بتساعد محمد. هي طيبة أوي.» — أنهي كلمة ناقصة؟
+      ar: «السيدة يانتي تساعد محمدًا. إنها طيبة جدًا.» — ما الكلمة الناقصة؟
+      en: '"Bu Yanti helps Mohamed. She''s very kind." — which word is missing?'
+    options: [membantu, menulis, mencuci]
+    answer: 0
+    words: [membantu]
+    explain:
+      ar_eg: membantu = بيساعد (meN- + bantu). menulis = بيكتب، وmencuci = بيغسل.
+      ar: membantu = يساعد (meN- + bantu). أما menulis فـ«يكتب» وmencuci «يغسل».
+      en: membantu = helps (meN- + bantu). menulis is write, mencuci is wash.
 dialogue:
   title: Tamu di Sanur
   lines:
@@ -237,6 +258,11 @@ new_words:
     ar_eg: أكيد، طبعًا
     ar: بالتأكيد
     en: of course
+  - word: membantu
+    pos: verb
+    ar_eg: يساعد
+    ar: يساعد
+    en: to help
 review:
   status: draft
   verified: false

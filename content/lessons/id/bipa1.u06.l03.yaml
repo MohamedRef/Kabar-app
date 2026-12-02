@@ -13,14 +13,17 @@ slides:
         أفعال يومية كتير مالهاش بادئة خالص، وبتستخدمها زي ما هي:
         makan (ياكل)، minum (يشرب)، mandi (يستحمى)، tidur (ينام)، bangun (يصحى).
         وفي كلام جاكرتا العادي الناس بتشيل me- كمان: «Saya baca buku»، أو بتقول nulis، nyapu، ngirim، nonton.
+        وفعل مفيد في البيت: membuat = يعمل، يحضّر (buat + meN-): membuat teh = يعمل شاي.
       ar: |
         أفعال يومية كثيرة بلا سابقة أصلًا:
         makan (يأكل)، minum (يشرب)، mandi (يستحم)، tidur (ينام)، bangun (يستيقظ).
         وفي عامية جاكرتا تُحذف السابقة أو تُختصر: «Saya baca buku»، nulis، nyapu، ngirim، nonton.
+        وفعل مفيد في البيت: membuat = يصنع، يُعدّ (buat + meN-): membuat teh = يُعدّ الشاي.
       en: |
         Many everyday verbs have no prefix at all:
         makan (eat), minum (drink), mandi (bathe, shower), tidur (sleep), bangun (wake up).
         Casual Jakarta speech drops or shortens meN- too: "Saya baca buku", nulis, nyapu, ngirim, nonton.
+        A handy kitchen verb: membuat = to make (buat + meN-): membuat teh = make tea.
     grammar: id.prefix.men.basic
     examples:
       - text: Saya bangun, lalu mandi.
@@ -31,6 +34,10 @@ slides:
         ar_eg: أنا بتفرج على التلفزيون. (عامية)
         ar: أشاهد التلفاز الآن. (عامية)
         en: I'm watching TV. (casual)
+      - text: Ibu membuat teh untuk saya.
+        ar_eg: ماما بتعملّي شاي.
+        ar: تُعدّ أمي الشاي لي.
+        en: Mum is making tea for me.
 exercises:
   - id: e01
     type: fill_blank
@@ -56,12 +63,12 @@ exercises:
     words: [menyapu, lantai]
   - id: e03
     type: speaking
-    text: Saya makan ikan dan minum air.
+    text: Saya membuat kopi, makan ikan, dan minum air.
     meaning:
-      ar_eg: أنا باكل سمك وبشرب مية.
-      ar: آكل السمك وأشرب الماء.
-      en: I'm eating fish and drinking water.
-    words: [makan, ikan, minum]
+      ar_eg: بعمل قهوة وباكل سمك وبشرب مية.
+      ar: أُعدّ القهوة وآكل السمك وأشرب الماء.
+      en: I make coffee, eat fish and drink water.
+    words: [membuat, makan, ikan, minum]
   - id: e04
     type: match_pairs
     pairs:
@@ -96,13 +103,13 @@ exercises:
       ar_eg: أنهي فعل مش بياخد meN-؟
       ar: أي فعل لا يأخذ meN-؟
       en: Which verb does not take meN-?
-    options: [membaca, menulis, makan]
+    options: [membaca, membuat, makan]
     answer: 2
     explain:
       ar_eg: makan وminum وmandi وtidur أفعال أساسية من غير meN-.
       ar: makan وminum وmandi وtidur أفعال أساسية بلا meN-.
       en: Makan, minum, mandi and tidur are base verbs without meN-.
-    words: [makan]
+    words: [makan, membuat]
   - id: e06
     type: translate
     direction: to_target
@@ -114,14 +121,14 @@ exercises:
     words: [bangun, mandi]
   - id: e07
     type: listen
-    text: Saya minum kopi.
-    options: [Saya makan ikan., Saya minum kopi., Saya minum teh.]
+    text: Saya membuat kopi.
+    options: [Saya makan ikan., Saya membuat kopi., Saya minum teh.]
     answer: 1
     meaning:
-      ar_eg: بشرب قهوة.
-      ar: أشرب القهوة.
-      en: I'm drinking coffee.
-    words: [minum, makan, ikan]
+      ar_eg: بعمل قهوة.
+      ar: أُعدّ القهوة.
+      en: I'm making coffee.
+    words: [membuat, minum, makan, ikan]
   - id: e08
     type: listen
     text: Saya bangun jam lima dan mandi.
@@ -227,6 +234,11 @@ new_words:
     ar_eg: سمك
     ar: سمك
     en: fish
+  - word: membuat
+    pos: verb
+    ar_eg: يعمل، يحضّر، يصنع
+    ar: يصنع، يُعدّ
+    en: to make
 review:
   status: draft
   verified: false

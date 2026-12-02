@@ -13,14 +13,17 @@ slides:
         باقي الشهور قريبة من الإنجليزي: Juli، Agustus، September، Oktober، November، Desember.
         والتاريخ الكامل بيمشي كده: hari + اليوم، tanggal + الرقم + الشهر.
         «tujuh belas Agustus» تاريخ مهم: عيد استقلال إندونيسيا.
+        ومن شهر لشهر: dari … hingga … = من … لحد …: dari Juli hingga September.
       ar: |
         بقية الأشهر قريبة من الإنجليزية: Juli، Agustus، September، Oktober، November، Desember.
         والتاريخ الكامل هكذا: hari + اليوم، tanggal + العدد + الشهر.
         و«tujuh belas Agustus» تاريخ مهم: عيد استقلال إندونيسيا.
+        وللمدة: dari … hingga … = من … حتى …: dari Juli hingga September.
       en: |
         The other months are close to English: Juli, Agustus, September, Oktober, November, Desember.
         A full date goes: hari + day, tanggal + number + month.
         "tujuh belas Agustus" is a big date: Indonesia's Independence Day.
+        For a span: dari … hingga … = from … until …: dari Juli hingga September.
     grammar: id.time.calendar
     examples:
       - text: Hari Senin, tanggal satu Juli.
@@ -31,6 +34,10 @@ slides:
         ar_eg: ١٧ أغسطس.
         ar: السابع عشر من أغسطس.
         en: 17 August.
+      - text: Rina di Bali dari Juli hingga September.
+        ar_eg: رينا في بالي من يوليو لحد سبتمبر.
+        ar: رينا في بالي من يوليو حتى سبتمبر.
+        en: Rina is in Bali from July until September.
 exercises:
   - id: e01
     type: listen
@@ -96,19 +103,19 @@ exercises:
     words: [September]
   - id: e06
     type: speaking
-    text: Hari ini hari Jumat, tanggal dua puluh Desember.
+    text: Kursus bahasa Indonesia dari Oktober hingga Desember.
     meaning:
-      ar_eg: النهارده الجمعة، ٢٠ ديسمبر.
-      ar: اليوم الجمعة، العشرون من ديسمبر.
-      en: Today is Friday, 20 December.
-    words: [Desember]
+      ar_eg: كورس الإندونيسي من أكتوبر لحد ديسمبر.
+      ar: دورة اللغة الإندونيسية من أكتوبر حتى ديسمبر.
+      en: The Indonesian course runs from October until December.
+    words: [Desember, Oktober, hingga]
   - id: e07
     type: fill_blank
     sentence: Juli, Agustus, ___, Oktober
     meaning:
-      ar_eg: يوليو، أغسطس، سبتمبر، أكتوبر
-      ar: يوليو، أغسطس، سبتمبر، أكتوبر
-      en: July, August, September, October
+      ar_eg: يوليو، أغسطس، ___ (الشهر التاسع)، أكتوبر
+      ar: يوليو، أغسطس، ___ (الشهر التاسع)، أكتوبر
+      en: July, August, ___ (the ninth month), October
     options: [September, November, Desember]
     answers: [September]
     words: [Juli, Agustus, September, Oktober]
@@ -128,12 +135,30 @@ exercises:
     words: [November, September, Desember]
   - id: e09
     type: speaking
-    text: Hari ini tanggal sepuluh November.
+    text: Saya di Jakarta dari tanggal sepuluh hingga tanggal dua puluh November.
     meaning:
-      ar_eg: النهارده عشرة نوفمبر.
-      ar: اليوم العاشر من نوفمبر.
-      en: Today is the tenth of November.
-    words: [tanggal, November]
+      ar_eg: أنا في جاكرتا من ١٠ لحد ٢٠ نوفمبر.
+      ar: أنا في جاكرتا من العاشر حتى العشرين من نوفمبر.
+      en: I'm in Jakarta from the tenth until the twentieth of November.
+    words: [tanggal, November, hingga]
+  - id: e10
+    type: listen
+    text: Rina di Bali dari Juli hingga September.
+    question:
+      ar_eg: رينا في بالي إمتى؟
+      ar: متى تكون رينا في بالي؟
+      en: When is Rina in Bali?
+    options: [dari Juli hingga September, dari Juni hingga September, dari Juli hingga Desember]
+    answer: 0
+    meaning:
+      ar_eg: رينا في بالي من يوليو لحد سبتمبر.
+      ar: رينا في بالي من يوليو حتى سبتمبر.
+      en: Rina is in Bali from July until September.
+    words: [Juli, September, hingga]
+    explain:
+      ar_eg: dari Juli hingga September = من يوليو لحد سبتمبر. Juni = يونيو، وDesember = ديسمبر.
+      ar: dari Juli hingga September = من يوليو حتى سبتمبر.
+      en: dari Juli hingga September = from July until September.
 dialogue:
   title: Kapan ulang tahunmu?
   lines:
@@ -198,6 +223,11 @@ new_words:
     ar_eg: ديسمبر
     ar: ديسمبر
     en: December
+  - word: hingga
+    pos: preposition
+    ar_eg: لحد، لغاية (أرسمي من sampai)
+    ar: حتى، إلى
+    en: until, up to (more formal than sampai)
 review:
   status: draft
   verified: false

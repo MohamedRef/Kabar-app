@@ -73,6 +73,10 @@ pub fn exercise_seconds(kind: &ExerciseKind) -> u32 {
         ExerciseKind::BuildSentence { .. } => 30,
         ExerciseKind::MatchPairs { .. } | ExerciseKind::Dictation { .. } => 35,
         ExerciseKind::Translate { .. } => 40,
+        // The long kinds: a base, plus their text in `exercise_seconds_for`.
+        ExerciseKind::Reading { questions, .. } => 30 + 20 * questions.len() as u32,
+        ExerciseKind::Writing { .. } => 120,
+        ExerciseKind::SpeakingPrompt { .. } => 90,
     }
 }
 
@@ -87,6 +91,10 @@ pub fn exercise_seconds_for(kind: &ExerciseKind) -> u32 {
         ExerciseKind::Dictation { text, .. } => {
             words(text).saturating_sub(DICTATION_FREE_WORDS) * DICTATION_EXTRA_WORD_SECONDS
         }
+        // About 150 words a minute for a learner reading closely.
+        ExerciseKind::Reading { text, .. } => (words(text) * 2).div_ceil(5),
+        // About 15 words a minute when composing in a new language.
+        ExerciseKind::Writing { min_words, .. } => min_words * 4,
         _ => 0,
     };
     exercise_seconds(kind) + extra

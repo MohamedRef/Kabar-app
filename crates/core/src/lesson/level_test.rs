@@ -14,7 +14,7 @@ use kabar_protocol::test::{
     TestSection, TestSkill,
 };
 
-use super::{Answer, Grade, Issue, ParseError, Validator, grade, pair_order, seed_of, tiles};
+use super::{Answer, Grade, Issue, ParseError, Validator, grade, pair_order, seed_of, shown_options, tiles};
 use crate::locale::UiLanguage;
 
 /// A placement section scored below this is where the journey starts.
@@ -271,9 +271,12 @@ impl TestRunner {
         }
     }
 
-    /// The current item as a lesson exercise (closed items only).
+    /// The current item as a lesson exercise (closed items only), a choice
+    /// item with its options in the shown order ([`shown_options`]); answers
+    /// and grading refer to this order.
     pub fn exercise(&self) -> Option<Exercise> {
-        self.item().and_then(TestItem::exercise)
+        let ex = self.item().and_then(TestItem::exercise)?;
+        Some(shown_options(&ex, self.seed).unwrap_or(ex))
     }
 
     pub fn tiles(&self, ex: &Exercise) -> Vec<String> {

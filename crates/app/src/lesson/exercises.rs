@@ -24,6 +24,12 @@ pub(super) fn Feedback(
     target: &'static str,
     on_assess: EventHandler<bool>,
 ) -> Element {
+    if matches!(
+        ex.kind,
+        ExerciseKind::Reading { .. } | ExerciseKind::Writing { .. } | ExerciseKind::SpeakingPrompt { .. }
+    ) {
+        return rsx! { long_form::LongFeedback { ex, grade, target, on_assess } };
+    }
     let ui = use_context::<Ui>();
     let lang = ui.settings.read().ui_language;
     // Vary the praise, but the same exercise always gets the same words.
@@ -247,6 +253,15 @@ pub fn ExerciseView(
                 PlayButton { text: text.clone(), language: language.clone(), audio: None, missing, big: true }
                 p { class: "muted lp-small", "{lt(lang, L::SpeakingLater)}" }
             }
+        },
+        K::Reading { title, text, audio, questions, .. } => rsx! {
+            long_form::ReadingView { title, text, audio, questions, language: language.clone(), draft, locked, missing }
+        },
+        K::Writing { prompt, min_words, .. } => rsx! {
+            long_form::OpenTaskView { prompt, min_words, writing: true, language: language.clone(), draft, locked }
+        },
+        K::SpeakingPrompt { prompt, .. } => rsx! {
+            long_form::OpenTaskView { prompt, min_words: 0, writing: false, language: language.clone(), draft, locked }
         },
     }
 }

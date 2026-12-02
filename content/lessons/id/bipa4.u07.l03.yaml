@@ -159,12 +159,36 @@ exercises:
     words: [imunisasi, puskesmas]
   - id: e08
     type: speaking
-    text: Kebiasaan tidur cukup meningkatkan daya tahan tubuh.
+    text: Kita harus memahami bahwa tidur cukup meningkatkan daya tahan tubuh.
     meaning:
-      ar_eg: إنك تتعوّد تنام كفاية بيقوّي المناعة.
-      ar: عادة النوم الكافي تقوّي المناعة.
-      en: The habit of getting enough sleep boosts immunity.
+      ar_eg: لازم نفهم إن النوم الكفاية بيقوّي المناعة.
+      ar: علينا أن ندرك أن النوم الكافي يقوّي المناعة.
+      en: We need to understand that enough sleep boosts immunity.
     words: [kebiasaan, daya tahan tubuh]
+  - id: e09
+    type: multiple_choice
+    question: "Dokter menjelaskan pelan-pelan supaya pasien ___ manfaat imunisasi."
+    options: ["memahami", "menular", "rutin"]
+    answer: 0
+    words: [memahami, imunisasi]
+    explain:
+      ar_eg: "الدكتور بيشرح بالراحة عشان العيان «يفهم» = memahami (من paham). menular = معدي، وrutin = منتظم، ودول صفات مش أفعال."
+      ar: "يشرح الطبيب ببطء ليفهم المريض: memahami (من paham). أما menular فمعدٍ، وrutin منتظم، وهما صفتان لا فعلان."
+      en: "The doctor explains slowly so the patient understands: memahami (from paham). menular means contagious and rutin regular; both are adjectives, not verbs."
+  - id: e10
+    type: fill_blank
+    sentence: "Saya belum ___ penjelasan dokter tentang penyakit menular."
+    meaning:
+      ar_eg: "أنا لسه ما ___ شرح الدكتور عن الأمراض المعدية."
+      ar: "لم ___ بعدُ شرح الطبيب عن الأمراض المعدية."
+      en: "I haven't ___ the doctor's explanation about contagious diseases yet."
+    options: ["mencegah", "memahami", "meningkatkan"]
+    answers: ["memahami"]
+    words: [memahami, menular]
+    explain:
+      ar_eg: "«فهمت الشرح» = memahami penjelasan. mencegah = يمنع (المرض)، وmeningkatkan = يزوّد، ومش بيتقالوا مع «شرح»."
+      ar: "«فهم الشرح» memahami penjelasan. أما mencegah فيمنع (المرض)، وmeningkatkan يزيد، ولا يقعان على «الشرح»."
+      en: "Understanding an explanation is memahami penjelasan. mencegah (prevent) and meningkatkan (increase) don't go with an explanation."
 dialogue:
   title: Musim flu
   lines:
@@ -209,6 +233,11 @@ new_words:
     ar_eg: استعمال
     ar: استخدام
     en: use, usage
+  - word: memahami
+    pos: verb
+    ar_eg: يفهم (كويس، بعمق) — من paham
+    ar: يفهم، يستوعب (من paham)
+    en: to understand, grasp (from paham)
 review:
   status: draft
   verified: false

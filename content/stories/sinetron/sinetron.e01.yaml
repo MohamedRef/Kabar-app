@@ -189,16 +189,16 @@ questions:
       ar_eg: الوقت إيه في ماديون في الحلقة دي؟
       ar: ما الوقت في ماديون في هذه الحلقة؟
       en: What time of day is it in Madiun in this episode?
-    options: ["sore", "siang", "pagi", "malam"]
-    answer: 1
+    options: ["siang", "sore", "pagi", "malam"]
+    answer: 0
   - id: q02
     type: multiple_choice
     question_meaning:
       ar_eg: ساري بتقول لأبوها إيه في الأول؟
       ar: ماذا تقول ساري لأبيها أولًا؟
       en: What does Sari say to her dad first?
-    options: ["Asalamualaikum, Pak!", "Sampai jumpa, Pak!", "Selamat malam, Pak!"]
-    answer: 0
+    options: ["Sampai jumpa, Pak!", "Asalamualaikum, Pak!", "Selamat malam, Pak!"]
+    answer: 1
   - id: q03
     type: fill_blank
     sentence: Kabar ___, Pak. Makasih.
@@ -207,7 +207,7 @@ questions:
       ar: أنا بخير يا أبي. شكرًا.
       en: I'm fine, Dad. Thanks.
     answers: [baik]
-    options: ["baik", "maaf", "malam"]
+    options: ["maaf", "malam", "baik"]
   - id: q04
     type: translate
     direction: from_target

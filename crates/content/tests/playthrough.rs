@@ -19,7 +19,10 @@ fn right_answer(ex: &Exercise, lang: UiLanguage) -> Result<Answer, String> {
     Ok(match &ex.kind {
         K::MultipleChoice { answer, .. } => Answer::Choice(*answer),
         K::MatchPairs { .. } => Answer::Matched { missed: Vec::new() },
-        K::Speaking { .. } => Answer::Practiced,
+        K::Speaking { .. } | K::SpeakingPrompt { .. } => Answer::Practiced,
+        K::Reading { questions, .. } => Answer::Choices(questions.iter().map(|q| q.answer).collect()),
+        // Checked by the learner against the model: the model itself passes.
+        K::Writing { sample, .. } => Answer::Text(sample.clone()),
         K::Listen { options, answer, .. } if !options.is_empty() => {
             Answer::Choice(answer.ok_or("listen has options but no answer")?)
         }
@@ -67,10 +70,15 @@ fn play(yaml: &str, lang: UiLanguage) -> Result<(), String> {
                     Err(format!("summary {}/{} with every answer right", s.correct, s.graded))
                 };
             }
-            Step::Exercise { index, .. } => {
-                let ex = player.lesson().exercises[index].clone();
+            Step::Exercise { .. } => {
+                // As shown: choice items come reordered, and the answer index follows.
+                let ex = player.exercise().ok_or("no exercise on an exercise step")?.clone();
                 let answer = right_answer(&ex, lang).map_err(|e| format!("{}: {e}", ex.id))?;
-                let grade = player.check(&answer, lang);
+                let mut grade = player.check(&answer, lang);
+                if grade == Grade::NeedsReview && matches!(ex.kind, ExerciseKind::Writing { .. }) {
+                    player.self_assess(true);
+                    grade = player.pending().cloned().unwrap_or(grade);
+                }
                 if !matches!(grade, Grade::Correct | Grade::Practiced) {
                     return Err(format!("{}: its own answer {answer:?} grades as {grade:?}", ex.id));
                 }

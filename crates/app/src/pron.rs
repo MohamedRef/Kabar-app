@@ -9,7 +9,7 @@
 use dioxus::prelude::*;
 use kabar_core::lang::Lang;
 use kabar_core::locale::UiLanguage;
-use kabar_core::pron::PronDict;
+use kabar_core::pron::{PronDict, PronRun, join_runs};
 use kabar_core::settings::PronMode;
 
 use crate::Ui;
@@ -40,8 +40,10 @@ pub fn Pron(text: String, tag: String, #[props(default)] inline: bool) -> Elemen
     let ui = use_context::<Ui>();
     let mode = ui.settings.read().pronunciation;
     let mut revealed = use_signal(|| false);
-    let arabic = use_memo(use_reactive!(|(text, tag)| PronDict::builtin().text(text.trim(), lang_of(&tag))));
-    if mode == PronMode::Off || arabic.read().is_empty() {
+    let runs = use_memo(use_reactive!(|(text, tag)| {
+        join_runs(PronDict::builtin().text_runs(text.trim(), lang_of(&tag)))
+    }));
+    if mode == PronMode::Off || runs.read().is_empty() {
         return rsx! {};
     }
     let class = if inline { "pron inline" } else { "pron" };
@@ -67,7 +69,22 @@ pub fn Pron(text: String, tag: String, #[props(default)] inline: bool) -> Elemen
         };
     }
     rsx! {
-        span { class: "{class}", lang: "ar", dir: "rtl", title: ui.t(Msg::PronTitle), "{arabic}" }
+        span { class: "{class}", lang: "ar", dir: "rtl", title: ui.t(Msg::PronTitle), {runs_view(&runs.read())} }
+    }
+}
+
+/// The runs of a pronunciation: the weak e's syllables faded (`.pron-weak`),
+/// so a bare kasra is not read as i. `join_runs` has put a ZWJ on each side
+/// of a boundary inside a word, so the letters stay joined.
+fn runs_view(runs: &[PronRun]) -> Element {
+    rsx! {
+        for r in runs.iter() {
+            if r.weak {
+                span { class: "pron-weak", "{r.text}" }
+            } else {
+                "{r.text}"
+            }
+        }
     }
 }
 
@@ -116,6 +133,8 @@ struct Row {
     latin: &'static str,
     example: &'static str,
     lang: Lang,
+    /// The sign is shown faded, as the weak e is in the pronunciation.
+    weak_sign: bool,
     ar_eg: &'static str,
     ar: &'static str,
     en: &'static str,
@@ -127,6 +146,7 @@ const ROWS: &[Row] = &[
         latin: "a i u",
         example: "kita",
         lang: Lang::Indonesian,
+        weak_sign: false,
         ar_eg: "الحركة والحرف مع بعض بيقولولك أنهي صوت، مش إنه ممدود: الحروف المتحركة في الإندونيسي كلها قصيرة.",
         ar: "الحركة مع الحرف تدل على نوع الصوت لا على المدّ، فحروف العلة الإندونيسية كلها قصيرة.",
         en: "Mark plus letter names the vowel, not a long one: Indonesian vowels are all short.",
@@ -136,15 +156,17 @@ const ROWS: &[Row] = &[
         latin: "e",
         example: "besar",
         lang: Lang::Indonesian,
-        ar_eg: "كسرة لوحدها من غير ي: دي الـ e الخفيفة المكتومة، زي الـ e في the الإنجليزي. بتتقال بسرعة.",
-        ar: "كسرة وحدها بلا ياء: هي e الخفيفة المهموسة، كصوت e في the الإنجليزية.",
-        en: "A kasra with no letter after it is the weak e (schwa), like the e in English \"the\".",
+        weak_sign: true,
+        ar_eg: "الكسرة الباهتة (من غير ي) دي الـ e الخفيفة المكتومة، زي الـ e في the الإنجليزي: بتتقال بسرعة، ومش i. besar = بِسَارْ مش «بيسار».",
+        ar: "الكسرة الباهتة بلا ياء هي e الخفيفة المهموسة، كصوت e في the الإنجليزية، وليست i.",
+        en: "A faded kasra with no letter after it is the weak e (schwa), like the e in English \"the\". It is not i.",
     },
     Row {
         sign: "بَيْ",
         latin: "e",
         example: "sore",
         lang: Lang::Indonesian,
+        weak_sign: false,
         ar_eg: "e مفتوحة، زي «بَيْت» و«لَيْه» بالمصري، مش «باي».",
         ar: "e مفتوحة، كنطق «بَيْت» بالعامية المصرية لا كالفصحى.",
         en: "The open e, read like Egyptian «بَيْت» (bēt), not Classical bayt.",
@@ -154,24 +176,27 @@ const ROWS: &[Row] = &[
         latin: "o",
         example: "toko",
         lang: Lang::Indonesian,
+        weak_sign: false,
         ar_eg: "o، زي «يَوْم» و«لَوْن» بالمصري، مش «ياو».",
         ar: "o، كنطق «يَوْم» بالعامية المصرية لا كالفصحى.",
         en: "o, read like Egyptian «يَوْم» (yōm), not Classical yawm.",
     },
     Row {
-        sign: "ب",
+        sign: "پ",
         latin: "p",
         example: "pagi",
         lang: Lang::Indonesian,
-        ar_eg: "الـ p بتتكتب باء. لو عايز تقولها صح: باء من غير ما تهزّ صوتك، زي الإنجليزي.",
-        ar: "تكتب p باءً؛ وتنطق باءً مهموسة كما في الإنجليزية.",
-        en: "p is written ب. Said right, it's a b without voice, as in English.",
+        weak_sign: false,
+        ar_eg: "الـ p ليها حرفها: باء بتلات نقط. قولها باء من غير ما تهزّ صوتك، زي الإنجليزي. pagi (الصبح) غير bagi (لـ) بالباء.",
+        ar: "للـ p حرف خاص: باء بثلاث نقاط، تنطق باءً مهموسة كما في الإنجليزية. pagi غير bagi.",
+        en: "p has its own letter, a ب with three dots. Say a b without voice, as in English. pagi (morning) is not bagi (for).",
     },
     Row {
         sign: "ج",
         latin: "g",
         example: "gula",
         lang: Lang::Indonesian,
+        weak_sign: false,
         ar_eg: "الجيم هنا مصرية بتاعتنا (g)، زي «جمل» بالمصري.",
         ar: "الجيم هنا قاهرية (g) كما في «جمل» بالعامية المصرية.",
         en: "ج is read the Egyptian way: a hard g.",
@@ -181,6 +206,7 @@ const ROWS: &[Row] = &[
         latin: "j",
         example: "jalan",
         lang: Lang::Indonesian,
+        weak_sign: false,
         ar_eg: "جيم معطّشة زي الفصحى، زي آخر «بريدج». الدال قبلها عشان متتقريش g: الـ j في الإندونيسي عمرها ما بتبقى g.",
         ar: "الجيم المعطّشة الفصيحة، وتسبقها دال لتمييزها عن g، كما في «بريدج».",
         en: "j as in \"jam\" (the Classical ج); the د in front keeps it apart from g.",
@@ -190,24 +216,37 @@ const ROWS: &[Row] = &[
         latin: "c",
         example: "cari",
         lang: Lang::Indonesian,
+        weak_sign: false,
         ar_eg: "زي «تشاي». حرف c في الإندونيسي دايمًا كده.",
         ar: "كصوت «تش»؛ وحرف c في الإندونيسية ينطق هكذا دائمًا.",
         en: "ch as in \"chai\". Indonesian c always sounds like this.",
     },
     Row {
-        sign: "نْج",
+        sign: "نْغ",
         latin: "ng",
-        example: "orang",
+        example: "dengan",
         lang: Lang::Indonesian,
-        ar_eg: "صوت واحد من الأنف، زي النون اللي في «بنك» قبل الكاف، والجيم بتتقال خفيفة أوي أو متتقالش خالص. ng مش n وبعدها g واضحة.",
-        ar: "صوت أنفي واحد كالنون التي تسبق الكاف في «بنك»، والجيم بعدها خفيفة جدًا أو صامتة.",
-        en: "ng as in \"sing\": one nasal sound, the ج barely said.",
+        weak_sign: false,
+        ar_eg: "صوت واحد من الأنف، زي ng في sing الإنجليزي، أو النون اللي قبل الكاف في «بنك». الغين هنا مش غين: هي بس علامة إن النون دي أنفية، ومفيش g بعدها. dengan = دِنْغَانْ.",
+        ar: "صوت أنفي واحد كـ ng في sing الإنجليزية؛ الغين علامة على النون الأنفية لا تنطق غينًا، ولا g بعدها.",
+        en: "ng as in \"sing\": one nasal sound. The غ only marks it; there is no g after it.",
+    },
+    Row {
+        sign: "نْج",
+        latin: "ngg",
+        example: "tanggal",
+        lang: Lang::Indonesian,
+        weak_sign: false,
+        ar_eg: "هنا فيه g بجد بعد الصوت الأنفي، زي «إنجلترا». tanggal = تَانْجَالْ، ومش زي dengan.",
+        ar: "هنا تأتي g حقيقية بعد الصوت الأنفي، كما في «إنجلترا».",
+        en: "ngg: the nasal ng, then a real g, as in \"finger\". tanggal is not like dengan.",
     },
     Row {
         sign: "نْي",
         latin: "ny",
         example: "nyanyi",
         lang: Lang::Indonesian,
+        weak_sign: false,
         ar_eg: "نون ساكنة وبعدها ياء في نَفَس واحد، زي ñ في الإسباني. ny صوت واحد.",
         ar: "نون وياء في صوت واحد، كـ ñ الإسبانية.",
         en: "ny as one sound, like Spanish ñ.",
@@ -217,6 +256,7 @@ const ROWS: &[Row] = &[
         latin: "k",
         example: "tidak",
         lang: Lang::Indonesian,
+        weak_sign: false,
         ar_eg: "الـ k في آخر الكلمة بتتقطع زي الهمزة في «لأ» بالمصري، من غير كاف.",
         ar: "تنطق k في آخر المقطع همزةً ساكنة، كما في «لأ».",
         en: "A final k is a catch in the throat, like the stop in \"uh-oh\", not a k.",
@@ -226,6 +266,7 @@ const ROWS: &[Row] = &[
         latin: "dh th",
         example: "dhahar",
         lang: Lang::Javanese,
+        weak_sign: false,
         ar_eg: "في الجاوي بس: طرف لسانك يرجع لورا شوية لسقف بُقّك. صوت تقيل، بس من غير تفخيم العربي.",
         ar: "في الجاوية فقط: يرتد طرف اللسان إلى سقف الحلق، صوت ثقيل بلا تفخيم عربي كامل.",
         en: "Javanese only: d and t with the tongue tip curled back. Heavy, but not a full Arabic emphatic.",
@@ -235,6 +276,7 @@ const ROWS: &[Row] = &[
         latin: "a",
         example: "apa",
         lang: Lang::Javanese,
+        weak_sign: false,
         ar_eg: "في الجاوي، الـ a في آخر الكلمة (واللي قبلها) بتتقال o مفتوحة.",
         ar: "في الجاوية تنطق a في آخر الكلمة (وما قبلها) o مفتوحة.",
         en: "In Javanese, a final a (and the a before it) sounds like an open o.",
@@ -262,14 +304,22 @@ pub fn PronGuide() -> Element {
                 tbody {
                     for r in ROWS {
                         tr { key: "{r.sign}{r.latin}",
-                            td { class: "pron-sign", lang: "ar", "{r.sign}" }
+                            td { class: "pron-sign", lang: "ar",
+                                if r.weak_sign {
+                                    span { class: "pron-weak", "{r.sign}" }
+                                } else {
+                                    "{r.sign}"
+                                }
+                            }
                             td {
                                 bdi { class: "latin", dir: "ltr", "{r.latin}" }
                             }
                             td { class: "pron-example",
                                 bdi { class: "latin", dir: "ltr", lang: if r.lang == Lang::Javanese { "jv" } else { "id" }, "{r.example}" }
                                 " "
-                                span { class: "pron", lang: "ar", dir: "rtl", "{dict.word(r.example, r.lang)}" }
+                                span { class: "pron", lang: "ar", dir: "rtl",
+                                    {runs_view(&join_runs(dict.text_runs(r.example, r.lang)))}
+                                }
                             }
                             td { "{pick(lang, r)}" }
                         }

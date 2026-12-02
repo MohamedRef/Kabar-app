@@ -14,29 +14,36 @@ slides:
         والرد: jam + الرقم + وقت اليوم: jam tujuh pagi = ٧ الصبح، jam tujuh malam = ٧ بالليل.
         خلي بالك من الترتيب: jam tujuh = الساعة ٧، لكن tujuh jam = سبع ساعات (مدة).
         وwaktu = «وقت» (من العربي): توقيت جاكرتا اسمه Waktu Indonesia Barat (WIB).
+        ولو مش متأكد: sekitar = حوالي: sekitar jam tiga = حوالي الساعة ٣.
       ar: |
         «كم الساعة؟» = «Jam berapa?» أو «Pukul berapa?» (وpukul أكثر رسمية).
         والجواب: jam + العدد + جزء اليوم: jam tujuh pagi = السابعة صباحًا، jam tujuh malam = السابعة مساءً.
         وانتبه للترتيب: jam tujuh = الساعة السابعة، أما tujuh jam = سبع ساعات (مدة).
         وwaktu = «وقت» (من العربية): توقيت جاكرتا Waktu Indonesia Barat (WIB).
+        وإن لم تكن متأكدًا: sekitar = حوالَي، نحو: sekitar jam tiga = نحو الثالثة.
       en: |
         "What time is it?" = "Jam berapa?" or "Pukul berapa?" (pukul is more formal).
         Answer: jam + number + part of day: jam tujuh pagi = 7 a.m., jam tujuh malam = 7 p.m.
         Watch the order: jam tujuh = seven o'clock, but tujuh jam = seven hours (a duration).
         waktu = time (from Arabic «وقت»): Jakarta time is Waktu Indonesia Barat (WIB).
+        Not sure? sekitar = about, around: sekitar jam tiga = about three o'clock.
     grammar: id.time.clock
     examples:
       - text: Sekarang jam berapa? — Jam tujuh pagi.
         ar_eg: الساعة كام دلوقتي؟ — سبعة الصبح.
         ar: كم الساعة الآن؟ — السابعة صباحًا.
         en: What time is it now? — Seven a.m.
+      - text: Sekarang sekitar jam tiga.
+        ar_eg: الساعة دلوقتي حوالي تلاتة.
+        ar: الساعة الآن نحو الثالثة.
+        en: It's about three o'clock now.
 exercises:
   - id: e01
     type: listen
-    text: jam tiga sore
-    options: [jam tiga sore, tiga jam, jam tiga pagi]
+    text: sekitar jam tiga sore
+    options: [sekitar jam tiga sore, sekitar tiga jam, sekitar jam tiga pagi]
     answer: 0
-    words: [jam, tiga, sore]
+    words: [sekitar, jam, tiga, sore]
   - id: e02
     type: fill_blank
     sentence: Sekarang jam ___? — Maaf, saya tidak punya jam.
@@ -82,17 +89,17 @@ exercises:
   - id: e06
     type: build_sentence
     source:
-      ar_eg: الساعة دلوقتي تسعة.
-      ar: الساعة الآن التاسعة.
-      en: It's nine o'clock now.
-    answer: Sekarang pukul sembilan.
-    alternatives: [Pukul sembilan sekarang.]
+      ar_eg: الساعة دلوقتي حوالي تسعة.
+      ar: الساعة الآن نحو التاسعة.
+      en: It's about nine o'clock now.
+    answer: Sekarang sekitar pukul sembilan.
+    alternatives: [Sekitar pukul sembilan sekarang.]
     distractors: [berapa, delapan]
-    words: [sekarang, pukul]
+    words: [sekarang, sekitar, pukul]
     explain:
-      ar_eg: Sekarang (دلوقتي) + pukul sembilan (الساعة ٩). pukul رسمي زي jam. berapa وdelapan زيادة.
-      ar: Sekarang pukul sembilan. berapa وdelapan زائدتان.
-      en: Sekarang + pukul sembilan. berapa and delapan are extra.
+      ar_eg: Sekarang (دلوقتي) + sekitar (حوالي) + pukul sembilan (الساعة ٩). pukul رسمي زي jam. berapa وdelapan زيادة.
+      ar: Sekarang sekitar (نحو) pukul sembilan. berapa وdelapan زائدتان.
+      en: Sekarang + sekitar (about) + pukul sembilan. berapa and delapan are extra.
   - id: e07
     type: translate
     direction: to_target
@@ -119,13 +126,13 @@ exercises:
   - id: e09
     type: listen
     text: Sekarang pukul delapan, Waktu Indonesia Barat.
-    options: ['Sekarang pukul delapan, Waktu Indonesia Barat.', 'Sekarang pukul sembilan, Waktu Indonesia Barat.', 'Sekarang jam delapan malam.']
+    options: ['Sekarang pukul delapan, Waktu Indonesia Barat.', 'Sekarang pukul sembilan, Waktu Indonesia Barat.', 'Sekarang sekitar pukul delapan malam.']
     answer: 0
     meaning:
       ar_eg: الساعة دلوقتي تمانية بتوقيت غرب إندونيسيا.
       ar: الساعة الآن الثامنة بتوقيت غرب إندونيسيا.
       en: It's now eight o'clock, Western Indonesia Time.
-    words: [sekarang, pukul, waktu]
+    words: [sekarang, pukul, waktu, sekitar]
   - id: e10
     type: speaking
     text: Maaf, saya tidak punya waktu sekarang.
@@ -188,6 +195,11 @@ new_words:
     ar_eg: "مش / ما…ش (مع الأفعال والصفات)؛ في الشارع: nggak"
     ar: "لا / ليس (للفعل والصفة)؛ في الشارع: nggak"
     en: "not (verbs, adjectives); no; on the street: nggak"
+  - word: sekitar
+    pos: adverb
+    ar_eg: حوالي
+    ar: نحو، حوالَي
+    en: about, around (a number or time)
 review:
   status: draft
   verified: false

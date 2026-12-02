@@ -14,26 +14,25 @@ slides:
         enak banget = حلو أوي أوي، mahal banget = غالي أوي.
         في الشات بيكتبوها bgt: «mahal bgt».
         استخدمها مع صحابك، مش في الإيميل الرسمي.
+        وفي الكافيه: mendengarkan musik = يسمع مزيكا (باهتمام؛ mendengar لوحدها = يسمع وخلاص). seperti = زي، مثل: seperti di Kairo = زي في القاهرة.
       ar: |
         banget تأتي بعد الصفة، وهي عامية شائعة بين الشباب:
         enak banget = لذيذ جدًا، mahal banget = غالٍ جدًا.
         وتُكتب في المحادثات bgt: «mahal bgt».
         استعملها مع الأصدقاء لا في الرسائل الرسمية.
+        وفي المقهى: mendengarkan musik = يستمع إلى الموسيقى (أما mendengar فـ«يسمع» فقط). seperti = مثل: seperti di Kairo = كما في القاهرة.
       en: |
         banget goes after the adjective — casual, everywhere in Jakarta:
         enak banget = sooo good, mahal banget = so expensive.
         Chats write it bgt: "mahal bgt".
         Use it with friends, not in a formal email.
+        At the café: mendengarkan musik = listen to music (mendengar alone = hear). seperti = like, as: seperti di Kairo = like in Cairo.
     grammar: id.intensifier.basic
     examples:
       - text: Kopinya enak banget!
         ar_eg: القهوة حلوة أوي!
         ar: القهوة لذيذة جدًا!
         en: The coffee is so good!
-      - text: mahal bgt sih
-        ar_eg: غالي أوي بقى. (شات)
-        ar: غالٍ جدًا. (محادثة)
-        en: That's so expensive. (chat)
   - title: sangat atau sekali?
     body:
       ar_eg: |
@@ -138,27 +137,27 @@ exercises:
     type: translate
     direction: to_target
     source_meaning:
-      ar_eg: أنا تعبان أوي.
-      ar: أنا متعب جدًا.
-      en: I'm very tired.
-    answers: [Saya capek sekali., Saya sangat capek., Saya capek banget., Aku capek sekali., Aku capek banget., Aku sangat capek., Saya lelah sekali., Saya sangat lelah.]
-    words: [capek]
+      ar_eg: بحب أسمع مزيكا، زي رينا.
+      ar: أحب الاستماع إلى الموسيقى، مثل رينا.
+      en: I like listening to music, like Rina.
+    answers: ['Saya suka mendengarkan musik, seperti Rina.', Saya suka mendengarkan musik seperti Rina., 'Aku suka mendengarkan musik, seperti Rina.', 'Seperti Rina, saya suka mendengarkan musik.']
+    words: [mendengarkan, seperti, musik]
   - id: e07
     type: dictation
-    text: Kemang ramai sekali.
+    text: Kemang ramai sekali, seperti Kairo.
     meaning:
-      ar_eg: كيمانج زحمة أوي.
-      ar: كيمانغ مزدحمة جدًا.
-      en: Kemang is really busy.
-    words: [ramai, sekali]
+      ar_eg: كيمانج زحمة أوي، زي القاهرة.
+      ar: كيمانغ مزدحمة جدًا، مثل القاهرة.
+      en: Kemang is really busy, like Cairo.
+    words: [ramai, sekali, seperti]
   - id: e08
     type: speaking
-    text: Saya sibuk dan capek. Saya mau ke kafe.
+    text: Saya capek. Saya mau ke kafe dan mendengarkan musik.
     meaning:
-      ar_eg: أنا مشغول وتعبان. عايز أروح الكافيه.
-      ar: أنا مشغول ومتعب. أريد الذهاب إلى المقهى.
-      en: I'm busy and tired. I want to go to a café.
-    words: [sibuk, capek, kafe]
+      ar_eg: أنا تعبان. عايز أروح الكافيه وأسمع مزيكا.
+      ar: أنا متعب. أريد الذهاب إلى المقهى والاستماع إلى الموسيقى.
+      en: I'm tired. I want to go to a café and listen to music.
+    words: [capek, kafe, mendengarkan, musik]
   - id: e09
     type: multiple_choice
     question_meaning:
@@ -172,6 +171,16 @@ exercises:
       ar_eg: المزيكا bagus banget = حلوة أوي. المزيكا مابتبقاش مشغولة ولا تعبانة.
       ar: Musiknya bagus banget = الموسيقى رائعة.
       en: Music is bagus (good), not sibuk or capek.
+  - id: e10
+    type: listen
+    text: Saya suka mendengarkan musik, seperti Rina.
+    options: ['Saya suka mendengarkan musik, seperti Rina.', 'Saya suka menonton film, seperti Rina.', 'Saya suka mendengarkan musik, tapi Rina tidak.']
+    answer: 0
+    meaning:
+      ar_eg: بحب أسمع مزيكا، زي رينا.
+      ar: أحب الاستماع إلى الموسيقى، مثل رينا.
+      en: I like listening to music, like Rina.
+    words: [mendengarkan, seperti, musik]
 dialogue:
   title: Kopi di Kemang
   lines:
@@ -236,6 +245,16 @@ new_words:
     ar_eg: مزيكا
     ar: موسيقى
     en: music
+  - word: mendengarkan
+    pos: verb
+    ar_eg: يسمع (باهتمام)، يستمع لـ
+    ar: يستمع إلى، يُنصت
+    en: to listen to (on purpose)
+  - word: seperti
+    pos: preposition
+    ar_eg: زي، مثل
+    ar: مثل، كـ
+    en: like, as, such as
 review:
   status: draft
   verified: false

@@ -34,16 +34,19 @@ slides:
         - mau = عايز (عادية): Saya mau minum = عايز أشرب.
         - ingin = نفسي / أتمنى (أرسمي شوية): Saya ingin ke Mekkah = نفسي أروح مكة.
         وhobi = هواية: Hobi saya membaca = هوايتي القراية.
+        وعشان تعزم حد: «Mau ikut?» = «تيجي معانا؟» (ikut = يروح مع، يشارك)، وbersama = مع بعض: main bersama = نلعب سوا.
       ar: |
         - suka = يحب أن: Saya suka membaca = أحب القراءة.
         - mau = يريد (عادية): Saya mau minum = أريد أن أشرب.
         - ingin = يرغب / يتمنى (أكثر رسمية): Saya ingin ke Mekkah = أتمنى الذهاب إلى مكة.
         وhobi = هواية: Hobi saya membaca = هوايتي القراءة.
+        وللدعوة: «Mau ikut?» = «هل تأتي معنا؟» (ikut = يرافق، يشارك)، وbersama = معًا: main bersama = نلعب معًا.
       en: |
         - suka = like (to): Saya suka membaca = I like reading.
         - mau = want (everyday): Saya mau minum = I want a drink.
         - ingin = wish, would like (a bit more formal): Saya ingin ke Mekkah = I'd love to go to Mecca.
         hobi = hobby: Hobi saya membaca = My hobby is reading.
+        To invite: "Mau ikut?" = "Want to come along?" (ikut = go along, join); bersama = together: main bersama = play together.
     grammar: id.verb.modal
     examples:
       - text: Saya suka minum teh manis.
@@ -85,19 +88,19 @@ exercises:
     type: translate
     direction: to_target
     source_meaning:
-      ar_eg: بحب القراية.
-      ar: أحب القراءة.
-      en: I like reading.
-    answers: [Saya suka membaca., Saya suka membaca, Aku suka membaca., Aku suka membaca, Saya suka baca., Aku suka baca.]
-    words: [suka, membaca]
+      ar_eg: تيجي معانا؟ هنلعب ريشة مع بعض.
+      ar: هل تأتي معنا؟ سنلعب الريشة الطائرة معًا.
+      en: Want to come along? We're playing badminton together.
+    answers: ['Mau ikut? Kita bermain bulu tangkis bersama.', 'Kamu mau ikut? Kita bermain bulu tangkis bersama.', 'Mau ikut? Kita main bulu tangkis bersama.', 'Kamu mau ikut? Kita main bulu tangkis bersama.', 'Mau ikut? Kami bermain bulu tangkis bersama.']
+    words: [ikut, bersama, bulu tangkis]
   - id: e04
     type: dictation
-    text: Saya ingin ke Mekkah.
+    text: Kamu mau ikut? Kita main bersama.
     meaning:
-      ar_eg: نفسي أروح مكة.
-      ar: أتمنى الذهاب إلى مكة.
-      en: I'd love to go to Mecca.
-    words: [ingin]
+      ar_eg: تيجي معانا؟ نلعب سوا.
+      ar: هل تأتي معنا؟ لنلعب معًا.
+      en: Do you want to come? Let's play together.
+    words: [ikut, bersama]
   - id: e05
     type: speaking
     text: Hobi saya bermain sepak bola.
@@ -162,6 +165,16 @@ exercises:
       ar: أريد أن أشرب شايًا محلّى.
       en: I'd like to drink sweet tea.
     words: [ingin, manis]
+  - id: e10
+    type: listen
+    text: Raka mau ikut. Kami bermain bulu tangkis bersama.
+    options: ['Raka mau ikut. Kami bermain bulu tangkis bersama.', 'Raka tidak ikut. Kami bermain bulu tangkis bersama.', 'Raka mau ikut. Kami menonton sepak bola bersama.']
+    answer: 0
+    meaning:
+      ar_eg: راكا جاي معانا. هنلعب ريشة مع بعض.
+      ar: راكا سيأتي معنا. سنلعب الريشة الطائرة معًا.
+      en: Raka's coming along. We're playing badminton together.
+    words: [ikut, bersama, bulu tangkis]
 dialogue:
   title: Hobimu apa?
   lines:
@@ -186,10 +199,10 @@ dialogue:
       ar: لا أجيدها بعد، لكني أريد أن أتعلم!
       en: Not yet. But I want to learn!
     - speaker: Raka
-      text: Oke! Hari Sabtu kita main, ya!
-      ar_eg: تمام! يوم السبت نلعب سوا!
-      ar: حسنًا! لنلعب يوم السبت!
-      en: OK! Let's play on Saturday!
+      text: Oke! Hari Sabtu kita main bersama, ya! Mau ikut?
+      ar_eg: تمام! يوم السبت نلعب سوا! تيجي؟
+      ar: حسنًا! لنلعب معًا يوم السبت! هل تأتي؟
+      en: OK! Let's play together on Saturday! Want to come?
 new_words:
   - word: suka
     pos: verb
@@ -221,6 +234,16 @@ new_words:
     ar_eg: مسكّر / حلو
     ar: حلو المذاق
     en: sweet
+  - word: ikut
+    pos: verb
+    ar_eg: ييجي مع، يشارك
+    ar: يرافق، يشارك
+    en: to come along, join
+  - word: bersama
+    pos: adverb
+    ar_eg: مع بعض، سوا
+    ar: معًا
+    en: together, with
 review:
   status: draft
   verified: false

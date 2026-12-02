@@ -108,6 +108,26 @@ scenes:
           ar_eg: "كلمات: kaya = زي، كأنّ."
           ar: "مفردات: kaya = مثل."
           en: "Words: kaya = like, as = seperti."
+      - speaker: Karim
+        text: "Mbak, buletin kampus iku diwaca dening sapa wae?"
+        ar_eg: "يا مباك، نشرة الجامعة دي مين بيقراها؟"
+        ar: "يا مباك، من يقرأ نشرة الجامعة؟"
+        en: "Mbak, who reads the campus newsletter?"
+      - speaker: Mbak Ayu
+        text: "Mahasiswa, dosen, uga wong tuwa. Ana sing kirim pesen, takon kapan bukune metu."
+        ar_eg: "الطلبة والدكاترة، والأهالي كمان. وفيه ناس بعتت رسايل بتسأل الكتاب هينزل إمتى."
+        ar: "الطلّاب والأساتذة وأولياء الأمور أيضًا، وأرسل بعضهم يسأل متى يصدر الكتاب."
+        en: "Students, lecturers, parents too. Some people have sent messages asking when the book's coming out."
+      - speaker: Karim
+        text: "Waduh, aku durung ngerti. Mungkin sasi ngarep, yen ejaane wis bener."
+        ar_eg: "يا لهوي، لسه مش عارف. يمكن الشهر الجاي، لو الإملاء اتظبط."
+        ar: "يا للهول، لا أعرف بعد. ربّما الشهر القادم إن صحّ الإملاء."
+        en: "Oh dear, I don't know yet. Maybe next month, if the spelling's right by then."
+      - speaker: Mbak Ayu
+        text: "Sesuk esuk jam sanga neng perpustakaan kampus, ya. Aja telat!"
+        ar_eg: "بكرة الصبح الساعة تسعة في مكتبة الجامعة. ومتتأخرش!"
+        ar: "غدًا في التاسعة صباحًا في مكتبة الجامعة، ولا تتأخّر!"
+        en: "Tomorrow at nine in the morning at the campus library. Don't be late!"
 new_words:
   - word: dening
     pos: preposition
@@ -146,8 +166,8 @@ questions:
       ar_eg: مين بنى محطة ماديون؟
       ar: من بنى محطّة ماديون؟
       en: Who built Madiun station?
-    options: ["perusahaan sepur Walanda", "Kraton Ngayogyakarta", "Mbak Ayu"]
-    answer: 0
+    options: ["Kraton Ngayogyakarta", "Mbak Ayu", "perusahaan sepur Walanda"]
+    answer: 2
   - id: q02
     type: fill_blank
     sentence: Stasiun iki dibangun ___ perusahaan sepur Walanda.
@@ -156,7 +176,7 @@ questions:
       ar: بُنيت هذه المحطّة على يد شركة سكك حديدية هولندية.
       en: This station was built by a Dutch railway company.
     answers: [dening]
-    options: ["dening", "kang", "ing"]
+    options: ["kang", "ing", "dening"]
   - id: q03
     type: multiple_choice
     question_meaning:

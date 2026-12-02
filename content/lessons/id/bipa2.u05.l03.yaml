@@ -54,18 +54,21 @@ slides:
         - Tambahkan garam = زوّد ملح.
         ورتّب الخطوات بـ lalu (وبعدين)، وsampai = لحد ما: goreng sampai harum = اقلي لحد ما ريحته تطلع.
         aduk rata = قلّب كويس لحد ما يبقى متساوي.
+        tanpa = من غير: tanpa garam = من غير ملح، aduk tanpa berhenti = قلّب من غير ما توقف.
       ar: |
         في الوصفات تكثر أوامر تنتهي بـ -kan بمعنى «اجعل الشيء…»:
         - Masukkan nasi = أدخِل الأرز / ضعه.
         - Tambahkan garam = أضِف الملح.
         وتُرتّب الخطوات بـ lalu (ثم)، وsampai = حتى: goreng sampai harum = اقلِ حتى تفوح الرائحة.
         وaduk rata = قلّب جيدًا حتى يتجانس.
+        وtanpa = بدون: tanpa garam = بدون ملح، aduk tanpa berhenti = قلّب دون توقف.
       en: |
         Recipes use commands ending in -kan, meaning "put / make it …":
         - Masukkan nasi = Put in the rice.
         - Tambahkan garam = Add salt.
         Chain steps with lalu (then); sampai = until: goreng sampai harum = fry until fragrant.
         aduk rata = stir until evenly mixed.
+        tanpa = without: tanpa garam = without salt, aduk tanpa berhenti = stir without stopping.
     grammar: id.imperative.basic
     examples:
       - text: Masukkan nasi dan aduk rata.
@@ -105,14 +108,14 @@ exercises:
       en: "Needs salt: Tambahkan garam (add salt). Rebus (boil) and Cuci (wash) make no sense with salt."
   - id: e03
     type: fill_blank
-    sentence: Masukkan nasi, lalu ___ rata.
+    sentence: Masukkan nasi, lalu ___ rata tanpa berhenti.
     meaning:
-      ar_eg: حط الرز، وبعدين قلّب كويس.
-      ar: أضف الأرز ثم قلّبه جيدًا.
-      en: Put in the rice, then stir well.
+      ar_eg: حط الرز، وبعدين قلّب كويس من غير ما توقف.
+      ar: أضف الأرز ثم قلّبه جيدًا دون توقف.
+      en: Put in the rice, then stir well without stopping.
     options: [mengaduk, aduk, cuci]
     answers: [aduk]
-    words: [aduk, rata, masukkan]
+    words: [aduk, rata, masukkan, tanpa, berhenti]
     explain:
       ar_eg: "تعليمات الوصفة بالجذر: aduk (قلّب). mengaduk للوصف («بيقلّب»)، وcuci = اغسل."
       ar: "تعليمات الوصفة بالجذر: aduk. أما mengaduk فللوصف وcuci «اغسل»."
@@ -161,12 +164,12 @@ exercises:
   - id: e06
     type: translate
     direction: from_target
-    source_text: Tambahkan sedikit garam, lalu aduk.
+    source_text: Tambahkan sedikit garam. Nasi goreng tanpa garam tidak enak.
     answers_meaning:
-      ar_eg: [زوّد شوية ملح، وبعدين قلّب., حط شوية ملح وقلّب]
-      ar: [أضف قليلًا من الملح ثم قلّب., أضف قليلًا من الملح وقلّب]
-      en: ['Add a little salt, then stir.', Add some salt and stir, Add a little salt and stir]
-    words: [tambahkan, garam, aduk]
+      ar_eg: [زوّد شوية ملح. الرز المقلي من غير ملح مش حلو., حط شوية ملح. الرز المقلي من غير ملح مالوش طعم]
+      ar: [أضف قليلًا من الملح. الأرز المقلي بدون ملح ليس لذيذًا., أضف قليلًا من الملح، فالأرز المقلي بلا ملح غير لذيذ]
+      en: ['Add a little salt. Fried rice without salt is not tasty.', 'Add some salt. Fried rice without salt isn''t good', 'Add a little salt. Fried rice without salt doesn''t taste good']
+    words: [tambahkan, garam, tanpa]
   - id: e07
     type: speaking
     text: Duduklah, Bu. Coba cicipi nasi gorengnya!
@@ -187,18 +190,18 @@ exercises:
     words: [berhenti, tambahkan, masukkan, cicipi]
   - id: e09
     type: fill_blank
-    sentence: Aduk sampai ___.
+    sentence: Aduk tanpa berhenti sampai ___.
     meaning:
-      ar_eg: قلّب لحد ما يتساوى كويس.
-      ar: قلّب حتى يتجانس.
-      en: Stir until even.
-    options: [rata, berhenti, cicipi]
+      ar_eg: قلّب من غير ما توقف لحد ما يتساوى كويس.
+      ar: قلّب دون توقف حتى يتجانس.
+      en: Stir without stopping until even.
+    options: [rata, garam, cicipi]
     answers: [rata]
-    words: [aduk, rata]
+    words: [aduk, rata, tanpa, berhenti]
     explain:
-      ar_eg: sampai rata = لحد ما يتساوى. berhenti = يقف، وcicipi = دوق.
-      ar: sampai rata = حتى يتجانس. أما berhenti فـ«يتوقف» وcicipi «تذوّق».
-      en: sampai rata = until even. berhenti is stop, cicipi is taste.
+      ar_eg: sampai rata = لحد ما يتساوى. garam = ملح، وcicipi = دوق.
+      ar: sampai rata = حتى يتجانس. أما garam فـ«ملح» وcicipi «تذوّق».
+      en: sampai rata = until even. garam is salt, cicipi is taste.
 dialogue:
   title: Dapur Ni Luh
   lines:
@@ -258,6 +261,11 @@ new_words:
     ar_eg: يقف / يبطّل
     ar: يتوقّف
     en: to stop
+  - word: tanpa
+    pos: preposition
+    ar_eg: من غير
+    ar: بدون، بلا
+    en: without
 review:
   status: draft
   verified: false

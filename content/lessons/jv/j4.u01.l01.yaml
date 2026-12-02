@@ -105,8 +105,8 @@ exercises:
   - id: e03
     type: listen
     text: Panjenengan kersa ngunjuk teh, Pak?
-    options: ['Panjenengan purun nginum teh, Pak?', 'Panjenengan kersa ngunjuk teh, Pak?', 'Panjenengan kersa ngunjuk kopi, Pak?']
-    answer: 1
+    options: ["Panjenengan purun nginum teh, Pak?", "Panjenengan kersa ngunjuk kopi, Pak?", "Panjenengan kersa ngunjuk teh, Pak?"]
+    answer: 2
     meaning:
       ar_eg: حضرتك تحب تشرب شاي يا أستاذ؟
       ar: هل تودّ شرب الشاي يا سيدي؟
@@ -118,8 +118,8 @@ exercises:
       ar_eg: Pak Harsono سألك لو شربت حاجة. إنت شربت. ترد بإيه؟
       ar: سألك Pak Harsono هل شربتَ شيئًا، وقد شربت. بمَ تجيب؟
       en: Pak Harsono asks whether you've had a drink. You have. What do you answer?
-    options: ['Sampun, Pak. Kula sampun nginum.', 'Sampun, Pak. Kula sampun ngunjuk.', 'Uwis, Pak. Aku wis ngombe.']
-    answer: 0
+    options: ["Uwis, Pak. Aku wis ngombe.", "Sampun, Pak. Kula sampun ngunjuk.", "Sampun, Pak. Kula sampun nginum."]
+    answer: 2
     explain:
       ar_eg: عن نفسك nginum (كراما عادية). ngunjuk تكريم للتاني، وuwis / aku / ngombe نجوكو مع حد كبير.
       ar: عن نفسك nginum، وngunjuk للآخر، وuwis / aku / ngombe نغوكو لا تليق بالكبير.
@@ -171,9 +171,9 @@ exercises:
     type: translate
     direction: to_target
     source_meaning:
-      ar_eg: (لـ Pak Harsono) اتفضل اشرب يا أستاذ.
-      ar: (إلى Pak Harsono) تفضّل بالشرب يا سيدي.
-      en: (to Pak Harsono) Please have a drink, sir.
+      ar_eg: (Pak Harsono جاي يزورك في الكوس وإنت بتحط له الشاي) اتفضل اشرب يا أستاذ.
+      ar: (Pak Harsono يزورك في سكنك وأنت تقدّم له الشاي) تفضّل بالشرب يا سيدي.
+      en: (Pak Harsono visits your kos and you set his tea down) Please have a drink, sir.
     answers: ['Mangga diunjuk, Pak.', 'Monggo diunjuk, Pak.', 'Mangga, Pak, diunjuk.', 'Monggo, Pak, diunjuk.', 'Mangga diunjuk, Pak Harsono.']
     explain:
       ar_eg: mangga (وبتتكتب في الشات monggo) + diunjuk = اتفضل اشرب.
@@ -215,21 +215,16 @@ dialogue:
       ar_eg: شاي بس يا هانم. شكرًا.
       ar: شايًا فقط يا سيدتي. شكرًا.
       en: Just tea, ma'am. Thank you.
-    - speaker: Mohamed
-      text: Bapak kersa ngunjuk teh ugi?
-      ar_eg: وحضرتك يا أستاذ تحب تشرب شاي كمان؟
-      ar: وهل تودّ أنت أيضًا شرب الشاي يا سيدي؟
-      en: Would you like some tea too, sir?
     - speaker: Pak Harsono
-      text: Inggih. Mangga, Mas, diunjuk.
-      ar_eg: أيوه. اتفضل اشرب يا ابني.
-      ar: نعم. تفضّل بالشرب يا بني.
-      en: Yes. Please, have a drink.
+      text: Mangga, Mas, diunjuk.
+      ar_eg: اتفضل اشرب يا ابني.
+      ar: تفضّل بالشرب يا بني.
+      en: Please, have a drink.
     - speaker: Mohamed
-      text: Mangga, Pak, diunjuk rumiyin.
-      ar_eg: لا، اتفضل حضرتك الأول يا أستاذ.
-      ar: بل تفضّل أنت أولًا يا سيدي.
-      en: Please, sir, you drink first.
+      text: Inggih, Pak. Matur nuwun.
+      ar_eg: حاضر يا أستاذ. شكرًا.
+      ar: حسنًا يا سيدي. شكرًا.
+      en: Yes, sir. Thank you.
 new_words:
   - word: ngunjuk
     pos: verb

@@ -97,6 +97,26 @@ scenes:
         ar_eg: ههههه! صحّ جدًّا يا ابني!
         ar: ههههه! صحيح جدًّا يا بنيّ!
         en: Hahaha! Very true, my boy!
+      - speaker: Pak Harsono
+        text: "Nak Karim sampun pinter basa Jawa."
+        ar_eg: "كريم بقى شاطر في الجاوي."
+        ar: "صار كريم ماهرًا في الجاوية."
+        en: "Karim is good at Javanese now."
+      - speaker: Mas Dimas
+        text: "Mas, saiki aku sinau basa Arab saka sampeyan, ya?"
+        ar_eg: "يا ماس، دلوقتي أنا أتعلّم عربي منك، ماشي؟"
+        ar: "يا ماس، والآن أتعلّم العربية منك، حسنًا؟"
+        en: "Mas, now I learn Arabic from you, okay?"
+      - speaker: Karim
+        text: "Iya! Nanging basa Arab uga ana loro: Mesir lan Fusha."
+        ar_eg: "ماشي! بس العربي كمان فيه اتنين: مصري وفصحى."
+        ar: "حسنًا! لكنّ العربية أيضًا اثنتان: المصرية والفصحى."
+        en: "Sure! But Arabic has two as well: Egyptian and Fusha."
+      - speaker: Mas Dimas
+        text: "Wah, padha wae karo Jawa!"
+        ar_eg: "يا سلام، زيّ الجاوي بالظبط!"
+        ar: "رائع، مثل الجاوية تمامًا!"
+        en: "Wow, just like Javanese!"
 new_words:
   - word: ngoko alus
     pos: noun
@@ -129,8 +149,8 @@ questions:
       ar_eg: ديماس بيكلّم كريم بإيه؟
       ar: بأيّ مستوى يكلّم ديماس كريمًا؟
       en: How does Dimas speak to Karim?
-    options: ["ngoko", "ngoko alus", "krama inggil"]
-    answer: 1
+    options: ["ngoko", "krama inggil", "ngoko alus"]
+    answer: 2
   - id: q02
     type: fill_blank
     sentence: Pak, panjenengan arep ___ apa?
@@ -146,8 +166,8 @@ questions:
       ar_eg: ليه ديماس بيستعمل نجوكو ألوس مع كريم؟
       ar: لماذا يستعمل ديماس النغوكو ألوس مع كريم؟
       en: Why does Dimas use ngoko alus with Karim?
-    options: ["Karim is older, but they're friends.", "Karim is a king.", "Karim is a stranger."]
-    answer: 0
+    options: ["Karim is a king.", "Karim is older, but they're friends.", "Karim is a stranger she has only just met."]
+    answer: 1
   - id: q04
     type: translate
     direction: from_target

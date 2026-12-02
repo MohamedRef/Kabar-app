@@ -453,7 +453,10 @@ fn Runner(runner: Signal<Option<TestRunner>>, on_done: EventHandler<()>) -> Elem
     let label = match (step, item.as_ref().map(|i| &i.kind)) {
         (TestStep::SelfCheck, _) => lt(lang, L::SeeResults),
         (_, Some(TestItemKind::SpeakingTask(_))) => lt(lang, L::ISpoke),
-        (_, Some(TestItemKind::Exercise(ExerciseKind::Speaking { .. }))) => lt(lang, L::ISaidIt),
+        (
+            _,
+            Some(TestItemKind::Exercise(ExerciseKind::Speaking { .. } | ExerciseKind::SpeakingPrompt { .. })),
+        ) => lt(lang, L::ISaidIt),
         _ => st(lang, S::CheckNext),
     };
     let enabled = if step == TestStep::SelfCheck { self_done } else { can_next };

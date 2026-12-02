@@ -41,16 +41,19 @@ slides:
         - يلبس / يستخدم: nganggo (نجوكو، عرفتها) → ngangge (كراما) → ngagem (krama inggil). «Mbak arep ngagem batik?»
         - يجيب / يشيل معاه: nggawa (نجوكو) → mbekta (كراما) → ngasta (krama inggil). «Mbak ngasta payung?»
         ngasta من asta (الإيد) اللي عرفتها. وعن نفسك: «Aku nggawa payung.»
+        وكمان: dhangan (خفّ من العيا، krama inggil): «Mbak wis dhangan?»
       ar: |
         فعلان آخران للمعظَّم:
         - يلبس / يستعمل: nganggo (نغوكو) → ngangge (كراما) → ngagem (krama inggil): «Mbak arep ngagem batik?»
         - يحمل / يُحضر: nggawa (نغوكو) → mbekta (كراما) → ngasta (krama inggil): «Mbak ngasta payung?»
         وngasta من asta (اليد). وعن نفسك: «Aku nggawa payung.»
+        وأيضًا: dhangan (تعافى، krama inggil): «Mbak wis dhangan?»
       en: |
         Two more verbs to give the person you honour:
         - wear / use: nganggo (ngoko, you know it) → ngangge (krama) → ngagem (krama inggil). "Mbak arep ngagem batik?"
         - bring / carry: nggawa (ngoko) → mbekta (krama) → ngasta (krama inggil). "Mbak ngasta payung?"
         ngasta comes from asta (hand). About yourself: "Aku nggawa payung."
+        New too: dhangan (better after illness, krama inggil): "Mbak wis dhangan?"
     grammar: jv.speechlevel.mixed
     examples:
       - text: Mbak arep ngagem batik?
@@ -61,6 +64,10 @@ slides:
         ar_eg: واخدة معاكي شمسية يا أبلة؟
         ar: هل تحملين مظلة يا أختي؟
         en: Are you taking an umbrella, sis?
+      - text: Mbak wis dhangan?
+        ar_eg: خفّيتي يا أبلة؟
+        ar: هل تعافيتِ يا أختي؟
+        en: Are you better now, sis?
 exercises:
   - id: e01
     type: match_pairs
@@ -177,6 +184,20 @@ exercises:
       ar: يا أختي، هل استيقظتِ؟ أستحملين مظلة؟
       en: Sis, are you up? Will you take an umbrella?
     words: [wungu, ngasta]
+  - id: e10
+    type: multiple_choice
+    question: Mbak, wis ___? Wingi Mbak gerah.
+    question_meaning:
+      ar_eg: (ngoko alus لأختك الكبيرة) خفّيتي يا أبلة؟ إمبارح كنتي عيانة.
+      ar: (ngoko alus للأخت الكبرى) هل تعافيتِ يا أختي؟ كنتِ مريضة أمس.
+      en: (ngoko alus to your older sister) Are you better, sis? You were ill yesterday.
+    options: [mari, dhangan, saras]
+    answer: 1
+    explain:
+      ar_eg: dhangan = خفّ (krama inggil)، وده اللي بيكرّمها جوّه النجوكو ألوس. mari نجوكو عادي، وsaras كراما.
+      ar: dhangan = تعافى (krama inggil)، وهي التي تكرّمها داخل النغوكو ألوس، أما mari فنغوكو وsaras كراما.
+      en: dhangan = recovered (krama inggil), the honour word inside ngoko alus. mari is plain ngoko, saras is krama.
+    words: [dhangan]
 dialogue:
   title: Esuk ing Kotabaru
   lines:
@@ -211,6 +232,11 @@ new_words:
     ar_eg: يصحى من النوم (krama inggil؛ عن نفسك tangi)
     ar: يستيقظ (krama inggil؛ وعن النفس tangi)
     en: wake up (krama inggil; about yourself tangi) = bangun
+  - word: nggawa
+    pos: verb
+    ar_eg: يجيب / يشيل معاه (نجوكو)
+    ar: يحمل / يُحضر (نغوكو)
+    en: bring, carry (ngoko) = membawa
   - word: ngagem
     pos: verb
     ar_eg: يلبس / يستخدم (krama inggil؛ ngoko nganggo، krama ngangge)
@@ -221,11 +247,6 @@ new_words:
     ar_eg: يجيب / يشيل معاه (krama inggil؛ krama mbekta)
     ar: يحمل / يُحضر (krama inggil؛ وkrama mbekta)
     en: bring, carry (krama inggil; krama mbekta) = membawa
-  - word: nggawa
-    pos: verb
-    ar_eg: يجيب / يشيل معاه (نجوكو)
-    ar: يحمل / يُحضر (نغوكو)
-    en: bring, carry (ngoko) = membawa
 review:
   status: draft
   verified: false

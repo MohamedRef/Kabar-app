@@ -127,6 +127,21 @@ scenes:
         ar_eg: اتفضّل، هوصّلك أنا. أسئلتك حلوة أوي يا ماس.
         ar: تفضّل، سأرافقك. أسئلتك ممتازة جدًّا يا ماس.
         en: Please, I'll take you. Your questions are excellent, Mas.
+      - speaker: Karim
+        text: "Matur nuwun, Pak. Kula remen sanget sejarah."
+        ar_eg: "متشكّر يا عمّ. أنا بحب التاريخ أوي."
+        ar: "شكرًا يا سيّدي، فأنا أحبّ التاريخ كثيرًا."
+        en: "Thank you, sir. I really love history."
+      - speaker: Pak Wiryo
+        text: "Wonten Kairo ugi kathah museum, nggih?"
+        ar_eg: "في القاهرة برضه فيه متاحف كتير، صح؟"
+        ar: "وفي القاهرة متاحف كثيرة أيضًا، أليس كذلك؟"
+        en: "There are lots of museums in Cairo too, aren't there?"
+      - speaker: Karim
+        text: "Inggih, Pak. Nanging museum Pakualaman alit lan sae, kados griya."
+        ar_eg: "أيوه يا عمّ. بس متحف باكوالامان صغيّر وحلو، زي البيت."
+        ar: "نعم يا سيّدي، لكنّ متحف باكوالامان صغير وجميل كالبيت."
+        en: "Yes, sir. But the Pakualaman museum is small and lovely, like a home."
 new_words:
   - word: nyuwun pirsa
     ar_eg: لو سمحت أسأل
@@ -174,15 +189,15 @@ questions:
       ar: من فضلك، أين قصر باكوالامان؟
       en: May I ask, where is the Pakualaman palace?
     answers: [pundi]
-    options: ["pundi", "sinten", "pinten"]
+    options: ["sinten", "pundi", "pinten"]
   - id: q03
     type: multiple_choice
     question_meaning:
       ar_eg: «Ingkang yasa sinten؟» معناها إيه؟
       ar: ما معنى «Ingkang yasa sinten؟»؟
       en: What does "Ingkang yasa sinten?" mean?
-    options: ["Who built it?", "How much is it?", "Where is it?"]
-    answer: 0
+    options: ["How much is it?", "Where is it?", "Who built it?"]
+    answer: 2
   - id: q04
     type: translate
     direction: from_target

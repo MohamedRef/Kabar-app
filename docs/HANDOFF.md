@@ -250,7 +250,7 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 
 | Workflow | Runs on | What |
 |---|---|---|
-| `ci.yml` | PR + push to main (newer run cancels older) | PR: `check` (fmt, clippy, tests, content, ids, What's new file; lesson demand per level (`kabar-tools demand --check`, #633, #655); advisory: README numbers, reading coverage, explanations; the Javanese dialect check fails, since 2026-11-13) + Android arm64 clippy. Main only: wasm32 core/protocol, web build, Cloud Worker build + local e2e. |
+| `ci.yml` | PR + push to main (newer run cancels older) | PR: `check` (fmt, clippy, tests, content, ids, What's new file; lesson demand per level (`kabar-tools demand --check`, #633, #655); level progression (`kabar-tools lint --warn --check`: shown answer position fails, the rest warns); advisory: README numbers, reading coverage, explanations; the Javanese dialect check fails, since 2026-11-13) + Android arm64 clippy. Main only: wasm32 core/protocol, web build, Cloud Worker build + local e2e. |
 | `main-clock.yml` | every push to main | GitHub cron runs late here, so this waits until 4 h after the last preview, then dispatches preview APK, coverage and Settings browser. Newer merge restarts it. |
 | `android-preview.yml` | cron every 4 h (backup) + manual + main-clock | signed preview APK → `preview` release + feed (skips if main unchanged) |
 | `coverage.yml` | cron/main-clock + manual | line-coverage floor (93%). Red → fix in its own PR. |
@@ -437,6 +437,43 @@ Rules (Mohamed's decisions; all in force):
 10. Every dataset, corpus, font and sound goes in `ATTRIBUTION.md`.
 11. Use the test texts in [SPEC.md](SPEC.md) § 24 in tests and demos; tests
     never call live APIs (recorded fixtures in `fixtures/`).
+12. **Choice options are never shown in the written order** (critique
+    2026-12-01 #1): the player and level tests reorder every choice item's
+    options from the first showing (`kabar_core::lesson::shown_options`,
+    uniform, fixed by lesson/test id + exercise id, so every device and a
+    resumed lesson agree); a retry reorders again and moves the answer
+    (`retry_options`). The answer index follows its option; results, synced
+    events and saved answers never hold an on-screen position (saved answers
+    keep option text). `kabar-tools lint` reports per level the answer's
+    written and shown position (CI fails a level shown first more than 10
+    points off chance), words used before the lesson that teaches them
+    (`--early <level>` lists them) and Sinetron/Radio/dialogue median length
+    per level (a level shorter than the one before is warned). Advisory
+    except the shown-position check.
+13. **Upper-level exercise kinds** (same lesson engine, `kabar.lesson/v1`):
+    `reading` (a longer text, optional title/audio/meaning, 2–6 questions in
+    the learner's language, right only when all are), `writing` (prompt,
+    optional `min_words`, a model `sample` + `sample_meaning`, a 2–6 point
+    `checklist`; the learner self-checks, like an open translation) and
+    `speaking_prompt` (prompt, sample, checklist; practice, ungraded).
+    Fixture: `fixtures/lessons/bipa5.long.yaml`. They only send their
+    `words:` to review. An app build older than this rejects a content
+    bundle that uses them (the bundle check fails, nothing breaks silently),
+    so ship the app before content that uses them.
+12. **Arabic-script pronunciation** (`kabar_core::pron`, guide rows in
+    `crates/app/src/pron.rs`; scheme in the module doc). Arabic letters plus
+    پ for p (Mohamed approved the change 2026-12-02, «غيّرها»): ŋ is «نْغ», ŋg
+    «نْج», ŋk «نْك», ny «نْي»; the weak e is a bare kasra whose syllable the
+    app shows faded (`PronRun.weak` → `.pron-weak`, ZWJs keep the letters
+    joined across the span). e comes from `content/pron/id.tsv` (g2p_id),
+    then `content/pron/overrides.tsv` (é/è open, ê weak), then the rules: a
+    final e is open, and in Javanese so is an e in a closed final syllable
+    except krama -aken and the listed ə words (wontên, sênêng). g2p_id has no
+    names, months or many loanwords: add them as `id` overrides (Indonesia,
+    Mesir, Desember). Javanese pron stays unverified. Golden lists:
+    `must_be_open_e_indonesian`, `javanese_open_and_weak_e` in
+    `crates/core/src/pron/tests.rs`; `kabar-tools pron show --lang jv <words>`
+    prints codes and script.
 
 ## 8. Testing
 
@@ -471,7 +508,9 @@ Rules (Mohamed's decisions; all in force):
 - Shared plumbing with Batna: `docs/INFRA_PARITY.md` (audit F24, same file
   in both repos). A fix there says in its PR whether Batna needs it too.
 
-## 9. Current state (2026-11-24)
+## 9. Current state (2026-12-02)
+
+Curriculum fix round (2026-12-02), from the 2026-12-01 critique (`/mnt/project-files/kabar/critique-2026-12-01*.md`, brief and follow-ups in `/mnt/project-files/kabar/FIX-BRIEF-2026-12-02.md`): options shuffled from the first showing; ~45 core words moved into BIPA 1–2; yang + passive and -kan/-i recycled in BIPA 3–4 reviews; KBBI spellings; 31 long texts (150–420 words) in BIPA 5–7; Javanese elders/shops addressed in krama from J1 ("market kit"), sampeyan = madya (Mohamed 2026-12-02); Madiun and krama madya recognition slides in J5; Javanese frequency list rebuilt without Arek forms; J1 stories graded; ~1,230 new glosses; new Arabic-script pron rule (ng «نْغ», p «پ», faded weak e). Next rounds (Mohamed 2026-12-02): full Madiun and madya units (j4.u07/j5.u07), radio length growing by level.
 
 The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 
@@ -496,8 +535,20 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
 | Brand | K2 since 2026-11-08: kawung launcher icon on batik indigo; the same mark beside the name (`brand.rs`) |
 | Start over | «ابدأ من الأول» per level or the whole course (ported from Batna #1341): one synced marker `reset.<level>` / `reset.all` in `settings`, its row HLC is the cutoff; nothing deleted, undo removes it (see § 2 Start over) |
 | Coverage | 94.42% when last measured 2026-11-04 (floor 93) |
+| Arabic-script pronunciation | 2026-12-02 fix of the 2026-12-01 critique: ŋ «نْغ» vs ŋg «نْج», p «پ», faded weak e, ~140 `id` overrides (names, months, loanwords) and ~210 `jv` overrides plus the Javanese closed-final è rule (§ 7 rule 12). Javanese stays unverified; a full ~1,000-lemma Javanese list and the ɔ/o mark (critique #7) are still open |
 
 ### Open work and known gaps
+
+- Critique 2026-12-01 (code lane, 2026-12-02): options shuffled from the
+  first showing; `kabar-tools lint` (answer position, used-before-taught,
+  length per level); `reading` / `writing` / `speaking_prompt` kinds in the
+  player and level tests. No lesson uses the new kinds yet: content lanes
+  add them (BIPA 4+, J5). The dialect check now also scans Javanese grammar
+  entries, speech levels and gloss examples, advisory only (about 1,340
+  hits, mostly East-Javanese `nang` in gloss examples and deliberate
+  contrasts in grammar entries); turn `ADVISORY` off in `dialect.rs` once
+  they are fixed or allowed. The Javanese frequency list folds é/è/ê to e
+  from the next `kabar-tools freq jv` run.
 
 - #655 (longest option is the answer): measured by `kabar-tools demand`, held by the ratchet. Wrong options rewritten at BIPA 2–7 and J1–J6 (about 1,090 items, 2026-11-16): listening went from 46–90% to 7–36% per level, multiple choice from 37–71% to 16–35%; "pick the shortest" stays under ~35%. BIPA 1 (38/35%) was already under 40% and untouched. Left alone on purpose: single-word items whose distractors are pinned by `words:`, proper names, aksara/spelling pairs. All rewrites unverified until Mohamed reviews them.
 - #633 (BIPA 5–7 task demand): all six content batches merged (#642, #644, #645, #646, #647, #643); Arabic-only listen options are 0% at BIPA 5–7 and the ratchet holds them there. The README keeps "(aim)" on BIPA 5–7 CEFR labels: the mappings stay low-confidence and listening texts (17–28 words) are still short of C1 length. Drop it in `readme.rs cefr_label` only when Mohamed decides.
@@ -552,6 +603,10 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-02. Curriculum fix round from the 2026-12-01 critique across all levels (§ 9), with options shuffled from the first showing, new reading/writing/speaking kinds and the new pron rule.
+- 2026-12-02: critique fix (code): choice options shuffled from the first showing in lessons and level tests; `kabar-tools lint` (CI step "Level progression lint"); new exercise kinds `reading`, `writing`, `speaking_prompt` (§ 7 rules 12–13); dialect scan extended to grammar, speech levels and glosses (advisory); `freq jv` folds é/è/ê.
+
+- 2026-12-02: Arabic-script pronunciation (critique 2026-12-01 #4, Mohamed «غيّرها»): ŋ is «نْغ» and ŋg «نْج» (dengan ≠ tanggal), p is «پ», the weak e's syllable is faded (`PronRun`, `.pron-weak`); Javanese closed-final e is è except -aken and listed ə words; `id`/`jv` overrides fix Indonesia, Mesir, months, loanwords, ewu, esuk, enak, tempe (§ 7 rule 12).
 - 2026-12-01: the GitHub Actions in `.github/` are pinned to full commit SHAs (tag in a comment), checkouts that need no git credentials set `persist-credentials: false`, and wrangler is pinned to 4.169.1 (SonarQube Cloud and zizmor findings, Batna #1544). Bump a pin by replacing the SHA and its comment together.
 - 2026-12-01: Today's lesson button reopens the lesson left part-way on any device (Lanjut's synced position); a lesson's place goes up at once and as the app goes to the back (§ 2 Last place across devices, study-libs #56).
 - 2026-12-01: the code is now under the MIT License (`LICENSE`, Cargo `license = "MIT"`, Mohamed); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).

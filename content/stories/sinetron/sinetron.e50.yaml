@@ -261,6 +261,21 @@ new_words:
     ar_eg: يخطب (بنت)، يقدّم على (وظيفة)
     ar: يخطب، يتقدّم لـ
     en: to propose to, ask for the hand of; to apply for
+  - word: proyek
+    pos: noun
+    ar_eg: مشروع
+    ar: مشروع
+    en: project
+  - word: mitra
+    pos: noun
+    ar_eg: شريك (في الشغل)
+    ar: شريك
+    en: partner (business)
+  - word: kendala
+    pos: noun
+    ar_eg: عقبة، مشكلة
+    ar: عائق
+    en: obstacle, constraint
 questions:
   - id: q01
     type: multiple_choice
@@ -268,8 +283,8 @@ questions:
       ar_eg: نسبة رضا الشركا وصلت لكام؟
       ar: إلى كم ارتفعت نسبة رضا الشركاء؟
       en: What did partner satisfaction rise to?
-    options: ["enam puluh dua persen", "lima puluh lima persen", "delapan puluh delapan persen", "seratus persen"]
-    answer: 2
+    options: ["enam puluh dua persen", "lima puluh lima persen", "seratus persen", "delapan puluh delapan persen"]
+    answer: 3
   - id: q02
     type: fill_blank
     sentence: Demikian presentasi saya. Terima kasih atas ___.
@@ -278,15 +293,15 @@ questions:
       ar: وبهذا أختم عرضي. شكرًا على حسن إصغائكم.
       en: That concludes my presentation. Thank you for your attention.
     answers: [perhatiannya]
-    options: ["perhatiannya", "rekomendasinya", "latar belakangnya"]
+    options: ["rekomendasinya", "latar belakangnya", "perhatiannya"]
   - id: q03
     type: multiple_choice
     question_meaning:
       ar_eg: ليه بايو بعت لساري «متناميش بدري النهارده» في رأيك؟
       ar: في رأيك، لماذا أرسل بايو إلى ساري «لا تنامي مبكّرًا الليلة»؟
       en: Why do you think Bayu texted Sari "don't go to sleep early tonight"?
-    options: ["Karena ada pertandingan sepak bola.", "Karena dia tahu Karim akan datang, dan keluarga pasti menelepon Sari malam itu.", "Karena dia ingin meminjam uang.", "Karena Pak Budi sakit."]
-    answer: 1
+    options: ["Karena ada pertandingan sepak bola.", "Karena dia ingin meminjam uang kepada Pak Budi untuk membuka usaha baru di Kairo.", "Karena Pak Budi sakit.", "Karena dia tahu Karim akan datang, dan keluarga pasti menelepon Sari malam itu."]
+    answer: 3
   - id: q04
     type: listen
     text: Bapak nggak bisa jawab sendiri malam ini. Bapak harus musyawarah dulu sama keluarga, terutama sama Sari.
@@ -294,8 +309,8 @@ questions:
       ar_eg: باك بودي ردّ على كريم بإيه؟
       ar: بمَ أجاب باك بودي كريمًا؟
       en: What is Pak Budi's answer to Karim?
-    options: ["Dia langsung setuju.", "Dia menolak.", "Dia akan bermusyawarah dulu dengan keluarga dan Sari.", "Dia meminta Karim belajar krama lagi."]
-    answer: 2
+    options: ["Dia langsung setuju tanpa bertanya kepada siapa pun.", "Dia akan bermusyawarah dulu dengan keluarga dan Sari.", "Dia menolak.", "Dia meminta Karim belajar krama lagi."]
+    answer: 1
     meaning:
       ar_eg: مقدرش أردّ لوحدي الليلة. لازم أتشاور الأول مع العيلة، وأولهم ساري.
       ar: لا أستطيع أن أجيب وحدي الليلة. لا بدّ أن أتشاور أوّلًا مع العائلة، وفي مقدّمتها ساري.

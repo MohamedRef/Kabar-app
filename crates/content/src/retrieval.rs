@@ -108,7 +108,8 @@ pub(crate) fn target_text(e: &Value, all_answers: bool) -> String {
             let answer = list("answers").into_iter().next().unwrap_or_default();
             out.push(s("sentence").replacen("___", &answer, 1));
         }
-        "dictation" | "speaking" => out.push(s("text")),
+        "dictation" | "speaking" | "reading" => out.push(s("text")),
+        "writing" | "speaking_prompt" => out.push(s("sample")),
         _ => {}
     }
     out.join(" | ").to_lowercase()

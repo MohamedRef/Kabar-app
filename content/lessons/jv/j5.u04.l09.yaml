@@ -6,6 +6,34 @@ can_do:
   ar_eg: تسمع فويس نوت مخلوط اللغات وتفهم الشخص فين وهيتأخر قد إيه.
   ar: أن تستمع إلى رسالة صوتية مختلطة اللغات وتفهم أين المتحدث وكم سيتأخر.
   en: Follow a code-mixed voice note and catch where your friend is and how late he'll be.
+slides:
+  - title: Basa madya
+    body:
+      ar_eg: |
+        في الفويسات والسوق هتسمع كراما «متقصّر» اسمه madya: صاحبة الكوس، البياعة، الجيران الكبار في ماديون.
+        - napa = menapa (إيه)، niki = menika (ده)، niku (داك)، mawon = kemawon (بس)، ngoten = mekaten (كده).
+        - ajeng = badhe (هـ)، teng = dhateng (لـ / في)، pun = sampun (خلاص). وsampeyan = «حضرتك» اليومية.
+        افهمه، ورد إنت بالكراما الكامل (menapa، menika، kemawon، badhe، dhateng)، ومع الكبير خلّي أفعاله krama inggil.
+      ar: |
+        ستسمع في الرسائل الصوتية والسوق كراما «مختصرة» اسمها madya: من صاحبة السكن والبائعة وكبار الجيران في ماديون.
+        - napa = menapa (ماذا)، وniki = menika (هذا)، وniku (ذاك)، وmawon = kemawon (فقط)، وngoten = mekaten (هكذا).
+        - ajeng = badhe (سـ)، وteng = dhateng (إلى / في)، وpun = sampun (قد). وsampeyan «أنت» اليومية.
+        افهمها، وأجب أنت بالكراما التامة (menapa، menika، kemawon، badhe، dhateng)، واجعل أفعال الكبير krama inggil.
+      en: |
+        In voice notes and at the market you'll hear a "shortened" krama called madya: your landlady, a seller, older neighbours in Madiun.
+        - napa = menapa (what), niki = menika (this), niku (that), mawon = kemawon (just), ngoten = mekaten (like that).
+        - ajeng = badhe (going to), teng = dhateng (to / at), pun = sampun (already). sampeyan is the everyday polite "you".
+        Understand it, and answer in full krama (menapa, menika, kemawon, badhe, dhateng), keeping an elder's actions krama inggil.
+    grammar: jv.speechlevel.madya
+    examples:
+      - text: Sampeyan ajeng tumbas napa, Mas?
+        ar_eg: عايز تشتري إيه يا أستاذ؟ (madya؛ بالكراما الكامل badhe … menapa)
+        ar: ماذا تريد أن تشتري يا سيدي؟ (madya؛ وبالكراما التامة badhe … menapa)
+        en: What would you like to buy? (madya; full krama badhe … menapa)
+      - text: Menika kemawon, Bu.
+        ar_eg: ده بس يا طنط. (ردّك بالكراما الكامل لما البياعة تقول Niki mawon?)
+        ar: هذا فقط يا سيدتي. (جوابك بالكراما التامة حين تقول البائعة Niki mawon?)
+        en: Just this one, ma'am. (your full-krama answer when the seller says Niki mawon?)
 exercises:
   - id: e01
     type: listen
@@ -132,6 +160,34 @@ exercises:
       - Sabar ya, aku telat, dalane macet banget.
       - Sabar ya, aku telat, macet.
     words: [sabar, telat, macet]
+  - id: e09
+    type: listen
+    text: Mas, sampeyan ajeng teng pundi? Pun dhahar?
+    question:
+      ar_eg: صاحبة الكوس بعتتلك فويس بالـ madya. بتسأل على إيه؟
+      ar: أرسلت لك صاحبة السكن رسالة صوتية بالـ madya. عمَّ تسأل؟
+      en: Your landlady sends a voice note in madya. What is she asking?
+    options: [إنت فين ولسه هتاكل إيه؟, إنت راجع إمتى ومعاك فلوس؟, إنت رايح فين، وكلت ولا لسه؟]
+    answer: 2
+    meaning:
+      ar_eg: يا ابني، إنت رايح فين؟ كلت؟
+      ar: يا بني، إلى أين أنت ذاهب؟ هل أكلت؟
+      en: Mas, where are you off to? Have you eaten?
+    words: [pundi, dhahar]
+  - id: e10
+    type: multiple_choice
+    question: Mas, sampeyan ajeng teng pundi? Pun dhahar?
+    question_meaning:
+      ar_eg: أحسن رد بالكراما الكامل إيه؟
+      ar: ما أفضل جواب بالكراما التامة؟
+      en: What is the best answer in full krama?
+    options: ['Kula badhe dhateng kampus, Bu. Sampun, matur nuwun.', 'Aku arep neng kampus, Bu. Wis.', 'Kula ajeng teng kampus, Bu. Pun.']
+    answer: 0
+    explain:
+      ar_eg: ajeng = badhe، teng = dhateng، pun = sampun. إنت رد بالكراما الكامل. التانية نجوكو، والتالتة madya منك للكبيرة.
+      ar: ajeng = badhe، وteng = dhateng، وpun = sampun، فأجب بالكراما التامة. أما الثانية فنغوكو، والثالثة madya منك إلى الكبيرة.
+      en: ajeng = badhe, teng = dhateng, pun = sampun; answer in full krama. The second is ngoko, the third madya from you to an elder.
+    words: [badhe, dhateng, sampun]
 dialogue:
   title: Ing stasiun
   lines:

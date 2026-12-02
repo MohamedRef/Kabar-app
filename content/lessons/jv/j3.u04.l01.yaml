@@ -27,10 +27,10 @@ slides:
         ar_eg: لا مؤاخذة يا حاج.
         ar: عفوًا يا سيدي.
         en: Excuse me, sir.
-      - text: Nyuwun sewu, Bu, kula badhe taken.
-        ar_eg: لا مؤاخذة يا حاجة، عايز أسأل سؤال.
-        ar: عفوًا يا سيدتي، أريد أن أسأل.
-        en: Excuse me, ma'am, I'd like to ask something.
+      - text: Nyuwun sewu, Bu, kula badhe nyuwun pirsa.
+        ar_eg: لا مؤاخذة يا حاجة، عايز أسأل سؤال. (لحد أكبر منك nyuwun pirsa؛ taken = يسأل بكراما عادية)
+        ar: عفوًا يا سيدتي، أريد أن أسأل. (لمن هو أكبر nyuwun pirsa، وtaken = يسأل بالكراما العادية)
+        en: Excuse me, ma'am, may I ask something? (to an elder, nyuwun pirsa; taken = ask, in plain krama)
   - title: sapa → sinten
     body:
       ar_eg: |
@@ -162,9 +162,9 @@ exercises:
   - id: e02
     type: listen
     text: Panjenengan saking pundi?
-    options: ['Panjenengan sinten?', 'Panjenengan badhe dhateng pundi?', 'Panjenengan saking pundi?']
+    options: ['Panjenengan sinten?', 'Nyuwun sewu, Mas, kula badhe taken.', 'Panjenengan saking pundi?']
     answer: 2
-    words: [saking, pundi]
+    words: [saking, pundi, sinten, taken]
   - id: e03
     type: multiple_choice
     question: Panjenengan saking pundi?
@@ -181,39 +181,39 @@ exercises:
     words: [saking, pundi, pendhapa, sinten]
   - id: e04
     type: fill_blank
-    sentence: Nyuwun sewu, Bu, Pasar Beringharjo ing ___?
+    sentence: Nyuwun sewu, Mas, kula badhe taken. Pasar Beringharjo ing ___?
     meaning:
-      ar_eg: لا مؤاخذة يا حاجة، سوق بيرينجهارجو فين؟
-      ar: عفوًا يا سيدتي، أين سوق بيرينغهارجو؟
-      en: Excuse me, ma'am, where is Pasar Beringharjo?
+      ar_eg: لا مؤاخذة يا كابتن (شاب في سنك)، عايز أسأل. سوق بيرينجهارجو فين؟
+      ar: عفوًا يا أخي (شاب في مثل سنك)، أريد أن أسأل. أين سوق بيرينغهارجو؟
+      en: Excuse me (to a young man your age), may I ask? Where is Pasar Beringharjo?
     options: [menapa, sinten, ngendi, pundi]
     answers: [pundi]
     explain:
-      ar_eg: 'ngendi نجوكو، وبعد Nyuwun sewu وBu لازم الكراما: ing pundi = di mana.'
-      ar: 'ngendi من النغوكو، وبعد Nyuwun sewu يلزم الكراما: ing pundi = di mana.'
-      en: ngendi is ngoko; after Nyuwun sewu and Bu, keep it krama — ing pundi = di mana.
-    words: [pundi]
+      ar_eg: 'ngendi نجوكو، وبعد Nyuwun sewu وkula badhe taken لازم تكمل كراما: ing pundi = di mana. ومع حد في سنك taken كفاية.'
+      ar: 'ngendi من النغوكو، وبعد Nyuwun sewu وkula badhe taken يلزم الكراما: ing pundi = di mana. وtaken تكفي مع من في سنك.'
+      en: ngendi is ngoko; after Nyuwun sewu and kula badhe taken, keep it krama — ing pundi = di mana. With someone your age, taken is enough.
+    words: [pundi, taken]
   - id: e05
     type: build_sentence
     source:
       ar_eg: لا مؤاخذة يا حاجة، عايز أسأل. (بالكراما)
       ar: عفوًا يا سيدتي، أريد أن أسأل. (بالكراما)
       en: Excuse me, ma'am, I'd like to ask. (krama)
-    answer: Nyuwun sewu, Bu, kula badhe taken.
+    answer: Nyuwun sewu, Bu, kula badhe nyuwun pirsa.
     distractors: [takon, aku]
     explain:
-      ar_eg: taken = takon (يسأل) بالكراما، وkula بدل aku.
-      ar: taken = takon (يسأل) بالكراما، وkula بدل aku.
-      en: taken is krama for takon (ask), and kula replaces aku.
-    words: [nyuwun sewu, kula, badhe, taken]
+      ar_eg: لحد أكبر منك «أسأل» = nyuwun pirsa (أطلب أعرف، أدب أكتر). taken = takon بالكراما العادية، لحد في سنك. وkula بدل aku.
+      ar: لمن هو أكبر يقال nyuwun pirsa (أطلب أن أعرف، وهي أكثر أدبًا)، أما taken = takon بالكراما العادية فلمن في سنك، وkula بدل aku.
+      en: To an elder "ask" is nyuwun pirsa (literally "request to know", more respectful); taken, plain krama for takon, is for someone your age. kula replaces aku.
+    words: [nyuwun sewu, kula, badhe, pirsa]
   - id: e06
     type: speaking
-    text: Nyuwun sewu, Pak, kula badhe taken. Pura Pakualaman ing pundi?
+    text: Nyuwun sewu, Pak, kula badhe nyuwun pirsa. Pura Pakualaman ing pundi?
     meaning:
       ar_eg: لا مؤاخذة يا حاج، عايز أسأل. بورا باكوالامان فين؟
       ar: عفوًا يا سيدي، أريد أن أسأل. أين بورا باكوالامان؟
       en: Excuse me, sir, may I ask? Where is Pura Pakualaman?
-    words: [nyuwun sewu, taken, pundi]
+    words: [nyuwun sewu, pirsa, pundi]
   - id: e07
     type: multiple_choice
     question: Menapa menika? — Menika pendhapa.
@@ -264,9 +264,9 @@ new_words:
     en: who (ngoko sapa, Indonesian siapa), krama
   - word: taken
     pos: verb
-    ar_eg: يسأل (takon ← bertanya)، كراما
-    ar: يسأل (takon ← bertanya)، كراما
-    en: to ask (ngoko takon, Indonesian bertanya), krama
+    ar_eg: يسأل (takon ← bertanya)، كراما. ولحد أكبر منك nyuwun pirsa
+    ar: يسأل (takon ← bertanya)، كراما. ولمن هو أكبر nyuwun pirsa
+    en: to ask (ngoko takon, Indonesian bertanya), krama; to an elder say nyuwun pirsa
   - word: pendhapa
     pos: noun
     ar_eg: قاعة مفتوحة بعواميد قدام البيت الجاوي أو القصر

@@ -94,7 +94,7 @@
       "required": ["id", "type"],
       "properties": {
         "id": { "type": "string", "pattern": "^e[0-9]{2}$", "description": "e01, e02, ...; unique in the lesson. Lanjut resumes by it." },
-        "type": { "enum": ["multiple_choice", "match_pairs", "translate", "build_sentence", "listen", "fill_blank", "dictation", "speaking"] },
+        "type": { "enum": ["multiple_choice", "match_pairs", "translate", "build_sentence", "listen", "fill_blank", "dictation", "speaking", "reading", "writing", "speaking_prompt"] },
         "explain": { "$ref": "#/$defs/localized" },
         "words": { "$ref": "#/$defs/string_list", "description": "Lemmas this exercise trains." }
       },
@@ -194,6 +194,55 @@
             "meaning": { "$ref": "#/$defs/localized" }
           },
           "required": ["text", "meaning"]
+        },
+        {
+          "description": "Long reading (BIPA 4+, J5): one longer text, then 2-6 questions answered on one screen.",
+          "properties": {
+            "type": { "const": "reading" },
+            "title": { "$ref": "#/$defs/text" },
+            "text": { "$ref": "#/$defs/text" },
+            "audio": { "type": "string" },
+            "meaning": { "$ref": "#/$defs/localized" },
+            "questions": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 6,
+              "items": {
+                "type": "object",
+                "required": ["question", "options", "answer"],
+                "properties": {
+                  "question": { "$ref": "#/$defs/localized" },
+                  "options": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "$ref": "#/$defs/localized" } },
+                  "answer": { "type": "integer", "minimum": 0, "maximum": 3 }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["text", "questions"]
+        },
+        {
+          "description": "Write a short text, then compare with the model answer and tick the self-check list.",
+          "properties": {
+            "type": { "const": "writing" },
+            "prompt": { "$ref": "#/$defs/localized" },
+            "min_words": { "type": "integer", "minimum": 0 },
+            "sample": { "$ref": "#/$defs/text" },
+            "sample_meaning": { "$ref": "#/$defs/localized" },
+            "checklist": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "$ref": "#/$defs/localized" } }
+          },
+          "required": ["prompt", "sample", "checklist"]
+        },
+        {
+          "description": "Talk freely about a prompt (practice), then compare with the model answer and the self-check list.",
+          "properties": {
+            "type": { "const": "speaking_prompt" },
+            "prompt": { "$ref": "#/$defs/localized" },
+            "sample": { "$ref": "#/$defs/text" },
+            "sample_meaning": { "$ref": "#/$defs/localized" },
+            "checklist": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "$ref": "#/$defs/localized" } }
+          },
+          "required": ["prompt", "sample", "checklist"]
         }
       ],
       "unevaluatedProperties": false

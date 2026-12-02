@@ -113,6 +113,21 @@ scenes:
           ar_eg: "كلمات: lha = طب، أهو، ما (للاستغراب)؛ sae = كويس / حلو (krama لـ apik)."
           ar: "مفردات: lha = حسنًا، ها (للتنبيه والتعجب)؛ sae = حسن / جيد (krama لـ apik)."
           en: "Words: lha = well, so, see (surprise or emphasis); sae = good, nice (krama for apik)."
+      - speaker: Pak Harjo
+        text: "Dadi: kalih kanca, ngoko. Kalih Bapak, krama. Nggih?"
+        ar_eg: "يعني: مع الصاحب نجوكو، ومع الأستاذ كراما. ماشي؟"
+        ar: "إذن: مع الصديق نغوكو، ومع الأستاذ كراما. حسنًا؟"
+        en: "So: with a friend, ngoko. With Bapak, krama. All right?"
+      - speaker: Karim
+        text: "Inggih, Pak. Kalih kanca, ngoko. Kalih panjenengan, krama."
+        ar_eg: "حاضر يا أستاذ. مع الصحاب نجوكو، ومع حضرتك كراما."
+        ar: "نعم يا سيّدي. مع الأصدقاء نغوكو، ومع حضرتك كراما."
+        en: "Yes, sir. With friends, ngoko. With you, krama."
+      - speaker: Pak Harjo
+        text: "Sae, Nak! Benjing enjing kita sinau, nggih."
+        ar_eg: "كويس يا ابني! بكرة الصبح نذاكر، ماشي."
+        ar: "جيّد يا بنيّ! غدًا صباحًا ندرس، حسنًا."
+        en: "Good, son! Tomorrow morning we study, all right."
       - speaker: Narrator
         text: "Kaca patbelas. Ngoko, krama, krama inggil. Siji pitakon."
         ar_eg: "صفحة أربعتاشر. نجوكو، كراما، كراما إنجيل. سؤال واحد."
@@ -160,8 +175,8 @@ questions:
       ar_eg: كريم غلط في إيه في المحطة؟
       ar: ما خطأ كريم في المحطة؟
       en: What was Karim's mistake at the station?
-    options: ["He spoke Indonesian.", "He used ngoko with an elder.", "He forgot to say salam."]
-    answer: 1
+    options: ["He spoke Indonesian.", "He forgot to say salam.", "He used ngoko with an elder."]
+    answer: 2
   - id: q02
     type: fill_blank
     sentence: Pak Harjo... ___ sampun dhahar?
@@ -170,15 +185,15 @@ questions:
       ar: يا باك هارجو... هل تناولت طعامك يا سيدي؟
       en: Pak Harjo... have you eaten, sir?
     answers: [panjenengan]
-    options: ["panjenengan", "kowe", "aku"]
+    options: ["kowe", "panjenengan", "aku"]
   - id: q03
     type: multiple_choice
     question_meaning:
       ar_eg: مع البيّاع، تقول «كلت؟» إزاي؟
       ar: مع البائع، كيف تقول «هل أكلت؟»؟
       en: With a seller, how do you say "have you eaten?"?
-    options: ["Kowe wis mangan?", "Sampeyan sampun nedha?", "Panjenengan sampun dhahar?"]
-    answer: 1
+    options: ["Sampeyan sampun nedha?", "Kowe wis mangan?", "Panjenengan sampun dhahar?"]
+    answer: 0
   - id: q04
     type: translate
     direction: from_target

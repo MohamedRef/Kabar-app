@@ -12,6 +12,13 @@ pub fn words(text: &str) -> impl Iterator<Item = String> + '_ {
         .map(|w| w.nfc().flat_map(char::to_lowercase).collect())
 }
 
+/// A Javanese word as the course writes it: the dictionary accents é, è
+/// and ê (precomposed or combining) fold to plain e, so "dhèwèké" and
+/// "dheweke" count as one word.
+pub fn fold_jv(word: &str) -> String {
+    word.nfd().filter(|c| !matches!(c, '\u{0300}' | '\u{0301}' | '\u{0302}')).nfc().collect()
+}
+
 /// True for a plausible Latin-script dictionary word: lowercase a–z (plus é
 /// for Javanese), optionally hyphenated (anak-anak, mlaku-mlaku).
 pub fn is_latin_word(word: &str) -> bool {

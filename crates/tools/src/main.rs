@@ -25,6 +25,7 @@ mod hashscan;
 mod ids;
 mod kaikki;
 mod levels;
+mod lint;
 mod packs;
 mod paths;
 mod pron;
@@ -86,6 +87,8 @@ enum Command {
     Demand(demand::Args),
     /// Share of closed exercises with an `explain`, per level (#140).
     Explains(explains::Args),
+    /// Level progression: answer position, words used before taught, text length per level.
+    Lint(lint::Args),
     /// Surabaya and Semarang forms left in the Javanese track (Jogja + Madiun only).
     Dialect(dialect::Args),
     /// Regenerate `schemas/*.schema.json` from the Rust content types.
@@ -131,6 +134,7 @@ fn dispatch(cli: Cli) -> Result<()> {
         Command::Demand(args) => demand::run(&root, args),
         Command::Explains(args) => explains::run(&root, args),
         Command::Dialect(args) => dialect::run(&root, args),
+        Command::Lint(args) => lint::run(&root, args),
         Command::Schemas { check } => schemas::run(&root, check),
         Command::Readme { check } => readme::run(&root, check),
         Command::Validate => validate(&root),

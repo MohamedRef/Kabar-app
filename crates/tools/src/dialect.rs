@@ -2,6 +2,16 @@
 //! Javanese track, which teaches only Yogyakarta and Madiun speech
 //! (`content/javanese/dialect-guard.yaml`). CI fails on any hit outside the
 //! guard's `allow:` list (#636); `--warn` only prints annotations.
+//!
+//! Checked: Javanese lessons, Radio and Sinetron, the Javanese grammar
+//! entries (`content/grammar/jv`), the speech-level table's word forms and
+//! examples, and the example sentences of the Javanese glosses. A YAML file
+//! is allowed by its id or path; a JSONL row by `<file>:<id>` (speech
+//! levels) or `<file>:<word>` (glosses), or the whole file by its path.
+//! Grammar entries, speech levels and glosses are advisory for now (their
+//! hits print as warnings and never fail): grammar entries contrast the
+//! forms on purpose, and the glosses come from an East Javanese corpus. Make
+//! them strict once their allow entries and fixes are in (`ADVISORY`).
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -60,6 +70,55 @@ fn yaml_files(dir: &Path) -> Result<Vec<PathBuf>> {
     Ok(out)
 }
 
+/// Grammar entries, speech levels and glosses only warn (see the module docs).
+const ADVISORY: bool = true;
+
+/// One scanned file or row: the name shown, the keys that allow it, its texts.
+type Unit = (String, Vec<String>, Vec<String>);
+
+const SPEECH_LEVELS: &str = "content/javanese/speech-levels.jsonl";
+
+fn jsonl_files(dir: &Path) -> Result<Vec<PathBuf>> {
+    let mut out: Vec<PathBuf> = match fs::read_dir(dir) {
+        Ok(rd) => rd.filter_map(|e| e.ok().map(|e| e.path())).collect(),
+        Err(_) => return Ok(Vec::new()),
+    };
+    out.retain(|p| p.extension().is_some_and(|x| x == "jsonl"));
+    out.sort();
+    Ok(out)
+}
+
+/// One unit per row of the JSONL file `rel`: shown as `<rel>:<key>`, allowed
+/// by that name or the file's path, scanning only the strings under `fields`
+/// (the Javanese, not the Arabic or English notes).
+fn jsonl_rows(root: &Path, rel: &str, key: &str, fields: &[&str]) -> Result<Vec<Unit>> {
+    let Ok(text) = fs::read_to_string(root.join(rel)) else { return Ok(Vec::new()) };
+    let mut out = Vec::new();
+    for (n, line) in text.lines().enumerate().filter(|(_, l)| !l.trim().is_empty()) {
+        let row: Value = serde_json::from_str(line).map_err(|e| anyhow!("{rel}:{}: {e}", n + 1))?;
+        let id = row.get(key).and_then(Value::as_str).unwrap_or_default();
+        let mut texts = Vec::new();
+        for f in fields {
+            if let Some(v) = row.get(*f) {
+                if *f == "examples" {
+                    // Example sentences: their target text only.
+                    for e in v.as_array().into_iter().flatten() {
+                        match e {
+                            Value::String(s) => texts.push(s.as_str()),
+                            _ => texts.extend(e.get("text").and_then(Value::as_str)),
+                        }
+                    }
+                } else {
+                    strings(v, &mut texts);
+                }
+            }
+        }
+        let name = format!("{rel}:{id}");
+        out.push((name.clone(), vec![name, rel.to_owned()], texts.into_iter().map(str::to_owned).collect()));
+    }
+    Ok(out)
+}
+
 pub fn run(root: &Root, args: Args) -> Result<()> {
     report_to(root, args, &mut std::io::stdout().lock())
 }
@@ -83,16 +142,36 @@ pub fn report_to(root: &Root, args: Args, out: &mut dyn std::io::Write) -> Resul
             files.push(f);
         }
     }
-    let mut total = 0;
+    let strict_files = files.len();
+    files.extend(yaml_files(&root.path().join("content/grammar/jv"))?);
+    // (name shown, keys that allow it, texts to scan)
+    let mut units: Vec<Unit> = Vec::new();
     for f in &files {
         let doc = kabar_content::yaml_value(f).map_err(|e| anyhow!("{e}"))?;
-        let id = doc.get("id").and_then(Value::as_str).unwrap_or_default();
+        let id = doc.get("id").and_then(Value::as_str).unwrap_or_default().to_owned();
         let name = f.strip_prefix(root.path()).unwrap_or(f).display().to_string();
-        if allowed(id) || allowed(&name) {
-            continue;
-        }
         let mut texts = Vec::new();
         strings(&doc, &mut texts);
+        let texts = texts.into_iter().map(str::to_owned).collect();
+        units.push((name.clone(), vec![id, name], texts));
+    }
+    units.extend(jsonl_rows(
+        root.path(),
+        SPEECH_LEVELS,
+        "id",
+        &["ngoko", "madya", "krama", "krama_inggil", "krama_andhap", "examples"],
+    )?);
+    for f in jsonl_files(&root.path().join("content/glosses/jv"))? {
+        let rel = f.strip_prefix(root.path()).unwrap_or(&f).display().to_string();
+        units.extend(jsonl_rows(root.path(), &rel, "word", &["examples"])?);
+    }
+    let checked = units.len();
+    let (mut total, mut advisory) = (0, 0);
+    for (i, (name, keys, texts)) in units.iter().enumerate() {
+        let strict = i < strict_files || !ADVISORY;
+        if keys.iter().any(|k| !k.is_empty() && allowed(k)) {
+            continue;
+        }
         let mut hits: BTreeMap<&str, usize> = BTreeMap::new();
         for t in texts {
             for form in found(t, &forms) {
@@ -102,15 +181,23 @@ pub fn report_to(root: &Root, args: Args, out: &mut dyn std::io::Write) -> Resul
         if hits.is_empty() {
             continue;
         }
-        total += hits.values().sum::<usize>();
         let list: Vec<String> = hits.iter().map(|(w, n)| format!("{w}×{n} → {}", table[*w])).collect();
+        if !strict {
+            advisory += hits.values().sum::<usize>();
+            writeln!(out, "{name} (advisory): {}", list.join("; "))?;
+            continue;
+        }
+        total += hits.values().sum::<usize>();
         if args.warn {
             writeln!(out, "::warning file={name},title=Javanese outside Jogja/Madiun::{}", list.join("; "))?;
         } else {
             writeln!(out, "{name}: {}", list.join("; "))?;
         }
     }
-    writeln!(out, "{total} Surabaya/Semarang form(s) in {} Javanese files checked", files.len())?;
+    writeln!(
+        out,
+        "{total} Surabaya/Semarang form(s) in {checked} Javanese files and rows checked, plus {advisory} advisory (grammar, speech levels, glosses)"
+    )?;
     if total > 0 && !args.warn {
         anyhow::bail!("use the Mataraman forms in {FILE}");
     }
@@ -149,6 +236,12 @@ mod tests {
             "id: e1\nlanguage: jv\nlines: [\"rek, piye?\", ayo rek, 3]\n",
         );
         s.write("content/stories/sinetron/e2.yaml", "id: e2\nlanguage: id\nlines: [gak apa-apa]\n");
+        s.write("content/grammar/jv/jv.x.yaml", "id: jv.x\nexamples:\n  - text: Sik, rek.\n");
+        s.write(SPEECH_LEVELS, "{\"id\":\"no\",\"ngoko\":[\"ora\",\"gak\"],\"note\":{\"en\":\"not gak\"}}\n");
+        s.write(
+            "content/glosses/jv/batch-001.jsonl",
+            "{\"word\":\"ora\",\"examples\":[{\"text\":\"Aku gak lunga.\",\"translation\":{\"en\":\"rek\"}}]}\n",
+        );
         s
     }
 
@@ -164,7 +257,10 @@ mod tests {
             [
                 "content/lessons/jv/j1.u01.l01.yaml: gak×1 → ora; rek×1 → mas, mbak",
                 "content/stories/sinetron/e1.yaml: rek×2 → mas, mbak",
-                "4 Surabaya/Semarang form(s) in 5 Javanese files checked",
+                "content/grammar/jv/jv.x.yaml (advisory): rek×1 → mas, mbak",
+                "content/javanese/speech-levels.jsonl:no (advisory): gak×1 → ora",
+                "content/glosses/jv/batch-001.jsonl:ora (advisory): gak×1 → ora",
+                "4 Surabaya/Semarang form(s) in 8 Javanese files and rows checked, plus 3 advisory (grammar, speech levels, glosses)",
             ],
             "allowed files and the Indonesian episode are skipped"
         );
@@ -187,7 +283,10 @@ mod tests {
         s.write(FILE, "forms:\n  cak: mas\n");
         let mut out = Vec::new();
         report_to(&s.root(), Args { warn: false }, &mut out).unwrap();
-        assert_eq!(crate::testkit::text(out), "0 Surabaya/Semarang form(s) in 5 Javanese files checked\n");
+        assert_eq!(
+            crate::testkit::text(out),
+            "0 Surabaya/Semarang form(s) in 8 Javanese files and rows checked, plus 0 advisory (grammar, speech levels, glosses)\n"
+        );
         std::fs::remove_file(s.path().join(FILE)).unwrap();
         assert!(run(&s.root(), Args { warn: true }).is_err());
     }

@@ -118,6 +118,21 @@ scenes:
         ar_eg: يا ماس، انت دلوقتي جاوي أكتر منّي!
         ar: يا ماس، صرت الآن أكثر جاويّةً منّي!
         en: Mas, you're more Javanese than me now!
+      - speaker: Karim
+        text: "Ora, Mas. Aku isih sinau."
+        ar_eg: "لأ يا ماس. أنا لسه بتعلّم."
+        ar: "لا يا ماس، ما زلت أتعلّم."
+        en: "No, Mas. I am still learning."
+      - speaker: Mbah Putri
+        text: "Mangga, Nak, Mas. Kita dhahar gudeg."
+        ar_eg: "اتفضّلوا يا ولاد. ناكل الجوديج."
+        ar: "تفضّلا يا بنيّ. لنأكل الغوديغ."
+        en: "Come, both of you. Let's eat the gudeg."
+      - speaker: Narrator
+        text: "Gudeg Wijilan legi tenan."
+        ar_eg: "جوديج ويجيلان مسكّر أوي."
+        ar: "غوديغ ويجيلان حلو جدًّا."
+        en: "The Wijilan gudeg is really sweet."
 new_words:
   - word: ndherek langkung
     ar_eg: عن إذنكم، هعدّي
@@ -153,8 +168,8 @@ questions:
       ar_eg: في جاوة، بتشاور بإيه؟
       ar: في جاوة، بماذا تشير؟
       en: In Java, what do you point with?
-    options: ["driji panuding", "jempol", "tangan kiwa"]
-    answer: 1
+    options: ["driji panuding", "tangan kiwa", "jempol"]
+    answer: 2
   - id: q02
     type: fill_blank
     sentence: Nuwun sewu... ndherek ___.
@@ -163,15 +178,15 @@ questions:
       ar: عذرًا... عن إذنكم، سأمرّ.
       en: Excuse me... may I pass.
     answers: [langkung]
-    options: ["langkung", "lenggah", "repot"]
+    options: ["lenggah", "langkung", "repot"]
   - id: q03
     type: multiple_choice
     question_meaning:
       ar_eg: لما حدّ يقولك «sampun repot-repot»، تردّ بإيه؟
       ar: حين يقول لك أحدهم «sampun repot-repot»، بماذا تردّ؟
       en: When someone says "sampun repot-repot", what do you reply?
-    options: ["Mboten repot.", "Sugeng sare.", "Kula nuwun."]
-    answer: 0
+    options: ["Sugeng sare.", "Kula nuwun.", "Mboten repot."]
+    answer: 2
   - id: q04
     type: translate
     direction: from_target

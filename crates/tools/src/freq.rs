@@ -3,7 +3,9 @@
 //! Indonesian blends two CC BY-SA 4.0 sources: wordfreq's `small_id` list
 //! (Wikipedia + OpenSubtitles 2018 + Twitter) and hermitdave's OpenSubtitles
 //! 2018 counts, which adds depth for everyday spoken words. Javanese is
-//! counted from a Javanese Wikipedia dump (see `wiki.rs`).
+//! counted from NusaWrites and NusaX, plus a Javanese Wikipedia dump when it
+//! has been fetched (see `wiki.rs`). Javanese words are counted with é, è
+//! and ê folded to e, as the course writes them ([`crate::text::fold_jv`]).
 //!
 //! Scores are Zipf values (log10 of frequency per billion words). A word's
 //! score is the mean of the sources that have it, minus a small penalty when
@@ -66,10 +68,10 @@ pub fn run(root: &Root, cmd: Cmd) -> Result<()> {
             Ok(())
         }
         Cmd::Jv { top, dump } => {
-            let nusa = zipf_from_counts(count_csv_dir(&root.raw().join("nusa"))?);
+            let nusa = zipf_from_counts(fold_counts(count_csv_dir(&root.raw().join("nusa"))?));
             let dump = dump.unwrap_or_else(|| root.raw().join("jvwiki-pages-articles.xml.bz2"));
             let wiki = if dump.exists() {
-                zipf_from_counts(crate::wiki::count_words(&dump)?)
+                zipf_from_counts(fold_counts(crate::wiki::count_words(&dump)?))
             } else {
                 Scores::new()
             };
@@ -123,7 +125,10 @@ const JV_HEADER: &str = "\
 #   nusa: NusaWrites (NusaAlinea paragraphs + NusaKalimat, written by native speakers) and NusaX
 #         sentiment, Javanese parts, IndoNLP (Cahyawijaya, Winata et al.)
 #   jvwiki: Javanese Wikipedia articles (CC BY-SA 4.0), added when the dump is fetched on the Mac.
-# Caveat: everyday written Javanese, mostly ngoko; krama words rank lower than in polite speech.
+# Words are counted with é, è and ê folded to e (dhèwèké = dheweke), as the course writes them.
+# Caveats: everyday written Javanese, mostly ngoko; krama words rank lower than in polite speech.
+# NusaWrites/NusaX lean East Javanese (Arek forms such as ambek, onok, isok rank high, critique
+# 2026-12-01 #6): the course teaches Yogyakarta + Madiun only, so read ranks with care.
 # This derived list is shared under CC BY-SA 4.0.
 # Columns: rank, word, zipf (log10 per billion words), sources that list the word.
 ";
@@ -215,6 +220,15 @@ pub fn count_csv_dir(dir: &Path) -> Result<HashMap<String, u64>> {
         }
     }
     Ok(counts)
+}
+
+/// Counts with Javanese accents folded, merging "dhèwèké" into "dheweke".
+pub fn fold_counts(counts: HashMap<String, u64>) -> HashMap<String, u64> {
+    let mut out = HashMap::new();
+    for (w, c) in counts {
+        *out.entry(crate::text::fold_jv(&w)).or_default() += c;
+    }
+    out
 }
 
 /// `word count` lines (hermitdave format).
@@ -414,10 +428,14 @@ mod tests {
             "data/raw/nusa/a.csv",
             "id,text,label\n1,\"Aku mangan sega, kowe mangan apa?\",x\n2,Aku turu,y\n",
         );
-        s.write("data/raw/nusa/b.csv", "src_text,tgt_text\nSaya makan,Aku mangan\n");
+        s.write(
+            "data/raw/nusa/b.csv",
+            "src_text,tgt_text\nSaya makan,Aku mangan\nDia,dhèwèké dheweke dhewéké dhêwêkê\n",
+        );
         s.write("data/raw/nusa/readme.txt", "ignored");
         s.cli(&["freq", "jv"]).unwrap();
-        assert_eq!(words(&s, Lang::Jv)[..2], ["aku", "mangan"], "ties go by word");
+        assert_eq!(words(&s, Lang::Jv)[..3], ["dheweke", "aku", "mangan"], "accents fold; ties go by word");
+        assert!(!words(&s, Lang::Jv).iter().any(|w| w.contains(['é', 'è'])));
         assert!(read_list(&s.root().freq_list(Lang::Jv)).unwrap().iter().all(|r| r.sources == "nusa"));
         assert!(s.read("content/freq/jv.tsv").starts_with("# Kabar Javanese frequency list."));
 

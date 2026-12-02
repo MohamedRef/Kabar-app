@@ -63,14 +63,17 @@ slides:
         bukan ليها استخدامين حلوين كمان:
         - للتصحيح: Bukan kopi, tapi teh = مش قهوة، شاي. (tapi = بس / لكن)
         - في آخر الجملة = «مش كده؟»: Kamu orang Mesir, bukan? = إنت مصري، مش كده؟ وفي الكلام بيقولوا kan?
+        وhanya = بس، فقط: Bukan daging, hanya ikan = مش لحمة، سمك بس.
       ar: |
         ولـ bukan استعمالان آخران:
         - للاستدراك: Bukan kopi, tapi teh = ليس قهوة بل شاي. (tapi = لكن)
         - في ذيل الجملة = «أليس كذلك؟»: Kamu orang Mesir, bukan? وفي العامية kan?
+        وhanya = فقط: Bukan daging, hanya ikan = ليس لحمًا، سمك فقط.
       en: |
         Two more uses of bukan:
         - Correcting: Bukan kopi, tapi teh = Not coffee — tea. (tapi = but)
         - As a tag: Kamu orang Mesir, bukan? = You're Egyptian, aren't you? Casually: kan?
+        hanya = only: Bukan daging, hanya ikan = Not meat, only fish.
     grammar: id.negation.tidak-bukan
     examples:
       - text: Ini halal, bukan?
@@ -104,14 +107,14 @@ slides:
 exercises:
   - id: e01
     type: multiple_choice
-    question: Saya ___ makan daging.
+    question: Saya ___ makan daging, hanya ikan.
     options: [bukan, tidak]
     answer: 1
     explain:
-      ar_eg: makan فعل، يبقى tidak.
-      ar: makan فعل، فيُنفى بـ tidak.
-      en: makan is a verb, so tidak.
-    words: [tidak]
+      ar_eg: makan فعل، يبقى tidak. وhanya ikan = سمك بس.
+      ar: makan فعل، فيُنفى بـ tidak. وhanya ikan = سمك فقط.
+      en: makan is a verb, so tidak. hanya ikan = only fish.
+    words: [tidak, hanya]
   - id: e02
     type: listen
     text: Saya tahu, itu bukan daging.
@@ -160,22 +163,22 @@ exercises:
     words: [nggak, tahu, bukan]
   - id: e06
     type: speaking
-    text: Rumah ini bukan rumah saya, tapi nyaman.
+    text: Ini bukan rumah saya, hanya rumah teman. Tapi nyaman!
     meaning:
-      ar_eg: البيت ده مش بيتي، بس مريح.
-      ar: هذا ليس بيتي، لكنه مريح.
-      en: This isn't my house, but it's comfortable.
-    words: [bukan, nyaman]
+      ar_eg: ده مش بيتي، ده بيت صاحبي بس. بس مريح!
+      ar: هذا ليس بيتي، إنه بيت صديق فقط. لكنه مريح!
+      en: This isn't my house, only a friend's. But it's comfortable!
+    words: [bukan, hanya, nyaman]
   - id: e07
     type: fill_blank
-    sentence: Saya ___ makan daging. Saya tidak suka.
+    sentence: Saya ___ makan daging. Saya hanya makan ikan.
     meaning:
-      ar_eg: أنا مباكلش لحمة. مش بحبها.
-      ar: لا آكل اللحم. لا أحبه.
-      en: I don't eat meat. I don't like it.
+      ar_eg: أنا مباكلش لحمة. باكل سمك بس.
+      ar: لا آكل اللحم. آكل السمك فقط.
+      en: I don't eat meat. I only eat fish.
     options: [nggak, bukan, nyaman]
     answers: [nggak]
-    words: [nggak, daging, tidak]
+    words: [nggak, daging, hanya]
     explain:
       ar_eg: "قبل فعل بنقول nggak (= tidak بالعامية): nggak makan. bukan للأسماء، وnyaman = مريح."
       ar: قبل الفعل nggak (عامية tidak). bukan للأسماء.
@@ -248,6 +251,11 @@ new_words:
     ar_eg: مريح
     ar: مريح
     en: comfortable
+  - word: hanya
+    pos: adverb
+    ar_eg: بس، فقط
+    ar: فقط
+    en: only, just
 review:
   status: draft
   verified: false

@@ -14,16 +14,19 @@ slides:
         tanaman = نبات أو زرعة. menjahit = يخيّط.
         gambar = صورة أو رسمة، ومنها menggambar (يرسم).
         emas = دهب. وikan emas = سمكة زينة دهبي.
+        وعشان تقول الهواية صعبة ولا سهلة: mudah = سهل، sulit = صعب (وفي الكلام: gampang وsusah).
       ar: |
         memancing = يصطاد السمك بالصنّارة، وberkebun = يزرع في البستان (kebun = بستان، ستأتي لاحقًا).
         tanaman = نبات. menjahit = يخيط.
         gambar = صورة أو رسم، ومنها menggambar (يرسم).
         emas = ذهب، وikan emas = السمكة الذهبية.
+        ولوصف الهواية: mudah = سهل، sulit = صعب (وفي العامية gampang وsusah).
       en: |
         memancing = go fishing; berkebun = do gardening (kebun = garden, coming later).
         tanaman = plant. menjahit = sew.
         gambar = picture, drawing, the root of menggambar (draw).
         emas = gold, and ikan emas = goldfish.
+        Easy or hard? mudah = easy, sulit = difficult (in speech: gampang, susah).
     examples:
       - text: Kakek suka memancing di sungai.
         ar_eg: جدو بيحب يصطاد سمك في النهر.
@@ -53,7 +56,15 @@ exercises:
         ar_eg: زرعة، نبات
         ar: نبات
         en: plant
-    words: [memancing, berkebun, tanaman]
+      - text: mudah
+        ar_eg: سهل
+        ar: سهل
+        en: easy
+      - text: sulit
+        ar_eg: صعب
+        ar: صعب
+        en: difficult
+    words: [memancing, berkebun, tanaman, mudah, sulit]
   - id: e02
     type: match_pairs
     pairs:
@@ -128,33 +139,33 @@ exercises:
   - id: e07
     type: build_sentence
     source:
-      ar_eg: مامتي بتخيّط هدوم.
-      ar: أمّي تخيط ملابس.
-      en: My mother sews clothes.
-    answer: Ibu saya menjahit pakaian.
+      ar_eg: مامتي بتخيّط هدوم. ده مش سهل!
+      ar: أمّي تخيط ملابس. هذا ليس سهلًا!
+      en: My mother sews clothes. That's not easy!
+    answer: Ibu saya menjahit pakaian. Itu tidak mudah!
     distractors: [emas, gambar]
-    words: [menjahit]
+    words: [menjahit, mudah]
     explain:
-      ar_eg: Ibu saya + menjahit (بتخيّط) + pakaian. emas وgambar زيادة.
-      ar: Ibu saya menjahit pakaian. emas وgambar زائدتان.
-      en: Ibu saya + menjahit + pakaian. emas and gambar are extra.
+      ar_eg: Ibu saya + menjahit (بتخيّط) + pakaian. وItu tidak mudah = ده مش سهل. emas وgambar زيادة.
+      ar: Ibu saya menjahit pakaian. Itu tidak mudah. emas وgambar زائدتان.
+      en: Ibu saya + menjahit + pakaian. Itu tidak mudah = that's not easy. emas and gambar are extra.
   - id: e08
     type: translate
     direction: from_target
-    source_text: Saya punya ikan emas di rumah.
+    source_text: Menjahit itu sulit, tapi memancing mudah.
     answers_meaning:
-      ar_eg: [عندي سمكة دهبي في البيت, عندي سمك زينة دهبي في البيت]
-      ar: [لديّ سمكة ذهبية في البيت, عندي سمكة ذهبية في المنزل]
-      en: [I have a goldfish at home, 'I''ve got a goldfish at home']
-    words: [emas]
+      ar_eg: [الخياطة صعبة، بس صيد السمك سهل, الخياطة صعبة لكن الصيد سهل]
+      ar: [الخياطة صعبة، لكن صيد السمك سهل, الخياطة صعبة أما الصيد فسهل]
+      en: ['Sewing is difficult, but fishing is easy', 'Sewing is hard, but fishing is easy']
+    words: [menjahit, memancing, sulit, mudah]
   - id: e09
     type: speaking
-    text: Hobi saya berkebun dan memancing.
+    text: Hobi saya berkebun. Berkebun tidak sulit!
     meaning:
-      ar_eg: هوايتي الزراعة وصيد السمك.
-      ar: هوايتي الزراعة وصيد السمك.
-      en: My hobbies are gardening and fishing.
-    words: [berkebun, memancing]
+      ar_eg: هوايتي الزراعة. الزراعة مش صعبة!
+      ar: هوايتي الزراعة. والزراعة ليست صعبة!
+      en: My hobby is gardening. Gardening isn't difficult!
+    words: [berkebun, sulit]
   - id: e10
     type: multiple_choice
     question_meaning:
@@ -231,6 +242,16 @@ new_words:
     ar_eg: دهب
     ar: ذهب
     en: gold
+  - word: mudah
+    pos: adjective
+    ar_eg: سهل
+    ar: سهل
+    en: easy
+  - word: sulit
+    pos: adjective
+    ar_eg: صعب
+    ar: صعب
+    en: difficult, hard
 review:
   status: draft
   verified: false

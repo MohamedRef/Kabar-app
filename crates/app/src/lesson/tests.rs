@@ -89,7 +89,9 @@ pub(super) fn right_answer(ex: &Exercise) -> Answer {
         ),
         K::BuildSentence { answer, .. } => Answer::Text(answer.clone()),
         K::MatchPairs { .. } => Answer::Matched { missed: vec![] },
-        K::Speaking { .. } => Answer::Practiced,
+        K::Speaking { .. } | K::SpeakingPrompt { .. } => Answer::Practiced,
+        K::Reading { questions, .. } => Answer::Choices(questions.iter().map(|q| q.answer).collect()),
+        K::Writing { sample, .. } => Answer::Text(sample.clone()),
     }
 }
 
@@ -329,7 +331,8 @@ fn a_quoted_phrase_closes_its_quote_before_its_pronunciation() {
     let close = unit.find("»").expect("the closing quote is in the unit");
     let say = unit.find("class=\"say\"").expect("the phrase is said");
     assert!(close < say, "{unit}");
-    assert!(unit.find("سِلَامَاتْ").is_some_and(|pron| close < pron), "{unit}");
+    // The weak e of «se» is its own faded span, so look for the rest.
+    assert!(unit.find("لَامَاتْ").is_some_and(|pron| close < pron), "{unit}");
 }
 
 #[test]

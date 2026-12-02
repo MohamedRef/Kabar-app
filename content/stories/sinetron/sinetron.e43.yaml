@@ -263,6 +263,11 @@ new_words:
     ar_eg: نطق
     ar: نطق
     en: pronunciation
+  - word: kode
+    pos: noun
+    ar_eg: كود، رمز
+    ar: رمز
+    en: code (PIN, OTP)
 questions:
   - id: q01
     type: multiple_choice
@@ -270,8 +275,8 @@ questions:
       ar_eg: إيه اللي خضّ باك بودي؟
       ar: ما الذي أفزع باك بودي؟
       en: What gave Pak Budi a fright?
-    options: ["Bu Sri tidak punya uang kecil.", "Kaleng biskuitnya kosong.", "HP Bayu rusak.", "Kotak hitam yang bisa bicara."]
-    answer: 3
+    options: ["Kotak hitam yang bisa bicara.", "Bu Sri tidak punya uang kecil.", "Kaleng biskuitnya kosong.", "HP Bayu rusak."]
+    answer: 0
   - id: q02
     type: fill_blank
     sentence: Pelanggan cukup ___ kode ini pakai HP.
@@ -287,8 +292,8 @@ questions:
       ar_eg: ليه كريم مش عايز ساري تعرف دلوقتي في رأيك؟
       ar: في رأيك، لماذا لا يريد كريم أن تعرف ساري الآن؟
       en: Why do you think Karim doesn't want Sari to know yet?
-    options: ["Karena dia malu nilainya hanya enam puluh dua persen.", "Karena dia ingin memberi kejutan dan belum yakin akan ke Indonesia.", "Karena Sari tidak suka bahasa Jawa.", "Karena Nadia akan marah."]
-    answer: 1
+    options: ["Karena dia malu nilainya hanya enam puluh dua persen.", "Karena Sari tidak suka bahasa Jawa.", "Karena Nadia akan marah.", "Karena dia ingin memberi kejutan dan belum yakin akan ke Indonesia."]
+    answer: 3
   - id: q04
     type: listen
     text: Jangan pernah kasih PIN atau kode OTP ke siapa pun, walaupun orangnya ngaku dari bank.

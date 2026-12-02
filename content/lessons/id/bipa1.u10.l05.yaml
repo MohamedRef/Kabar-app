@@ -11,26 +11,29 @@ slides:
     body:
       ar_eg: |
         tiba = يوصل (أرسمي من datang وsampai): «Kapal tiba di pelabuhan.»
-        berani = جريء أو يجرؤ: «Kamu berani?» = تقدر تعملها؟
+        berani = جريء أو يجرؤ (مش «يقدر»؛ يقدر = bisa): «Kamu berani?» = عندك الجرأة؟ مش خايف؟
         beruntung = محظوظ (untung = حظ). ide = فكرة: «Ide bagus!»
         kenangan = ذكرى، من kenang (يفتكر بحنين). dewasa = كبير، بالغ. nyata = حقيقي: «Ini mimpi atau nyata?»
+        percaya = يصدّق: «Saya tidak percaya!» = «مش مصدّق!».
       ar: |
         tiba = يصل (أرسم من datang وsampai): «Kapal tiba di pelabuhan.»
         berani = جريء أو يجرؤ: «Kamu berani?» = أتجرؤ؟
         beruntung = محظوظ (untung = حظ). ide = فكرة: «Ide bagus!»
         kenangan = ذكرى، من kenang (يتذكّر بحنين). dewasa = راشد، بالغ. nyata = حقيقي: «Ini mimpi atau nyata?»
+        percaya = يصدّق: «Saya tidak percaya!» = «لا أصدّق!».
       en: |
         tiba = arrive (more formal than datang or sampai): "Kapal tiba di pelabuhan."
         berani = brave, dare: "Kamu berani?" = Do you dare?
         beruntung = lucky (untung = luck). ide = idea: "Ide bagus!"
         kenangan = memory, from kenang (remember fondly). dewasa = adult, grown-up. nyata = real: "Ini mimpi atau nyata?"
+        percaya = believe: "Saya tidak percaya!" = "I can't believe it!"
     examples:
       - text: Kapal kami tiba di pelabuhan jam tujuh pagi.
         ar_eg: المركب بتاعنا وصل المينا الساعة ٧ الصبح.
         ar: وصلت سفينتنا إلى الميناء في السابعة صباحًا.
         en: Our boat arrived at the harbour at seven in the morning.
       - text: Kamu berani snorkeling? — Berani!
-        ar_eg: تقدر تعمل سنوركلينج؟ — أقدر!
+        ar_eg: عندك الجرأة تعمل سنوركلينج؟ — أيوه، مش خايف!
         ar: أتجرؤ على الغطس السطحي؟ — نعم!
         en: Dare to go snorkelling? — I dare!
       - text: Foto ini kenangan liburan saya.
@@ -108,13 +111,13 @@ exercises:
       ar_eg: كسبت تذكرة ببلاش لجزيرة حلوة. إنت…؟
       ar: ربحت تذكرة مجانية إلى جزيرة جميلة. أنت…؟
       en: You won a free ticket to a beautiful island. You're…?
-    options: [beruntung, berani, nyata]
+    options: [beruntung, berani, percaya]
     answer: 0
     explain:
-      ar_eg: beruntung = محظوظ.
-      ar: beruntung = محظوظ.
-      en: beruntung = lucky.
-    words: [beruntung, berani, nyata]
+      ar_eg: beruntung = محظوظ. berani = جريء، وpercaya = يصدّق.
+      ar: beruntung = محظوظ. berani = جريء، وpercaya = يصدّق.
+      en: beruntung = lucky. berani = brave; percaya = believe.
+    words: [beruntung, berani, percaya]
   - id: e06
     type: fill_blank
     sentence: Foto ini ___ liburan saya di Bali.
@@ -132,25 +135,25 @@ exercises:
   - id: e07
     type: build_sentence
     source:
-      ar_eg: دي فكرة حلوة!
-      ar: هذه فكرة جميلة!
-      en: That's a good idea!
-    answer: Itu ide bagus!
-    distractors: [nyata, tiba]
-    words: [ide]
+      ar_eg: مصدّق؟ ده حقيقي!
+      ar: هل تصدّق؟ هذا حقيقي!
+      en: Can you believe it? This is real!
+    answer: Kamu percaya? Ini nyata!
+    distractors: [ide, tiba]
+    words: [percaya, nyata]
     explain:
-      ar_eg: Itu + ide bagus (فكرة حلوة). nyata وtiba زيادة.
-      ar: Itu ide bagus! nyata وtiba زائدتان.
-      en: Itu + ide bagus! nyata and tiba are extra.
+      ar_eg: Kamu percaya? (مصدّق؟) + Ini nyata! (ده حقيقي). ide وtiba زيادة.
+      ar: Kamu percaya؟ Ini nyata! ide وtiba زائدتان.
+      en: Kamu percaya? + Ini nyata! ide and tiba are extra.
   - id: e08
     type: translate
     direction: from_target
-    source_text: Ini mimpi atau nyata?
+    source_text: Ini mimpi atau nyata? Saya tidak percaya!
     answers_meaning:
-      ar_eg: [ده حلم ولا حقيقة؟, أنا بحلم ولا ده بجد؟]
-      ar: [أهذا حلم أم حقيقة؟, هل هذا حلم أم واقع؟]
-      en: ['Is this a dream or real?', 'Is this a dream or reality?']
-    words: [nyata]
+      ar_eg: [ده حلم ولا حقيقة؟ أنا مش مصدّق!, أنا بحلم ولا ده بجد؟ مش مصدّق]
+      ar: [أهذا حلم أم حقيقة؟ لا أصدّق!, هل هذا حلم أم واقع؟ لا أصدق]
+      en: ['Is this a dream or real? I can''t believe it!', 'Is this a dream or reality? I don''t believe it']
+    words: [nyata, percaya]
   - id: e09
     type: speaking
     text: Saya beruntung, saya punya banyak kenangan indah.
@@ -178,12 +181,12 @@ dialogue:
       en: What time does our boat arrive?
     - speaker: Raka
       text: Jam sepuluh. Setelah itu kita snorkeling! Kamu berani?
-      ar_eg: الساعة عشرة. وبعدين نعمل سنوركلينج! تقدر؟
+      ar_eg: الساعة عشرة. وبعدين نعمل سنوركلينج! مش خايف؟
       ar: في العاشرة، وبعدها نغطس! أتجرؤ؟
       en: At ten. After that we go snorkelling! Do you dare?
     - speaker: Mohamed
       text: Berani! Ini pertama kali aku snorkeling di Indonesia.
-      ar_eg: أقدر! دي أول مرة أعمل سنوركلينج في إندونيسيا.
+      ar_eg: مش خايف! دي أول مرة أعمل سنوركلينج في إندونيسيا.
       ar: أجرؤ! هذه أوّل مرة أغطس فيها في إندونيسيا.
       en: I dare! It's my first time snorkelling in Indonesia.
     - speaker: Raka
@@ -192,10 +195,10 @@ dialogue:
       ar: 'فكرة جميلة: نصوّر السمك في البحر!'
       en: 'Good idea: we''ll photograph fish in the sea!'
     - speaker: Mohamed
-      text: Lautnya indah banget. Ini mimpi atau nyata?
-      ar_eg: البحر جميل أوي. أنا بحلم ولا ده بجد؟
-      ar: البحر جميل جدًا. أهذا حلم أم حقيقة؟
-      en: The sea is so beautiful. Is this a dream or real?
+      text: Lautnya indah banget. Ini mimpi atau nyata? Aku nggak percaya!
+      ar_eg: البحر جميل أوي. أنا بحلم ولا ده بجد؟ مش مصدّق!
+      ar: البحر جميل جدًا. أهذا حلم أم حقيقة؟ لا أصدّق!
+      en: The sea is so beautiful. Is this a dream or real? I can't believe it!
     - speaker: Raka
       text: Nyata! Kita beruntung. Ini kenangan yang indah.
       ar_eg: بجد! إحنا محظوظين. دي ذكرى حلوة.
@@ -237,6 +240,11 @@ new_words:
     ar_eg: حقيقي
     ar: حقيقي، واقعي
     en: real
+  - word: percaya
+    pos: verb
+    ar_eg: يصدّق
+    ar: يصدّق، يؤمن
+    en: to believe, trust
 review:
   status: draft
   verified: false

@@ -158,8 +158,8 @@ questions:
       ar_eg: باك بودي بيصحى الساعة كام؟
       ar: في أيّ ساعة يستيقظ باك بودي؟
       en: What time does Pak Budi get up?
-    options: ["jam empat pagi", "jam delapan malam", "jam enam pagi"]
-    answer: 0
+    options: ["jam delapan malam", "jam empat pagi", "jam enam pagi"]
+    answer: 1
   - id: q02
     type: fill_blank
     sentence: Aku ___ baca buku, Pak.
@@ -168,15 +168,15 @@ questions:
       ar: أنا أقرأ كتابًا الآن يا أبي.
       en: I'm reading a book (right now), Dad.
     answers: [lagi]
-    options: ["jarang", "lagi", "sebelum"]
+    options: ["jarang", "sebelum", "lagi"]
   - id: q03
     type: multiple_choice
     question_meaning:
       ar_eg: باك بودي أكل ولا لأ لما ساري سألته؟
       ar: هل كان باك بودي قد أكل حين سألته ساري؟
       en: Had Pak Budi eaten when Sari asked?
-    options: ["Sudah", "Sedang makan", "Belum"]
-    answer: 2
+    options: ["Sudah", "Belum", "Sedang makan"]
+    answer: 1
   - id: q04
     type: translate
     direction: from_target

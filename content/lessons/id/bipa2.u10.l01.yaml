@@ -14,16 +14,19 @@ slides:
         - Saya sakit = أنا عيان.
         - sakit + جزء من الجسم = وجع: sakit kepala = صداع، sakit perut = مغص / وجع بطن، sakit gigi = وجع سنان، sakit tenggorokan = التهاب زور.
         مش محتاج punya (عندي): «Saya punya sakit kepala» غلط.
+        وbutuh = محتاج: Saya butuh dokter = محتاج دكتور، Saya butuh istirahat = محتاج أرتاح.
       ar: |
         sakit = مريض أو يؤلم:
         - Saya sakit = أنا مريض.
         - sakit + عضو = ألم فيه: sakit kepala = صداع، sakit perut = ألم البطن، sakit gigi = ألم الأسنان، sakit tenggorokan = التهاب الحلق.
         ولا حاجة إلى punya، فقول «Saya punya sakit kepala» خطأ.
+        وbutuh = يحتاج: Saya butuh dokter = أحتاج إلى طبيب، Saya butuh istirahat = أحتاج إلى الراحة.
       en: |
         sakit = ill or hurting:
         - Saya sakit = I'm ill.
         - sakit + body part = an ache: sakit kepala (headache), sakit perut (stomach ache), sakit gigi (toothache), sakit tenggorokan (sore throat).
         No punya ("have"): "Saya punya sakit kepala" is wrong.
+        butuh = need: Saya butuh dokter = I need a doctor, Saya butuh istirahat = I need rest.
     grammar: id.pattern.sakit
     examples:
       - text: Saya sakit kepala.
@@ -97,14 +100,14 @@ exercises:
     words: [perut, gigi, tenggorokan]
   - id: e04
     type: fill_blank
-    sentence: Dok, gigi saya ___.
+    sentence: Gigi saya ___. Saya butuh dokter.
     meaning:
-      ar_eg: يا دكتور، سناني بتوجعني.
-      ar: يا دكتور، أسناني تؤلمني.
-      en: Doctor, my tooth hurts.
+      ar_eg: سناني بتوجعني. محتاج دكتور.
+      ar: أسناني تؤلمني. أحتاج إلى طبيب.
+      en: My tooth hurts. I need a doctor.
     options: [sehat, sejuk, sakit]
     answers: [sakit]
-    words: [gigi, sakit]
+    words: [gigi, sakit, butuh]
     explain:
       ar_eg: sakit = بيوجع/عيّان. sehat = بصحة كويسة (عكسها)، وsejuk = هوا منعش.
       ar: sakit = يؤلم. أما sehat فعكسها وsejuk «منعش».
@@ -139,12 +142,12 @@ exercises:
     words: [sakit, kepala, sejak]
   - id: e07
     type: dictation
-    text: Saya sakit tenggorokan.
+    text: Saya sakit tenggorokan. Saya butuh istirahat.
     meaning:
-      ar_eg: عندي التهاب في الزور.
-      ar: عندي التهاب في الحلق.
-      en: I have a sore throat.
-    words: [tenggorokan]
+      ar_eg: عندي التهاب في الزور. محتاج أرتاح.
+      ar: عندي التهاب في الحلق. أحتاج إلى الراحة.
+      en: I have a sore throat. I need rest.
+    words: [tenggorokan, butuh]
   - id: e08
     type: fill_blank
     sentence: Saya ___ sakit kepala, Dok. Perut saya tidak sakit.
@@ -171,12 +174,12 @@ exercises:
     words: [cuma, tenggorokan]
   - id: e10
     type: speaking
-    text: Cuma sakit gigi, Dok.
+    text: Cuma sakit gigi, tapi saya butuh dokter.
     meaning:
-      ar_eg: وجع سنان بس يا دكتور.
-      ar: ألم أسنان فقط يا دكتور.
-      en: Just a toothache, doctor.
-    words: [cuma, gigi, sakit]
+      ar_eg: وجع سنان بس، بس محتاج دكتور.
+      ar: ألم أسنان فقط، لكني أحتاج إلى طبيب.
+      en: Just a toothache, but I need a doctor.
+    words: [cuma, gigi, sakit, butuh]
 dialogue:
   lines:
     - speaker: Dokter
@@ -225,6 +228,11 @@ new_words:
     ar_eg: بس، فقط (في الكلام؛ الرسمي hanya)
     ar: فقط (في الكلام؛ والفصيح hanya)
     en: just, only (spoken; formal hanya)
+  - word: butuh
+    pos: verb
+    ar_eg: محتاج، يحتاج
+    ar: يحتاج
+    en: to need
 review:
   status: draft
   verified: false
