@@ -72,6 +72,7 @@ impl Updater {
             packs_refreshed: 0,
             checking_all: false,
             unpublished: None,
+            switching: None,
             history,
         };
         let (tx, _) = watch::channel(status);
@@ -84,6 +85,7 @@ impl Updater {
             tx,
             job: Mutex::new(()),
             content_job: Mutex::new(()),
+            content_epoch: AtomicU64::new(0),
         }
     }
 
@@ -276,6 +278,8 @@ impl Updater {
         download: bool,
         content: bool,
     ) -> bool {
+        // A channel switch from here on makes this check's content stale.
+        let epoch = self.content_epoch.load(Ordering::SeqCst);
         if self.status().off.is_some() {
             return false;
         }
@@ -338,7 +342,9 @@ impl Updater {
         {
             // An older result doesn't show while this one is on its way.
             self.tx.send_modify(|s| s.content_check = None);
-            let found = content::refresh(data, &self.installed(), &self.info, &m, &self.feed_url());
+            let stop = || self.content_epoch.load(Ordering::SeqCst) != epoch;
+            let found =
+                content::refresh_until(data, &self.installed(), &self.info, &m, &self.feed_url(), &stop);
             self.tx.send_modify(|s| {
                 s.content_check = Some(found);
                 if let content::Refresh::Taken(build) = found
@@ -647,7 +653,6 @@ impl Updater {
     /// published on it yet is refused (`Status::unpublished` says so):
     /// following it would stop every app and content update.
     pub fn set_channel(&'static self, channel: Channel) {
-        let job = self.job.lock().unwrap_or_else(PoisonError::into_inner);
         if self.status().channel == channel {
             self.tx.send_if_modified(|s| s.unpublished.take().is_some());
             return;
@@ -656,7 +661,19 @@ impl Updater {
             self.tx.send_modify(|s| s.unpublished = Some(channel));
             return;
         }
+        // The pick shows at once, and a content download still running for
+        // the old channel stops instead of holding the switch back.
+        self.tx.send_modify(|s| {
+            s.unpublished = None;
+            s.switching = Some(channel);
+        });
+        self.content_epoch.fetch_add(1, Ordering::SeqCst);
+        let job = self.job.lock().unwrap_or_else(PoisonError::into_inner);
         drop(self.content_job.lock().unwrap_or_else(PoisonError::into_inner));
+        if self.status().channel == channel {
+            self.tx.send_if_modified(|s| s.switching.take().is_some());
+            return;
+        }
         self.tx.send_modify(|s| {
             s.unpublished = None;
             s.content_waiting = None;
@@ -666,6 +683,7 @@ impl Updater {
             p.channel = Some(channel);
             p.wifi_download = None;
         });
+        self.tx.send_modify(|s| s.switching = None);
         self.clear_downloads(None);
         self.set_phase(Phase::Idle);
         let auto = self.status().prefs.mode == Mode::Auto;

@@ -492,13 +492,22 @@ fn built_in(builtin: Option<&str>, bundle_in_use: bool, sha: &str) -> bool {
 
 /// The web build takes its content from each deploy, never from the feed.
 #[cfg(target_arch = "wasm32")]
-fn download(_base: &str, _file: &kabar_protocol::update::ContentFile) -> Result<Vec<u8>, String> {
+fn download(
+    _base: &str,
+    _file: &kabar_protocol::update::ContentFile,
+    _stop: &dyn Fn() -> bool,
+) -> Result<Vec<u8>, String> {
     Err("the web app's content comes with each deploy".into())
 }
 
 /// Fetches the feed's bundle and checks it against the signed manifest row.
+/// Gives up as soon as `stop` says so (a channel switch), between reads.
 #[cfg(not(target_arch = "wasm32"))]
-fn download(base: &str, file: &kabar_protocol::update::ContentFile) -> Result<Vec<u8>, String> {
+fn download(
+    base: &str,
+    file: &kabar_protocol::update::ContentFile,
+    stop: &dyn Fn() -> bool,
+) -> Result<Vec<u8>, String> {
     let mut res = agent(Duration::from_secs(10 * 60))
         .get(&format!("{base}/{}", file.file))
         .call()
@@ -507,7 +516,19 @@ fn download(base: &str, file: &kabar_protocol::update::ContentFile) -> Result<Ve
         return Err(format!("HTTP {}", res.status()));
     }
     let mut bytes = Vec::new();
-    res.body_mut().as_reader().take(file.size + 1).read_to_end(&mut bytes).map_err(|e| e.to_string())?;
+    let mut reader = res.body_mut().as_reader().take(file.size + 1);
+    let mut buf = vec![0u8; 64 * 1024];
+    loop {
+        if stop() {
+            return Err("stopped: the channel changed".into());
+        }
+        match reader.read(&mut buf) {
+            Ok(0) => break,
+            Ok(n) => bytes.extend_from_slice(&buf[..n]),
+            Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
+            Err(e) => return Err(e.to_string()),
+        }
+    }
     if bytes.len() as u64 != file.size || !same_sha(&kabar_core::packs::sha256_hex(&bytes), &file.sha256) {
         return Err("doesn't match the signed manifest".into());
     }
@@ -520,6 +541,7 @@ fn download(base: &str, file: &kabar_protocol::update::ContentFile) -> Result<Ve
 /// already holds aren't downloaded again (a feed that changed only the app
 /// carries the same bundle under a new build), and a bundle this app build
 /// couldn't read isn't fetched again until the app changes.
+#[cfg(test)]
 pub(super) fn refresh(
     data: &Path,
     me: &Installed,
@@ -527,6 +549,21 @@ pub(super) fn refresh(
     m: &UpdateManifest,
     base: &str,
 ) -> Refresh {
+    refresh_until(data, me, info, m, base, &|| false)
+}
+
+/// [`refresh`] whose download stops as soon as `stop` says so.
+pub(super) fn refresh_until(
+    data: &Path,
+    me: &Installed,
+    info: &BuildInfo,
+    m: &UpdateManifest,
+    base: &str,
+    stop: &dyn Fn() -> bool,
+) -> Refresh {
+    if stop() {
+        return Refresh::Failed;
+    }
     let current = in_use(data, info).and_then(|i| i.order());
     let file = match content_update(me, m, current) {
         Ok(Some(f)) if is_rejected(&data.join(DIR), &f.sha256) => {
@@ -564,7 +601,7 @@ pub(super) fn refresh(
         let own_copy = held.as_ref().is_some_and(|(_, own)| *own);
         let bytes = match held {
             Some((bytes, _)) => bytes,
-            None => download(base, &file).map_err(net)?,
+            None => download(base, &file, stop).map_err(net)?,
         };
         // Every file must open within the size limits and pass the same
         // checks `kabar-tools update bundle` runs before publishing, or

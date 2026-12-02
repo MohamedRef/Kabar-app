@@ -36,6 +36,7 @@ pub(super) fn status(phase: Phase, mode: Mode) -> Status {
         packs_refreshed: 0,
         checking_all: false,
         unpublished: None,
+        switching: None,
         history: Vec::new(),
     }
 }
@@ -1545,4 +1546,49 @@ fn poisoned_update_locks_do_not_block_later_checks() {
     assert!(u.job.is_poisoned() && u.content_job.is_poisoned());
     assert!(u.check_with(false, true));
     assert!(matches!(u.status().phase, Phase::Available(_)));
+}
+
+/// A content download stops at its next read once a channel switch says
+/// so, instead of holding the switch back until the bundle arrives.
+#[test]
+fn a_content_download_stops_when_the_channel_changes() {
+    // A server that sends its headers, then a byte now and then, forever.
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let url = format!("http://{}", listener.local_addr().unwrap());
+    std::thread::spawn(move || {
+        if let Ok((mut s, _)) = listener.accept() {
+            let mut buf = [0u8; 1024];
+            let _ = s.read(&mut buf);
+            let _ = s.write_all(b"HTTP/1.1 200 OK\r\nContent-Length: 1000000\r\n\r\n");
+            while s.write_all(b"x").and_then(|()| s.flush()).is_ok() {
+                std::thread::sleep(std::time::Duration::from_millis(20));
+            }
+        }
+    });
+    let data = tempfile::tempdir().unwrap();
+    let info =
+        BuildInfo { version: Version::parse("1.0.0-alpha.1").unwrap(), build: 1, preview: false, key: None };
+    let manifest = UpdateManifest {
+        format: kabar_protocol::update::UPDATE_FORMAT,
+        channel: Channel::Alpha,
+        version: "1.0.0-alpha.1".into(),
+        build: 2,
+        commit: None,
+        published_at: "2026-11-01T00:00:00Z".into(),
+        notes: UpdateNotes::default(),
+        assets: Vec::new(),
+        history: Vec::new(),
+        content: Some(kabar_protocol::update::ContentFile {
+            file: "slow.bundle".into(),
+            size: 1_000_000,
+            sha256: "ab".repeat(32),
+            ui_build: 0,
+        }),
+    };
+    let started = std::time::Instant::now();
+    let stop = || started.elapsed() > std::time::Duration::from_millis(300);
+    let me = info.installed(Some(Channel::Alpha));
+    let got = content::refresh_until(data.path(), &me, &info, &manifest, &url, &stop);
+    assert_eq!(got, content::Refresh::Failed);
+    assert!(started.elapsed() < std::time::Duration::from_secs(10), "stopped, not read to the end");
 }

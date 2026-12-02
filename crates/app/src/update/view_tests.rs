@@ -69,6 +69,7 @@ fn status(phase: Phase) -> Status {
         packs_refreshed: 0,
         checking_all: false,
         unpublished: None,
+        switching: None,
         history: Vec::new(),
     }
 }
@@ -356,6 +357,18 @@ fn mode_and_channel_show_the_learners_choice() {
     });
     assert!(has(&html, EN, U::ModeOffHint) && !has(&html, EN, U::NotifyToggle), "no notifications when off");
     assert!(has(&html, EN, U::PreviewChannelNote));
+}
+
+/// Mohamed, 2026-12-02: a channel tap did nothing while new lessons
+/// downloaded. The pick shows at once while the old download stops.
+#[test]
+fn a_channel_pick_shows_at_once_while_the_old_download_stops() {
+    let html = card(Status { switching: Some(Channel::Beta), ..status(Phase::Idle) });
+    assert!(html.contains(&format!("«{}»: {}", ut(EN, U::Beta), ut(EN, U::SwitchingChannel))), "{html}");
+    let beta = html.find(&format!(">{}<", ut(EN, U::Beta))).expect("beta button");
+    let button = &html[html[..beta].rfind("<button").unwrap()..beta];
+    assert!(button.contains("aria-checked=\"true\""), "{button}");
+    assert!(!has(&card(status(Phase::Idle)), EN, U::SwitchingChannel));
 }
 
 #[test]

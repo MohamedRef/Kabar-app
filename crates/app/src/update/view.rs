@@ -395,11 +395,16 @@ pub(super) fn UpdatesCardFor(s: Status) -> Element {
                             button {
                                 key: "{c.as_str()}",
                                 role: "radio",
-                                aria_checked: if s.channel == c { "true" } else { "false" },
-                                disabled: busy,
+                                aria_checked: if s.switching.unwrap_or(s.channel) == c { "true" } else { "false" },
+                                disabled: busy || s.switching.is_some(),
                                 onclick: move |_| work(move |u| u.set_channel(c)),
                                 "{ut(lang, channel_label(c))}"
                             }
+                        }
+                    }
+                    if let Some(c) = s.switching {
+                        p { class: "muted small", role: "status",
+                            "«{ut(lang, channel_label(c))}»: {ut(lang, U::SwitchingChannel)}"
                         }
                     }
                     if let Some(c) = s.unpublished {

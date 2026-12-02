@@ -43,6 +43,7 @@ pub mod view;
 use std::fs;
 use std::io::{Read as _, Write as _};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Mutex, OnceLock, PoisonError};
 use std::time::Duration;
 use web_time::{SystemTime, UNIX_EPOCH};
@@ -104,6 +105,10 @@ pub struct Updater {
     /// One content-bundle fetch at a time. Kept apart from `job`: the
     /// bundle is megabytes, and a tap on "download" must not wait for it.
     content_job: Mutex<()>,
+    /// Bumped by a channel switch: a content download still running for
+    /// the old channel stops at its next read instead of holding the
+    /// switch back for minutes.
+    content_epoch: AtomicU64,
 }
 
 /// The one updater in this process, whichever opens it first: the app's
