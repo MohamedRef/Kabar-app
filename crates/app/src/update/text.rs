@@ -39,6 +39,7 @@ pub enum U {
     NotPublished,
     FollowAlpha,
     NothingPublishedYet,
+    SwitchingChannel,
     Later,
     // mode and channel
     Mode,
@@ -273,6 +274,9 @@ pub fn ut(lang: UiLanguage, u: U) -> &'static str {
         (NothingPublishedYet, ArEg) => "لسه مفيش نسخ اتنشرت عليها، فالقناة ماتغيّرتش.",
         (NothingPublishedYet, Ar) => "لم يُنشر عليها أي إصدار بعد، فلم تتغيّر القناة.",
         (NothingPublishedYet, En) => "nothing has been published there yet, so the channel didn't change.",
+        (SwitchingChannel, ArEg) => "بيحوّل على القناة دي…",
+        (SwitchingChannel, Ar) => "جارٍ التحويل إلى هذه القناة…",
+        (SwitchingChannel, En) => "switching to this channel…",
         (Later, ArEg) => "بعدين",
         (Later, Ar) => "لاحقًا",
         (Later, En) => "Later",

@@ -323,6 +323,9 @@ pub struct Status {
     /// The channel last picked whose feed isn't published yet: the pick
     /// was refused, and the picker says why.
     pub unpublished: Option<Channel>,
+    /// The channel just picked, while the switch waits for a content
+    /// download already running to stop: the picker shows it at once.
+    pub switching: Option<Channel>,
     /// Every build's changes seen so far, newest first (changelog.rs).
     pub history: Vec<BuildChanges>,
 }

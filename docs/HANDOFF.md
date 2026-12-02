@@ -337,6 +337,10 @@ job (`android-preview.yml`, `release.yml`, `mac.yml`) gets `dx` from
 - The content bundle has its own lock (`Updater::content_job`), apart from
   `job` (check/download/install): taps on download or install wait for a
   running job instead of being dropped, and never wait for the bundle.
+  A channel pick (2026-12-02) shows at once (`Status::switching`, «بيحوّل
+  على القناة دي…») and bumps `content_epoch`, so a bundle download for the
+  old channel stops at its next read (`content::refresh_until`) instead of
+  holding the switch until it finishes.
 - One function says what each update phase shows (`update/stage.rs`:
   headline, detail, hint, buttons); Settings, the Today banner and the sheet
   render it, so failures show everywhere and a failed download keeps its
@@ -603,6 +607,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-02. A channel pick in Settings › Updates shows at once and stops the old channel's content download instead of waiting minutes for it (Mohamed, with Batna #1553 and Steps #909).
 - 2026-12-02. Curriculum fix round from the 2026-12-01 critique across all levels (§ 9), with options shuffled from the first showing, new reading/writing/speaking kinds and the new pron rule.
 - 2026-12-02: critique fix (code): choice options shuffled from the first showing in lessons and level tests; `kabar-tools lint` (CI step "Level progression lint"); new exercise kinds `reading`, `writing`, `speaking_prompt` (§ 7 rules 12–13); dialect scan extended to grammar, speech levels and glosses (advisory); `freq jv` folds é/è/ê.
 
