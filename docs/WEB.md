@@ -58,17 +58,19 @@ one that fetched it.
 
 ## Size
 
-Cloudflare's static assets take files up to 25 MiB. `kabar_bg.wasm` holds the
-code (roughly half) and everything built in: lesson content (about 4 MB
-compressed), souvenir cards, portraits, map art, sounds and fonts. The
-`web-release` profile (`opt-level = "z"`, fat LTO) and `wasm-opt -Oz` bring it
-to about 23 MB (November 2026); `scripts/web/build.sh` prints the share of the
-limit and fails past it.
+Cloudflare's static assets refuse any file over 25 MiB. `kabar_bg.wasm` held
+the code and everything built in, and reached 23.5 MiB (December 2026), so
+the lessons moved out: on wasm32 `build.rs` leaves the content tables empty
+and writes the files to `content.bundle` (the update feed's bundle layout,
+`kabar_protocol::bundle`) in OUT_DIR. `scripts/web/build.sh` ships it as
+`pack/0`, `pack/1`, ... (20 MiB parts, study-shell `split-pack.py`);
+`index.html` fetches the parts alongside the wasm and joins them
+(`web-pack.mjs`), and `platform::web::boot` hands them to
+`embedded::use_bundle` before the first screen. Souvenir cards, portraits,
+map art, sounds and fonts stay in the wasm; they can move out the same way.
 
-When content outgrows that: the web build fetches the content bundle the
-update feed already uses (`kabar_protocol::bundle`, `embedded::use_bundle`) as
-its own file next to the app, and `build.rs` leaves the content out of the
-wasm for `target_arch = "wasm32"`. Images can move out the same way.
+`scripts/web/build.sh` then runs study-shell's `check-assets.py`, which warns
+from 20 MiB and fails past 24 MiB, before a deploy can.
 
 ## Kabar Cloud from the browser (phase 2)
 

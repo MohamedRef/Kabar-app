@@ -33,12 +33,18 @@
     <noscript>Kabar needs JavaScript and WebAssembly.</noscript>
     <script type="module">
       import { watchWebUpdates, showWebUpdate } from "./web-update.mjs";
+      import { fetchPack } from "./web-pack.mjs";
       watchWebUpdates(navigator.serviceWorker, () => showWebUpdate("نسخة أحدث من Kabar وصلت."));
+      // The lessons download alongside the wasm, in parts under the host's
+      // 25 MiB file limit (scripts/web/build.sh); the app waits for them.
+      globalThis.kabarContent = fetchPack(__PACK_PARTS__);
       import init from "./kabar.js";
       init({ module_or_path: "./kabar_bg.wasm" })
+        .then(() => globalThis.kabarContent)
         .catch((e) => {
           document.querySelector("#boot img").style.animation = "none";
-          document.getElementById("boot-msg").textContent = "Kabar مافتحش في المتصفح ده: " + e;
+          const msg = document.getElementById("boot-msg");
+          if (!msg.textContent) msg.textContent = "Kabar مافتحش في المتصفح ده: " + e;
         });
     </script>
   </body>
