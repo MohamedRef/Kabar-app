@@ -58,6 +58,9 @@ export async function idb_delete(key) {
     tx.onerror = () => fail(tx.error);
   });
 }
+export function content_bundle() {
+  return globalThis.kabarContent ?? Promise.reject(new Error("content.bundle wasn't requested"));
+}
 export function persist() {
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
 }
@@ -80,6 +83,8 @@ extern "C" {
     async fn idb_put(key: &str, bytes: &[u8]) -> Result<JsValue, JsValue>;
     #[wasm_bindgen(catch)]
     async fn idb_delete(key: &str) -> Result<JsValue, JsValue>;
+    #[wasm_bindgen(catch, js_name = content_bundle)]
+    async fn js_content_bundle() -> Result<JsValue, JsValue>;
     fn persist();
     #[wasm_bindgen(js_name = download)]
     fn js_download(name: &str, mime: &str, bytes: &[u8]);
@@ -108,10 +113,20 @@ thread_local! {
     static TROUBLE: Cell<Option<Trouble>> = const { Cell::new(None) };
 }
 
-/// Before the app starts: reads the kept database and claims this tab.
-/// A browser that can't read IndexedDB starts empty and doesn't save, so
-/// it never overwrites what it couldn't read.
+/// Before the app starts: takes the content (fetched beside the wasm, see
+/// `build.rs`), reads the kept database and claims this tab. A browser that
+/// can't read IndexedDB starts empty and doesn't save, so it never
+/// overwrites what it couldn't read.
 pub async fn boot() {
+    // index.html starts fetching the content while the wasm downloads and
+    // shows any failure itself; build.rs left it out of the wasm.
+    match js_content_bundle().await.map(|v| js_sys::Uint8Array::new(&v).to_vec()) {
+        Ok(bytes) => match kabar_protocol::bundle::decode(&bytes) {
+            Ok(entries) => crate::embedded::use_bundle(entries, false),
+            Err(e) => crate::diag::report!("content.bundle: {e}"),
+        },
+        Err(e) => crate::diag::report!("content.bundle: {e:?}"),
+    }
     persist();
     let tab = format!("{:x}", js_sys::Date::now() as u64 ^ (js_sys::Math::random() * 1e12) as u64);
     ls_set(OWNER_KEY, &tab);

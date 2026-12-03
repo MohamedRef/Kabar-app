@@ -608,6 +608,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-03: the web build's lessons left the wasm (23.5 MiB, 94% of Cloudflare's 25 MiB file limit): on wasm32 `build.rs` writes them to `content.bundle`, shipped as `pack/0`, `pack/1`, ... and handed to `embedded::use_bundle` at boot (docs/WEB.md § Size).
 - 2026-12-03: nothing fails unseen: `alerts.yml` opens a "<workflow> failed on main" issue when CI on main, a deploy or a scheduled check fails (closed by the next green run), and `scripts/web/build.sh` fails before deploying when any web file passes 24 MiB, warning from 20 MiB (study-libs #63 `failure-alert`, `check-assets.py`).
 - 2026-12-02. A channel pick in Settings › Updates shows at once and stops the old channel's content download instead of waiting minutes for it (Mohamed, with Batna #1553 and Steps #909).
 - 2026-12-02. Curriculum fix round from the 2026-12-01 critique across all levels (§ 9), with options shuffled from the first showing, new reading/writing/speaking kinds and the new pron rule.
