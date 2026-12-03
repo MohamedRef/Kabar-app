@@ -258,6 +258,7 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 | `android-webview-regression.yml` | `android/**` changes + manual | Kotlin/JVM tests |
 | `mac.yml` | nightly + manual, **never on PRs** | macOS build. Never wait on it to merge. |
 | `web-deploy.yml` | push to main touching app/core/protocol/content/web, and after a release | deploys Worker `kabar-web`, stamped with the preview version and build (`scripts/version.sh preview`, like the preview APK) |
+| `alerts.yml` | after each run of a workflow below on main | opens one "<workflow> failed on main" issue (or comments on it) when CI on main, a deploy, the preview, Mac, coverage, advisories or a browser check fails, and closes it when the next run passes; runs started by hand are skipped (study-libs `failure-alert`) |
 | `cloud-deploy.yml` | push to main touching server/protocol + manual | deploys Worker `kabar-cloud` (finds/creates D1, migrations, signing key, allowlist) |
 | `release.yml` | manual only | alpha/beta/stable release (§ 6) |
 | `audit.yml` | weekly (Mon 05:17 UTC) + manual, **never on PRs** | `cargo audit` against RustSec (audit F23). A finding → fix in its own PR. |
@@ -607,6 +608,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-03: nothing fails unseen: `alerts.yml` opens a "<workflow> failed on main" issue when CI on main, a deploy or a scheduled check fails (closed by the next green run), and `scripts/web/build.sh` fails before deploying when any web file passes 24 MiB, warning from 20 MiB (study-libs #63 `failure-alert`, `check-assets.py`).
 - 2026-12-02. A channel pick in Settings › Updates shows at once and stops the old channel's content download instead of waiting minutes for it (Mohamed, with Batna #1553 and Steps #909).
 - 2026-12-02. Curriculum fix round from the 2026-12-01 critique across all levels (§ 9), with options shuffled from the first showing, new reading/writing/speaking kinds and the new pron rule.
 - 2026-12-02: critique fix (code): choice options shuffled from the first showing in lessons and level tests; `kabar-tools lint` (CI step "Level progression lint"); new exercise kinds `reading`, `writing`, `speaking_prompt` (§ 7 rules 12–13); dialect scan extended to grammar, speech levels and glosses (advisory); `freq jv` folds é/è/ê.

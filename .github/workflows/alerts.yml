@@ -1,0 +1,39 @@
+name: Failure alerts
+
+# Deploys and scheduled checks gate no pull request, so nobody watches them:
+# Batna's web deploy failed for 8 hours on 2026-12-02 before anyone noticed.
+# When a workflow below fails on main, this opens one issue
+# "<workflow> failed on main" (or comments on the open one), and closes it
+# when the next run of that workflow passes. Runs started by hand are left
+# alone: whoever started one is looking at it (study-libs failure-alert).
+
+on:
+  workflow_run:
+    workflows:
+      - CI
+      - Deploy Kabar web
+      - Deploy Kabar Cloud
+      - Android preview APK
+      - Coverage
+      - Mac
+      - Dependency advisories
+      - Settings browser regression
+      - Android WebView renderer regression
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: alerts-${{ github.event.workflow_run.name }}
+  cancel-in-progress: false
+
+jobs:
+  alert:
+    name: Open or close the alert
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: MohamedRef/study-libs/.github/actions/failure-alert@1be06a51df8e958046ef0d975396a3370e88f154

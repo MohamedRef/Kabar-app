@@ -62,8 +62,9 @@ Cloudflare's static assets take files up to 25 MiB. `kabar_bg.wasm` holds the
 code (roughly half) and everything built in: lesson content (about 4 MB
 compressed), souvenir cards, portraits, map art, sounds and fonts. The
 `web-release` profile (`opt-level = "z"`, fat LTO) and `wasm-opt -Oz` bring it
-to about 23 MB (November 2026); `scripts/web/build.sh` prints the share of the
-limit and fails past it.
+to about 23.5 MiB (December 2026); `scripts/web/build.sh` runs study-shell's
+`check-assets.py`, which warns from 20 MiB and fails past 24 MiB, before a
+deploy can.
 
 When content outgrows that: the web build fetches the content bundle the
 update feed already uses (`kabar_protocol::bundle`, `embedded::use_bundle`) as

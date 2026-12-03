@@ -44,13 +44,7 @@ build=$(cd "$out" && { sha256sum index.html $files; sha256sum < "$root/web/sw.js
 list=$(printf '"./"'; for f in $files; do printf ', "./%s"' "$f"; done)
 sed -e "s|__BUILD__|$build|" -e "s|\"__FILES__\"|$list|" web/sw.js > "$out/sw.js"
 echo "Kabar web: $out ($(du -sh "$out" | cut -f1))"
-# Cloudflare's static assets take files up to 25 MiB (docs/WEB.md § Size).
-if [[ $profile != dev ]]; then
-  size=$(wc -c < "$out/kabar_bg.wasm")
-  limit=$((25 * 1024 * 1024))
-  echo "kabar_bg.wasm: $size bytes ($((size * 100 / limit))% of the 25 MiB limit)"
-  if (( size > limit )); then
-    echo "kabar_bg.wasm is over Cloudflare's 25 MiB per-file limit: see docs/WEB.md § Size" >&2
-    exit 1
-  fi
-fi
+# Cloudflare's static assets refuse any file over 25 MiB: fail here, before a
+# deploy, past 24 MiB, and warn from 20 MiB (study-shell check-assets.py).
+# Dev builds are unoptimised and never deployed.
+[[ $profile == dev ]] || python3 "$shell_web/check-assets.py" "$out"
