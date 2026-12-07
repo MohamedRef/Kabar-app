@@ -69,6 +69,7 @@ impl Updater {
             content_since_ms,
             content_waiting: None,
             content_check: None,
+            content_progress: None,
             packs_refreshed: 0,
             checking_all: false,
             unpublished: None,
@@ -343,9 +344,29 @@ impl Updater {
             // An older result doesn't show while this one is on its way.
             self.tx.send_modify(|s| s.content_check = None);
             let stop = || self.content_epoch.load(Ordering::SeqCst) != epoch;
-            let found =
-                content::refresh_until(data, &self.installed(), &self.info, &m, &self.feed_url(), &stop);
+            // Settings follows the download, told again each whole percent.
+            let total = m.content.as_ref().map_or(1, |c| c.size.max(1));
+            let received = |done: u64| {
+                let new = ContentProgress { done: done.min(total), total };
+                self.tx.send_if_modified(|s| {
+                    let moved = s.content_progress.is_none_or(|old| old.percent() != new.percent());
+                    if moved {
+                        s.content_progress = Some(new);
+                    }
+                    moved
+                });
+            };
+            let found = content::refresh_until(
+                data,
+                &self.installed(),
+                &self.info,
+                &m,
+                &self.feed_url(),
+                &stop,
+                &received,
+            );
             self.tx.send_modify(|s| {
+                s.content_progress = None;
                 s.content_check = Some(found);
                 if let content::Refresh::Taken(build) = found
                     && matches!(s.phase, Phase::UpToDate | Phase::NotForThisDevice)
@@ -678,6 +699,7 @@ impl Updater {
             s.unpublished = None;
             s.content_waiting = None;
             s.content_check = None;
+            s.content_progress = None;
         });
         self.update_prefs(|p| {
             p.channel = Some(channel);

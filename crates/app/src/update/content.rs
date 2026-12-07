@@ -496,17 +496,20 @@ fn download(
     _base: &str,
     _file: &kabar_protocol::update::ContentFile,
     _stop: &dyn Fn() -> bool,
+    _received: &dyn Fn(u64),
 ) -> Result<Vec<u8>, String> {
     Err("the web app's content comes with each deploy".into())
 }
 
 /// Fetches the feed's bundle and checks it against the signed manifest row.
-/// Gives up as soon as `stop` says so (a channel switch), between reads.
+/// Gives up as soon as `stop` says so (a channel switch), between reads,
+/// and tells `received` the bytes so far after each read.
 #[cfg(not(target_arch = "wasm32"))]
 fn download(
     base: &str,
     file: &kabar_protocol::update::ContentFile,
     stop: &dyn Fn() -> bool,
+    received: &dyn Fn(u64),
 ) -> Result<Vec<u8>, String> {
     let mut res = agent(Duration::from_secs(10 * 60))
         .get(&format!("{base}/{}", file.file))
@@ -524,7 +527,10 @@ fn download(
         }
         match reader.read(&mut buf) {
             Ok(0) => break,
-            Ok(n) => bytes.extend_from_slice(&buf[..n]),
+            Ok(n) => {
+                bytes.extend_from_slice(&buf[..n]);
+                received(bytes.len() as u64);
+            }
             Err(e) if e.kind() == std::io::ErrorKind::Interrupted => {}
             Err(e) => return Err(e.to_string()),
         }
@@ -549,10 +555,11 @@ pub(super) fn refresh(
     m: &UpdateManifest,
     base: &str,
 ) -> Refresh {
-    refresh_until(data, me, info, m, base, &|| false)
+    refresh_until(data, me, info, m, base, &|| false, &|_| {})
 }
 
-/// [`refresh`] whose download stops as soon as `stop` says so.
+/// [`refresh`] whose download stops as soon as `stop` says so and tells
+/// `received` how many bytes of the bundle came so far.
 pub(super) fn refresh_until(
     data: &Path,
     me: &Installed,
@@ -560,6 +567,7 @@ pub(super) fn refresh_until(
     m: &UpdateManifest,
     base: &str,
     stop: &dyn Fn() -> bool,
+    received: &dyn Fn(u64),
 ) -> Refresh {
     if stop() {
         return Refresh::Failed;
@@ -601,7 +609,7 @@ pub(super) fn refresh_until(
         let own_copy = held.as_ref().is_some_and(|(_, own)| *own);
         let bytes = match held {
             Some((bytes, _)) => bytes,
-            None => download(base, &file, stop).map_err(net)?,
+            None => download(base, &file, stop, received).map_err(net)?,
         };
         // Every file must open within the size limits and pass the same
         // checks `kabar-tools update bundle` runs before publishing, or

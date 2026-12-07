@@ -6,6 +6,12 @@
 //! - `content diff --base REF` lists which content files a change adds,
 //!   edits or removes compared with a commit (or `--base-bundle FILE`, a
 //!   published bundle), as devices will see them.
+//! - `content changes --base-bundle FILE --head-bundle FILE` prints, as
+//!   JSON "what's new" lines, the lessons, level tests, Sinetron episodes
+//!   and Radio episodes a content update adds or changes, each under its
+//!   level and opening its lesson or unit where it has one. The content
+//!   feed (`.github/workflows/content-feed.yml`) puts them in the history
+//!   entry, which the content row's «الجديد في الدروس» lists.
 //! - `content preflight --base REF` runs every check a content change has
 //!   to pass, in order, and prints one table: the content checks
 //!   (`validate`), the schema and relationship checks (`kabar-content`), the
@@ -39,6 +45,16 @@ pub enum Cmd {
         /// instead of the working tree's content files.
         #[arg(long)]
         head_bundle: Option<PathBuf>,
+    },
+    /// The lessons, tests and episodes one bundle adds or changes over
+    /// another, as JSON "what's new" lines (the content feed's entry).
+    Changes {
+        /// The bundle devices have now (the live feed's).
+        #[arg(long = "base-bundle", visible_alias = "base-pack")]
+        base: PathBuf,
+        /// The bundle about to be published.
+        #[arg(long = "head-bundle", visible_alias = "head-pack")]
+        head: PathBuf,
     },
     /// Every check a content change must pass, in one run.
     Preflight {
@@ -77,8 +93,120 @@ pub fn run(root: &Root, cmd: Cmd) -> Result<()> {
             }
             Ok(())
         }
+        Cmd::Changes { base, head } => {
+            let lines = changes(&ids::bundle_files(&base)?, &ids::bundle_files(&head)?);
+            println!("{}", serde_json::to_string_pretty(&lines)?);
+            Ok(())
+        }
         Cmd::Preflight { base } => preflight(root, &base),
     }
+}
+
+/// A "what's new" line stays under the sheet's 160 characters.
+const LINE_MAX: usize = 150;
+
+fn cut(s: String) -> String {
+    if s.chars().count() <= LINE_MAX {
+        return s;
+    }
+    let mut out: String = s.chars().take(LINE_MAX - 1).collect();
+    out.push('…');
+    out
+}
+
+/// The kinds of content file a learner sees as a thing of its own, in the
+/// order a level's lines tell them: (bundle table, "new" in Egyptian
+/// Arabic and English, sort rank).
+const TOLD: [(&str, &str, &str); 4] = [
+    ("LESSONS", "درس جديد", "New lesson"),
+    ("TESTS", "اختبار جديد", "New test"),
+    ("STORIES", "حلقة مسلسل جديدة", "New Sinetron episode"),
+    ("RADIO", "حلقة راديو جديدة", "New Radio episode"),
+];
+
+/// One told file: its level, what a tap opens and its title.
+struct Told {
+    level: String,
+    open: Option<String>,
+    ar_eg: String,
+    en: String,
+}
+
+fn told(table: &str, stem: &str, text: &str) -> Option<Told> {
+    let y: serde_yaml_ng::Value = serde_yaml_ng::from_str(text).ok()?;
+    let s = |k: &str| y.get(k).and_then(|v| v.as_str()).map(str::to_owned);
+    // A title is a plain string (lessons) or a map: the target-language
+    // name first, else the Egyptian Arabic one.
+    let title = |lang: &str| match y.get("title") {
+        Some(serde_yaml_ng::Value::String(t)) => Some(t.clone()),
+        Some(m) => ["target", lang, "ar_eg", "en"]
+            .iter()
+            .find_map(|k| m.get(*k).and_then(|v| v.as_str()).map(str::to_owned)),
+        None => None,
+    };
+    let id = s("id").unwrap_or_else(|| stem.to_owned());
+    let level = s("level").or_else(|| id.split('.').next().map(str::to_owned))?;
+    let level = if kabar_protocol::update::is_level(&level) {
+        level
+    } else {
+        // `radio.j1.u07`: the level is the second part.
+        id.split('.').find(|p| kabar_protocol::update::is_level(p))?.to_owned()
+    };
+    let open = match table {
+        "LESSONS" => Some(id.clone()),
+        "RADIO" => s("unit"),
+        "STORIES" => s("unlock_after"),
+        _ => None,
+    }
+    .filter(|o| kabar_protocol::update::Open::parse(o).is_some());
+    Some(Told {
+        ar_eg: title("ar_eg").unwrap_or_else(|| id.clone()),
+        en: title("en").unwrap_or_else(|| id.clone()),
+        level,
+        open,
+    })
+}
+
+/// What a content update brings, as lines the "what's new" sheet groups by
+/// level: each new or changed lesson, level test, Sinetron and Radio
+/// episode by its title, levels in Journey order (BIPA, then Javanese),
+/// lessons before tests before episodes, each kind in id order. Nothing
+/// removed is told (ids are retired, never deleted, `docs/CONTENT-IDS.md`),
+/// and nor are the files under it all (glosses, the Bridge, the cast).
+pub fn changes(base: &[(String, String)], head: &[(String, String)]) -> Vec<kabar_protocol::update::Change> {
+    use kabar_protocol::update::{Change, ChangeKind, UpdateNotes};
+    let base: BTreeMap<&str, &str> = base.iter().map(|(k, t)| (k.as_str(), t.as_str())).collect();
+    let rank = |level: &str| match level.strip_prefix("bipa") {
+        Some(n) => (0, n.parse::<u32>().unwrap_or(u32::MAX)),
+        None => (1, level.trim_start_matches('j').parse::<u32>().unwrap_or(u32::MAX)),
+    };
+    let mut found = Vec::new();
+    for (key, text) in head {
+        let Some((table, stem)) = key.split_once('/') else { continue };
+        let Some(kind_at) = TOLD.iter().position(|(t, ..)| *t == table) else { continue };
+        let kind = match base.get(key.as_str()) {
+            None => ChangeKind::New,
+            Some(old) if old != text => ChangeKind::Improved,
+            Some(_) => continue,
+        };
+        let Some(t) = told(table, stem, text) else { continue };
+        found.push(((rank(&t.level), kind_at, key.clone()), kind, t));
+    }
+    found.sort_by(|a, b| a.0.cmp(&b.0));
+    found
+        .into_iter()
+        .map(|((_, kind_at, _), kind, t)| {
+            let (_, new_ar, new_en) = TOLD[kind_at];
+            let (ar_eg, en) = match kind {
+                ChangeKind::New => (format!("{new_ar}: {}", t.ar_eg), format!("{new_en}: {}", t.en)),
+                _ => (format!("اتحدّث: {}", t.ar_eg), format!("Updated: {}", t.en)),
+            };
+            let mut c = Change::new(kind, UpdateNotes { en: cut(en), ar_eg: cut(ar_eg), ar: String::new() });
+            c.scope = Some(t.level);
+            c.open = t.open;
+            c
+        })
+        .collect()
 }
 
 /// The language of a lesson id: Javanese levels are `j1`…, Indonesian `bipa1`….
@@ -232,6 +360,67 @@ mod tests {
         std::fs::create_dir_all(dir.path().join("content/lessons/jv")).unwrap();
         std::fs::copy(root.join(TEMPLATE), dir.path().join(TEMPLATE)).unwrap();
         dir
+    }
+
+    #[test]
+    fn content_changes_name_lessons_tests_and_episodes_by_level() {
+        let f = |k: &str, t: &str| (k.to_owned(), t.to_owned());
+        let lesson = |id: &str, title: &str| format!("schema: kabar.lesson/v1\nid: {id}\ntitle: {title}\n");
+        let base = vec![
+            f("LESSONS/bipa1.u01.l01", &lesson("bipa1.u01.l01", "Selamat pagi!")),
+            f("LESSONS/j1.u01.l01", &lesson("j1.u01.l01", "Sugeng enjing")),
+            f("GLOSS_BATCHES/a", "x"),
+        ];
+        assert!(changes(&base, &base).is_empty(), "nothing changed, nothing to tell");
+
+        let radio = "id: radio.j1.u07\nlevel: j1\nunit: j1.u07\ntitle:\n  target: Pira?\n  ar_eg: بكام؟\n  en: How much?\n";
+        let test = "id: j3.test\nkind: level\ntitle:\n  ar_eg: اختبار مستوى J3\n  en: J3 level test\n";
+        let head = vec![
+            f("LESSONS/bipa1.u01.l01", &lesson("bipa1.u01.l01", "Selamat pagi!")),
+            f("LESSONS/j1.u01.l01", &lesson("j1.u01.l01", "Sugeng enjing (new)")),
+            f("LESSONS/bipa2.u01.l02", &lesson("bipa2.u01.l02", "Di pasar")),
+            f("RADIO/radio.j1.u07", radio),
+            f("TESTS/j3.test", test),
+            f("GLOSS_BATCHES/a", "y"),
+            f("CAST", "characters: []"),
+        ];
+        let lines = changes(&base, &head);
+        let text: Vec<&str> = lines.iter().map(|c| c.text.ar_eg.as_str()).collect();
+        assert_eq!(
+            text,
+            [
+                "درس جديد: Di pasar",
+                "اتحدّث: Sugeng enjing (new)",
+                "حلقة راديو جديدة: Pira?",
+                "اختبار جديد: اختبار مستوى J3"
+            ],
+            "BIPA before Javanese, lessons before episodes and tests; glosses and the cast untold"
+        );
+        let groups: Vec<_> = lines.iter().map(|c| c.group().unwrap()).collect();
+        assert_eq!(groups, ["bipa2", "j1", "j1", "j3"]);
+        assert_eq!(lines[0].open.as_deref(), Some("bipa2.u01.l02"));
+        assert_eq!(lines[2].open.as_deref(), Some("j1.u07"), "an episode opens its unit");
+        assert_eq!(lines[3].open, None, "a test opens nothing");
+        assert_eq!(lines[0].text.en, "New lesson: Di pasar");
+
+        let long = vec![f("LESSONS/bipa1.u02.l01", &lesson("bipa1.u02.l01", &"a".repeat(400)))];
+        let lines = changes(&[], &long);
+        assert_eq!(lines[0].text.ar_eg.chars().count(), LINE_MAX);
+    }
+
+    #[test]
+    fn content_changes_reads_two_bundles() {
+        let s = crate::testkit::Sandbox::empty();
+        let pack = |name: &str, title: &str| {
+            let text = format!("schema: kabar.lesson/v1\nid: bipa1.u01.l01\ntitle: {title}\n");
+            let packed = miniz_oxide::deflate::compress_to_vec(text.as_bytes(), 10);
+            s.write(name, kabar_protocol::bundle::encode(&[("LESSONS/bipa1.u01.l01".into(), packed)]))
+        };
+        let (a, b) = (pack("a.bundle", "Old"), pack("b.bundle", "New"));
+        let (a, b) = (a.display().to_string(), b.display().to_string());
+        s.cli(&["content", "changes", "--base-pack", &a, "--head-pack", &b]).unwrap();
+        s.cli(&["content", "changes", "--base-bundle", &a, "--head-bundle", &b]).unwrap();
+        assert!(s.cli(&["content", "changes", "--base-bundle", &a, "--head-bundle", "/nowhere"]).is_err());
     }
 
     #[test]

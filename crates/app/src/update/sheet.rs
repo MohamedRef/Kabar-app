@@ -17,7 +17,7 @@
 
 use dioxus::prelude::*;
 use kabar_core::locale::{UiLanguage, eastern_arabic_digits};
-use kabar_protocol::update::{BuildChanges, ChangeKind};
+use kabar_protocol::update::{APP, BuildChanges, ChangeKind};
 
 use super::changelog::{self, between, civil, day_of, label, tally};
 use super::stage::{ActLabel, Stage, StageExtras, stage};
@@ -37,6 +37,9 @@ pub enum SheetMode {
     Updated,
     /// Every build so far (Settings › Updates).
     History,
+    /// Only what changed in the lessons, by level: the content row of
+    /// Settings › Updates («الجديد في الدروس»).
+    Lessons,
 }
 
 /// Opens and closes the sheet; provided once in the shell.
@@ -85,9 +88,25 @@ const HISTORY_FIRST: usize = 1;
 /// The full history labels every release after the newest as "Earlier".
 /// An update offer instead leaves the installed build above that separator.
 fn earlier_divider(shown: &[(bool, BuildChanges)], mode: SheetMode, installed_key: &str) -> Option<usize> {
-    shown
+    shown.iter().position(|(earlier, build)| *earlier && (is_log(mode) || build.key() != installed_key))
+}
+
+/// A changelog to read (all of it, or the lessons'), not an update.
+fn is_log(mode: SheetMode) -> bool {
+    matches!(mode, SheetMode::History | SheetMode::Lessons)
+}
+
+/// The builds that changed lessons, each with only those lines (a line
+/// under a level, or opening a lesson or unit), newest first.
+pub(super) fn lessons_only(history: &[BuildChanges]) -> Vec<BuildChanges> {
+    history
         .iter()
-        .position(|(earlier, build)| *earlier && (mode == SheetMode::History || build.key() != installed_key))
+        .filter_map(|b| {
+            let changes: Vec<_> =
+                b.changes.iter().filter(|c| c.group().is_some_and(|g| g != APP)).cloned().collect();
+            (!changes.is_empty()).then(|| BuildChanges { changes, ..b.clone() })
+        })
+        .collect()
 }
 
 pub(super) fn kind_label(k: ChangeKind) -> U {
@@ -381,6 +400,11 @@ pub(super) fn SheetFor(s: Status, m: SheetMode) -> Element {
                 let (top, rest) = s.history.split_at(s.history.len().min(HISTORY_FIRST));
                 (ut(lang, U::History).to_owned(), top.to_vec(), None, None, rest.to_vec())
             }
+            SheetMode::Lessons => {
+                let lessons = lessons_only(&s.history);
+                let (top, rest) = lessons.split_at(lessons.len().min(HISTORY_FIRST));
+                (ut(lang, U::LessonsNews).to_owned(), top.to_vec(), None, None, rest.to_vec())
+            }
         };
     let earlier: Vec<BuildChanges> =
         earlier.into_iter().filter(|e| !top.iter().any(|t| t.key() == e.key())).collect();
@@ -437,7 +461,7 @@ pub(super) fn SheetFor(s: Status, m: SheetMode) -> Element {
         let flipped = open_builds.read().iter().any(|k| k == key);
         (first_open.as_deref() == Some(key)) != flipped
     };
-    let summary_builds = if m == SheetMode::History { Vec::new() } else { top.clone() };
+    let summary_builds = if is_log(m) { Vec::new() } else { top.clone() };
     let pills = tally(summary_builds.iter());
     let show_earlier = (*earlier_shown.read()).min(earlier.len());
     let shown: Vec<(bool, BuildChanges)> = top
@@ -494,7 +518,7 @@ pub(super) fn SheetFor(s: Status, m: SheetMode) -> Element {
                     }
                 }
                 if show_notes {
-                if m != SheetMode::History && (from_label.is_some() || !pills.is_empty() || progress.is_some()) {
+                if !is_log(m) && (from_label.is_some() || !pills.is_empty() || progress.is_some()) {
                     div { class: "us-summary",
                         if let (Some(f), Some(t)) = (from_label.clone(), to_label.clone()) {
                             {
@@ -534,7 +558,13 @@ pub(super) fn SheetFor(s: Status, m: SheetMode) -> Element {
                     super::filter::HistoryFilter { history: s.history.clone() }
                 }
                 if empty {
-                    p { class: "muted", {ut(lang, if m == SheetMode::History { U::HistoryEmpty } else { U::NoDetails })} }
+                    p { class: "muted",
+                        {ut(lang, match m {
+                            SheetMode::History => U::HistoryEmpty,
+                            SheetMode::Lessons => U::LessonsEmpty,
+                            _ => U::NoDetails,
+                        })}
+                    }
                 }
                 ol { class: "us-timeline", hidden: searching,
                     for (i, (is_earlier, b)) in shown.into_iter().enumerate() {

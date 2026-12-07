@@ -273,6 +273,32 @@ install, and the history entry is marked as a content update in "What's
 new". `kabar-tools validate` runs before every bundle is built. Strings,
 icons, art, layout and logic are code and still come with an APK.
 
+**Content on the release channels (Mohamed, 2026-12-07).** Stable, beta
+and alpha get new content without a release too: after a merge that changes
+`content/` or `curriculum/`, `.github/workflows/content-feed.yml` runs
+study-libs' `content-feed` action. For each feed it checks out the commit the
+feed's app was released from (tag `v<version>`), puts today's `content/` and
+`curriculum/` in it, and runs that commit's `kabar-tools validate`, `ids
+check --base-bundle <live bundle>` and `update bundle`, so the bundle is one
+the installed app reads and its stylesheets are that app's own. A different
+bundle becomes a content-only feed: the APK and Kabar.app are carried
+(`--carry`), the build is `main`'s commit count, the `commit` stays the
+release's (so the next release's "what's new" still counts `changes/` from
+it), and file names carry the build (`kabar-content-<v>-b<build>.bundle`), so
+the live files are never overwritten. The history entry is `kabar-tools
+content changes` (each new or changed lesson, level test, Sinetron and Radio
+episode by its title, under its level), which Settings › Updates › «الدروس
+والشكل» lists as «الجديد في الدروس». Content the released tools refuse waits
+for the next release; nothing is published while Release runs, or if the
+feed changed while the job ran. Run it by hand with "Dry run" to see what it
+would publish. The curricula ride along here (the Journey reads them from the
+bundle); `kabar-core`'s own copy only sizes onboarding's hour estimates, which
+follow at the next release.
+
+While the bundle downloads, Settings › Updates shows the file, its size, the
+megabytes so far and the percentage, and the content row says «بينزّل
+الدروس» with the percent.
+
 **Last-known-good content.** A downloaded bundle becomes *last-known-good* (`content.good.json`) only
 after Kabar has drawn its screens and run 10 s on it; downloads never move
 that pointer, and cleanup never removes its bundle. A bundle activated three

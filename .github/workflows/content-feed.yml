@@ -1,0 +1,69 @@
+name: Content feed
+
+# New lessons, tests, stories and Radio episodes reach installed apps on the
+# stable, beta and alpha channels without a release (Mohamed, 2026-12-07):
+# after a merge that changes content/ or curriculum/, the shared study-libs
+# action builds the content bundle with the released app's own tools (tag
+# v<version>) from today's content/ and curriculum/, carries the APK and
+# Kabar.app over, and publishes a content-only feed whose "what's new" lists
+# the lessons and episodes that changed (`kabar-tools content changes`).
+# Content the released app can't read waits for the next release; nothing is
+# published while Release runs. The preview channel keeps its own
+# content-only builds (android-preview.yml). docs/RELEASE.md §5.
+on:
+  push:
+    branches: [main]
+    paths: ["content/**", "curriculum/**"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: build and sign the feeds, publish nothing"
+        type: boolean
+        default: false
+
+# One at a time, never cancelled half-way; a newer merge waits its turn.
+concurrency:
+  group: content-feed
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  feeds:
+    name: Content-only update on stable, beta and alpha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          # The build number counts the commits; the released trees come
+          # from the v* tags.
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with:
+          key: content-feed
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - uses: MohamedRef/study-libs/.github/actions/content-feed@1f13be8b07e2c782d1a4a98fb6787378707b1f79
+        with:
+          tools: kabar-tools
+          prefix: update
+          content-paths: content curriculum
+          checks: |
+            validate
+            ids check --base-bundle {live}
+          build-pack: update bundle --out dist/packs
+          pack: dist/packs/kabar-content.bundle
+          manifest-args: --content {tree}/dist/packs/kabar-content.bundle
+          secret-env: KABAR_UPDATE_SECRET
+          secret: ${{ secrets.KABAR_UPDATE_SECRET }}
+          dry-run: ${{ inputs.dry_run || false }}
+          token: ${{ github.token }}

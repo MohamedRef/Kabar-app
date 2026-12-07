@@ -28,7 +28,9 @@ mod service;
 mod model;
 pub(crate) use model::notes_in;
 use model::*;
-pub use model::{Failure, Mode, Notice, NoticeContext, Off, Offer, Phase, Prefs, Status, notice};
+pub use model::{
+    ContentProgress, Failure, Mode, Notice, NoticeContext, Off, Offer, Phase, Prefs, Status, notice,
+};
 
 pub mod bundle;
 pub mod changelog;

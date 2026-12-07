@@ -66,6 +66,7 @@ fn status(phase: Phase) -> Status {
         content_since_ms: None,
         content_waiting: None,
         content_check: None,
+        content_progress: None,
         packs_refreshed: 0,
         checking_all: false,
         unpublished: None,
@@ -620,6 +621,10 @@ fn every_update_string_exists_in_all_three_languages_with_the_same_slots() {
         ContentWaitingShort,
         ContentSame,
         ContentFailed,
+        ContentDownloading,
+        ContentDownloadingShort,
+        LessonsNews,
+        LessonsEmpty,
         PacksRefreshed,
         LastChecked,
         NeverChecked,
@@ -649,6 +654,53 @@ fn every_update_string_exists_in_all_three_languages_with_the_same_slots() {
         assert_eq!(slots(en), slots(eg), "{u:?} slots");
         assert_eq!(slots(en), slots(ar), "{u:?} slots");
     }
+}
+
+#[test]
+fn a_content_download_shows_its_file_size_and_how_far() {
+    let mb = 1024 * 1024;
+    let s = Status {
+        content_progress: Some(super::ContentProgress { done: 4 * mb, total: 16 * mb }),
+        ..status(Phase::UpToDate)
+    };
+    let html = card(s.clone());
+    assert!(has(&html, EN, U::ContentDownloading) && html.contains("16.0 MB"), "file and size: {html}");
+    assert!(html.contains("4.0 MB") && html.contains("25%"), "MB so far and percent: {html}");
+    assert!(has(&html, EN, U::ContentDownloadingShort), "the content row says it too: {html}");
+    // Egyptian Arabic, with the digits as the learner set them.
+    assert!(has(&render(s, EG, View::Card), EG, U::ContentDownloading));
+    // Once it's in, no bar is left behind.
+    let html = card(status(Phase::UpToDate));
+    assert!(!has(&html, EN, U::ContentDownloading) && !has(&html, EN, U::ContentDownloadingShort));
+}
+
+#[test]
+fn the_content_row_opens_only_what_changed_in_the_lessons() {
+    let mut lesson = change(ChangeKind::New, "New lesson: Di pasar");
+    lesson.open = Some("bipa2.u01.l02".into());
+    let mut app_line = change(ChangeKind::Improved, "Clearer button");
+    app_line.scope = Some("settings".into());
+    let history =
+        vec![build(110, vec![lesson.clone(), app_line.clone()]), build(109, vec![app_line.clone()])];
+    let only = super::sheet::lessons_only(&history);
+    assert_eq!(only.len(), 1, "a build with no lesson line is left out");
+    assert_eq!(only[0].changes, vec![lesson]);
+
+    let s = Status { history: history.clone(), ..status(Phase::UpToDate) };
+    let mut page = Page::new(s.clone(), EN, View::Card);
+    let html = page.click(ut(EN, U::ContentRow)).html();
+    assert!(html.contains("[sheet: Some(Lessons)]"), "{html}");
+    let mut page = Page::new(s.clone(), EN, View::Card);
+    assert!(
+        page.click(ut(EN, U::AppRow)).html().contains("[sheet: Some(History)]"),
+        "the app row keeps the changelog"
+    );
+
+    let html = render(s, EN, View::Sheet(SheetMode::Lessons));
+    assert!(has(&html, EN, U::LessonsNews) && html.contains("Di pasar"), "{html}");
+    assert!(!html.contains("Clearer button"), "the app's own lines stay in the changelog: {html}");
+    let s = Status { history: vec![build(109, vec![app_line])], ..status(Phase::UpToDate) };
+    assert!(has(&render(s, EN, View::Sheet(SheetMode::Lessons)), EN, U::LessonsEmpty));
 }
 
 #[test]
