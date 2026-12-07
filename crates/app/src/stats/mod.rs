@@ -6,6 +6,7 @@
 pub mod charts;
 pub mod check;
 pub mod text;
+pub mod time;
 
 #[cfg(test)]
 mod demo;
@@ -514,6 +515,7 @@ pub fn StatsScreen() -> Element {
             PeriodSwitch { period }
             PeriodView { p: n.period(period()).clone(), today: n.today, total_minutes: n.total_minutes }
             crate::coach::LessonCalendar { totals: n.totals.clone() }
+            time::TimeSection {}
             div { class: "section-head", h2 { "{st(lang, S::MoreDetail)}" } }
             div { class: "st-grid",
                 HeatCard { heat: n.heat.clone(), today: n.today }
