@@ -337,6 +337,7 @@ fn Loaded(db: Db, path: std::path::PathBuf) -> Element {
         style { {COMPONENTS_CSS.text()} }
         style { {study_ui::LESSON_LAYOUT_CSS} }
         style { {study_ui::FOCUS_CSS} }
+        style { {study_ui::STUDY_TIMER_CSS} }
         style { {study_ui::AGENDA_CSS} }
         style { {theme_css} }
         style { {pron_font} }
