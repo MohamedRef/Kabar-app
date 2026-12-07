@@ -699,3 +699,47 @@ fn stats_from_the_rail_has_no_back_arrow() {
     td::click_where(&mut dom, |l| l.class() == "st-open");
     assert!(td::html(&dom).contains("st-back-page"));
 }
+
+#[test]
+fn the_time_dashboard_counts_the_log_and_its_tiles_open_what_they_show() {
+    let dom = td::mount(Setup::new(demo(en(Demo::default())), Screen::Stats, view));
+    let html = td::html(&dom);
+    for part in ["td-tiles", "td-compare", "td-courses", "td-weekdays"] {
+        assert!(html.contains(part), "{part}: {html}");
+    }
+    assert!(td::shows(&html, "Pelita"), "the streak is the Pelita");
+    assert!(!html.contains("td-cal-grid"), "Stats draws its own calendar");
+    for (tile, to) in [("td-tile td-today", Screen::Today), ("Goal days", Screen::Coach)] {
+        let mut dom = td::mount(Setup::new(demo(en(Demo::default())), Screen::Stats, view));
+        td::click_where(&mut dom, |l| {
+            l.class().starts_with("td-tile") && (l.class() == tile || l.text.contains(tile))
+        });
+        assert_eq!(td::screen(&dom), to, "{tile}");
+    }
+}
+
+/// Screenshots of Stats with the time dashboard:
+/// `APP_BROWSER_FIXTURES=<dir> cargo test … export_time_fixture -- --ignored`.
+#[test]
+#[ignore = "exports Stats for screenshots"]
+fn export_time_fixture() {
+    let dir = std::path::PathBuf::from(std::env::var_os("APP_BROWSER_FIXTURES").unwrap()).join("time");
+    std::fs::create_dir_all(&dir).unwrap();
+    let dom = td::mount(Setup::new(demo(Demo::default()), Screen::Stats, view));
+    let html = td::html(&dom);
+    for theme in ["light", "dark"] {
+        let page = format!(
+            "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\
+             <style>{}</style><style>{}</style><style>{}</style><style>{}</style><style>{}</style><style>{}</style><style>{}</style></head>\
+             <body><div class=\"app\" lang=\"en\" dir=\"ltr\" data-theme=\"{theme}\"><main class=\"content\">{html}</main></div></body></html>",
+            crate::MAIN_CSS.text(),
+            crate::COMPONENTS_CSS.text(),
+            kabar_core::theme::stylesheet(),
+            crate::fonts::css(),
+            STATS_CSS.text(),
+            study_ui::AGENDA_CSS,
+            study_ui::TIME_DASHBOARD_CSS,
+        );
+        std::fs::write(dir.join(format!("{theme}.html")), page).unwrap();
+    }
+}
