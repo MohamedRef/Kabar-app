@@ -7,10 +7,12 @@ use kabar_core::locale::{UiLanguage, eastern_arabic_digits};
 use kabar_protocol::update::{Channel, UpdateNotes};
 use study_update_ui::{TransferLabels, TransferProgress, TransferProgressView};
 
-use super::sheet::{SheetMode, UpdateSheetNav};
+use super::sheet::{SheetMode, UpdateSheetNav, digits};
 use super::stage::{ActLabel, StageButtons, StageExtras, stage};
 use super::text::{U, more_changes, ut};
-use super::{Failure, InstallTexts, Mode, NoticeContext, Off, Offer, Phase, Status, Updater};
+use super::{
+    ContentProgress, Failure, InstallTexts, Mode, NoticeContext, Off, Offer, Phase, Status, Updater,
+};
 use crate::coach::Coach;
 use crate::settings::{Section, SettingsNav};
 use crate::{Screen, Ui};
@@ -232,6 +234,12 @@ pub(super) fn UpdatesCardFor(s: Status) -> Element {
             sheet.open(SheetMode::History);
         }
     };
+    // The content row tells only what changed in the lessons.
+    let open_lessons = move |_| {
+        if let Some(sheet) = sheet {
+            sheet.open(SheetMode::Lessons);
+        }
+    };
 
     rsx! {
         style { {UPDATE_CSS} }
@@ -265,6 +273,9 @@ pub(super) fn UpdatesCardFor(s: Status) -> Element {
                     if let Some(p) = packs {
                         p { class: "small", "✓ {p}" }
                     }
+                }
+                if let Some(p) = s.content_progress {
+                    ContentProgressView { progress: p }
                 }
                 if s.content_waiting.is_some() {
                     div { class: "update-state",
@@ -316,12 +327,18 @@ pub(super) fn UpdatesCardFor(s: Status) -> Element {
                 }
                 span { class: "row-end", span { class: "chev", aria_hidden: "true" } }
             }
-            button { class: "activity-row", onclick: open_history,
+            button { class: "activity-row", onclick: open_lessons,
                 span { class: "row-icon", aria_hidden: "true", {crate::icons::settings_section(Section::Learning)} }
                 span { class: "row-copy",
                     strong { "{ut(lang, U::ContentRow)}" }
                     if !content_line.is_empty() {
                         small { "{content_line}" }
+                    }
+                    if let Some(p) = s.content_progress {
+                        small { class: "update-waiting",
+                            "{ut(lang, U::ContentDownloadingShort)} "
+                            bdi { dir: "ltr", {digits(&ui, format!("{}%", p.percent()))} }
+                        }
                     }
                     if s.content_waiting.is_some() {
                         small { class: "update-waiting", "{ut(lang, U::ContentWaitingShort)}" }
@@ -417,6 +434,22 @@ pub(super) fn UpdatesCardFor(s: Status) -> Element {
                     }
                 }
             }
+        }
+    }
+}
+
+/// The content bundle on its way: which file, its size, then the bar with
+/// the MB so far and the percent ("بينزّل ملف الدروس الجديد · 10.0 MB").
+#[component]
+fn ContentProgressView(progress: ContentProgress) -> Element {
+    let ui = use_context::<Ui>();
+    rsx! {
+        div { class: "update-state", role: "status", aria_live: "polite",
+            p { class: "small",
+                "{ut(ui.lang(), U::ContentDownloading)} · "
+                bdi { dir: "ltr", "{megabytes(&ui, progress.total)}" }
+            }
+            DownloadProgress { done: progress.done, total: progress.total }
         }
     }
 }

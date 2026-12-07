@@ -17,7 +17,16 @@
 //!   publishes, so content changes reach devices with no install.
 //! - `manifest --carry PLATFORM` keeps that platform's file from
 //!   `--previous` as it is: a content-only feed carries the app over, and
-//!   its history entry is marked `content_only`.
+//!   its history entry is marked `content_only`. It works on every channel:
+//!   the content feed (`.github/workflows/content-feed.yml`) carries the
+//!   released APK and Kabar.app on stable, beta and alpha. A feed that
+//!   carries anything names its new files with the build, as preview does,
+//!   so the live files are never overwritten.
+//! - `manifest --lines FILE` makes this build's history entry from a JSON
+//!   list of lines instead of `changes/`: the content feed passes what
+//!   `kabar-tools content changes` found (the lessons, tests, stories and
+//!   Radio episodes the bundle adds or changes), so the content row's
+//!   «الجديد في الدروس» names them.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -122,8 +131,12 @@ pub struct ManifestArgs {
     previous: Option<PathBuf>,
     /// Gather `changes/` since the previous feed's commit into this build's
     /// history entry (and the notes, when none are given).
-    #[arg(long)]
+    #[arg(long, conflicts_with = "lines")]
     changes: bool,
+    /// This build's history entry from a JSON list of lines
+    /// (`kabar-tools content changes`) instead of `changes/`.
+    #[arg(long)]
+    lines: Option<PathBuf>,
     /// Feed folder to write (emptied first).
     #[arg(long, default_value = "dist/update")]
     out: PathBuf,
@@ -190,10 +203,23 @@ pub fn run(root: &Root, cmd: Cmd) -> Result<()> {
                 .collect::<Result<Vec<_>>>()?;
             let mut notes = UpdateNotes { en: args.notes_en, ar_eg: args.notes_ar_eg, ar: args.notes_ar };
             let mut entry = None;
-            if args.changes {
-                let since = previous.as_ref().and_then(|m| m.commit.as_deref());
-                let found = changes::collect(root.path(), since)?;
-                eprintln!("{} change(s) since {}", found.len(), since.unwrap_or("HEAD^"));
+            if args.changes || args.lines.is_some() {
+                let found = match &args.lines {
+                    Some(file) => {
+                        let found: Vec<kabar_protocol::update::Change> = serde_json::from_slice(
+                            &fs::read(file).with_context(|| file.display().to_string())?,
+                        )
+                        .with_context(|| format!("--lines {}", file.display()))?;
+                        eprintln!("{} line(s) from {}", found.len(), file.display());
+                        found
+                    }
+                    None => {
+                        let since = previous.as_ref().and_then(|m| m.commit.as_deref());
+                        let found = changes::collect(root.path(), since)?;
+                        eprintln!("{} change(s) since {}", found.len(), since.unwrap_or("HEAD^"));
+                        found
+                    }
+                };
                 if notes == UpdateNotes::default() {
                     notes = changes::notes_from(&found);
                 }
@@ -404,6 +430,7 @@ pub fn write_manifest(
         fs::remove_dir_all(out)?;
     }
     fs::create_dir_all(out)?;
+    let numbered = channel == Channel::Preview || !files.carried.is_empty();
     let mut assets = Vec::new();
     for (platform, path) in files.given {
         ensure!(
@@ -416,12 +443,14 @@ pub fn write_manifest(
             UpdatePlatform::AndroidArm64 => "apk",
             UpdatePlatform::MacosArm64 | UpdatePlatform::MacosX86_64 => "app.zip",
         };
-        // Preview builds all share one version, so the build number keeps
-        // each file name unique: replacing a live file mid-upload would hand
+        // Preview builds all share one version, and so do a release and the
+        // content-only feeds on top of it, so the build number keeps each
+        // file name unique: replacing a live file mid-upload would hand
         // devices still holding the old feed a 404 or a hash mismatch (#295).
-        let file = match channel {
-            Channel::Preview => format!("kabar-{version}-b{build}-{}.{ext}", platform.as_str()),
-            _ => format!("kabar-{version}-{}.{ext}", platform.as_str()),
+        let file = if numbered {
+            format!("kabar-{version}-b{build}-{}.{ext}", platform.as_str())
+        } else {
+            format!("kabar-{version}-{}.{ext}", platform.as_str())
         };
         fs::write(out.join(&file), &bytes)?;
         assets.push(UpdateAsset {
@@ -446,9 +475,10 @@ pub fn write_manifest(
         Some(path) => {
             let bytes = fs::read(path).with_context(|| path.display().to_string())?;
             check_bundle(&bytes).with_context(|| path.display().to_string())?;
-            let file = match channel {
-                Channel::Preview => format!("kabar-content-{version}-b{build}.bundle"),
-                _ => format!("kabar-content-{version}.bundle"),
+            let file = if numbered {
+                format!("kabar-content-{version}-b{build}.bundle")
+            } else {
+                format!("kabar-content-{version}.bundle")
             };
             fs::write(out.join(&file), &bytes)?;
             // Its stylesheets fit the app this feed carries (older than the
@@ -839,8 +869,52 @@ mod tests {
         let app = m.asset(UpdatePlatform::AndroidArm64).unwrap();
         assert_eq!((app.build, app.file.as_str()), (Some(40), "kabar-1.0.0-alpha.3-android-arm64.apk"));
         assert_eq!(m.notes.en, "Faster");
-        assert_eq!(m.content.as_ref().unwrap().file, "kabar-content-1.0.0-alpha.3.bundle");
+        // A carried feed on a release channel names its new files with the
+        // build, so the release's own files stay as they are.
+        assert_eq!(m.content.as_ref().unwrap().file, "kabar-content-1.0.0-alpha.3-b41.bundle");
+        assert_eq!(
+            m.asset(UpdatePlatform::MacosArm64).unwrap().file,
+            "kabar-1.0.0-alpha.3-b41-macos-arm64.app.zip"
+        );
         assert!(!next.join("kabar-1.0.0-alpha.3-android-arm64.apk").exists(), "carried, not copied");
+
+        // The content feed's entry is the lessons it brings (`--lines`).
+        let lines = s.write(
+            "lines.json",
+            r#"[{"kind":"new","ar_eg":"درس جديد: Selamat pagi!","scope":"bipa1","open":"bipa1.u01.l01"}]"#
+                .as_bytes(),
+        );
+        let lines_arg = lines.display().to_string();
+        let third = s.path().join("third");
+        let third_out = third.display().to_string();
+        let with_lines = |build: &str| {
+            cli(&[
+                "--channel",
+                "alpha",
+                "--build",
+                build,
+                "--carry",
+                "android-arm64",
+                "--carry",
+                "macos-arm64",
+                "--previous",
+                &prev_json,
+                "--content",
+                &bundle_arg,
+                "--lines",
+                &lines_arg,
+                "--out",
+                &third_out,
+            ])
+        };
+        with_lines("42").unwrap();
+        let t = read_feed(&third);
+        let entry = &t.history[0];
+        assert!(entry.content_only && entry.build == 42, "{entry:?}");
+        assert_eq!(entry.changes[0].open.as_deref(), Some("bipa1.u01.l01"));
+        assert_eq!(t.content.as_ref().unwrap().file, "kabar-content-1.0.0-alpha.3-b42.bundle");
+        fs::write(&lines, "not json").unwrap();
+        assert!(with_lines("43").is_err());
 
         for (args, why) in [
             (vec!["--channel", "alpha", "--out", next_out.as_str()], "give at least one --asset or --carry"),

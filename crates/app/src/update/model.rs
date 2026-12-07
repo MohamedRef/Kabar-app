@@ -294,6 +294,21 @@ pub enum Phase {
         why: Failure,
     },
 }
+/// How far the content bundle's download is.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ContentProgress {
+    /// Bytes so far, and the bundle's signed size.
+    pub done: u64,
+    pub total: u64,
+}
+
+impl ContentProgress {
+    /// Whole percent, 0–100.
+    pub fn percent(&self) -> u64 {
+        self.done.min(self.total) * 100 / self.total.max(1)
+    }
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Status {
     pub off: Option<Off>,
@@ -316,6 +331,10 @@ pub struct Status {
     pub content_waiting: Option<u64>,
     /// What the last check found for lessons and look.
     pub content_check: Option<content::Refresh>,
+    /// The content bundle downloading right now, and how far it is
+    /// (Settings › Updates shows the file, its size, the MB so far and the
+    /// percent).
+    pub content_progress: Option<ContentProgress>,
     /// How many offline audio packs the last check by hand refreshed.
     pub packs_refreshed: usize,
     /// A check by hand is running (the feed, then the audio packs).

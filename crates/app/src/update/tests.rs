@@ -33,6 +33,7 @@ pub(super) fn status(phase: Phase, mode: Mode) -> Status {
         content_since_ms: None,
         content_waiting: None,
         content_check: None,
+        content_progress: None,
         packs_refreshed: 0,
         checking_all: false,
         unpublished: None,
@@ -1588,7 +1589,11 @@ fn a_content_download_stops_when_the_channel_changes() {
     let started = std::time::Instant::now();
     let stop = || started.elapsed() > std::time::Duration::from_millis(300);
     let me = info.installed(Some(Channel::Alpha));
-    let got = content::refresh_until(data.path(), &me, &info, &manifest, &url, &stop);
+    let seen = std::sync::atomic::AtomicU64::new(0);
+    let got = content::refresh_until(data.path(), &me, &info, &manifest, &url, &stop, &|n| {
+        seen.store(n, std::sync::atomic::Ordering::SeqCst);
+    });
     assert_eq!(got, content::Refresh::Failed);
+    assert!(seen.load(std::sync::atomic::Ordering::SeqCst) > 0, "each read tells how far it is");
     assert!(started.elapsed() < std::time::Duration::from_secs(10), "stopped, not read to the end");
 }

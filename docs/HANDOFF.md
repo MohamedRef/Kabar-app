@@ -261,6 +261,7 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 | `alerts.yml` | after each run of a workflow below on main | opens one "<workflow> failed on main" issue (or comments on it) when CI on main, a deploy, the preview, Mac, coverage, advisories or a browser check fails, and closes it when the next run passes; runs started by hand are skipped (study-libs `failure-alert`) |
 | `cloud-deploy.yml` | push to main touching server/protocol + manual | deploys Worker `kabar-cloud` (finds/creates D1, migrations, signing key, allowlist) |
 | `release.yml` | manual only | alpha/beta/stable release (§ 6) |
+| `content-feed.yml` | push to main touching `content/` or `curriculum/` + manual (dry run) | content-only feed on stable, beta and alpha, built with the released app's tools (study-libs `content-feed`, § 6) |
 | `audit.yml` | weekly (Mon 05:17 UTC) + manual, **never on PRs** | `cargo audit` against RustSec (audit F23). A finding → fix in its own PR. |
 
 Gotcha: `cloud-deploy.yml` finishes **green but skipped** when
@@ -311,8 +312,17 @@ job (`android-preview.yml`, `release.yml`, `mac.yml`) gets `dx` from
   `kabar-tools update verify` against `crates/app/update-key.pub`.
 - Preview builds are signed with the release keys, so any build can switch
   channel in Settings › Updates.
-- **Beta and stable are not published yet** (no `update-beta` or
-  `update-stable` release; starting them waits on Mohamed). A 404 feed is
+- **Stable is published since 2026-12-02** (each app releases on stable when
+  its work is done, Mohamed). **Content without a release (Mohamed,
+  2026-12-07):** a merge that changes `content/` or `curriculum/` publishes a
+  content-only feed on stable, beta and alpha (`content-feed.yml`, study-libs
+  `content-feed` with `content-paths: content curriculum`): the released
+  app's own tools build the bundle, the APK and Kabar.app are carried, file
+  names carry the build, and the history entry is `kabar-tools content
+  changes`. The content row opens «الجديد في الدروس» (`SheetMode::Lessons`,
+  `sheet::lessons_only`: only lines under a level); while the bundle
+  downloads Settings shows the file, size, MB so far and percent
+  (`Status::content_progress`). `docs/RELEASE.md` §5. A 404 feed is
   `Failure::NotPublished`, not a network failure: picking a channel probes
   its `update.json` first and a 404 refuses the pick (`Status::unpublished`,
   a note under the picker); a device already on an empty channel sees
@@ -608,6 +618,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-07: new lessons reach stable, beta and alpha without a release (`content-feed.yml`, study-libs #64/#65, `update manifest --lines`, build-numbered carried files, `content changes`); Settings › Updates shows the content download's size and progress, and the content row opens «الجديد في الدروس» (Mohamed, with Batna #1561).
 - 2026-12-03: the web build's lessons left the wasm (23.5 MiB, 94% of Cloudflare's 25 MiB file limit): on wasm32 `build.rs` writes them to `content.bundle`, shipped as `pack/0`, `pack/1`, ... and handed to `embedded::use_bundle` at boot (docs/WEB.md § Size).
 - 2026-12-03: nothing fails unseen: `alerts.yml` opens a "<workflow> failed on main" issue when CI on main, a deploy or a scheduled check fails (closed by the next green run), and `scripts/web/build.sh` fails before deploying when any web file passes 24 MiB, warning from 20 MiB (study-libs #63 `failure-alert`, `check-assets.py`).
 - 2026-12-02. A channel pick in Settings › Updates shows at once and stops the old channel's content download instead of waiting minutes for it (Mohamed, with Batna #1553 and Steps #909).
