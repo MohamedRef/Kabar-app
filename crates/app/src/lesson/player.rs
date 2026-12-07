@@ -468,6 +468,7 @@ pub(super) fn PlayerView(
                     aria_valuenow: "{pct}",
                     div { class: "lp-bar", style: "inline-size: {pct}%" }
                 }
+                super::timer::LessonTimer {}
                 if wide && !focused && !with_notes {
                     notes::ShowNotes { on_show: move |_| notes_open.set(true) }
                 }

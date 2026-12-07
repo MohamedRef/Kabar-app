@@ -213,6 +213,9 @@ pub struct Settings {
     /// Grammar hints (rule chips under Reader lines, "The rule here" in word
     /// cards) are off (on by default).
     pub grammar_hints_off: bool,
+    /// The study timer in the lesson bar shows only its clock (on every
+    /// device: the choice syncs).
+    pub study_timer_hidden: bool,
 }
 
 /// Keys as stored in the `settings` table.
@@ -231,6 +234,7 @@ pub mod keys {
     pub const TRANSLATION: &str = "translation";
     pub const WORD_COLOURS_OFF: &str = "word_colours_off";
     pub const GRAMMAR_HINTS_OFF: &str = "grammar_hints_off";
+    pub const STUDY_TIMER_HIDDEN: &str = "study_timer_hidden";
 }
 
 impl Settings {
@@ -265,6 +269,9 @@ impl Settings {
             keys::WORD_COLOURS_OFF => self.word_colours_off = serde_json::from_str(value).unwrap_or_default(),
             keys::GRAMMAR_HINTS_OFF => {
                 self.grammar_hints_off = serde_json::from_str(value).unwrap_or_default()
+            }
+            keys::STUDY_TIMER_HIDDEN => {
+                self.study_timer_hidden = serde_json::from_str(value).unwrap_or_default()
             }
             _ => {}
         }
@@ -303,6 +310,11 @@ impl Settings {
             self.grammar_hints_off != other.grammar_hints_off,
             keys::GRAMMAR_HINTS_OFF,
             json(&other.grammar_hints_off),
+        );
+        push(
+            self.study_timer_hidden != other.study_timer_hidden,
+            keys::STUDY_TIMER_HIDDEN,
+            json(&other.study_timer_hidden),
         );
         out
     }
@@ -384,6 +396,12 @@ mod tests {
     #[test]
     fn grammar_hints_default_on_and_round_trip() {
         assert!(!Settings::default().grammar_hints_off);
+        assert!(!Settings::default().study_timer_hidden);
+        let hidden = Settings { study_timer_hidden: true, ..Settings::default() };
+        let pairs = Settings::default().changed_pairs(&hidden);
+        assert_eq!(pairs, vec![("study_timer_hidden", "true".to_string())]);
+        let back = Settings::from_pairs(pairs.iter().map(|(k, v)| (*k, v.as_str())));
+        assert!(back.study_timer_hidden);
         let new = Settings { grammar_hints_off: true, ..Settings::default() };
         let pairs = Settings::default().changed_pairs(&new);
         assert_eq!(pairs, vec![("grammar_hints_off", "true".to_string())]);

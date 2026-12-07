@@ -14,6 +14,7 @@ mod outcome;
 use outcome::*;
 
 mod slides;
+mod timer;
 use slides::*;
 pub(crate) use slides::{no_audio_msg, speaker_icon};
 
