@@ -251,8 +251,8 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 | Workflow | Runs on | What |
 |---|---|---|
 | `ci.yml` | PR + push to main (newer run cancels older) | PR: `check` (fmt, clippy, tests, content, ids, What's new file; lesson demand per level (`kabar-tools demand --check`, #633, #655); level progression (`kabar-tools lint --warn --check`: shown answer position fails, the rest warns); advisory: README numbers, reading coverage, explanations; the Javanese dialect check fails, since 2026-11-13) + Android arm64 clippy. Main only: wasm32 core/protocol, web build, Cloud Worker build + local e2e. |
-| `main-clock.yml` | every push to main | GitHub cron runs late here, so this waits until 4 h after the last preview, then dispatches preview APK, coverage and Settings browser. Newer merge restarts it. |
-| `android-preview.yml` | cron every 4 h (backup) + manual + main-clock | signed preview APK → `preview` release + feed (skips if main unchanged) |
+| `main-clock.yml` | every push to main | GitHub cron runs late here, so this waits until 4 h after the last coverage run, then dispatches coverage and Settings browser (no preview since 2026-12-07). Newer merge restarts it. |
+| `android-preview.yml` | manual only (schedule and main-clock dropped 2026-12-07: releases carry every change) | signed preview APK → `preview` release + feed (skips if main unchanged) |
 | `coverage.yml` | cron/main-clock + manual | line-coverage floor (93%). Red → fix in its own PR. |
 | `settings-browser.yml` | cron/main-clock + manual; PR only when its test changes | Playwright check of Settings on the web build; the shared study-libs action `.github/actions/apt-install` (pinned by commit) first points apt at an Ubuntu mirror that answers (Azure, archive.ubuntu.com, kernel.org, MIT; it rewrites any `*.archive.ubuntu.com` and security.ubuntu.com source), since `--with-deps` calls apt |
 | `android-webview-regression.yml` | `android/**` changes + manual | Kotlin/JVM tests |
@@ -542,7 +542,7 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
 | Web | phases 1–2 live (sync, AI, voices, password sign-in); phase 3 offline packs + OCR |
 | M9 Studio | mind maps only; pen writing paused |
 | M13 | content done; performance pass open; aksara and widgets parked |
-| Releases | `v2026.11.16` (2026-11-22, alpha, build 964 at `1725fd1`); `v2026.11.15` (2026-11-22, alpha, build 962 at `baffc4e`); `v2026.11.10` published 2026-11-15 (alpha channel; calendar versions since `v2026.11.1`, 2026-11-08); previews every 4 h |
+| Releases | `v2026.11.16` (2026-11-22, alpha, build 964 at `1725fd1`); `v2026.11.15` (2026-11-22, alpha, build 962 at `baffc4e`); `v2026.11.10` published 2026-11-15 (alpha channel; calendar versions since `v2026.11.1`, 2026-11-08); previews by hand only (since 2026-12-07) |
 | Critic loop | final pass 10 done 2026-11-04; loop closed. Don't start another unless asked. |
 | Open PRs / issues | 2026-11-19: no open PRs from the cloud session. Open issues: #661, #687, #688 (item 6), #689 (web at phone width; the 2026-11-19 sweep is in its comments), #692 (all its points decided, see Open work) and the code review's #710–#715 |
 | Mac desk tools | ⌘K quick search, drag-to-resize sidebar and Reader word panel (`crates/app/src/desk/`, 2026-11-11, ported from Batna) |
@@ -619,6 +619,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-07: the Android preview APK runs by hand only (Mohamed: releases carry every change now): its cron is gone and `main-clock.yml` no longer starts it (the clock now times itself from the last coverage run and starts coverage and Settings browser). `release.yml` saves the `android-preview` Rust cache itself, since the preview no longer warms it.
 - 2026-12-07: a quiet study timer in the lesson's top bar (Mohamed; shared `study_ui::StudyTimer`, study-libs #66; `lesson/timer.rs`): a ring fills toward Kak Nur's daily plan minutes (`DailyPlan::size`), with today's minutes (the activity log's `history::day` seconds plus this lesson's active time) and what is left; `.lp-top` is the `study-bar` container, so a narrow bar puts the minutes inside the ring. A press opens a popover card with «اخفي العدّاد» (synced setting `study_timer_hidden`). The page script counts only visible, focused time with input in the last 3 minutes. Not on placement tests («ومفيش عدّاد»).
 - 2026-12-07: the timer card shows today's time as a live stopwatch (seconds, growing to minutes and hours; ticks only while the card is open) and this lesson, goal and what is left as coloured capsules (study-libs #67; new text `TimerText::Clock`).
 - 2026-12-07: new lessons reach stable, beta and alpha without a release (`content-feed.yml`, study-libs #64/#65, `update manifest --lines`, build-numbered carried files, `content changes`); Settings › Updates shows the content download's size and progress, and the content row opens «الجديد في الدروس» (Mohamed, with Batna #1561).
