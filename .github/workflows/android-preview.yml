@@ -16,18 +16,16 @@ name: Android preview APK
 # Self-updates (docs/RELEASE.md §5): the APK is built for the `preview`
 # update channel (its default; Settings can switch it to alpha), and the
 # release carries a signed update.json, so an
-# installed preview updates itself from each new build of main. The feed also
+# installed preview updates itself from each build of main started by hand. The feed also
 # carries the content bundle; a build whose changes are only content or
 # stylesheets publishes no APK, just a new bundle (see "Content-only update?").
 
-# Mohamed, 2026-11-04: not after every merge any more, but every 4 hours and
-# by hand (Actions › Android preview APK › Run workflow). A scheduled run whose
-# main is already on the preview feed stops after the small `changed` job.
 # Mohamed, 2026-11-04 (later): not on pull requests either; they jammed the
 # Actions queue. To test-build a branch, run it by hand on that branch.
+# Mohamed, 2026-12-07: no schedule any more. Releases (stable, beta, alpha)
+# carry every change now, so the preview is built only by hand (Actions ›
+# Android preview APK › Run workflow) when a test build is wanted.
 on:
-  schedule:
-    - cron: "23 */4 * * *"
   workflow_dispatch:
 
 # A pull request's newer push cancels its older run. On main, runs queue
@@ -42,7 +40,8 @@ permissions:
   contents: read
 
 jobs:
-  # Scheduled runs build only when main moved since the commit the preview
+  # Kept for a schedule that may come back: a scheduled run would build only
+  # when main moved since the commit the preview
   # release carries (and its feed is whole). Pull requests and runs by hand
   # always build.
   changed:
