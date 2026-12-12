@@ -35,8 +35,26 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
+          # Open-source cache on the Actions cache (v6 defaults to a commercial one).
+          cache-provider: basic
           gradle-version: '8.10.2'
       - name: Run production-guard regression tests (no emulator)
         run: gradle --no-daemon -p android/renderer-tests test
+
+  # Last job: opens one "<workflow> failed on main" issue when this fails on
+  # main and closes it on the next pass (study-libs failure-alert). A job
+  # here, not a separate workflow, so the Actions list shows real runs only.
+  alert:
+    name: Alert if main breaks
+    needs: [webview-renderer]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: MohamedRef/study-libs/.github/actions/failure-alert@d723ff07cb3b8d6cce876be89a39e15a1e065898
+        with:
+          result: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 'failure' || (contains(needs.*.result, 'success') && 'success' || 'skipped') }}

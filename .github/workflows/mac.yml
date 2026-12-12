@@ -46,7 +46,7 @@ jobs:
       - run: cargo test -p kabar-app
       # From the cache, else built from source (.github/actions/dx says why).
       - name: Install dx 0.7.10
-        uses: MohamedRef/study-libs/.github/actions/dx@678871d7e7da3ba0042c05909d2eee9f0cad4109
+        uses: MohamedRef/study-libs/.github/actions/dx@d723ff07cb3b8d6cce876be89a39e15a1e065898
       - name: Bundle Kabar.app
         run: |
           cd crates/app
@@ -65,32 +65,18 @@ jobs:
   # issue (created the first time), and close it once a nightly passes again.
   # Only scheduled runs get here, never pull requests, and the job checks
   # nothing out.
-  nightly-report:
-    name: Report the nightly Mac build
-    needs: macos
-    if: always() && github.event_name == 'schedule' && needs.macos.result != 'cancelled'
+  # Last job: opens one "<workflow> failed on main" issue when this fails on
+  # main and closes it on the next pass (study-libs failure-alert). A job
+  # here, not a separate workflow, so the Actions list shows real runs only.
+  alert:
+    name: Alert if main breaks
+    needs: [macos]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     permissions:
       issues: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
-      RESULT: ${{ needs.macos.result }}
-      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
-      - run: |
-          title="Mac nightly failed"
-          open="$(gh issue list --state open --label critic:platform --search "\"$title\" in:title" --json number,title \
-            --jq "map(select(.title == \"$title\")) | .[0].number // empty")"
-          if [ "$RESULT" = "success" ]; then
-            if [ -n "$open" ]; then
-              gh issue close "$open" --comment "The nightly Mac build passes again: $RUN_URL"
-            fi
-          elif [ -n "$open" ]; then
-            gh issue comment "$open" --body "Still failing (${GITHUB_SHA::7}): $RUN_URL"
-          else
-            body="$(printf '%s\n\n%s' \
-              "The nightly Mac build (${GITHUB_SHA::7}) failed: $RUN_URL" \
-              "PRs run the Mac job only when they touch Mac code, so this nightly is where any other Mac-only break shows up. This issue closes itself when a nightly passes again.")"
-            gh issue create --title "$title" --label critic:platform --body "$body"
-          fi
+      - uses: MohamedRef/study-libs/.github/actions/failure-alert@d723ff07cb3b8d6cce876be89a39e15a1e065898
+        with:
+          result: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 'failure' || (contains(needs.*.result, 'success') && 'success' || 'skipped') }}
