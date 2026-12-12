@@ -92,6 +92,6 @@ jobs:
     permissions:
       issues: write
     steps:
-      - uses: MohamedRef/study-libs/.github/actions/failure-alert@d723ff07cb3b8d6cce876be89a39e15a1e065898
+      - uses: MohamedRef/study-libs/.github/actions/failure-alert@786c29db99496b42a9069ce9116ddcd80ed1e7c3
         with:
           result: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 'failure' || (contains(needs.*.result, 'success') && 'success' || 'skipped') }}
