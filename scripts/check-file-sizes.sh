@@ -13,7 +13,17 @@ fi
 echo "File sizes: $(wc -l <<<"$big") Rust files are over $LIMIT lines (AGENTS.md § Small files)."
 echo "Split one when you are already changing it a lot; never only to silence this list:"
 sed 's/^/  /' <<<"$big"
-if [ "${GITHUB_ACTIONS:-}" = true ]; then
-  while read -r n f; do echo "::warning file=$f::$n lines (over $LIMIT); see AGENTS.md § Small files"; done <<<"$big"
+# On CI the list goes in the job summary, not in yellow annotations on
+# every run (they hid the warnings that need action).
+if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+  {
+    echo "### Rust files over $LIMIT lines"
+    echo
+    echo "Split one when you are already changing it a lot (AGENTS.md § Small files)."
+    echo
+    echo "| Lines | File |"
+    echo "|---:|---|"
+    while read -r n f; do echo "| $n | \`$f\` |"; done <<<"$big"
+  } >> "$GITHUB_STEP_SUMMARY"
 fi
 [ "${FILE_SIZE_STRICT:-0}" = 1 ] && exit 1 || exit 0

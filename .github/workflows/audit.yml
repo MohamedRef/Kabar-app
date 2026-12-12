@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
@@ -30,3 +30,19 @@ jobs:
         run: cargo install cargo-audit --locked
       - name: Check Cargo.lock against RustSec
         run: cargo audit
+
+  # Last job: opens one "<workflow> failed on main" issue when this fails on
+  # main and closes it on the next pass (study-libs failure-alert). A job
+  # here, not a separate workflow, so the Actions list shows real runs only.
+  alert:
+    name: Alert if main breaks
+    needs: [audit]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: MohamedRef/study-libs/.github/actions/failure-alert@d723ff07cb3b8d6cce876be89a39e15a1e065898
+        with:
+          result: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 'failure' || (contains(needs.*.result, 'success') && 'success' || 'skipped') }}

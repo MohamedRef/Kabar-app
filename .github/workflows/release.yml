@@ -128,7 +128,7 @@ jobs:
         run: |
           cargo run -q -p kabar-tools -- validate
           cargo run -q -p kabar-tools -- update bundle --out dist/packs
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: kabar-release-pack
           path: dist/packs/
@@ -163,8 +163,8 @@ jobs:
           distribution: temurin
           java-version: "17"
       - name: Install dx 0.7.10
-        uses: MohamedRef/study-libs/.github/actions/dx@678871d7e7da3ba0042c05909d2eee9f0cad4109
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        uses: MohamedRef/study-libs/.github/actions/dx@d723ff07cb3b8d6cce876be89a39e15a1e065898
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: kabar-release-pack
           path: dist/packs
@@ -208,7 +208,7 @@ jobs:
           unzip -l dist/android/kabar.apk | grep -q 'lib/arm64-v8a/' \
             || { echo "APK has no arm64-v8a library"; exit 1; }
           ls -lh dist/android/kabar.apk
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: kabar-release-apk
           path: dist/android/kabar.apk
@@ -238,8 +238,8 @@ jobs:
           key: macos
           save-if: false
       - name: Install dx 0.7.10
-        uses: MohamedRef/study-libs/.github/actions/dx@678871d7e7da3ba0042c05909d2eee9f0cad4109
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        uses: MohamedRef/study-libs/.github/actions/dx@d723ff07cb3b8d6cce876be89a39e15a1e065898
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: kabar-release-pack
           path: dist/packs
@@ -285,7 +285,7 @@ jobs:
           codesign -dvv dist/mac/Kabar.app 2>&1 | grep -E 'Authority|Identifier'
           ditto -c -k --keepParent dist/mac/Kabar.app dist/mac/Kabar.app.zip
           ls -lh dist/mac/Kabar.app.zip
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: kabar-release-mac
           path: dist/mac/Kabar.app.zip
@@ -313,7 +313,7 @@ jobs:
         with:
           key: release-tools
           save-if: false
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: dist/in
       - name: Signed feed per channel
@@ -341,7 +341,7 @@ jobs:
             cargo run -q -p kabar-tools -- update verify "$out"
             ls -l "$out"
           done
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: kabar-release-feeds
           path: dist/update/

@@ -144,3 +144,19 @@ jobs:
             printf '%s' "$FCM" | wrangler secret put FCM_SERVICE_ACCOUNT >/dev/null
             echo "Firebase service account set: reminders can be pushed"
           fi
+
+  # Last job: opens one "<workflow> failed on main" issue when this fails on
+  # main and closes it on the next pass (study-libs failure-alert). A job
+  # here, not a separate workflow, so the Actions list shows real runs only.
+  alert:
+    name: Alert if main breaks
+    needs: [deploy]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: MohamedRef/study-libs/.github/actions/failure-alert@d723ff07cb3b8d6cce876be89a39e15a1e065898
+        with:
+          result: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 'failure' || (contains(needs.*.result, 'success') && 'success' || 'skipped') }}

@@ -251,18 +251,35 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 | Workflow | Runs on | What |
 |---|---|---|
 | `ci.yml` | PR + push to main (newer run cancels older) | PR: `check` (fmt, clippy, tests, content, ids, What's new file; lesson demand per level (`kabar-tools demand --check`, #633, #655); level progression (`kabar-tools lint --warn --check`: shown answer position fails, the rest warns); advisory: README numbers, reading coverage, explanations; the Javanese dialect check fails, since 2026-11-13) + Android arm64 clippy. Main only: wasm32 core/protocol, web build, Cloud Worker build + local e2e. |
-| `main-clock.yml` | every push to main | GitHub cron runs late here, so this waits until 4 h after the last coverage run, then dispatches coverage and Settings browser (no preview since 2026-12-07). Newer merge restarts it. |
-| `android-preview.yml` | manual only (schedule and main-clock dropped 2026-12-07: releases carry every change) | signed preview APK → `preview` release + feed (skips if main unchanged) |
-| `coverage.yml` | cron/main-clock + manual | line-coverage floor (93%). Red → fix in its own PR. |
-| `settings-browser.yml` | cron/main-clock + manual; PR only when its test changes | Playwright check of Settings on the web build; the shared study-libs action `.github/actions/apt-install` (pinned by commit) first points apt at an Ubuntu mirror that answers (Azure, archive.ubuntu.com, kernel.org, MIT; it rewrites any `*.archive.ubuntu.com` and security.ubuntu.com source), since `--with-deps` calls apt |
+| `android-preview.yml` | manual only (schedule dropped 2026-12-07: releases carry every change) | signed preview APK → `preview` release + feed (skips if main unchanged) |
+| `coverage.yml` | every 4 h on main (GitHub fires 1–3 a day) + manual | line-coverage floor (93%). Red → fix in its own PR. |
+| `settings-browser.yml` | every 4 h + manual; PR only when its test changes | Playwright check of Settings on the web build; the shared study-libs action `.github/actions/apt-install` (pinned by commit) first points apt at an Ubuntu mirror that answers (Azure, archive.ubuntu.com, kernel.org, MIT; it rewrites any `*.archive.ubuntu.com` and security.ubuntu.com source), since `--with-deps` calls apt |
 | `android-webview-regression.yml` | `android/**` changes + manual | Kotlin/JVM tests |
 | `mac.yml` | nightly + manual, **never on PRs** | macOS build. Never wait on it to merge. |
 | `web-deploy.yml` | push to main touching app/core/protocol/content/web, and after a release | deploys Worker `kabar-web`, stamped with the preview version and build (`scripts/version.sh preview`, like the preview APK) |
-| `alerts.yml` | after each run of a workflow below on main | opens one "<workflow> failed on main" issue (or comments on it) when CI on main, a deploy, the preview, Mac, coverage, advisories or a browser check fails, and closes it when the next run passes; runs started by hand are skipped (study-libs `failure-alert`) |
 | `cloud-deploy.yml` | push to main touching server/protocol + manual | deploys Worker `kabar-cloud` (finds/creates D1, migrations, signing key, allowlist) |
 | `release.yml` | manual only | alpha/beta/stable release (§ 6) |
 | `content-feed.yml` | push to main touching `content/` or `curriculum/` + manual (dry run) | content-only feed on stable, beta and alpha, built with the released app's tools (study-libs `content-feed`, § 6) |
 | `audit.yml` | weekly (Mon 05:17 UTC) + manual, **never on PRs** | `cargo audit` against RustSec (audit F23). A finding → fix in its own PR. |
+
+Failure alerts: CI, both deploys, coverage, Mac, advisories, the Settings
+browser check and the WebView regression end with an `Alert if main breaks`
+job (study-libs `failure-alert`): when the workflow fails on main it opens
+one "<workflow> failed on main" issue (or comments on it), and the next pass
+closes it; pull requests, cancelled runs and runs started by hand are left
+alone. It is a job inside each workflow, not a separate `workflow_run`
+workflow, so the Actions list shows real runs only (2026-12-12; it also
+replaced Mac's own "Mac nightly failed" report job). `main-clock.yml` is gone
+the same day: GitHub's cron fires again, so coverage and the Settings check
+run from their own schedules.
+
+Advisory output (big Rust files, reading coverage, answer explanations,
+level progression) goes in the job summary through `scripts/ci-advisory.sh`,
+not in warning annotations, so a yellow annotation means something to act
+on; errors still show. Actions are pinned by commit on Node 24 versions
+(`actions/upload-artifact` v7, `download-artifact` v8, `setup-gradle` v6
+with `cache-provider: basic`, the open-source cache); the WebView system
+libraries come through study-libs `apt-install` like every other apt step.
 
 Gotcha: `cloud-deploy.yml` finishes **green but skipped** when
 `CLOUDFLARE_API_TOKEN` is missing. Check that the step "Deploy" succeeded.
@@ -620,6 +637,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-12: tidy Actions: `alerts.yml` and `main-clock.yml` are gone; each watched workflow ends with an `Alert if main breaks` job (study-libs #71), so about half the runs in the Actions list disappear. Actions moved to Node 24 versions, every job has a clear name, and content advisories go in the job summary (`scripts/ci-advisory.sh`) instead of warning annotations.
 - 2026-12-07: Stats has «وقت المذاكرة», the shared study time dashboard (Mohamed; study-libs #68, `stats/time.rs`): time per day, week and month against the one before, minutes per day with the goal line, time per level and unit, hours, weekdays and feedback lines; the streak is the Pelita.
 - 2026-12-07: the Android preview APK runs by hand only (Mohamed: releases carry every change now): its cron is gone and `main-clock.yml` no longer starts it (the clock now times itself from the last coverage run and starts coverage and Settings browser). `release.yml` saves the `android-preview` Rust cache itself, since the preview no longer warms it.
 - 2026-12-07: a quiet study timer in the lesson's top bar (Mohamed; shared `study_ui::StudyTimer`, study-libs #66; `lesson/timer.rs`): a ring fills toward Kak Nur's daily plan minutes (`DailyPlan::size`), with today's minutes (the activity log's `history::day` seconds plus this lesson's active time) and what is left; `.lp-top` is the `study-bar` container, so a narrow bar puts the minutes inside the ring. A press opens a popover card with «اخفي العدّاد» (synced setting `study_timer_hidden`). The page script counts only visible, focused time with input in the last 3 minutes. Not on placement tests («ومفيش عدّاد»).

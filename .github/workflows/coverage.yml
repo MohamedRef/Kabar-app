@@ -47,11 +47,10 @@ jobs:
         if: steps.changed.outputs.run == 'true'
       - name: System libraries for the desktop WebView
         if: steps.changed.outputs.run == 'true'
-        # Cached: a slow Ubuntu mirror once held a PR for 16 minutes here.
-        uses: awalsh128/cache-apt-pkgs-action@acb598e5ddbc6f68a970c5da0688d2f3a9f04d05 # v1.5.4
+        # Walks to a working Ubuntu mirror (a slow one once held a PR for 16 minutes).
+        uses: MohamedRef/study-libs/.github/actions/apt-install@3d94f0d6d4760fb12bbfca40242bd8d8d65be2e9
         with:
           packages: libwebkit2gtk-4.1-dev libgtk-3-dev libxdo-dev libsoup-3.0-dev
-          version: webview-1
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         if: steps.changed.outputs.run == 'true'
         with:
@@ -69,9 +68,25 @@ jobs:
       - name: Coverage against the floor
         if: steps.changed.outputs.run == 'true'
         run: scripts/coverage.sh --lcov lcov.info
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always() && steps.changed.outputs.run == 'true'
         with:
           name: coverage-lcov
           path: lcov.info
           if-no-files-found: ignore
+
+  # Last job: opens one "<workflow> failed on main" issue when this fails on
+  # main and closes it on the next pass (study-libs failure-alert). A job
+  # here, not a separate workflow, so the Actions list shows real runs only.
+  alert:
+    name: Alert if main breaks
+    needs: [coverage]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: MohamedRef/study-libs/.github/actions/failure-alert@d723ff07cb3b8d6cce876be89a39e15a1e065898
+        with:
+          result: ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 'failure' || (contains(needs.*.result, 'success') && 'success' || 'skipped') }}
