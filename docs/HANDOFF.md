@@ -637,6 +637,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-12: the new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.
 - 2026-12-12: tidy Actions: `alerts.yml` and `main-clock.yml` are gone; each watched workflow ends with an `Alert if main breaks` job (study-libs #71), so about half the runs in the Actions list disappear. Actions moved to Node 24 versions, every job has a clear name, and content advisories go in the job summary (`scripts/ci-advisory.sh`) instead of warning annotations.
 - 2026-12-07: Stats has «وقت المذاكرة», the shared study time dashboard (Mohamed; study-libs #68, `stats/time.rs`): time per day, week and month against the one before, minutes per day with the goal line, time per level and unit, hours, weekdays and feedback lines; the streak is the Pelita.
 - 2026-12-07: the Android preview APK runs by hand only (Mohamed: releases carry every change now): its cron is gone and `main-clock.yml` no longer starts it (the clock now times itself from the last coverage run and starts coverage and Settings browser). `release.yml` saves the `android-preview` Rust cache itself, since the preview no longer warms it.
