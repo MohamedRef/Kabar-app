@@ -145,8 +145,10 @@ Release › Run workflow, by hand only) does steps 5–6 and 8 without the Mac:
    runner), bakes in Kabar Cloud and the Google client (sync), signs
    everything with the keys above and publishes `v<version>` (a draft
    first, published once every file is up: "What's new" from `changes/`,
-   `Kabar-<version>-android.apk`, `Kabar-<version>-mac.zip`,
-   `SHA256SUMS.txt`) and the channel feed(s) `update-alpha`, … (§5).
+   `Kabar-<version>-android-arm64.apk`, `Kabar-<version>-macos-arm64.zip`,
+   `SHA256SUMS.txt`; the page is laid out like RustDesk's releases (study-libs `release-page`): a download table with one column per platform (Android, macOS, web) and one row per architecture, first-time steps, then the changelog) and the channel feed(s)
+   `update-alpha`, … (§5). A dry run builds the page into the run's summary
+   and publishes nothing.
 4. First time only: install the APK on both Galaxy devices (it installs
    over a preview from main; only one from before 2026-11-02 needs
    uninstalling first); on the Mac move Kabar.app to ~/Applications and run

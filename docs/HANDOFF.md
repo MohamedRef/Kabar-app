@@ -321,8 +321,9 @@ job (`android-preview.yml`, `release.yml`, `mac.yml`) gets `dx` from
 - Channels: `preview` (CI), `update-alpha`, `update-beta`, `update-stable`
   (a beta also goes to alpha; stable to every channel; feed tags never
   change, installed apps read them). Human release tags: `v<version>`
-  (`v2026.11.1`), with "What's new", `Kabar-<v>-android.apk`,
-  `Kabar-<v>-mac.zip` and `SHA256SUMS.txt`.
+  (`v2026.11.1`), with a download table by platform (study-libs
+  `release-page`), `Kabar-<v>-android-arm64.apk`, `Kabar-<v>-macos-arm64.zip`,
+  `SHA256SUMS.txt` and the changelog.
 - **Alpha only when Mohamed says so** («طلّع ألفا»), together with Batna
   unless he says otherwise. Steps: Actions › Release › Run workflow
   (channel alpha; no bump PR) → verify `update.json` with
@@ -637,6 +638,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-14: Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12: the WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first: Maven Central answered 429 (Too Many Requests) and failed the run on main.
 - 2026-12-12: the new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.
 - 2026-12-12: tidy Actions: `alerts.yml` and `main-clock.yml` are gone; each watched workflow ends with an `Alert if main breaks` job (study-libs #71), so about half the runs in the Actions list disappear. Actions moved to Node 24 versions, every job has a clear name, and content advisories go in the job summary (`scripts/ci-advisory.sh`) instead of warning annotations.
@@ -784,8 +786,8 @@ Newest first. One line per PR that changes behaviour, process or state.
 - 2026-11-11: engineering audit F12: sync ops the hub refuses (or the device can't read) are held with their reason, shown in Settings › Account with send-again / let-go (§ 2).
 - 2026-11-11: engineering audit F09/F10: a lesson's finish is one transaction with a retry; failed reads are announced above every screen with «اقرأ تاني» (§ 2).
 - 2026-11-11: engineering audit F14/F18/F21: export is one snapshot, bundle decode and every inflate are bounded, Cloud quotas are reserved atomically (§ 2).
-- 2026-11-09: a release with no new `changes/` lines says «تصليحات صغيرة وتنضيف.» on its page instead of repeating the previous release's lines (`scripts/release-notes.sh` reads the feed's newest history entry only when it is this version's).
-- 2026-11-09: the GitHub release page is written in Egyptian Arabic only (`scripts/release-notes.sh`); a `changes/` line without Arabic text is left out (Mohamed).
+- 2026-11-09: a release with no new `changes/` lines says «تصليحات صغيرة وتنضيف.» on its page instead of repeating the previous release's lines (the release page reads the feed's newest history entry only when it is this version's).
+- 2026-11-09: the GitHub release page is written in Egyptian Arabic only; a `changes/` line without Arabic text is left out (Mohamed).
 - 2026-11-09: handoff and README reviewed against main: release `v2026.11.1`, Kabar Cloud deployed, open PRs, contents line.
 - 2026-11-08: `v2026.11.1` released (first calendar version), the same day as Batna's.
 - 2026-11-08: rebrand K2 (Mohamed's pick from the proposals): the launcher icon is now a drawn kawung (four cream petals and a soga seed on batik indigo `#23305e`), replacing the painted rice-terrace bubble. Sources `assets/src/icon/svg/*.svg` → `scripts/assets/render_icon_svgs.py` → PNG masters → `export_icons.py`. The same mark sits beside "Kabar" (with «خبر» under it) in the sidebar and phone top bar (`crates/app/src/brand.rs`, petals in `--indigo`; a test keeps it equal to the icon).
