@@ -65,8 +65,8 @@ only: Yogyakarta and Madiun**, in street speech (Mohamed, 2026-10-27;
 | J6 | Kotagede, old Mataram capital | aksara Jawa, plus Pegon (Javanese in Arabic script) |
 
 - **No Arek (Surabaya) or Semarangan forms.** `cargo run -q -p kabar-tools -- dialect`
-  checks every Javanese lesson, Sinetron and Radio file against
-  `content/javanese/dialect-guard.yaml` and fails CI on a hit. The only taught Arek is
+  checks every Javanese lesson, Sinetron and Radio file, grammar entry, speech-level row
+  and gloss example against `content/javanese/dialect-guard.yaml` and fails CI on a hit. The only taught Arek is
   hear-only: grammar `jv.dialect.arek` in `j1.u05.l06` (hear gak / onok / koen, answer in
   Jogja ngoko). Every deliberate exception is in the guard's `allow:` list with its reason.
 - J1 unlocks after BIPA 1; each later J level needs the one before. Counts per level are in

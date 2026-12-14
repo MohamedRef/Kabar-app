@@ -1,9 +1,10 @@
 # The Javanese track teaches the Javanese of Yogyakarta and Madiun only
 # (Mataraman: standard Solo–Jogja ngoko and krama, plus Madiun's ngoko).
 # Mohamed, 2026-10-27. `kabar-tools dialect` reports these Surabaya (Arek)
-# and Semarang forms as whole words in Javanese lessons, Sinetron and
-# Radio, with the Mataraman form to use instead. Chat spellings (piro, opo)
-# are fine and are not listed.
+# and Semarang forms as whole words in Javanese lessons, Sinetron, Radio,
+# grammar entries, the speech-level table and gloss examples, with the
+# Mataraman form to use instead, and CI fails on a hit. Chat spellings
+# (piro, opo) are fine and are not listed.
 # nang, sek, teko and nemen are Arek forms that are also everyday Madiun
 # (eastern Mataraman) ngoko. The course teaches them to recognise only, in
 # j5.u03.l09 (grammar jv.dialect.madiun) and in Mbak Ayu's Madiun lines, each
@@ -53,7 +54,10 @@ forms:
   kencot: ngelih
   laka: "ora ana"
   kiye: iki
-# Files or lesson ids that may keep a listed form, each with the reason.
+# Files, lesson ids, grammar ids or JSONL rows (<file>:<id or word>) that may
+# keep a listed form. A plain reason lets every listed form through; an entry
+# `{ forms: [...], why: ... }` lets only those forms through, so any other
+# Surabaya form added there later still fails CI.
 allow:
   j1.u03.l03: "slide names gak / gk as casual Indonesian that Javanese chats also type (telling the languages apart)"
   j1.u05.l01: "slide says you may hear gak from East Javanese visitors, but say ora / ra"
@@ -75,3 +79,109 @@ allow:
   j5.u04.l07: "gpp = gak papa, a chat abbreviation decoded in a screenshot lesson"
   j1.u04.l02: "slide names ae as clipped fast speech for wae (recognise only)"
   j2.u01.l05: "Madiun note: ae (quick speech) = wae, recognise only"
+  # Grammar entries that contrast the dialects on purpose (recognition notes
+  # and reader cues that name the Surabaya form beside the Jogja one).
+  jv.address.terms: { forms: [rek, cak], why: "explanation and reader cue name cak and rek as Surabaya address terms to recognise, not use" }
+  jv.aspect.wis-durung-lagi-arep: { forms: [kate, ape], why: "explanation and reader cue name kate and ape as the Surabaya / Malang 'going to', understand only" }
+  jv.chat.normalize: { forms: [gak, sek, nang], why: "chat-reading guide: gk comes from Indonesian gak, chats also type sek for sik, and in Surabaya chats ng can stand for nang" }
+  jv.conjunction.basic: { forms: [lek], why: "reader cue: lek is the Surabaya nek, understand only" }
+  jv.dialect.arek: { forms: [rek, cak, koen, awakmu, gak, onok, kate, yok opo, lapo, nang, teko, ae, arek, Suroboyo], why: "the hear-only Surabaya entry (taught in j1.u05.l06): every Arek form beside its Jogja twin" }
+  jv.dialect.madiun: { forms: [nang, sek, teko, nemen, ae, gak, onok, koen, arek], why: "the Madiun recognition entry (j5.u03.l09): nang, sek, teko, nemen, ae beside neng, sik, saka, banget, wae; gak, onok, koen named as not Madiun; arek only in the id jv.dialect.arek" }
+  jv.marker.vs-indonesian: { forms: [gak], why: "names gak as Indonesian slang, so it is no sign of Javanese" }
+  jv.negation.ora-dudu: { forms: [gak], why: "explanation and reader cue name gak as the Surabaya / casual Indonesian twin of ora, recognise only" }
+  jv.particle.basic: { forms: [ae, sek], why: "explanation and reader cues name ae and sek as quick East Java and Madiun speech for wae and sik, recognise only" }
+  jv.preposition.place: { forms: [nang, teko], why: "explanation and reader cues name nang and teko as the Surabaya forms of neng and saka (teko also the chat teka)" }
+  jv.pronoun.ngoko: { forms: [koen, awakmu], why: "explanation and reader cue name koen and awakmu as the Surabaya kowe, recognise only" }
+  jv.question.words: { forms: [yok opo, lapo], why: "explanation names yok opo and lapo as the Surabaya piye and ngapa, recognise only" }
+  # Javanese glosses (the Reader's dictionary) whose headword is itself a
+  # Surabaya / East Javanese word: each sense says so and its note tells the
+  # learner the Jogja / Madiun form. Examples keep the Surabaya voice.
+  "content/glosses/jv/batch-001.jsonl:nang": { forms: [nang], why: "recognition gloss: nang is Surabaya (Arek) speech, say neng, menyang, ing in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-001.jsonl:ambek": { forms: [ambek, arek, nang], why: "recognition gloss: ambek is Surabaya (Arek) speech, say karo in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-001.jsonl:nag": { forms: [gak], why: "recognition gloss: nag is an East Java chat spelling (= nek, nang); examples keep that voice" }
+  "content/glosses/jv/batch-001.jsonl:maeng": { forms: [maeng, nang], why: "recognition gloss: maeng is Surabaya (Arek) speech, say mau in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-001.jsonl:gak": { forms: [gak, ae], why: "recognition gloss: gak is Surabaya (Arek) speech, say ora in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-001.jsonl:teko": { forms: [teko, Suroboyo], why: "headword teko: chat spelling of teka (come), and the Surabaya 'from' its second sense and example show; note says Jogja / Madiun use saka" }
+  "content/glosses/jv/batch-001.jsonl:isok": { forms: [teko], why: "recognition gloss: isok is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-001.jsonl:onok": { forms: [rek, gak, onok], why: "recognition gloss: onok is Surabaya (Arek) speech, say ana in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-001.jsonl:koyok": { forms: [kate], why: "recognition gloss: koyok is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-001.jsonl:awakmu": { forms: [kate, nang], why: "recognition gloss: awakmu is Surabaya (Arek) speech, say kowe in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-001.jsonl:ancene": { forms: [arek, nang], why: "recognition gloss: ancene is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-001.jsonl:ae": { forms: [rek, nang, ae], why: "recognition gloss: ae is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-002.jsonl:sampek": { forms: [gak, sampek], why: "recognition gloss: sampek is Surabaya (Arek) speech, say nganti in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-002.jsonl:pol": { forms: [rek], why: "recognition gloss: pol is Surabaya youth slang (standard banget); example keeps the Surabaya voice" }
+  "content/glosses/jv/batch-002.jsonl:polahe": { forms: [gak, teko], why: "recognition gloss: polahe = because is East Javanese; that example keeps the East Java voice" }
+  "content/glosses/jv/batch-002.jsonl:marakno": { forms: [nang], why: "recognition gloss: marakno is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-002.jsonl:kenek": { forms: [rek], why: "recognition gloss: kenek is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-002.jsonl:deke": { forms: [rek, gak, teko], why: "recognition gloss: deke is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-002.jsonl:de": { forms: [gak, maeng, nang], why: "recognition gloss: de'e is the Surabaya dheweke; examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-002.jsonl:mari": { forms: [rek], why: "recognition gloss: mari = after, finished is Surabaya (Central Java: recovered); that example keeps the Surabaya voice" }
+  "content/glosses/jv/batch-002.jsonl:ngunu": { forms: [rek], why: "recognition gloss: ngunu is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-002.jsonl:dadekno": { forms: [rek], why: "recognition gloss: dadekno is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-002.jsonl:garai": { forms: [garai], why: "recognition gloss: garai is Surabaya (Arek) speech, say marakake, gawe in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-002.jsonl:sek": { forms: [rek, sek, nang], why: "recognition gloss: sek is Surabaya (Arek) speech, say sik, dhisik in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-003.jsonl:ngunuku": { forms: [gak], why: "recognition gloss: ngunuku is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-003.jsonl:mek": { forms: [mek], why: "recognition gloss: mek is Surabaya (Arek) speech, say mung in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-003.jsonl:kate": { forms: [kate, nang], why: "recognition gloss: kate is Surabaya (Arek) speech, say arep in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-004.jsonl:yoiku": { forms: [gak], why: "recognition gloss: yoiku is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-004.jsonl:ndek": { forms: [gak, ndek, arek, ae], why: "recognition gloss: ndek is Surabaya (Arek) speech, say neng, ing in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-004.jsonl:gelek": { forms: [nang], why: "recognition gloss: gelek is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-004.jsonl:dee": { forms: [gak, maeng, teko, nang, ae], why: "recognition gloss: dee is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-005.jsonl:atek": { forms: [gak, teko], why: "recognition gloss: atek is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-005.jsonl:eroh": { forms: [gak, eroh, nang], why: "recognition gloss: eroh is Surabaya (Arek) speech, say ngerti, weruh in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-005.jsonl:engkok": { forms: [engkok, nang], why: "recognition gloss: engkok is Surabaya (Arek) speech, say mengko in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-005.jsonl:dewek": { forms: [nang], why: "recognition gloss: dewek is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-005.jsonl:ate": { forms: [rek, nang], why: "recognition gloss: ate is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-005.jsonl:dekne": { forms: [gak, teko], why: "recognition gloss: dekne is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-005.jsonl:nemen": { forms: [nemen], why: "recognition gloss: nemen is Surabaya (Arek) speech, say banget, tenan in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-005.jsonl:cerak": { forms: [teko, nang], why: "recognition gloss: cerak is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-005.jsonl:mbari": { forms: [nang], why: "recognition gloss: mbari is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-005.jsonl:melbu": { forms: [nang], why: "recognition gloss: melbu is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-006.jsonl:ojok": { forms: [rek], why: "recognition gloss: ojok is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-006.jsonl:padal": { forms: [gak], why: "recognition gloss: padal is the East Java / Surabaya short padahal; example keeps that voice" }
+  "content/glosses/jv/batch-006.jsonl:lagek": { forms: [engkok], why: "recognition gloss: lagek is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-006.jsonl:ancen": { forms: [rek], why: "recognition gloss: ancen is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-007.jsonl:jeding": { forms: [nang], why: "recognition gloss: jeding is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-007.jsonl:dadakno": { forms: [arek], why: "recognition gloss: dadakno is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-009.jsonl:moro": { forms: [nang], why: "recognition gloss: moro is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-009.jsonl:normal": { forms: [awakmu], why: "awakmu here is awak + -mu, your body (Panase awakmu = your temperature), not the Surabaya 'you'" }
+  "content/glosses/jv/batch-009.jsonl:moleh": { forms: [nang, Suroboyo], why: "recognition gloss: moleh is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-009.jsonl:tutuk": { forms: [nang], why: "recognition gloss: tutuk is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-010.jsonl:okeh": { forms: [rek, arek], why: "recognition gloss: okeh is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-010.jsonl:rek": { forms: [rek], why: "recognition gloss: rek is Surabaya (Arek) speech, say mas, mbak, cah, dhik in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-010.jsonl:buru": { forms: [onok, arek], why: "recognition gloss: buru is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-010.jsonl:dolen": { forms: [nang], why: "recognition gloss: dolen is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-011.jsonl:suroboyo": { forms: [nang, Suroboyo], why: "headword is the city's name (Suroboyo = Surabaya); the examples are about the city, not set there" }
+  "content/glosses/jv/batch-011.jsonl:jedhing": { forms: [nang], why: "recognition gloss: jedhing is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-011.jsonl:kakean": { forms: [kakean], why: "recognition gloss: kakean is Surabaya (Arek) speech, say kakehan in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-012.jsonl:ulan": { forms: [nang], why: "recognition gloss: ulan is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-012.jsonl:nguwei": { forms: [nang], why: "recognition gloss: nguwei is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-013.jsonl:ngerasakno": { forms: [Suroboyo], why: "recognition gloss: ngerasakno is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-014.jsonl:kadangan": { forms: [onok], why: "recognition gloss: kadangan is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-014.jsonl:saitik": { forms: [nang, ae], why: "recognition gloss: saitik is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-015.jsonl:garek": { forms: [nang], why: "recognition gloss: garek is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-015.jsonl:peng": { forms: [gak], why: "recognition gloss: peng is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-015.jsonl:nyenengno": { forms: [nang], why: "recognition gloss: nyenengno is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-017.jsonl:moto": { forms: [gak, nang], why: "recognition gloss: moto = eye is the Surabaya pronunciation of mata; that example keeps the Surabaya voice" }
+  "content/glosses/jv/batch-017.jsonl:lapo-lapo": { forms: [gak, lapo, mek], why: "recognition gloss: lapo-lapo is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-018.jsonl:lapo": { forms: [lapo], why: "recognition gloss: lapo is Surabaya (Arek) speech, say ngapa in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-018.jsonl:nemokno": { forms: [nang], why: "recognition gloss: nemokno is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-018.jsonl:petuk": { forms: [nang], why: "recognition gloss: petuk is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-018.jsonl:ero": { forms: [nang], why: "recognition gloss: ero is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-019.jsonl:jijiki": { forms: [nang], why: "recognition gloss: jijiki is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-019.jsonl:mangkelno": { forms: [nang, Suroboyo], why: "recognition gloss: mangkelno is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-020.jsonl:arek-arek": { forms: [arek, nang], why: "recognition gloss: arek-arek is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-023.jsonl:takok": { forms: [gak, eroh, nang], why: "recognition gloss: takok is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-023.jsonl:kon": { forms: [rek], why: "recognition gloss: kon is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-023.jsonl:puol": { forms: [rek], why: "recognition gloss: puol is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-023.jsonl:ngiro": { forms: [gak, eroh], why: "recognition gloss: ngiro is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-024.jsonl:yoan": { forms: [arek], why: "recognition gloss: yoan is an East Java regional 'also'; example keeps that voice" }
+  "content/glosses/jv/batch-025.jsonl:lunggo": { forms: [rek, ae], why: "recognition gloss: lunggo is the Surabaya spelling of lungguh; example keeps the Surabaya voice" }
+  "content/glosses/jv/batch-026.jsonl:jabatan": { forms: [awakmu], why: "awakmu dhewe = yourself (awak + -mu + dhewe), standard Javanese, not the Surabaya 'you'" }
+  "content/glosses/jv/batch-028.jsonl:telono": { forms: [nang], why: "recognition gloss: telono is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-028.jsonl:jarno": { forms: [ae], why: "recognition gloss: jarno is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-028.jsonl:jelasno": { forms: [nang], why: "recognition gloss: jelasno is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-029.jsonl:dikarepno": { forms: [nang], why: "recognition gloss: dikarepno is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-030.jsonl:ketepakan": { forms: [nang], why: "recognition gloss: ketepakan is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-030.jsonl:disediakno": { forms: [nang], why: "recognition gloss: disediakno is Surabaya (Arek) speech, not used in Jogja / Madiun (its note); examples keep the Surabaya voice" }
+  "content/glosses/jv/batch-030.jsonl:lek": { forms: [lek], why: "recognition gloss: lek is Surabaya (Arek) speech, say yen in Jogja / Madiun (its note); examples keep the Surabaya voice" }

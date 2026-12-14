@@ -250,7 +250,7 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 
 | Workflow | Runs on | What |
 |---|---|---|
-| `ci.yml` | PR + push to main (newer run cancels older) | PR: `check` (fmt, clippy, tests, content, ids, What's new file; lesson demand per level (`kabar-tools demand --check`, #633, #655); level progression (`kabar-tools lint --warn --check`: shown answer position fails, the rest warns); advisory: README numbers, reading coverage, explanations; the Javanese dialect check fails, since 2026-11-13) + Android arm64 clippy. Main only: wasm32 core/protocol, web build, Cloud Worker build + local e2e. |
+| `ci.yml` | PR + push to main (newer run cancels older) | PR: `check` (fmt, clippy, tests, content, ids, What's new file; lesson demand per level (`kabar-tools demand --check`, #633, #655); level progression (`kabar-tools lint --warn --check`: shown answer position fails, the rest warns); advisory: README numbers, reading coverage, explanations; the Javanese dialect check fails, since 2026-11-13, and since 2026-12-14 also on grammar entries, speech levels and gloss examples) + Android arm64 clippy. Main only: wasm32 core/protocol, web build, Cloud Worker build + local e2e. |
 | `android-preview.yml` | manual only (schedule dropped 2026-12-07: releases carry every change) | signed preview APK → `preview` release + feed (skips if main unchanged) |
 | `coverage.yml` | every 4 h on main (GitHub fires 1–3 a day) + manual | line-coverage floor (93%). Red → fix in its own PR. |
 | `settings-browser.yml` | every 4 h + manual; PR only when its test changes | Playwright check of Settings on the web build; the shared study-libs action `.github/actions/apt-install` (pinned by commit) first points apt at an Ubuntu mirror that answers (Azure, archive.ubuntu.com, kernel.org, MIT; it rewrites any `*.archive.ubuntu.com` and security.ubuntu.com source), since `--with-deps` calls apt |
@@ -425,8 +425,14 @@ Rules (Mohamed's decisions; all in force):
 2. **Javanese = Yogyakarta + Madiun (Mataraman)**, street speech: contracted
    ngoko (ra, wis, sik), particles lho/to/ta; shop/neighbour krama. No Arek or
    Semarangan forms (`kabar-tools dialect`, list in
-   `content/javanese/dialect-guard.yaml`; CI fails on a hit, deliberate
-   uses go in its `allow:` list with a reason). The only Arek taught is recognition:
+   `content/javanese/dialect-guard.yaml`; it scans lessons, Sinetron, Radio,
+   grammar entries, speech levels and gloss examples, and CI fails on a hit;
+   deliberate uses go in its `allow:` list with a reason, as
+   `{ forms: [...], why: ... }` when only some forms may stay, so a new
+   Surabaya form in the same file still fails). Grammar entries that
+   contrast the dialects and Reader glosses whose headword is itself a
+   Surabaya word (recognition entries, note "understand it, but in Jogja
+   and Madiun say …") are allowed that way. The only Arek taught is recognition:
    grammar `jv.dialect.arek` is taught hear-only in `j1.u05.l06` (hear gak /
    onok / koen, answer in Jogja ngoko), listed in the guard's `allow:`. Plain e, never é/è (except aksara
    items about the vowel). Madiun-only words stay unverified until sourced.
@@ -578,12 +584,19 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
   first showing; `kabar-tools lint` (answer position, used-before-taught,
   length per level); `reading` / `writing` / `speaking_prompt` kinds in the
   player and level tests. No lesson uses the new kinds yet: content lanes
-  add them (BIPA 4+, J5). The dialect check now also scans Javanese grammar
-  entries, speech levels and gloss examples, advisory only (about 1,340
-  hits, mostly East-Javanese `nang` in gloss examples and deliberate
-  contrasts in grammar entries); turn `ADVISORY` off in `dialect.rs` once
-  they are fixed or allowed. The Javanese frequency list folds é/è/ê to e
-  from the next `kabar-tools freq jv` run.
+  add them (BIPA 4+, J5). The dialect check also scans Javanese grammar
+  entries, speech levels and gloss examples and fails on a hit (2026-12-14:
+  ~1,340 hits fixed or allowed per form, `ADVISORY` off in `dialect.rs`).
+  The Javanese frequency list folds é/è/ê to e from the next
+  `kabar-tools freq jv` run.
+- Reading coverage (2026-12-14): no lesson dialogue is over its
+  unknown-word limit and `content/freq/dialogue-over.tsv` lists none, so CI's
+  advisory `coverage --warn` names any new one as "new". It stays advisory
+  (never fails), like the other reading checks; making it fail is
+  Mohamed's call. Lesson dialogue lines can't carry glosses (no `note`), so
+  a dialogue is fixed by teaching or rewording. j1.u05.l04 teaches the card
+  `adem` but every sentence writes `adhem` (j5.u03.l07 teaches `adhem`);
+  renaming the card cuts its review history, so it waits for Mohamed.
 
 - #655 (longest option is the answer): measured by `kabar-tools demand`, held by the ratchet. Wrong options rewritten at BIPA 2–7 and J1–J6 (about 1,090 items, 2026-11-16): listening went from 46–90% to 7–36% per level, multiple choice from 37–71% to 16–35%; "pick the shortest" stays under ~35%. BIPA 1 (38/35%) was already under 40% and untouched. Left alone on purpose: single-word items whose distractors are pinned by `words:`, proper names, aksara/spelling pairs. All rewrites unverified until Mohamed reviews them.
 - #633 (BIPA 5–7 task demand): all six content batches merged (#642, #644, #645, #646, #647, #643); Arabic-only listen options are 0% at BIPA 5–7 and the ratchet holds them there. The README keeps "(aim)" on BIPA 5–7 CEFR labels: the mappings stay low-confidence and listening texts (17–28 words) are still short of C1 length. Drop it in `readme.rs cefr_label` only when Mohamed decides.
@@ -638,6 +651,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-14: Javanese dialect check is strict on grammar entries, speech levels and gloss examples too: 760 gloss rows rewritten into Jogja/Madiun forms (nang → neng, gak → ora, teko → teka / saka, rek → cah, Suroboyo scenes moved to Jogja or Madiun), 89 recognition glosses and 12 contrast grammar entries allowed per form (`{ forms, why }` entries, new in `dialect.rs`), speech levels drop ape / bae / sepurane, the unggah-ungguh game's sepurane choice is ngapura; 15 lesson dialogues brought under the reading-coverage limit by rewording (0 over).
 - 2026-12-14: Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12: the WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first: Maven Central answered 429 (Too Many Requests) and failed the run on main.
 - 2026-12-12: the new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.

@@ -8,10 +8,14 @@
 //! examples, and the example sentences of the Javanese glosses. A YAML file
 //! is allowed by its id or path; a JSONL row by `<file>:<id>` (speech
 //! levels) or `<file>:<word>` (glosses), or the whole file by its path.
-//! Grammar entries, speech levels and glosses are advisory for now (their
-//! hits print as warnings and never fail): grammar entries contrast the
-//! forms on purpose, and the glosses come from an East Javanese corpus. Make
-//! them strict once their allow entries and fixes are in (`ADVISORY`).
+//! An `allow:` entry is either a reason (every listed form may stay) or
+//! `{forms: [...], why: ...}` (only those forms may stay; any other listed
+//! form is still reported). Grammar entries that contrast the dialects on
+//! purpose and gloss rows whose headword is itself a Surabaya word (a
+//! recognition entry) use the second kind.
+//!
+//! Grammar entries, speech levels and glosses were advisory while their
+//! hits were being fixed (`ADVISORY`); they are strict since 2026-12-14.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -70,8 +74,9 @@ fn yaml_files(dir: &Path) -> Result<Vec<PathBuf>> {
     Ok(out)
 }
 
-/// Grammar entries, speech levels and glosses only warn (see the module docs).
-const ADVISORY: bool = true;
+/// Whether grammar entries, speech levels and glosses only warn (see the
+/// module docs). Off: they fail like lessons.
+const ADVISORY: bool = false;
 
 /// One scanned file or row: the name shown, the keys that allow it, its texts.
 type Unit = (String, Vec<String>, Vec<String>);
@@ -119,6 +124,48 @@ fn jsonl_rows(root: &Path, rel: &str, key: &str, fields: &[&str]) -> Result<Vec<
     Ok(out)
 }
 
+/// What an `allow:` entry lets through.
+enum Allow {
+    /// A bare reason: every listed form.
+    All,
+    /// `{forms: [...], why: ...}`: only these forms.
+    Forms(Vec<String>),
+}
+
+/// The guard's `allow:` entries, checked: a `forms` entry needs a reason
+/// and may only name forms the guard lists.
+fn allow_list(guard: &Value, table: &BTreeMap<String, String>) -> Result<BTreeMap<String, Allow>> {
+    let mut out = BTreeMap::new();
+    for (key, v) in guard.get("allow").and_then(Value::as_object).into_iter().flatten() {
+        let allow = match v {
+            Value::String(_) => Allow::All,
+            Value::Object(o) => {
+                if o.get("why").and_then(Value::as_str).is_none_or(str::is_empty) {
+                    anyhow::bail!("{FILE}: allow {key} has no `why`");
+                }
+                let forms: Vec<String> = o
+                    .get("forms")
+                    .and_then(Value::as_array)
+                    .into_iter()
+                    .flatten()
+                    .filter_map(Value::as_str)
+                    .map(str::to_owned)
+                    .collect();
+                if let Some(f) = forms.iter().find(|f| !table.contains_key(*f)) {
+                    anyhow::bail!("{FILE}: allow {key} names {f}, which is not under `forms:`");
+                }
+                if forms.is_empty() {
+                    anyhow::bail!("{FILE}: allow {key} lists no forms");
+                }
+                Allow::Forms(forms)
+            }
+            _ => anyhow::bail!("{FILE}: allow {key} is neither a reason nor {{forms, why}}"),
+        };
+        out.insert(key.clone(), allow);
+    }
+    Ok(out)
+}
+
 pub fn run(root: &Root, args: Args) -> Result<()> {
     report_to(root, args, &mut std::io::stdout().lock())
 }
@@ -133,7 +180,7 @@ pub fn report_to(root: &Root, args: Args, out: &mut dyn std::io::Write) -> Resul
         .map(|(k, v)| (k.clone(), v.as_str().unwrap_or_default().to_owned()))
         .collect();
     let forms: Vec<String> = table.keys().cloned().collect();
-    let allowed = |key: &str| guard.get("allow").and_then(|a| a.get(key)).is_some();
+    let allow = allow_list(&guard, &table)?;
     let mut files = yaml_files(&root.path().join("content/lessons/jv"))?;
     files.extend(yaml_files(&root.path().join("content/radio/jv"))?);
     for f in yaml_files(&root.path().join("content/stories/sinetron"))? {
@@ -169,12 +216,16 @@ pub fn report_to(root: &Root, args: Args, out: &mut dyn std::io::Write) -> Resul
     let (mut total, mut advisory) = (0, 0);
     for (i, (name, keys, texts)) in units.iter().enumerate() {
         let strict = i < strict_files || !ADVISORY;
-        if keys.iter().any(|k| !k.is_empty() && allowed(k)) {
+        let entries: Vec<&Allow> =
+            keys.iter().filter(|k| !k.is_empty()).filter_map(|k| allow.get(k)).collect();
+        if entries.iter().any(|a| matches!(a, Allow::All)) {
             continue;
         }
+        let let_through =
+            |form: &str| entries.iter().any(|a| matches!(a, Allow::Forms(f) if f.iter().any(|f| f == form)));
         let mut hits: BTreeMap<&str, usize> = BTreeMap::new();
         for t in texts {
-            for form in found(t, &forms) {
+            for form in found(t, &forms).into_iter().filter(|f| !let_through(f)) {
                 *hits.entry(form).or_default() += 1;
             }
         }
@@ -194,10 +245,11 @@ pub fn report_to(root: &Root, args: Args, out: &mut dyn std::io::Write) -> Resul
             writeln!(out, "{name}: {}", list.join("; "))?;
         }
     }
-    writeln!(
-        out,
-        "{total} Surabaya/Semarang form(s) in {checked} Javanese files and rows checked, plus {advisory} advisory (grammar, speech levels, glosses)"
-    )?;
+    write!(out, "{total} Surabaya/Semarang form(s) in {checked} Javanese files and rows checked")?;
+    if ADVISORY {
+        write!(out, ", plus {advisory} advisory (grammar, speech levels, glosses)")?;
+    }
+    writeln!(out)?;
     if total > 0 && !args.warn {
         anyhow::bail!("use the Mataraman forms in {FILE}");
     }
@@ -222,7 +274,7 @@ mod tests {
         let s = crate::testkit::Sandbox::empty();
         s.write(
             FILE,
-            "forms:\n  rek: \"mas, mbak\"\n  gak: ora\nallow:\n  j1.u01.l02: a Surabaya character speaks\n  content/radio/jv/r2.yaml: quoted on purpose\n",
+            "forms:\n  rek: \"mas, mbak\"\n  gak: ora\nallow:\n  j1.u01.l02: a Surabaya character speaks\n  content/radio/jv/r2.yaml: quoted on purpose\n  jv.y:\n    forms: [gak]\n    why: contrasts gak with ora\n",
         );
         s.write(
             "content/lessons/jv/j1.u01.l01.yaml",
@@ -237,6 +289,7 @@ mod tests {
         );
         s.write("content/stories/sinetron/e2.yaml", "id: e2\nlanguage: id\nlines: [gak apa-apa]\n");
         s.write("content/grammar/jv/jv.x.yaml", "id: jv.x\nexamples:\n  - text: Sik, rek.\n");
+        s.write("content/grammar/jv/jv.y.yaml", "id: jv.y\nexamples:\n  - text: gak = ora, rek.\n  - gak\n");
         s.write(SPEECH_LEVELS, "{\"id\":\"no\",\"ngoko\":[\"ora\",\"gak\"],\"note\":{\"en\":\"not gak\"}}\n");
         s.write(
             "content/glosses/jv/batch-001.jsonl",
@@ -257,12 +310,13 @@ mod tests {
             [
                 "content/lessons/jv/j1.u01.l01.yaml: gak×1 → ora; rek×1 → mas, mbak",
                 "content/stories/sinetron/e1.yaml: rek×2 → mas, mbak",
-                "content/grammar/jv/jv.x.yaml (advisory): rek×1 → mas, mbak",
-                "content/javanese/speech-levels.jsonl:no (advisory): gak×1 → ora",
-                "content/glosses/jv/batch-001.jsonl:ora (advisory): gak×1 → ora",
-                "4 Surabaya/Semarang form(s) in 8 Javanese files and rows checked, plus 3 advisory (grammar, speech levels, glosses)",
+                "content/grammar/jv/jv.x.yaml: rek×1 → mas, mbak",
+                "content/grammar/jv/jv.y.yaml: rek×1 → mas, mbak",
+                "content/javanese/speech-levels.jsonl:no: gak×1 → ora",
+                "content/glosses/jv/batch-001.jsonl:ora: gak×1 → ora",
+                "8 Surabaya/Semarang form(s) in 9 Javanese files and rows checked",
             ],
-            "allowed files and the Indonesian episode are skipped"
+            "allowed files, the forms an entry allows and the Indonesian episode are skipped"
         );
 
         let mut out = Vec::new();
@@ -285,9 +339,24 @@ mod tests {
         report_to(&s.root(), Args { warn: false }, &mut out).unwrap();
         assert_eq!(
             crate::testkit::text(out),
-            "0 Surabaya/Semarang form(s) in 8 Javanese files and rows checked, plus 0 advisory (grammar, speech levels, glosses)\n"
+            "0 Surabaya/Semarang form(s) in 9 Javanese files and rows checked\n"
         );
         std::fs::remove_file(s.path().join(FILE)).unwrap();
         assert!(run(&s.root(), Args { warn: true }).is_err());
+    }
+
+    #[test]
+    fn a_forms_entry_needs_a_reason_and_listed_forms() {
+        let s = tree();
+        for (allow, msg) in [
+            ("  jv.y:\n    forms: [gak]\n", "no `why`"),
+            ("  jv.y:\n    forms: [ndes]\n    why: x\n", "ndes, which is not under"),
+            ("  jv.y:\n    forms: []\n    why: x\n", "lists no forms"),
+            ("  jv.y: [gak]\n", "neither a reason"),
+        ] {
+            s.write(FILE, format!("forms:\n  gak: ora\nallow:\n{allow}"));
+            let err = report_to(&s.root(), Args { warn: true }, &mut Vec::new()).unwrap_err();
+            assert!(err.to_string().contains(msg), "{allow}: {err}");
+        }
     }
 }
