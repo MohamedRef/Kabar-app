@@ -482,7 +482,10 @@ Rules (Mohamed's decisions; all in force):
     points off chance), words used before the lesson that teaches them
     (`--early <level>` lists them) and Sinetron/Radio/dialogue median length
     per level (a level shorter than the one before is warned). Advisory
-    except the shown-position check.
+    except the shown-position check. Radio grows by level (Mohamed
+    2026-12-02): BIPA 6 median ~680 words at 7 minutes, BIPA 7 ~750 at 8
+    minutes, the validator's cap (PEDAGOGY "Radio ≤ 8 min"); going past ~800
+    words needs that cap raised first.
 13. **Upper-level exercise kinds** (same lesson engine, `kabar.lesson/v1`):
     `reading` (a longer text, optional title/audio/meaning, 2–6 questions in
     the learner's language, right only when all are), `writing` (prompt,
@@ -543,7 +546,7 @@ Rules (Mohamed's decisions; all in force):
 
 ## 9. Current state (2026-12-02)
 
-Curriculum fix round (2026-12-02), from the 2026-12-01 critique (`/mnt/project-files/kabar/critique-2026-12-01*.md`, brief and follow-ups in `/mnt/project-files/kabar/FIX-BRIEF-2026-12-02.md`): options shuffled from the first showing; ~45 core words moved into BIPA 1–2; yang + passive and -kan/-i recycled in BIPA 3–4 reviews; KBBI spellings; 31 long texts (150–420 words) in BIPA 5–7; Javanese elders/shops addressed in krama from J1 ("market kit"), sampeyan = madya (Mohamed 2026-12-02); Madiun and krama madya recognition slides in J5; Javanese frequency list rebuilt without Arek forms; J1 stories graded; ~1,230 new glosses; new Arabic-script pron rule (ng «نْغ», p «پ», faded weak e). Next rounds (Mohamed 2026-12-02): full Madiun and madya units (j4.u07/j5.u07), radio length growing by level.
+Curriculum fix round (2026-12-02), from the 2026-12-01 critique (`/mnt/project-files/kabar/critique-2026-12-01*.md`, brief and follow-ups in `/mnt/project-files/kabar/FIX-BRIEF-2026-12-02.md`): options shuffled from the first showing; ~45 core words moved into BIPA 1–2; yang + passive and -kan/-i recycled in BIPA 3–4 reviews; KBBI spellings; 31 long texts (150–420 words) in BIPA 5–7; Javanese elders/shops addressed in krama from J1 ("market kit"), sampeyan = madya (Mohamed 2026-12-02); Madiun and krama madya recognition slides in J5; Javanese frequency list rebuilt without Arek forms; J1 stories graded; ~1,230 new glosses; new Arabic-script pron rule (ng «نْغ», p «پ», faded weak e). Next rounds (Mohamed 2026-12-02): full Madiun and madya units (j4.u07/j5.u07), radio length growing by level (BIPA 6–7 done 2026-12-14: medians 677 and 754 words; BIPA 3–5 on a separate branch; Javanese J1–J6 still ~230–260 words).
 
 The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 
@@ -638,6 +641,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-14: Radio BIPA 6 and 7 are longer (radio length by level): every episode gains a discussion segment (opinion, implied meaning, formal vs casual register, Egyptian links) plus intro, spotlight, recap and outro lines, all with ar_eg/ar/en and notes; lint medians BIPA 6 282 → 677 words (7 min), BIPA 7 288 → 754 (now 8 min, the cap). New facts are listed per file in `review.notes`; all stays draft/unverified. Radio audio is TTS at play time, so no pack or audio rebuild.
 - 2026-12-14: Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12: the WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first: Maven Central answered 429 (Too Many Requests) and failed the run on main.
 - 2026-12-12: the new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.
