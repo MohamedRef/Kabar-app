@@ -105,28 +105,31 @@ fn javanese_open_o_and_heavy_consonants() {
 #[test]
 fn spec_javanese_speech_levels() {
     assert_eq!(jv("Kowe wis mangan?"), "كَوْوَيْ وِيسْ مَانْغَانْ؟");
-    assert_eq!(jv("Sampeyan sampun nedha?"), "سَامْپَيْيَانْ سَامْپُونْ نِضَوْ؟");
+    assert_eq!(jv("Sampeyan sampun nedha?"), "سَامْپَيْيَانْ سَامْپُونْ نِضَوٰ؟");
     assert_eq!(jv("Panjenengan sampun dhahar?"), "پَانْدْجِنِنْغَانْ سَامْپُونْ ضَاهَارْ؟");
 }
 
 #[test]
 fn overrides_must_match_their_word() {
-    assert!(PronDict::parse("", "jv\tkabeh\tkabèh\n").is_ok());
-    assert!(PronDict::parse("", "jv\tkabeh\tkebèh\n").is_err());
-    assert!(PronDict::parse("", "xx\tkabeh\tkabèh\n").is_err());
-    assert!(PronDict::parse("besar\tbəsar\nbesar\tbesar\n", "").is_err());
+    assert!(PronDict::parse("", "", "jv\tkabeh\tkabèh\n").is_ok());
+    assert!(PronDict::parse("", "", "jv\tkabeh\tkebèh\n").is_err());
+    assert!(PronDict::parse("", "", "xx\tkabeh\tkabèh\n").is_err());
+    assert!(PronDict::parse("besar\tbəsar\nbesar\tbesar\n", "", "").is_err());
 }
 
-/// Only the original Arabic letters (hamza to ya), the vowel marks and پ
-/// for p: no other Persian or Kurdish extras such as چ ڠ ێ ۆ.
+/// Only the original Arabic letters (hamza to ya), the vowel marks, the
+/// small alif of Javanese ɔ and پ for p: no other Persian or Kurdish extras
+/// such as چ ڠ ێ ۆ.
 fn pure_arabic(c: char) -> bool {
-    ('\u{0621}'..='\u{064A}').contains(&c) || ('\u{064E}'..='\u{0652}').contains(&c) || c == '-' || c == 'پ'
+    ('\u{0621}'..='\u{064A}').contains(&c)
+        || ('\u{064E}'..='\u{0652}').contains(&c)
+        || matches!(c, '-' | 'پ' | '\u{0670}')
 }
 
 #[test]
 fn every_lexicon_word_renders_in_arabic_letters() {
     let d = PronDict::builtin();
-    for (word, phones) in &d.id {
+    for (word, phones) in d.id.iter().chain(&d.jv) {
         let a = arabic(phones);
         assert!(!a.is_empty(), "{word}");
         assert!(a.chars().all(pure_arabic), "{word} → {a}");
@@ -153,7 +156,7 @@ fn ng_and_ngg_stay_apart() {
     assert_eq!(id("minggu"), "مِينْجُو");
     assert_eq!(id("mengerti"), "مِنْغِرْتِي");
     assert_eq!(id("angkringan"), "آنْكْرِينْغَانْ");
-    assert_eq!(jv("ngombe"), "نْغَوْمْبَيْ");
+    assert_eq!(jv("ngombe"), "نْغَوٰمْبَيْ");
 }
 
 /// p is پ, b stays ب: pagi/bagi, parang/barang, paku/baku differ on the page.
@@ -289,14 +292,14 @@ fn javanese_open_and_weak_e() {
         ("Indonesia", "indonesia"),
         ("benteng", "benteŋ"),
         ("biyen", "biyen"),
-        ("goreng", "goreŋ"),
+        ("goreng", "gɔreŋ"),
         ("kabeh", "kabeh"),
         // Closed final syllable: open by default …
         ("senen", "sənen"),
         ("gladhen", "glaɖen"),
         // … weak in the listed words and in krama -aken.
-        ("wonten", "wontən"),
-        ("mboten", "mbotən"),
+        ("wonten", "wɔntən"),
+        ("mboten", "mbɔtən"),
         ("seneng", "sənəŋ"),
         ("sanget", "saŋət"),
         ("saged", "sagəd"),
@@ -306,7 +309,7 @@ fn javanese_open_and_weak_e() {
         ("jenengku", "jənəŋku"),
         ("dipundamel", "dipundaməl"),
         ("duweke", "duweke"),
-        ("nelpon", "nelpon"),
+        ("nelpon", "nelpɔn"),
     ];
     let wrong: Vec<String> = words
         .iter()
@@ -314,4 +317,66 @@ fn javanese_open_and_weak_e() {
         .map(|(w, want)| format!("{w}: {} (want {want})", jv_codes(w)))
         .collect();
     assert!(wrong.is_empty(), "{wrong:#?}");
+}
+
+/// Javanese ɔ against o (critique 2026-12-01 #7, unverified): ɔ carries a
+/// small alif on its و, o keeps the sukun, so lara (sick) and loro (two) differ.
+#[test]
+fn javanese_open_o() {
+    let words = [
+        // a in a final open syllable, and the a before it.
+        ("lara", "lɔrɔ"),
+        ("sega", "səgɔ"),
+        ("omah", "omah"),
+        // o: open syllables keep o …
+        ("loro", "loro"),
+        ("bojo", "bojo"),
+        ("kowe", "kowe"),
+        ("bocah", "bocah"),
+        // … closed ones are ɔ …
+        ("wong", "wɔŋ"),
+        ("isoh", "isɔh"),
+        ("kok", "kɔʔ"),
+        ("pondhok", "pɔnɖɔʔ"),
+        ("ngombe", "ŋɔmbe"),
+        // … and so is an open o before i or u, a final ɔ or a closed final è.
+        ("kopi", "kɔpi"),
+        ("ngomong", "ŋɔmɔŋ"),
+        ("rokok", "rɔkɔʔ"),
+        ("golek", "gɔleʔ"),
+        ("ora", "ɔrɔ"),
+        ("donya", "dɔɲɔ"),
+        // A consonant plus r, l, y or w opens the next syllable: o stays.
+        ("kopyah", "kopyah"),
+    ];
+    let wrong: Vec<String> = words
+        .iter()
+        .filter(|(w, want)| jv_codes(w) != *want)
+        .map(|(w, want)| format!("{w}: {} (want {want})", jv_codes(w)))
+        .collect();
+    assert!(wrong.is_empty(), "{wrong:#?}");
+    assert_eq!(jv("lara"), "لَوٰرَوٰ");
+    assert_eq!(jv("loro"), "لَوْرَوْ");
+    assert_eq!(jv("wong"), "وَوٰنْغْ");
+    // Indonesian o is untouched.
+    assert_eq!(id_codes("kopi"), "kopi");
+    assert_eq!(id_codes("orang"), "oraŋ");
+}
+
+/// The Javanese list: parsed, looked up before the rules, and lent to
+/// affixed forms like the Indonesian lexicon.
+#[test]
+fn javanese_list_comes_before_the_rules() {
+    let d = PronDict::parse("", "# comment\nsega\tsəgɔ\trules\nzeleb\tzeleb\tjvwiki\n", "jv\tkabeh\tkabèh\n")
+        .unwrap();
+    assert_eq!(codes(&d.phones("zeleb", Lang::Javanese)), "zeleb", "the list beats the rules (zəleb)");
+    assert_eq!(codes(&d.phones("zelebe", Lang::Javanese)), "zelebe", "an affixed form borrows the listed e");
+    assert_eq!(codes(&d.phones("zeleb", Lang::Indonesian)), "zələb", "the Javanese list is Javanese only");
+    assert_eq!(codes(&d.phones("kabeh", Lang::Javanese)), "kabeh", "overrides still win");
+    assert!(PronDict::parse("", "sega\n", "").is_err(), "a row needs codes");
+    assert!(PronDict::parse("", "sega\tsəg!\n", "").is_err(), "unknown phone code");
+    assert!(PronDict::parse("", "sega\tsəgɔ\nsega\tsegɔ\n", "").is_err(), "duplicate");
+    let builtin = PronDict::builtin();
+    let n = builtin.javanese_words().count();
+    assert!((900..=1_200).contains(&n), "the built-in list has {n} words");
 }

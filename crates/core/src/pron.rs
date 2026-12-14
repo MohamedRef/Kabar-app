@@ -20,8 +20,14 @@
 //!   plain `ن`, so ngg (ŋg) is `نْج` and nk is `نْك`: dengan دِنْغَانْ is not
 //!   tanggal تَانْجَالْ.
 //! - a final or pre-consonant k is a glottal stop, written `ء`.
-//! - Javanese dh/th are `ض`/`ط`, and a final open-syllable a reads like o
-//!   (apa → أَوْبَوْ).
+//! - Javanese dh/th are `ض`/`ط`.
+//! - Javanese ɔ (the open o) is `ـَوٰ`: the و carries a small alif instead of
+//!   a sukun, the way الصلوٰة writes an a with و. It is the a of a final open
+//!   syllable and the a before it (apa → أَوٰپَوٰ, kanca), and the letter o in a
+//!   closed syllable, before i or u, or before a final ɔ or a closed final è
+//!   (wong, kopi, ora, ngomong; `open_o`). Every other o stays `ـَوْ` (loro,
+//!   kowé), so lara (sick) and loro (two) differ on the page. Chat spellings
+//!   that write ɔ as o (opo, iso) are overrides with ò.
 //!
 //! Indonesian spelling is regular except for e (ə or é) and some k (k or ʔ).
 //! Those come from a pronunciation lexicon (`content/pron/id.tsv`, from
@@ -29,9 +35,10 @@
 //! also hold the names, months and loanwords g2p_id lacks: Indonesia, Mesir,
 //! Desember); words outside both fall back to the rules, borrowing the
 //! e-pattern of a known root when the word is an affixed form of it
-//! (kesorean ← sore). Javanese has no lexicon yet: rules (a final e, and an
-//! e in a closed final syllable, are open: kowé, yèn) plus overrides, and it
-//! stays unverified.
+//! (kesorean ← sore). Javanese has the same three layers: overrides, then
+//! `content/pron/jv.tsv` (the ~1,000 most frequent lemmas the course uses,
+//! built by `kabar-tools pron jv`), then the rules (a final e, and an e in a
+//! closed final syllable, are open: kowé, yèn). All of it stays unverified.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -171,35 +178,37 @@ fn parse_codes(s: &str) -> Option<Vec<Ph>> {
     s.chars().map(Ph::from_code).collect()
 }
 
-/// The pronunciation dictionary: the Indonesian lexicon plus hand overrides.
+/// The pronunciation dictionary: the Indonesian and Javanese lexicons plus
+/// hand overrides.
 #[derive(Default)]
 pub struct PronDict {
     id: HashMap<String, Vec<Ph>>,
+    /// The Javanese list (`content/pron/jv.tsv`, unverified).
+    jv: HashMap<String, Vec<Ph>>,
     /// Hand overrides, as marked spellings (soré, dèrèng, ma'af).
     overrides: HashMap<(bool, String), String>,
 }
 
 const ID_LEXICON: &str = include_str!("../../../content/pron/id.tsv");
+const JV_LEXICON: &str = include_str!("../../../content/pron/jv.tsv");
 const OVERRIDES: &str = include_str!("../../../content/pron/overrides.tsv");
 
 impl PronDict {
     /// The dictionary built into the app.
     pub fn builtin() -> &'static Self {
         static DICT: OnceLock<PronDict> = OnceLock::new();
-        DICT.get_or_init(|| Self::parse(ID_LEXICON, OVERRIDES).expect("content/pron is valid"))
+        DICT.get_or_init(|| Self::parse(ID_LEXICON, JV_LEXICON, OVERRIDES).expect("content/pron is valid"))
     }
 
-    /// `id_lexicon`: `word<TAB>codes` lines. `overrides`: `lang<TAB>word<TAB>marked spelling[<TAB>note]`
-    /// lines, lang `id` or `jv`. `#` starts a comment line.
-    pub fn parse(id_lexicon: &str, overrides: &str) -> Result<Self, String> {
-        let mut dict = Self::default();
-        for (n, line) in data_lines(id_lexicon) {
-            let (word, code) = line.split_once('\t').ok_or(format!("id.tsv:{n}: expected word<TAB>codes"))?;
-            let phones = parse_codes(code).ok_or(format!("id.tsv:{n}: unknown phone code in {code:?}"))?;
-            if dict.id.insert(word.to_string(), phones).is_some() {
-                return Err(format!("id.tsv:{n}: duplicate word {word:?}"));
-            }
-        }
+    /// `id_lexicon`, `jv_lexicon`: `word<TAB>codes[<TAB>source]` lines.
+    /// `overrides`: `lang<TAB>word<TAB>marked spelling[<TAB>note]` lines, lang
+    /// `id` or `jv`. `#` starts a comment line.
+    pub fn parse(id_lexicon: &str, jv_lexicon: &str, overrides: &str) -> Result<Self, String> {
+        let mut dict = Self {
+            id: parse_lexicon("id.tsv", id_lexicon)?,
+            jv: parse_lexicon("jv.tsv", jv_lexicon)?,
+            ..Self::default()
+        };
         for (n, line) in data_lines(overrides) {
             let cols: Vec<&str> = line.split('\t').collect();
             let [lang, word, marked, ..] = cols[..] else {
@@ -231,7 +240,7 @@ impl PronDict {
         if let Some(marked) = self.overrides.get(&(jv, word.clone())) {
             return rules(marked, jv, &HashMap::new());
         }
-        if !jv && let Some(p) = self.id.get(&word) {
+        if let Some(p) = self.lexicon(jv).get(&word) {
             return p.clone();
         }
         if word.contains('-') {
@@ -245,6 +254,15 @@ impl PronDict {
             return out;
         }
         rules(&word, jv, &self.root_e_pattern(&word, jv))
+    }
+
+    fn lexicon(&self, jv: bool) -> &HashMap<String, Vec<Ph>> {
+        if jv { &self.jv } else { &self.id }
+    }
+
+    /// The words of the Javanese list, for checks.
+    pub fn javanese_words(&self) -> impl Iterator<Item = &str> {
+        self.jv.keys().map(String::as_str)
     }
 
     /// The word in Arabic script with full vowel marks.
@@ -308,7 +326,7 @@ impl PronDict {
             }
             let phones = if let Some(marked) = self.overrides.get(&(jv, root_str.clone())) {
                 rules(marked, jv, &HashMap::new())
-            } else if let Some(p) = self.id.get(&root_str).filter(|_| !jv) {
+            } else if let Some(p) = self.lexicon(jv).get(&root_str) {
                 p.clone()
             } else {
                 continue;
@@ -328,6 +346,22 @@ impl PronDict {
         }
         out
     }
+}
+
+/// `word<TAB>codes[<TAB>source]` lines; `file` names them in errors.
+fn parse_lexicon(file: &str, text: &str) -> Result<HashMap<String, Vec<Ph>>, String> {
+    let mut out = HashMap::new();
+    for (n, line) in data_lines(text) {
+        let mut cols = line.split('\t');
+        let (Some(word), Some(code)) = (cols.next(), cols.next()) else {
+            return Err(format!("{file}:{n}: expected word<TAB>codes"));
+        };
+        let phones = parse_codes(code).ok_or(format!("{file}:{n}: unknown phone code in {code:?}"))?;
+        if out.insert(word.to_string(), phones).is_some() {
+            return Err(format!("{file}:{n}: duplicate word {word:?}"));
+        }
+    }
+    Ok(out)
 }
 
 fn data_lines(s: &str) -> impl Iterator<Item = (usize, &str)> {
@@ -404,6 +438,36 @@ fn root_candidates(chars: &[char], jv: bool) -> Vec<(usize, Vec<char>)> {
     out
 }
 
+/// Javanese o (a plain `o` letter) is ɔ in a closed syllable (wong,
+/// pondhok), in an open syllable before i or u (kopi), and in an open syllable
+/// before a final ɔ or a closed final è (ora, ngomong, golèk): the mid vowels
+/// of a word agree with a lax final. Elsewhere it stays o (loro, bojo, kowé).
+/// Right to left, so a penult sees its final already settled.
+fn open_o(out: &mut [Ph], plain_o: &[usize]) {
+    for k in (0..out.len()).rev() {
+        if out[k] != Ph::O || !plain_o.contains(&k) {
+            continue;
+        }
+        let rest: Vec<Ph> = out[k + 1..].iter().take_while(|p| **p != Ph::Sep).copied().collect();
+        let cons = rest.iter().take_while(|p| !p.is_vowel()).count();
+        let open = match rest.get(cons) {
+            // A closed final syllable (wong, isoh).
+            None => cons == 0,
+            // One consonant, or a consonant and r, l, y or w, starts the next syllable.
+            Some(_) => cons <= 1 || (cons == 2 && matches!(rest[1], Ph::R | Ph::L | Ph::Y | Ph::W)),
+        };
+        let lax_final = |v: usize| {
+            let tail = &rest[v + 1..];
+            tail.iter().all(|p| !p.is_vowel())
+                && (rest[v] == Ph::OpenO || (rest[v] == Ph::E && !tail.is_empty()))
+        };
+        let next = rest.get(cons).copied();
+        if !open || (cons > 0 && (matches!(next, Some(Ph::I | Ph::U)) || lax_final(cons))) {
+            out[k] = Ph::OpenO;
+        }
+    }
+}
+
 /// The rules alone, without lexicon or overrides: what a word would get if
 /// nobody had listed it. `kabar-tools pron import` keeps only lexicon entries
 /// the rules get wrong (or that carry an e a root lookup may need).
@@ -422,6 +486,7 @@ fn rules(word: &str, jv: bool, forced_e: &HashMap<usize, Ph>) -> Vec<Ph> {
     let mut out: Vec<Ph> = Vec::new();
     let mut open_e: Vec<usize> = Vec::new();
     let mut plain_a: Vec<usize> = Vec::new();
+    let mut plain_o: Vec<usize> = Vec::new();
     let mut i = 0;
     while i < chars.len() {
         let c = chars[i];
@@ -435,7 +500,10 @@ fn rules(word: &str, jv: bool, forced_e: &HashMap<usize, Ph>) -> Vec<Ph> {
             ('â', _) => Some(Ph::A),
             ('i', _) => Some(Ph::I),
             ('u', _) => Some(Ph::U),
-            ('o', _) => Some(Ph::O),
+            ('o', _) => {
+                plain_o.push(out.len());
+                Some(Ph::O)
+            }
             ('ò', _) => Some(Ph::OpenO),
             ('é' | 'è', _) => Some(Ph::E),
             ('ê', _) => Some(Ph::Schwa),
@@ -547,6 +615,7 @@ fn rules(word: &str, jv: bool, forced_e: &HashMap<usize, Ph>) -> Vec<Ph> {
             }
             k += 1;
         }
+        open_o(&mut out, &plain_o);
     }
     // k after a vowel and before a consonant or the end is a glottal stop
     // (tidak, rakyat), except before s, r, l (taksi, sakral).

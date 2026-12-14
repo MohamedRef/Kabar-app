@@ -8,6 +8,8 @@ const DAMMA: char = '\u{064F}';
 const KASRA: char = '\u{0650}';
 const SUKUN: char = '\u{0652}';
 const SHADDA: char = '\u{0651}';
+/// The small (dagger) alif above, U+0670.
+const DAGGER_ALIF: char = '\u{0670}';
 
 fn letter(p: Ph) -> &'static str {
     match p {
@@ -52,7 +54,9 @@ fn vowel_marks(v: Ph, glide: bool) -> String {
         Ph::Schwa => KASRA.to_string(),
         Ph::E | Ph::O | Ph::OpenO if glide => FATHA.to_string(),
         Ph::E => format!("{FATHA}ي{SUKUN}"),
-        Ph::O | Ph::OpenO => format!("{FATHA}و{SUKUN}"),
+        Ph::O => format!("{FATHA}و{SUKUN}"),
+        // ɔ: the و carries a small alif (as in الصلوٰة), an o that leans to a.
+        Ph::OpenO => format!("{FATHA}و{DAGGER_ALIF}"),
         _ => String::new(),
     }
 }

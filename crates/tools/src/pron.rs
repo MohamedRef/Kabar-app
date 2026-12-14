@@ -1,5 +1,8 @@
 //! The pronunciation data behind `kabar_core::pron` (Arabic-script
-//! pronunciation): `content/pron/id.tsv`, cut from the g2p_id lexicon.
+//! pronunciation): `content/pron/id.tsv`, cut from the g2p_id lexicon, and
+//! `content/pron/jv.tsv`, the Javanese list (`jv`).
+
+mod jv;
 
 use std::fmt::Write as _;
 use std::fs;
@@ -20,6 +23,17 @@ pub enum Cmd {
         /// Path to the downloaded `lexicon_id.tsv`.
         lexicon: PathBuf,
     },
+    /// Rebuild `content/pron/jv.tsv`: the most frequent Javanese lemmas of the
+    /// glosses and lessons, from overrides, Javanese Wikipedia's é/è (when the
+    /// dump is there) and the rules.
+    Jv {
+        /// How many lemmas to list.
+        #[arg(long, default_value_t = 1000)]
+        count: usize,
+        /// Javanese Wikipedia dump (defaults to data/raw/jvwiki-pages-articles.xml.bz2 if present).
+        #[arg(long)]
+        dump: Option<PathBuf>,
+    },
     /// Print words in Arabic script, to eyeball the rules.
     Show {
         /// `id` or `jv`.
@@ -32,6 +46,12 @@ pub enum Cmd {
 pub fn run(root: &Root, cmd: Cmd) -> Result<()> {
     match cmd {
         Cmd::Import { lexicon } => import(root, &lexicon),
+        Cmd::Jv { count, dump } => {
+            let s = jv::build(root, count, dump)?;
+            let sources: Vec<String> = s.by_source.iter().map(|(k, n)| format!("{n} {k}")).collect();
+            println!("{} Javanese words ({}) → {}", s.words, sources.join(", "), s.path.display());
+            Ok(())
+        }
         Cmd::Show { lang, words } => {
             print!("{}", show(&lang, &words)?);
             Ok(())
