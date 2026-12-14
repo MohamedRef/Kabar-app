@@ -610,6 +610,14 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
   Egyptian Arabic. Nothing was checked by a native speaker; all of it stays
   unverified. Two BIPA 7 radio lines changed spoken text (#697); audio is
   TTS from the text, so nothing to regenerate today.
+- Grammar review list (2026-12-14): `docs/curriculum/GRAMMAR-REVIEW.md` lists
+  all 164 grammar entries by level (first lesson that teaches each), one line
+  each: what it teaches, what was checked, what changed, confidence. Two
+  entries fixed (`id.number.ordinal` ar_eg, `id.hope.semoga` KBBI insyaallah),
+  seven medium with reasons, six decisions for Mohamed at its top (including
+  unifying insyaallah spellings outside the grammar library). Every entry is
+  still `status: draft`, `verified: false`; Mohamed approves level by level
+  (curriculum/README.md § Reviewing).
 - Mohamed's steps: Cloud keys (`GEMINI_API_KEY`, `AZURE_SPEECH_KEY`,
   `FCM_SERVICE_ACCOUNT`, `KABAR_GOOGLE_SERVICES_JSON`) so AI, cloud voices and
   pushed reminders work in release builds; bake-off on the Mac.
@@ -638,6 +646,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-14: grammar fact-check: all 164 entries checked against KBBI, standard Javanese spelling, their lessons and § 7; `docs/curriculum/GRAMMAR-REVIEW.md` is the level-by-level approval list (2 fixes, 7 medium, 6 decisions for Mohamed). Nothing approved or verified.
 - 2026-12-14: Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12: the WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first: Maven Central answered 429 (Too Many Requests) and failed the run on main.
 - 2026-12-12: the new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.

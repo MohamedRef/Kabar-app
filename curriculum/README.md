@@ -78,3 +78,6 @@ only: Yogyakarta and Madiun**, in street speech (Mohamed, 2026-10-27;
 Grammar entries carry `review: { status: draft, verified: false }`. When you approve one,
 set `status: approved` and `verified: true`; ask for changes with `status: needs-changes`
 and a `notes` line.
+
+The fact-check of every entry, grouped by level with a confidence for each, is in
+[docs/curriculum/GRAMMAR-REVIEW.md](../docs/curriculum/GRAMMAR-REVIEW.md).
