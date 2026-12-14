@@ -163,7 +163,9 @@ mod tests {
             "{warned}"
         );
         assert!(!warned.contains("::bipa1:"), "BIPA 1 and 2 are not expected to explain yet");
-        s.cli(&["explains", "--warn"]).unwrap();
+        // Without `--warn`: the command writes to the real stdout, and a
+        // `::warning` line there became a false annotation on every CI run.
+        s.cli(&["explains"]).unwrap();
     }
 
     #[test]
