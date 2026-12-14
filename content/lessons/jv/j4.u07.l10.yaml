@@ -1,0 +1,184 @@
+schema: kabar.lesson/v1
+id: j4.u07.l10
+language: jv
+title: Madiun utawa Jogja?
+can_do:
+  ar_eg: تفرّق بين كلام ماديون وكلام يوجيا، وتختار الكلام المناسب لكل حد.
+  ar: أن تميّز كلام ماديون من كلام يوجياكرتا، وتختار الكلام المناسب لكل شخص.
+  en: Tell Madiun speech from Jogja speech and pick the right words for each person.
+slides:
+  - title: Telung kanca, telung cara
+    body:
+      ar_eg: |
+        نفس الجملة بتلات طرق:
+        - لصاحبك من ماديون: «Enak nemen, siji ae.»
+        - لصاحبك من يوجيا: «Enak banget, siji wae.»
+        - لطنط كبيرة: «Eco sanget, setunggal kemawon.»
+        الكلام الصح على حسب مين قدّامك، مش على حسب المدينة بس.
+      ar: |
+        الجملة نفسها بثلاث طرق:
+        - لصديقك من ماديون: «Enak nemen, siji ae.»
+        - لصديقك من يوجياكرتا: «Enak banget, siji wae.»
+        - لسيدة كبيرة: «Eco sanget, setunggal kemawon.»
+        الكلام الصحيح بحسب من أمامك، لا بحسب المدينة فقط.
+      en: |
+        The same sentence three ways:
+        - to a Madiun friend: "Enak nemen, siji ae."
+        - to a Jogja friend: "Enak banget, siji wae."
+        - to an older lady: "Eco sanget, setunggal kemawon."
+        The right words depend on who's in front of you, not just on the town.
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: nang
+        ar_eg: neng (لـ / في)
+        ar: neng (إلى / في)
+        en: neng (to / at)
+      - text: teko
+        ar_eg: saka (من)
+        ar: saka (من)
+        en: saka (from)
+      - text: nemen
+        ar_eg: banget (أوي)
+        ar: banget (جدًّا)
+        en: banget (very)
+      - text: panggah
+        ar_eg: pancet (زي ما هو)
+        ar: pancet (على حاله)
+        en: pancet (unchanged)
+    words: [nang, teko, nemen, panggah]
+  - id: e02
+    type: multiple_choice
+    question_meaning:
+      ar_eg: أنهي جملة بكلام ماديون؟
+      ar: أيّ جملة بكلام ماديون؟
+      en: Which sentence is Madiun speech?
+    options: [Aku arep neng pasar sik., Aku arep nang pasar sek., Kula badhe dhateng peken.]
+    answer: 1
+    explain:
+      ar_eg: nang وsek من ماديون. neng وsik من يوجيا، والتالتة كراما.
+      ar: nang وsek من ماديون، وneng وsik من يوجياكرتا، والثالثة كراما.
+      en: nang and sek are Madiun. neng and sik are Jogja; the third is krama.
+    words: [nang, sek]
+  - id: e03
+    type: multiple_choice
+    question_meaning:
+      ar_eg: بتكلم جدّة في الكراتون. تقول إيه؟
+      ar: تكلّم جدّة في الكراتون. ماذا تقول؟
+      en: You're talking to a grandmother at the Kraton. What do you say?
+    options: ['Eco sanget, Mbah.', 'Enak nemen, Mbah.', 'Enak banget, Mbah.']
+    answer: 0
+    explain:
+      ar_eg: 'مع الكبار كراما: eco sanget. nemen هنا wagu.'
+      ar: 'مع الكبار الكراما: eco sanget، وnemen هنا wagu.'
+      en: 'Elders get krama: eco sanget. nemen would be wagu here.'
+    words: [nemen, wagu]
+  - id: e04
+    type: multiple_choice
+    question: Aku lagek mangan, dhek wingi durung.
+    question_meaning:
+      ar_eg: قولها بكلام يوجيا.
+      ar: قلها بكلام يوجياكرتا.
+      en: Say it the Jogja way.
+    options: ['Aku isih mangan, wingi wis.', 'Aku pancet mangan, mengko durung.', 'Aku lagi mangan, wingi durung.']
+    answer: 2
+    explain:
+      ar_eg: lagek = lagi، وdhek wingi = wingi.
+      ar: lagek = lagi، وdhek wingi = wingi.
+      en: lagek = lagi, and dhek wingi = wingi.
+    words: [lagek, dhek, pancet]
+  - id: e05
+    type: fill_blank
+    sentence: Nang Jogja, "jingklong" diarani "___".
+    meaning:
+      ar_eg: في يوجيا، «jingklong» اسمها «___».
+      ar: في يوجياكرتا تُسمّى «jingklong» «___».
+      en: In Jogja, "jingklong" is called "___".
+    options: [lemut, jagung, kipas]
+    answers: [lemut]
+    words: [jingklong, jagung, kipas]
+    explain:
+      ar_eg: jingklong ماديون = lemut يوجيا (ناموس).
+      ar: jingklong في ماديون = lemut في يوجياكرتا (بعوض).
+      en: Madiun jingklong = Jogja lemut (mosquito).
+  - id: e06
+    type: fill_blank
+    sentence: Ngomong nemen karo Mbah Putri kuwi ___.
+    meaning:
+      ar_eg: إنك تقول nemen لمباه بوتري ده ___.
+      ar: قول nemen لـMbah Putri ___.
+      en: Saying nemen to Mbah Putri is ___.
+    options: [wagu, semanak, kaprah]
+    answers: [wagu]
+    words: [wagu, semanak, kaprah, nemen]
+    explain:
+      ar_eg: مع الجدّة كراما، فـ nemen هنا wagu (مش لايقة).
+      ar: مع الجدّة الكراما، فـnemen هنا wagu (غير لائق).
+      en: Grandmother gets krama, so nemen is wagu (out of place) there.
+  - id: e07
+    type: build_sentence
+    source:
+      ar_eg: لهجة ماديون منتشرة في الحتة دي.
+      ar: لهجة ماديون شائعة في هذه المنطقة.
+      en: The Madiun accent is common round here.
+    answer: Logat Madiun kaprah nang kene.
+    distractors: [wagu, medhok]
+    words: [logat, kaprah, nang, wagu, medhok]
+    explain:
+      ar_eg: kaprah = منتشر. nang kene = هنا.
+      ar: kaprah = شائع، وnang kene = هنا.
+      en: kaprah = common; nang kene = here.
+  - id: e08
+    type: translate
+    direction: to_target
+    source_meaning:
+      ar_eg: أنا من يوجيا، بس لهجتي بقت ماديون.
+      ar: أنا من يوجياكرتا، لكن لهجتي صارت ماديونية.
+      en: I'm from Jogja, but my accent has turned Madiun.
+    answers:
+      - Aku saka Jogja, nanging logatku dadi Madiun.
+      - Aku teko Jogja, nanging logatku dadi Madiun.
+      - Aku saka Jogja, ning logatku dadi Madiun.
+      - Aku teko Jogja, ning logatku dadi Madiun.
+    words: [teko, logat]
+  - id: e09
+    type: speaking
+    text: Nyampur logat kuwi wajar.
+    meaning:
+      ar_eg: خلط اللهجات حاجة طبيعية.
+      ar: خلط اللهجات أمر طبيعي.
+      en: Mixing accents is natural.
+    words: [nyampur, wajar, logat]
+dialogue:
+  title: Telung cara ngomong
+  lines:
+    - speaker: Mohamed
+      text: Mbak, aku bingung. Nemen apa banget?
+      ar_eg: يا مباك، أنا محتار. nemen ولا banget؟
+      ar: يا أختي، أنا حائر. nemen أم banget؟
+      en: Mbak, I'm confused. Nemen or banget?
+    - speaker: Mbak Ayu
+      text: Karo aku, nemen. Karo Mas Dimas, banget.
+      ar_eg: معايا nemen. مع ماس ديماس banget.
+      ar: معي nemen، ومع Mas Dimas banget.
+      en: With me, nemen. With Mas Dimas, banget.
+    - speaker: Mohamed
+      text: Karo Ibumu?
+      ar_eg: ومع مامتك؟
+      ar: ومع أمك؟
+      en: And with your mum?
+    - speaker: Mbak Ayu
+      text: Sanget, krama. Ibu seneng yen kowe alus.
+      ar_eg: sanget، كراما. ماما بتفرح لما تبقى مؤدب.
+      ar: sanget، بالكراما. تفرح أمي حين تكون مهذّبًا.
+      en: Sanget, krama. Mum likes it when you're polite.
+    - speaker: Mohamed
+      text: Dadi telung cara, ya. Aneh, nanging wajar.
+      ar_eg: يعني تلات طرق. غريبة، بس طبيعية.
+      ar: إذن ثلاث طرق. غريب، لكنه طبيعي.
+      en: So three ways. Strange, but natural.
+new_words: []
+review:
+  status: draft
+  verified: false

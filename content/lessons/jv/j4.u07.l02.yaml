@@ -1,0 +1,261 @@
+schema: kabar.lesson/v1
+id: j4.u07.l02
+language: jv
+title: Enak nemen, iki ae
+can_do:
+  ar_eg: تشتري بريم وكروبوك في سوق ماديون، وتقول «حلو أوي» و«ده بس» بكلام ماديون.
+  ar: أن تشتري البريم والكروبوك في سوق ماديون، وتقول «لذيذ جدًّا» و«هذا فقط» بكلام ماديون.
+  en: Buy brem and crackers at Madiun's market, and say 'really good' and 'just this' the Madiun way.
+slides:
+  - title: nemen, ae, ta
+    body:
+      ar_eg: |
+        في Pasar Besar Madiun، Mbak Ayu بتكلمك كده:
+        - nemen = banget (أوي): «Enak nemen!» وساعات بيمطّوا أول الكلمة: «uenak nemen».
+        - ae = wae (بس): «Iki ae.» = ده بس.
+        - ta في آخر السؤال = to: «Enak ta?» = حلو، مش كده؟
+        مع البيّاعة الكبيرة اتكلم كراما: «Eco sanget, Bu.» ومع Mbak Ayu قول «enak nemen» عادي.
+      ar: |
+        في Pasar Besar Madiun تكلّمك Mbak Ayu هكذا:
+        - nemen = banget (جدًّا): «Enak nemen!» وقد يمطّون أول الكلمة: «uenak nemen».
+        - ae = wae (فقط): «Iki ae.» = هذا فقط.
+        - ta في آخر السؤال = to: «Enak ta?» = لذيذ، أليس كذلك؟
+        تكلّم بالكراما مع البائعة الكبيرة: «Eco sanget, Bu.» وقل مع Mbak Ayu «enak nemen» بلا حرج.
+      en: |
+        At Pasar Besar Madiun, Mbak Ayu talks to you like this:
+        - nemen = banget (very): "Enak nemen!" The first syllable may be stretched: "uenak nemen".
+        - ae = wae (just): "Iki ae." = Just this.
+        - ta closing a question = to: "Enak ta?" = Good, isn't it?
+        To an older seller, speak krama: "Eco sanget, Bu." With Mbak Ayu, "enak nemen" is just right.
+    grammar: jv.dialect.madiun-ngoko
+    examples:
+      - text: Breme enak nemen!
+        ar_eg: 'البريم حلو أوي! (يوجيا: enak banget)'
+        ar: 'البريم لذيذ جدًّا! (يوجياكرتا: enak banget)'
+        en: 'The brem is really good! (Jogja: enak banget)'
+      - text: Kerupuk iki ae, Mbak.
+        ar_eg: 'الكروبوك ده بس يا مباك. (يوجيا: iki wae)'
+        ar: 'هذا الكروبوك فقط يا أختي. (يوجياكرتا: iki wae)'
+        en: 'Just these crackers, Mbak. (Jogja: iki wae)'
+      - text: Gorengane isih anget ta?
+        ar_eg: 'الحاجات المقلية لسه سخنة، مش كده؟ (يوجيا: to)'
+        ar: 'المقليات ما زالت ساخنة، أليس كذلك؟ (يوجياكرتا: to)'
+        en: 'The fried snacks are still warm, aren''t they? (Jogja: to)'
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: nemen
+        ar_eg: أوي (ماديون)
+        ar: جدًّا (ماديون)
+        en: very (Madiun)
+      - text: ae
+        ar_eg: بس (ماديون)
+        ar: فقط (ماديون)
+        en: just (Madiun)
+      - text: kerupuk
+        ar_eg: كروبوك، شيبسي جاوي
+        ar: رقائق الكروبوك
+        en: crackers
+      - text: kardus
+        ar_eg: كرتونة
+        ar: صندوق كرتون
+        en: cardboard box
+    words: [nemen, ae, kerupuk, kardus]
+  - id: e02
+    type: match_pairs
+    pairs:
+      - text: bungkus
+        ar_eg: يلفّ، تيك أواي
+        ar: يغلّف، سفري
+        en: wrap, take away
+      - text: ngicipi
+        ar_eg: يدوق
+        ar: يتذوّق
+        en: taste
+      - text: pantes
+        ar_eg: علشان كده / طبيعي
+        ar: لا عجب
+        en: no wonder
+      - text: gorengan
+        ar_eg: حاجات مقلية
+        ar: مقليات
+        en: fried snacks
+    words: [bungkus, ngicipi, pantes, gorengan]
+  - id: e03
+    type: listen
+    text: Kerupuke gurih nemen, Mas. Arep ngicipi sek?
+    question:
+      ar_eg: البيّاع بيعرض عليه إيه؟
+      ar: ماذا يعرض عليه البائع؟
+      en: What is the seller offering?
+    options: [ngicipi kerupuk, tuku kardus gedhe, mangan gorengan anget]
+    answer: 0
+    meaning:
+      ar_eg: الكروبوك مقرمش وطعمه حلو أوي يا ماس. تدوق الأول؟
+      ar: الكروبوك شهيّ جدًّا يا أخي. أتتذوّقه أولًا؟
+      en: The crackers are really tasty, Mas. Want to taste first?
+    words: [nemen, ngicipi, kerupuk]
+  - id: e04
+    type: fill_blank
+    sentence: Siji ___, Bu. Kanggo oleh-oleh.
+    meaning:
+      ar_eg: واحدة ___ يا طنط. هدية للسفر.
+      ar: واحدة ___ يا سيدتي، للهدايا.
+      en: ___ one, ma'am. As a gift to take home.
+    options: [ae, nemen, ta]
+    answers: [ae]
+    words: [ae, nemen]
+    explain:
+      ar_eg: «واحدة بس» = siji ae (يوجيا siji wae). nemen = أوي، وta للسؤال.
+      ar: «واحدة فقط» = siji ae (وفي يوجياكرتا siji wae)، أما nemen فجدًّا، وta للسؤال.
+      en: '''Just one'' is siji ae (Jogja siji wae). nemen is ''very'', ta ends a question.'
+  - id: e05
+    type: fill_blank
+    sentence: Breme dilebokake ___ cilik.
+    meaning:
+      ar_eg: البريم بيتحط في ___ صغيرة.
+      ar: يوضع البريم في ___ صغير.
+      en: The brem goes into a small ___.
+    options: [kardus, gorengan, kerupuk]
+    answers: [kardus]
+    words: [kardus, gorengan, kerupuk]
+    explain:
+      ar_eg: 'البريم بيتحط في كرتونة: kardus. gorengan وkerupuk أكل.'
+      ar: 'يوضع البريم في صندوق كرتون: kardus، أما gorengan وkerupuk فطعام.'
+      en: 'Brem goes into a box: kardus. gorengan and kerupuk are food.'
+  - id: e06
+    type: multiple_choice
+    question: Aku ngicipi breme. Legi kecut, ___ wong Madiun seneng!
+    question_meaning:
+      ar_eg: دقت البريم. مسكّر وحامض، ___ أهل ماديون بيحبوه!
+      ar: تذوّقت البريم. حلو حامض، ___ يحبه أهل ماديون!
+      en: I tasted the brem. Sweet and sour, ___ Madiun folk love it!
+    options: [pantes, bungkus, kardus]
+    answer: 0
+    explain:
+      ar_eg: pantes = علشان كده / طبيعي إن. bungkus يلفّ، وkardus كرتونة.
+      ar: pantes = لا عجب أن، أما bungkus فيغلّف، وkardus صندوق.
+      en: pantes = no wonder. bungkus is 'wrap', kardus a box.
+    words: [pantes, ngicipi, bungkus, kardus]
+  - id: e07
+    type: multiple_choice
+    question: Gorengane enak nemen.
+    question_meaning:
+      ar_eg: قولها بكلام يوجيا.
+      ar: قلها بكلام يوجياكرتا.
+      en: Say it the Jogja way.
+    options: [Gorengane enak wae., Gorengane enak banget., Gorengane enak sik.]
+    answer: 1
+    explain:
+      ar_eg: nemen = banget (أوي). wae = ae (بس)، وsik = sek (الأول).
+      ar: nemen = banget (جدًّا)، أما wae فتقابل ae (فقط)، وsik تقابل sek.
+      en: nemen is banget ('very'). wae matches ae ('just'), sik matches sek.
+    words: [gorengan, nemen, ae]
+  - id: e08
+    type: build_sentence
+    source:
+      ar_eg: لفّيلي اتنين بس يا طنط.
+      ar: غلّفي لي اثنين فقط يا سيدتي.
+      en: Wrap up just two for me, ma'am.
+    answer: Bungkusen loro ae, Bu.
+    distractors: [kardus, nemen]
+    words: [bungkus, ae, kardus, nemen]
+    explain:
+      ar_eg: bungkusen = لفّيها (أمر). loro ae = اتنين بس.
+      ar: bungkusen = غلّفيها (أمر)، وloro ae = اثنين فقط.
+      en: bungkusen = wrap them (command). loro ae = just two.
+  - id: e09
+    type: translate
+    direction: from_target
+    source_text: Kerupuk karo gorengan iki enak nemen.
+    answers_meaning:
+      ar_eg: [الكروبوك والحاجات المقلية دي حلوين أوي, الكروبوك والمقليات دي طعمها حلو أوي]
+      ar: [هذا الكروبوك وهذه المقليات لذيذة جدًّا, الكروبوك والمقليات هنا لذيذة جدًّا]
+      en: [These crackers and fried snacks are really good, The crackers and fried snacks are really tasty]
+    words: [kerupuk, gorengan, nemen]
+  - id: e10
+    type: speaking
+    text: Pantes, breme enak nemen!
+    meaning:
+      ar_eg: علشان كده، البريم حلو أوي!
+      ar: لا عجب، البريم لذيذ جدًّا!
+      en: No wonder, the brem is really good!
+    words: [pantes, nemen]
+dialogue:
+  title: Ing Pasar Besar Madiun
+  lines:
+    - speaker: Penjual
+      text: Monggo, Mas, diicipi rumiyin breme.
+      ar_eg: اتفضل يا ابني، دوق البريم الأول.
+      ar: تفضّل يا بني، تذوّق البريم أولًا.
+      en: Go ahead, young man, taste the brem first.
+    - speaker: Mohamed
+      text: Eco sanget, Bu. Kula tumbas kalih kardus.
+      ar_eg: طعمه حلو قوي يا طنط. هاخد كرتونتين.
+      ar: لذيذ جدًّا يا سيدتي. سآخذ صندوقين.
+      en: Very tasty, ma'am. I'll take two boxes.
+    - speaker: Mbak Ayu
+      text: Enak nemen, ta? Tuku kerupuk pisan.
+      ar_eg: حلو أوي، مش كده؟ اشتري كروبوك كمان.
+      ar: لذيذ جدًّا، أليس كذلك؟ اشترِ الكروبوك أيضًا.
+      en: Really good, isn't it? Get some crackers too.
+    - speaker: Mohamed
+      text: Iya, Mbak. Kerupuke dibungkus ae.
+      ar_eg: ماشي يا مباك. الكروبوك يتلفّ تيك أواي وخلاص.
+      ar: حسنًا يا أختي. يُغلَّف الكروبوك فقط.
+      en: Sure, Mbak. Just wrap the crackers.
+    - speaker: Mbak Ayu
+      text: Pantes kowe seneng pasar, akeh gorengan!
+      ar_eg: علشان كده إنت بتحب السوق، مليان حاجات مقلية!
+      ar: لا عجب أنك تحب السوق، ففيه مقليات كثيرة!
+      en: No wonder you love the market, there are so many fried snacks!
+    - speaker: Mohamed
+      text: Hehe. Aku luwe nemen, Mbak.
+      ar_eg: هههه. أنا جعان أوي يا مباك.
+      ar: هه. أنا جائع جدًّا يا أختي.
+      en: Hehe. I'm really hungry, Mbak.
+new_words:
+  - word: nemen
+    pos: adverb
+    ar_eg: أوي (ماديون؛ يوجيا banget)
+    ar: جدًّا (ماديون؛ يوجياكرتا banget)
+    en: very (Madiun; Jogja banget)
+  - word: ae
+    pos: particle
+    ar_eg: بس (ماديون؛ يوجيا wae)
+    ar: فقط (ماديون؛ يوجياكرتا wae)
+    en: just (Madiun; Jogja wae)
+  - word: kerupuk
+    pos: noun
+    ar_eg: كروبوك، شيبسي جاوي
+    ar: رقائق الكروبوك
+    en: crackers
+  - word: kardus
+    pos: noun
+    ar_eg: كرتونة
+    ar: صندوق كرتون
+    en: cardboard box
+  - word: bungkus
+    pos: verb
+    ar_eg: يلفّ، تيك أواي
+    ar: يغلّف، سفري
+    en: wrap, pack to take away
+  - word: ngicipi
+    pos: verb
+    ar_eg: يدوق
+    ar: يتذوّق
+    en: taste
+  - word: pantes
+    pos: adverb
+    ar_eg: علشان كده، طبيعي إن
+    ar: لا عجب
+    en: no wonder
+  - word: gorengan
+    pos: noun
+    ar_eg: حاجات مقلية
+    ar: مقليات
+    en: fried snacks
+review:
+  status: draft
+  verified: false

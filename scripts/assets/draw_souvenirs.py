@@ -2380,6 +2380,43 @@ def ramayana():
     return "".join(z)
 
 
+
+def brem_box(x, y, w=150, h=80, lid=O):
+    """A small brem box: a pale carton with a coloured band, seen at a slant."""
+    b = rect(0, 0, w, h, P, 4, C, 5) + rect(0, h * 0.35, w, h * 0.3, lid, 0, op=0.9)
+    b += path(f"M0 0 L{w * 0.18} {-h * 0.3} L{w * 1.18} {-h * 0.3} L{w} 0Z", "#EADFCB", C, 4)
+    b += path(f"M{w} 0 L{w * 1.18} {-h * 0.3} L{w * 1.18} {h * 0.7} L{w} {h}Z", S, C, 4)
+    return group(b, x, y)
+
+
+@scene("j4.u07")
+def brem_madiun():
+    """Brem Madiun at Pasar Besar: a stall stacked with brem boxes, pale brem cakes on a tray, a train passing beyond."""
+    z = [sky(sun=(250, 250), r=64)]
+    # Madiun station beyond: a long platform roof and a passing train
+    z.append(rect(X0, 470, W, 26, "#5A5060", 2, C, 4) + line(200, 496, 200, 600, C, 6) + line(824, 496, 824, 600, C, 6))
+    z.append(rect(150, 520, 300, 80, I, 14, C, 5) + rect(470, 520, 300, 80, I, 14, C, 5) + rect(790, 520, 108, 80, I, 14, C, 5))
+    for k in range(9):
+        z.append(rect(170 + k * 80, 536, 46, 30, P, 4, op=0.85))
+    z.append(line(150, 560, 898, 560, O, 6))
+    z.append(rect(X0, 600, W, 14, "#7A7A80"))
+    # the stall: a scalloped awning edge, the seller, the counter and stacks of boxes
+    z.append(rect(X0, 640, W, 332, "#E3C9A8"))
+    z.append(rect(X0, 614, W, 26, R, 0, C, 4))
+    for k in range(7):
+        z.append(path(f"M{X0 + k * 110} 640 q27 30 55 0 q27 30 55 0", R, C, 4))
+    z.append(person(800, 900, 2.0, G, scarf=O))
+    z.append(rect(170, 800, 684, 172, D, 6, C, 6) + rect(170, 800, 684, 18, "#A8754F", 4, C, 4))
+    for row, yy in enumerate((720, 640)):
+        for k in range(3 - row):
+            z.append(brem_box(200 + row * 90 + k * 170, yy, lid=(O, G, I)[(k + row) % 3]))
+    # a round tray of pale brem cakes
+    z.append(ellipse(690, 800, 120, 32, "#B5654A", C, 5))
+    for dx, dy in ((-66, -6), (-20, -12), (26, -8), (70, -2), (-40, 8), (4, 8), (50, 10)):
+        z.append(rect(690 + dx - 20, 800 + dy - 11, 40, 22, P, 6, C, 3))
+    return "".join(z)
+
+
 # ---------------------------------------------------------------- J5 · Madiun, Kota Pendekar
 
 

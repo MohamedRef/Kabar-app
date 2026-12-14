@@ -414,8 +414,8 @@ not the Keychain (self-signed apps re-prompt). [CLOUD.md](CLOUD.md) § 4.1.
 ## 7. Content and pedagogy
 
 Numbers (generated in README): BIPA 1–7 (70 units, ~800 lessons, ~4,150 new
-words), J1–J6 (37 units, ~420 lessons, ~1,500 words), 10k Indonesian + 3k
-Javanese glosses, ~630 Arabic Bridge cards, 107 Sinetron + 107 Radio
+words), J1–J6 (38 units, ~430 lessons, ~1,550 words), 10k Indonesian + 3k
+Javanese glosses, ~630 Arabic Bridge cards, 108 Sinetron + 108 Radio
 episodes, 10 personas, 20 golden sets.
 
 Rules (Mohamed's decisions; all in force):
@@ -428,7 +428,12 @@ Rules (Mohamed's decisions; all in force):
    `content/javanese/dialect-guard.yaml`; CI fails on a hit, deliberate
    uses go in its `allow:` list with a reason). The only Arek taught is recognition:
    grammar `jv.dialect.arek` is taught hear-only in `j1.u05.l06` (hear gak /
-   onok / koen, answer in Jogja ngoko), listed in the guard's `allow:`. Plain e, never é/è (except aksara
+   onok / koen, answer in Jogja ngoko), listed in the guard's `allow:`.
+   Madiun everyday ngoko (nang, teko, sek, nemen, ae, panggah, lagek) is taught
+   to say with Madiun friends in unit `j4.u07` (grammar
+   `jv.dialect.madiun-ngoko`, Mohamed 2026-12-02), each lesson allowed in the
+   guard; with elders and Jogja friends the learner still says neng, saka, sik,
+   banget or krama. Elsewhere those forms stay recognition only (`j5.u03.l09`). Plain e, never é/è (except aksara
    items about the vowel). Madiun-only words stay unverified until sourced.
    [curriculum/JAVANESE-FOCUS.md](curriculum/JAVANESE-FOCUS.md).
 3. **Indonesian street speech** in dialogues (nggak, udah, aja…), formal in
@@ -543,7 +548,7 @@ Rules (Mohamed's decisions; all in force):
 
 ## 9. Current state (2026-12-02)
 
-Curriculum fix round (2026-12-02), from the 2026-12-01 critique (`/mnt/project-files/kabar/critique-2026-12-01*.md`, brief and follow-ups in `/mnt/project-files/kabar/FIX-BRIEF-2026-12-02.md`): options shuffled from the first showing; ~45 core words moved into BIPA 1–2; yang + passive and -kan/-i recycled in BIPA 3–4 reviews; KBBI spellings; 31 long texts (150–420 words) in BIPA 5–7; Javanese elders/shops addressed in krama from J1 ("market kit"), sampeyan = madya (Mohamed 2026-12-02); Madiun and krama madya recognition slides in J5; Javanese frequency list rebuilt without Arek forms; J1 stories graded; ~1,230 new glosses; new Arabic-script pron rule (ng «نْغ», p «پ», faded weak e). Next rounds (Mohamed 2026-12-02): full Madiun and madya units (j4.u07/j5.u07), radio length growing by level.
+Curriculum fix round (2026-12-02), from the 2026-12-01 critique (`/mnt/project-files/kabar/critique-2026-12-01*.md`, brief and follow-ups in `/mnt/project-files/kabar/FIX-BRIEF-2026-12-02.md`): options shuffled from the first showing; ~45 core words moved into BIPA 1–2; yang + passive and -kan/-i recycled in BIPA 3–4 reviews; KBBI spellings; 31 long texts (150–420 words) in BIPA 5–7; Javanese elders/shops addressed in krama from J1 ("market kit"), sampeyan = madya (Mohamed 2026-12-02); Madiun and krama madya recognition slides in J5; Javanese frequency list rebuilt without Arek forms; J1 stories graded; ~1,230 new glosses; new Arabic-script pron rule (ng «نْغ», p «پ», faded weak e). Next rounds (Mohamed 2026-12-02): full Madiun and madya units (j4.u07/j5.u07), radio length growing by level. j4.u07 «Omongan Madiun» is in (2026-12-14, draft, unverified); j5.u07 (krama madya) is still to write, see Open work.
 
 The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 
@@ -573,6 +578,14 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
 | Arabic-script pronunciation | 2026-12-02 fix of the 2026-12-01 critique: ŋ «نْغ» vs ŋg «نْج», p «پ», faded weak e, ~140 `id` overrides (names, months, loanwords) and ~210 `jv` overrides plus the Javanese closed-final è rule (§ 7 rule 12). Javanese stays unverified; a full ~1,000-lemma Javanese list and the ɔ/o mark (critique #7) are still open |
 
 ### Open work and known gaps
+
+- j5.u07, the krama madya unit (Mohamed 2026-12-02, sampeyan = madya), is not
+  written yet: curriculum entry (stop Pasar Sleko), a new grammar entry for
+  speaking madya (`jv.speechlevel.madya` is hear-only today), 12 lessons, glosses,
+  `radio.j5.u07`, Sinetron `e109`, Mbak Ayu's persona and cast units, j5.test
+  items and its souvenir card (`draw_souvenirs.py`). j4.u07 (2026-12-14) shows
+  the pattern. Its Sinetron `e108` unlocks after j4.u07 but lists after the
+  season finale `e107` (episodes sort by number; renumbering would repurpose ids).
 
 - Critique 2026-12-01 (code lane, 2026-12-02): options shuffled from the
   first showing; `kabar-tools lint` (answer position, used-before-taught,
@@ -638,6 +651,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-14: Javanese unit j4.u07 «Omongan Madiun» (Mohamed 2026-12-02): Madiun everyday ngoko (nang, teko, sek, nemen, ae, panggah, lagek, jingklong) taught to say with Madiun friends, and when to switch back to Jogja speech or krama; 12 lessons, grammar `jv.dialect.madiun-ngoko`, 32 new glosses (batch 39) and Madiun notes on six old ones, `radio.j4.u07`, Sinetron `e108`, four j4.test items, guard `allow:` entries, a brem souvenir card. All draft and unverified; j5.u07 (madya) is still open.
 - 2026-12-14: Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12: the WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first: Maven Central answered 429 (Too Many Requests) and failed the run on main.
 - 2026-12-12: the new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.
