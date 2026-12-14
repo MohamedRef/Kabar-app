@@ -57,7 +57,11 @@ mod tests {
         assert!(ui.write_synced("word_status", "id:rumah", OpKind::Upsert, word()).is_err());
         let waited = t.elapsed();
         assert!(waited >= UI_BUSY.mul_f32(0.9), "it waited for the lock: {waited:?}");
-        assert!(waited < UI_BUSY * 3, "within the budget, not five seconds: {waited:?}");
+        // The point is that the UI gives up long before the sync thread's
+        // five seconds. A loaded hosted Mac runner oversleeps SQLite's
+        // busy-handler steps (2.3 s for the 750 ms budget on 2026-12-13), so
+        // a tighter bound than SYNC_BUSY failed the nightly without a bug.
+        assert!(waited < SYNC_BUSY, "within the budget, not five seconds: {waited:?}");
 
         sync.conn.execute_batch("COMMIT").unwrap();
         ui.write_synced("word_status", "id:rumah", OpKind::Upsert, word()).unwrap();
