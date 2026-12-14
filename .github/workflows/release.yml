@@ -353,7 +353,7 @@ jobs:
       # download table by platform and architecture, then the changelog
       # (study-libs release-page; the feeds keep their own file names).
       - name: Release page
-        uses: MohamedRef/study-libs/.github/actions/release-page@a31443ba6e35dfacb11ea8fcbf899bbcb2c31feb
+        uses: MohamedRef/study-libs/.github/actions/release-page@ff7e5e9a89c2adc0b7ad63707faa062d354c8574
         with:
           app: Kabar
           manifest: dist/update/${{ inputs.channel || 'alpha' }}/update.json
