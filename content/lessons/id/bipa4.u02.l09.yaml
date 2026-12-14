@@ -6,37 +6,6 @@ can_do:
   ar_eg: تكتب رسالة قرّاء عن مشكلة في حتتك وتطلب حل.
   ar: أن تكتب رسالة إلى بريد القرّاء عن مشكلة محلية وتطلب حلًا.
   en: Write a letter about a local problem.
-slides:
-  - title: Masalah, akibat, permohonan
-    body:
-      ar_eg: |
-        في نص الرسالة رتّب كلامك كده:
-        1) المشكلة: Jalan di depan sekolah berlubang.
-        2) نتيجتها: membahayakan pengendara، ada kecelakaan.
-        3) الطلب: Kami mohon … secepat-cepatnya / sebaik-baiknya.
-        والتكرار اللي اتعلمته بيدي الوصف حياة: truk bolak-balik، warga tolong-menolong.
-      ar: |
-        رتّب مضمون الرسالة هكذا:
-        1) المشكلة: Jalan di depan sekolah berlubang.
-        2) أثرها: membahayakan pengendara، ada kecelakaan.
-        3) الطلب: Kami mohon … secepat-cepatnya / sebaik-baiknya.
-        والتكرار الذي تعلمته يُحيي الوصف: truk bolak-balik، warga tolong-menolong.
-      en: |
-        Order the body of your letter like this:
-        1) The problem: Jalan di depan sekolah berlubang.
-        2) Its effect: membahayakan pengendara, ada kecelakaan.
-        3) The request: Kami mohon … secepat-cepatnya / sebaik-baiknya.
-        The doubles you've learned bring it to life: truk bolak-balik, warga tolong-menolong.
-    grammar: id.reduplication.advanced
-    examples:
-      - text: Jalan di depan sekolah berlubang dan membahayakan pengendara.
-        ar_eg: الطريق اللي قدام المدرسة مليان حفر وبيعرّض السواقين للخطر.
-        ar: الطريق أمام المدرسة مليء بالحفر ويعرّض السائقين للخطر.
-        en: The road in front of the school is full of potholes and endangers drivers.
-      - text: Kami mohon jalan ini diperbaiki secepat-cepatnya.
-        ar_eg: بنطلب إن الطريق ده يتصلح بأسرع ما يمكن.
-        ar: نرجو إصلاح هذا الطريق بأسرع ما يمكن.
-        en: We ask for this road to be repaired as quickly as possible.
 exercises:
   - id: e01
     type: listen
@@ -155,6 +124,36 @@ exercises:
       ar: نرجو من الحكومة المحلية أن تُصلح هذا الطريق على أحسن وجه.
       en: We ask the local government to repair this road as well as possible.
     words: [pemerintah daerah, sebaik-baiknya]
+  - id: e10
+    type: writing
+    prompt:
+      ar_eg: "اكتب رسالة قارئ قصيرة (٤–٥ جمل) لجرنال Kabar Sulawesi عن مشكلة في شارعك: المشكلة، الضرر بتاعها، وطلبك. ابدأ بـ Yth. Redaksi واختم بـ Hormat saya."
+      ar: "اكتب رسالة قارئ قصيرة (٤–٥ جمل) إلى صحيفة Kabar Sulawesi عن مشكلة في شارعك: المشكلة، وضررها، وطلبك. ابدأ بـ Yth. Redaksi واختم بـ Hormat saya."
+      en: "Write a short reader's letter (4–5 sentences) to Kabar Sulawesi about a problem on your street: the problem, the harm it does, and your request. Open with Yth. Redaksi and close with Hormat saya."
+    sample: >-
+      Yth. Redaksi Kabar Sulawesi, saya warga Desa Salenrang, Maros. Jalan di
+      depan pasar kami berlubang karena truk tambang bolak-balik setiap hari.
+      Jalan itu membahayakan pengendara motor, dan bulan lalu ada dua kecelakaan.
+      Kami mohon pemerintah daerah memperbaiki jalan ini secepat-cepatnya.
+      Hormat saya, Mohamed.
+    sample_meaning:
+      ar_eg: حضرات هيئة تحرير Kabar Sulawesi، أنا من سكان قرية سالنرانج في ماروس. الشارع اللي قدام سوقنا مليان حفر عشان عربيات المحجر رايحة جاية كل يوم. الشارع ده خطر على سواقين الموتوسيكلات، والشهر اللي فات حصلت فيه حادثتين. بنرجو من الحكومة المحلية تصلّح الشارع ده في أسرع وقت. مع خالص الاحترام، Mohamed.
+      ar: السادة هيئة تحرير Kabar Sulawesi المحترمون، أنا من سكان قرية سالنرانج في ماروس. الطريق أمام سوقنا مليء بالحفر لأن شاحنات المحجر تذهب وتجيء كل يوم. وهذا الطريق يعرّض سائقي الدراجات النارية للخطر، ووقع فيه حادثان الشهر الماضي. نرجو من الحكومة المحلية إصلاح هذا الطريق في أسرع وقت. وتفضّلوا بقبول الاحترام، Mohamed.
+      en: Dear Editors of Kabar Sulawesi, I am a resident of Salenrang village, Maros. The road in front of our market is full of potholes because quarry trucks go back and forth every day. The road endangers motorcyclists, and last month there were two accidents. We ask the local government to repair this road as quickly as possible. Yours faithfully, Mohamed.
+    checklist:
+      - ar_eg: بدأت بـ Yth. Redaksi وقلت أنا مين، وختمت بـ Hormat saya.
+        ar: بدأتُ بـ Yth. Redaksi وعرّفتُ بنفسي، وختمتُ بـ Hormat saya.
+        en: I opened with Yth. Redaksi, said who I am, and closed with Hormat saya.
+      - ar_eg: قلت المشكلة والضرر بتاعها (berlubang، membahayakan، kecelakaan).
+        ar: ذكرتُ المشكلة وضررها (berlubang، membahayakan، kecelakaan).
+        en: I named the problem and the harm it does (berlubang, membahayakan, kecelakaan).
+      - ar_eg: طلبت طلب واضح بـ mohon ومعاه secepat-cepatnya أو sebaik-baiknya.
+        ar: قدّمتُ طلبًا واضحًا بـ mohon ومعه secepat-cepatnya أو sebaik-baiknya.
+        en: I made a clear request with mohon, plus secepat-cepatnya or sebaik-baiknya.
+      - ar_eg: كتبت بالإندونيسي الرسمي، saya وtidak مش aku وnggak.
+        ar: كتبتُ بالإندونيسية الرسمية، saya وtidak لا aku وnggak.
+        en: I wrote formal Indonesian, saya and tidak rather than aku and nggak.
+    words: [berlubang, membahayakan, pengendara, kecelakaan]
 dialogue:
   title: Draf surat pembaca
   lines:

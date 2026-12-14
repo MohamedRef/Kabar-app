@@ -492,7 +492,13 @@ Rules (Mohamed's decisions; all in force):
     Fixture: `fixtures/lessons/bipa5.long.yaml`. They only send their
     `words:` to review. An app build older than this rejects a content
     bundle that uses them (the bundle check fails, nothing breaks silently),
-    so ship the app before content that uses them.
+    so ship the app before content that uses them. Lessons add them only as
+    new exercise ids appended after the last one (ids never move or change
+    type), inside the kind's exercise cap and the 7-minute limit (a reading
+    costs 30 s + 20 s per question + 2 s per 5 words, a writing 120 s + 4 s
+    per `min_words`, a speaking prompt 90 s). `kabar-tools coverage` also
+    measures every `reading` text (item `lesson#eNN`, kind `reading`),
+    counting words glossed in that exercise's `explain` as glossed.
 12. **Arabic-script pronunciation** (`kabar_core::pron`, guide rows in
     `crates/app/src/pron.rs`; scheme in the module doc). Arabic letters plus
     پ for p (Mohamed approved the change 2026-12-02, «غيّرها»): ŋ is «نْغ», ŋg
@@ -577,8 +583,21 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
 - Critique 2026-12-01 (code lane, 2026-12-02): options shuffled from the
   first showing; `kabar-tools lint` (answer position, used-before-taught,
   length per level); `reading` / `writing` / `speaking_prompt` kinds in the
-  player and level tests. No lesson uses the new kinds yet: content lanes
-  add them (BIPA 4+, J5). The dialect check now also scans Javanese grammar
+  player and level tests. First content (2026-12-14, all draft and, for
+  Javanese, unverified): 33 exercises. BIPA 4: readings in u05–u07,
+  writing in u02–u04 and u09, speaking prompts in u03–u10. BIPA 5: writing
+  in u01, speaking prompts in u04 and u06–u09. J5: readings in u01 and
+  u03–u06, speaking prompts in all six units, writing in u06. Five
+  structure slides (BIPA 4 u02.l09, u03.l09, u04.l09, u09.l08; BIPA 5
+  u01.l11) were folded into the writing task's prompt and checklist to make
+  room. Still missing, because the lessons are full (exercise cap or the
+  7-minute limit, and ids can't be removed): a reading in BIPA 4 u01–u04,
+  u08–u10 and in all of BIPA 5–7; writing in BIPA 4 u01, u05–u08, u10, BIPA
+  5 u02–u10, J5 u01–u05; anything in BIPA 4 u01, BIPA 5 u02, u03, u05, u10,
+  BIPA 6–7 and J6. Needs Mohamed's choice: a longer limit for lessons that
+  hold a long kind, a dedicated long-text lesson per unit (renumbers the
+  review lesson, so needs an id migration), or retiring some short
+  exercises (also an id migration). The dialect check now also scans Javanese grammar
   entries, speech levels and gloss examples, advisory only (about 1,340
   hits, mostly East-Javanese `nang` in gloss examples and deliberate
   contrasts in grammar entries); turn `ADVISORY` off in `dialect.rs` once
@@ -638,6 +657,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-14: first `reading` / `writing` / `speaking_prompt` content: 33 draft exercises appended to BIPA 4, BIPA 5 and J5 practice lessons (§ 9 Open work lists where and what is still missing); `kabar-tools coverage` now measures reading texts too.
 - 2026-12-14: Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12: the WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first: Maven Central answered 429 (Too Many Requests) and failed the run on main.
 - 2026-12-12: the new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.
