@@ -575,7 +575,7 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
 | M13 | content done; performance pass open; aksara and widgets parked |
 | Releases | `v2026.11.16` (2026-11-22, alpha, build 964 at `1725fd1`); `v2026.11.15` (2026-11-22, alpha, build 962 at `baffc4e`); `v2026.11.10` published 2026-11-15 (alpha channel; calendar versions since `v2026.11.1`, 2026-11-08); previews by hand only (since 2026-12-07) |
 | Critic loop | final pass 10 done 2026-11-04; loop closed. Don't start another unless asked. |
-| Open PRs / issues | 2026-11-19: no open PRs from the cloud session. Open issues: #661, #687, #688 (item 6), #689 (web at phone width; the 2026-11-19 sweep is in its comments), #692 (all its points decided, see Open work) and the code review's #710–#715 |
+| Open PRs / issues | 2026-12-14: none open. #661, #687–#689, #692 and #710–#715 were closed as done on 2026-11-19/21 |
 | Mac desk tools | ⌘K quick search, drag-to-resize sidebar and Reader word panel (`crates/app/src/desk/`, 2026-11-11, ported from Batna) |
 | Focus mode | `desk::FocusToggle` = shared `study_ui::FocusToggle` (study-libs #50) on every width and platform, in lessons, tests and review sessions: hides `data-study-chrome` (sidebar, rail, top bar), the lesson notes pane, and on Android the system bars (`platform::use_immersive`, `SystemBars.immersive`); `pref.study_focus`, `data-study-focus` (2026-11-29); icon only on every width, label as accessible name and tooltip (study-libs #55, 2026-12-01) |
 | Study timer | `lesson::timer::LessonTimer` = shared `study_ui::StudyTimer` (study-libs #66) in the lesson top bar: today's minutes (`history::day` seconds + this lesson's active time) toward `DailyPlan::size` minutes, a popover card (live stopwatch of today, study-libs #67, plus coloured capsules), hide synced as `study_timer_hidden`; pauses when hidden, unfocused or idle 3 min (2026-12-07) |
@@ -608,7 +608,7 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
   (all items: #706, #716, #717, #731), #713 (all items: #732). From the earlier sync,
   grading and web reviews: #687's cached TTS for a revoked device and reset
   cutoff (#703, #705), #688 items 1–5 (#694, #720), two #689 points (#700);
-  the rest of each issue is open.
+  all of these issues were closed as done by 2026-11-21.
 - Content review of 2026-11-19, waves 1–4 (#667–#671, #684–#686, #691, #697,
   #698, #701, #707, #708): one line-by-line pass over every lesson, test,
   Sinetron episode, radio script, grammar entry and Bridge card. The points
@@ -652,7 +652,7 @@ Mohamed can paste this into any new chat or account to continue:
 ## 11. Log
 
 - 2026-12-14: Javanese Arabic-script pronunciation (critique 2026-12-01 #7): a 1,000-lemma list `content/pron/jv.tsv` built by `kabar-tools pron jv` (glosses + lessons, by frequency; overrides, Javanese Wikipedia's é/è when the dump is there, rules), looked up after the overrides and before the rules; ɔ is «ـَوٰ» and o «ـَوْ», with o→ɔ rules (closed syllable, before i/u, before a lax final) and ~65 new `jv` overrides; new guide row (§ 7 rule 12). All unverified.
-
+- 2026-12-14: the Mac nightly of 2026-12-13 failed on a timing test, not a bug: `store::contention`'s UI write gave up after 2.3 s on a loaded hosted runner (budget 750 ms) against a 2.25 s bound; the bound is now the sync thread's 5 s, which is what the test proves. `kabar-tools explains`'s own test ran the CLI with `--warn` on real stdout, so every CI run carried a false "bipa3: 1 of 2 closed items" warning; it runs without `--warn` now. serde 1.0.229 was yanked: Cargo.lock moves to 1.0.230 (`cargo audit` otherwise clean: warnings only).
 - 2026-12-14: Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12: the WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first: Maven Central answered 429 (Too Many Requests) and failed the run on main.
 - 2026-12-12: the new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.
