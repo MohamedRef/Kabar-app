@@ -442,12 +442,11 @@ fn check_curricula(report: &mut Report) {
                             problems.push(format!("{}: unknown lesson kind '{}'", lesson.id, lesson.kind))
                         }
                     }
-                    if lesson.minutes > kabar_core::lesson::pacing::MAX_LESSON_SECONDS / 60 {
+                    let cap_minutes = kabar_core::lesson::pacing::max_lesson_seconds(&lesson.id) / 60;
+                    if lesson.minutes > cap_minutes {
                         problems.push(format!(
-                            "{}: {} minutes; a lesson fits in {} (docs/PEDAGOGY.md)",
-                            lesson.id,
-                            lesson.minutes,
-                            kabar_core::lesson::pacing::MAX_LESSON_SECONDS / 60
+                            "{}: {} minutes; a lesson fits in {cap_minutes} (docs/PEDAGOGY.md)",
+                            lesson.id, lesson.minutes
                         ));
                     }
                     for g in &lesson.grammar {

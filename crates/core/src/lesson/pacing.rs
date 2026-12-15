@@ -12,6 +12,17 @@ use kabar_protocol::lesson::{ExerciseKind, LessonContent};
 
 /// Hard cap on a lesson's estimated time.
 pub const MAX_LESSON_SECONDS: u32 = 7 * 60;
+/// The cap at the upper-intermediate and advanced levels, where listening
+/// texts are long monologues (Mohamed 2026-12-15: 8 minutes for BIPA 5–7).
+pub const MAX_ADVANCED_LESSON_SECONDS: u32 = 8 * 60;
+/// Levels that use [`MAX_ADVANCED_LESSON_SECONDS`].
+pub const ADVANCED_LEVELS: [&str; 3] = ["bipa5", "bipa6", "bipa7"];
+
+/// The time cap for a lesson, unit or level id (`bipa5.u01.l03`, `bipa5`).
+pub fn max_lesson_seconds(id: &str) -> u32 {
+    let level = id.split('.').next().unwrap_or(id);
+    if ADVANCED_LEVELS.contains(&level) { MAX_ADVANCED_LESSON_SECONDS } else { MAX_LESSON_SECONDS }
+}
 /// What a typical lesson should take.
 pub const TARGET_LESSON_SECONDS: RangeInclusive<u32> = 4 * 60..=6 * 60;
 /// Examples one teaching slide may show.
@@ -156,6 +167,11 @@ mod tests {
             + SUMMARY_SECONDS
             + 5 * SUMMARY_WORD_SECONDS;
         assert!(TARGET_LESSON_SECONDS.contains(&lean), "{lean}");
+        // BIPA 5–7 get one more minute; the rest keep seven.
+        assert_eq!(max_lesson_seconds("bipa5.u01.l03"), 8 * 60);
+        assert_eq!(max_lesson_seconds("bipa7"), 8 * 60);
+        assert_eq!(max_lesson_seconds("bipa4.u10.l12"), 7 * 60);
+        assert_eq!(max_lesson_seconds("j6.u01.l01"), 7 * 60);
     }
 
     #[test]

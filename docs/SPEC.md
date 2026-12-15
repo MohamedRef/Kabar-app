@@ -233,7 +233,7 @@ My unfair advantage: a large share of Indonesian vocabulary comes from Arabic (o
 
 **Lesson pattern** (Airlearn-style): 1–4 teaching slides → 6–10 exercises (review lessons 8–12) → mini dialogue (4–6 lines) → new-words summary (3–8 new words in a learn lesson) → souvenir. All of it is prebuilt content (§18).
 
-**Lesson size:** every lesson fits in **7 minutes** (target 4–6), with at most 2 new grammar points. Bigger topics are split into more lessons, never squeezed. The evidence, the per-kind caps and the time model are in `docs/PEDAGOGY.md`; the caps live in `kabar_core::lesson::pacing` and the content validator rejects any lesson over them.
+**Lesson size:** every lesson fits in **7 minutes** (target 4–6; **8 minutes** at BIPA 5–7, Mohamed 2026-12-15, for longer listening), with at most 2 new grammar points. Bigger topics are split into more lessons, never squeezed. The evidence, the per-kind caps and the time model are in `docs/PEDAGOGY.md`; the caps live in `kabar_core::lesson::pacing` and the content validator rejects any lesson over them.
 
 **Exercise types:** multiple choice · match pairs · translate both ways (free text or handwriting, graded against prebuilt reference answers + AI for open answers, with specific, kind feedback) · build a sentence from a word bank · listen and pick/type · fill the blank · dictation (typed or handwritten) · speaking (later).
 

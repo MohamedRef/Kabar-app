@@ -909,11 +909,9 @@ pub fn check_lesson(file: &str, stem: &str, dir: &str, v: &Value, index: &Index,
     // Time: the whole lesson fits the cap, and the curriculum shows its estimate.
     if let Ok(content) = serde_json::from_value::<LessonContent>(v.clone()) {
         let seconds = pacing::estimate_seconds(&content);
-        if seconds > pacing::MAX_LESSON_SECONDS {
-            c.push(format_args!(
-                "takes about {seconds} s; a lesson must fit in {} s (docs/PEDAGOGY.md)",
-                pacing::MAX_LESSON_SECONDS
-            ));
+        let cap = pacing::max_lesson_seconds(&lesson.id);
+        if seconds > cap {
+            c.push(format_args!("takes about {seconds} s; a lesson must fit in {cap} s (docs/PEDAGOGY.md)"));
         }
         let minutes = pacing::estimate_minutes(&content);
         if lesson.minutes != minutes {
