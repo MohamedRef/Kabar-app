@@ -177,7 +177,7 @@
         "can_do": { "type": "string", "minLength": 1 },
         "grammar": { "type": "array", "items": { "$ref": "#/$defs/grammar_id" } },
         "vocabulary": { "$ref": "#/$defs/strings" },
-        "minutes": { "type": "integer", "minimum": 3, "maximum": 7, "description": "Estimated minutes; a lesson fits in 7 (docs/PEDAGOGY.md)." }
+        "minutes": { "type": "integer", "minimum": 3, "maximum": 8, "description": "Estimated minutes; a lesson fits in 7, or 8 at BIPA 5–7 (docs/PEDAGOGY.md, kabar_core::lesson::pacing::max_lesson_seconds)." }
       }
     }
   }

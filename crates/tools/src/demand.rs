@@ -1,6 +1,6 @@
 //! `kabar-tools demand`: what an Indonesian lesson asks of the learner, per
 //! level (#633). The level labels climb from A1 to C2+, so the task demand
-//! inside the fixed 7-minute shape must climb with them: longer listening
+//! inside the fixed lesson shape (7 minutes, 8 at BIPA 5–7) must climb with them: longer listening
 //! texts, comprehension checked in Indonesian rather than Arabic, longer
 //! sentences to say and write.
 //!

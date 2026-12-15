@@ -37,9 +37,9 @@ exercises:
       ar_eg: رينا قالت «Menurut saya, sedotan plastik harus dilarang» وانت موافق. ترد بإيه؟
       ar: قالت رينا «Menurut saya, sedotan plastik harus dilarang» وأنت توافقها. بمَ تردّ؟
       en: 'Rina says "Menurut saya, sedotan plastik harus dilarang", and you agree. What do you answer?'
-    options: ["Saya sependapat. Sedotan plastik berbahaya bagi penyu.", "Saya kurang setuju. Denda itu terlalu berat bagi pedagang.", "Benarkah? Siapa pun tidak tahu bahaya sedotan plastik."]
+    options: ["Saya sependapat. Sedotan plastik berbahaya bagi hewan laut.", "Saya kurang setuju. Denda itu terlalu berat bagi pedagang.", "Benarkah? Siapa pun tidak tahu bahaya sedotan plastik."]
     answer: 0
-    words: [sependapat, berbahaya]
+    words: [sependapat, berbahaya, hewan]
     explain:
       ar_eg: الموافقة = Saya sependapat ومعاها سبب. «Saya kurang setuju…» معناها إنك مش موافق، و«Benarkah? Siapa pun tidak tahu…» مش رد على رأيها.
       ar: الموافقة Saya sependapat مع ذكر السبب. أما «Saya kurang setuju…» فاعتراض، و«Benarkah? Siapa pun tidak tahu…» لا تجيب عن رأيها.
@@ -77,7 +77,11 @@ exercises:
         ar_eg: عندك حق شوية
         ar: فيه شيء من الصواب
         en: that's partly true
-    words: [melarang, solusi, denda]
+      - text: hewan
+        ar_eg: حيوان
+        ar: حيوان
+        en: animal
+    words: [melarang, solusi, denda, hewan]
   - id: e04
     type: fill_blank
     sentence: Gili Trawangan ___ mobil dan sepeda motor.
@@ -126,17 +130,22 @@ exercises:
     type: translate
     direction: to_target
     source_meaning:
-      ar_eg: في رأيي، سنجيجي لازم تمنع الشفاطات البلاستيك.
-      ar: في رأيي، يجب أن تمنع سنغيغي المصّاصات البلاستيكية.
-      en: In my opinion, Senggigi should ban plastic straws.
+      ar_eg: في رأيي، سنجيجي لازم تمنع الشفاطات البلاستيك عشان خطر على الحيوانات.
+      ar: في رأيي، يجب أن تمنع سنغيغي المصّاصات البلاستيكية لأنها خطر على الحيوانات.
+      en: In my opinion, Senggigi should ban plastic straws because they're dangerous for animals.
     answers:
-      - Menurut saya, Senggigi harus melarang sedotan plastik.
-      - Menurut saya, Senggigi harus melarang sedotan plastik
-      - Menurut saya, Senggigi sebaiknya melarang sedotan plastik.
-      - Menurut saya, sebaiknya Senggigi melarang sedotan plastik.
-      - Menurut aku, Senggigi harus melarang sedotan plastik.
-      - Menurut saya Senggigi harus melarang sedotan plastik.
-    words: [melarang, sedotan]
+      - Menurut saya, Senggigi harus melarang sedotan plastik karena berbahaya bagi hewan.
+      - Menurut saya, Senggigi harus melarang sedotan plastik karena berbahaya bagi hewan
+      - Menurut saya, Senggigi harus melarang sedotan plastik karena berbahaya untuk hewan.
+      - Menurut saya, Senggigi harus melarang sedotan plastik karena sedotan plastik berbahaya bagi hewan.
+      - Menurut saya, Senggigi harus melarang sedotan plastik karena itu berbahaya bagi hewan.
+      - Menurut saya, Senggigi harus melarang sedotan plastik karena berbahaya buat hewan.
+      - Menurut saya, Senggigi sebaiknya melarang sedotan plastik karena berbahaya bagi hewan.
+      - Menurut saya, sebaiknya Senggigi melarang sedotan plastik karena berbahaya bagi hewan.
+      - Menurut aku, Senggigi harus melarang sedotan plastik karena berbahaya bagi hewan.
+      - Menurut saya Senggigi harus melarang sedotan plastik karena berbahaya bagi hewan.
+      - Menurut saya, Senggigi harus melarang sedotan plastik karena berbahaya bagi binatang.
+    words: [melarang, sedotan, hewan]
   - id: e08
     type: dictation
     text: Jadi, kesimpulannya, tas kain adalah solusi yang baik.
@@ -202,6 +211,11 @@ new_words:
     ar_eg: غرامة
     ar: غرامة
     en: fine (penalty)
+  - word: hewan
+    pos: noun
+    ar_eg: حيوان
+    ar: حيوان
+    en: animal
 review:
   status: draft
   verified: false

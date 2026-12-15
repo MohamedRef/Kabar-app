@@ -142,16 +142,16 @@ exercises:
   - id: e06
     type: build_sentence
     source:
-      ar_eg: السكان بيساعدوا بعض في تنضيف مجرى المية.
-      ar: يتعاون السكان على تنظيف مجرى الماء.
-      en: The residents help one another clean the drain.
-    answer: Warga tolong-menolong membersihkan saluran air.
+      ar_eg: السكان بيساعدوا بعض في الأنشطة الاجتماعية.
+      ar: يتعاون السكان في الأنشطة الاجتماعية.
+      en: The residents help one another in social activities.
+    answer: Warga tolong-menolong dalam kegiatan sosial.
     distractors: [menolong, dedaunan]
-    words: [tolong-menolong, saluran air]
+    words: [tolong-menolong, sosial]
     explain:
-      ar_eg: «بيساعدوا بعض» = tolong-menolong، والتكرار ده معناه إن كل واحد بيساعد التاني. menolong لوحدها = يساعد بس، وdedaunan = ورق شجر.
-      ar: «يتعاونون» = tolong-menolong، ويدل التكرار على التبادل. أما menolong وحدها فيساعد فقط، وdedaunan أوراق الشجر.
-      en: "\"Help one another\" is tolong-menolong; the doubling shows it goes both ways. menolong alone is just \"help\", and dedaunan is leaves."
+      ar_eg: «بيساعدوا بعض» = tolong-menolong، والتكرار ده معناه إن كل واحد بيساعد التاني، و«الأنشطة الاجتماعية» = kegiatan sosial. menolong لوحدها = يساعد بس، وdedaunan = ورق شجر.
+      ar: «يتعاونون» = tolong-menolong، ويدل التكرار على التبادل، و«الأنشطة الاجتماعية» kegiatan sosial. أما menolong وحدها فيساعد فقط، وdedaunan أوراق الشجر.
+      en: "\"Help one another\" is tolong-menolong; the doubling shows it goes both ways. Social activities are kegiatan sosial. menolong alone is just \"help\", and dedaunan is leaves."
   - id: e07
     type: translate
     direction: to_target
@@ -170,12 +170,26 @@ exercises:
     words: [saluran air, tersumbat]
   - id: e08
     type: speaking
-    text: Waktu kerja bakti, kami membersihkan dedaunan di bawah pepohonan.
+    text: Kerja bakti adalah kegiatan sosial. Kami membersihkan dedaunan di bawah pepohonan.
     meaning:
-      ar_eg: في يوم التنضيف الجماعي، نضّفنا ورق الشجر اللي تحت الأشجار.
-      ar: في يوم العمل الجماعي نظّفنا أوراق الشجر من تحت الأشجار.
-      en: On the community work day, we cleared the leaves under the trees.
-    words: [kerja bakti, dedaunan, pepohonan]
+      ar_eg: يوم الشغل الجماعي نشاط اجتماعي. بننضّف ورق الشجر اللي تحت الأشجار.
+      ar: يوم العمل الجماعي نشاط اجتماعي، ننظّف فيه أوراق الشجر من تحت الأشجار.
+      en: The community work day is a social activity. We clear the leaves under the trees.
+    words: [kerja bakti, dedaunan, pepohonan, sosial]
+  - id: e09
+    type: fill_blank
+    sentence: Warga kampung kami suka kegiatan ___ seperti membersihkan saluran air bersama.
+    meaning:
+      ar_eg: سكان حتتنا بيحبوا الأنشطة الاجتماعية، زي إنهم ينضّفوا مجرى المية مع بعض.
+      ar: يحب سكان حيّنا الأنشطة الاجتماعية، مثل تنظيف مجرى الماء معًا.
+      en: The people in our neighbourhood like social activities, such as cleaning the drain together.
+    options: [sosial, tersumbat, pepohonan]
+    answers: [sosial]
+    words: [sosial, saluran air]
+    explain:
+      ar_eg: kegiatan sosial = نشاط اجتماعي. tersumbat = مسدود، وpepohonan = أشجار، ودول مايوصفوش نشاط.
+      ar: kegiatan sosial نشاط اجتماعي. أما tersumbat فمسدود، وpepohonan أشجار، ولا يصف أيّ منهما نشاطًا.
+      en: kegiatan sosial is a social activity. tersumbat (blocked) and pepohonan (trees) don't describe an activity.
 dialogue:
   title: Kerja bakti hari Minggu
   lines:
@@ -235,6 +249,11 @@ new_words:
     ar_eg: مسدود
     ar: مسدود
     en: blocked, clogged
+  - word: sosial
+    pos: adjective
+    ar_eg: اجتماعي (kegiatan sosial = نشاط اجتماعي)
+    ar: اجتماعي (kegiatan sosial = نشاط اجتماعي)
+    en: social (kegiatan sosial = social activity)
 review:
   status: draft
   verified: false

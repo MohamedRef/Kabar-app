@@ -12,7 +12,7 @@ Labels used throughout: **[synth]** = a number synthesized or inferred from the 
 
 | Cap | learn | practice | review (unit's last, souvenir) |
 |---|---|---|---|
-| Estimated time (time model, §3.2) | **≤ 7 min**, target 4–6 | **≤ 7 min**, target 4–6 | **≤ 7 min**, target 4–6 |
+| Estimated time (time model, §3.2) | **≤ 7 min** (8 at BIPA 5–7), target 4–6 | **≤ 7 min** (8 at BIPA 5–7), target 4–6 | **≤ 7 min** (8 at BIPA 5–7), target 4–6 |
 | Teaching slides | **1–4** (2–3 typical) | 0–1 (recap) | 0–1 (recap) |
 | Examples per slide | **≤ 3** | ≤ 3 | ≤ 3 |
 | Exercises | **6–10** | 6–10 | **8–12** |
@@ -36,7 +36,7 @@ These sit **outside** the lesson caps and have their own limits: mini-games; Kab
 ### 1.2 Why, in five lines
 1. **Spacing beats set size.** Many short, spaced encounters beat one long session [10][12][18][20][21]. So lessons are short, and most repetition goes to the review engine.
 2. **Retrieval beats re-reading** [19][23][24]. Exercises outnumber slides about 3:1, and every new word is retrieved at least 3 times before the lesson ends [26].
-3. **Passive input loses people after about 6 minutes** [1]. Segmenting helps, with small to medium effects [6]. A lesson capped at 7 minutes is a single segment.
+3. **Passive input loses people after about 6 minutes** [1]. Segmenting helps, with small to medium effects [6]. A lesson capped at 7 minutes (8 at BIPA 5–7) is a single segment.
 4. **Working memory holds about 4 chunks** [7]. That is the reason for ≤ 3 examples per slide, few grammar points, and Javanese ngoko/krama pairs taught as one item.
 5. **Shortening lessons too far backfired at Duolingo** [30], and *lessons completed* predicts gains better than minutes do [29]. That sets the 4-minute floor and is why progress is counted in lessons.
 
@@ -91,7 +91,7 @@ These are normative. The content validator enforces them (§6).
 
 ### 3.1 Lesson kinds and caps
 
-**Every lesson: estimated time ≤ 7 minutes, target 4–6.** The 7-minute ceiling keeps a lesson to about one Guo-sized segment of attention [1]. The 4-minute floor guards against the Duolingo finding that lessons cut too short lose learning [30]. A 6-minute lesson fits the 15-minute default as one block, next to reviews and a weak spot.
+**Every lesson: estimated time ≤ 7 minutes, target 4–6; BIPA 5–7 lessons may run to 8 minutes** (Mohamed 2026-12-15), so that B2–C1 listening texts of about 45 / 60 / 75 words fit beside the other exercises. The 7-minute ceiling keeps a lesson to about one Guo-sized segment of attention [1]. The 4-minute floor guards against the Duolingo finding that lessons cut too short lose learning [30]. A 6-minute lesson fits the 15-minute default as one block, next to reviews and a weak spot.
 
 **learn** lessons introduce new material.
 - **1–4 slides, each with ≤ 3 examples.** Slides are the passive part. Four slides at the maximum come to about 4 minutes of the 7, which already leaves too little room for retrieval, so in practice 2–3 slides. One slide is enough when a lesson is the second half of a split topic. Three examples plus the rule is about 4 chunks [7].
@@ -105,7 +105,7 @@ These are normative. The content validator enforces them (§6).
 - **0–1 recap slide; 6–10 exercises (≥ 4 types); dialogue 4–6 lines; ≤ 6 new words; ≤ 1 grammar point.** Practice exists so that items return at a lag inside the unit, before FSRS takes over [11][25]. Up to 6 new words lets the dialogue sound natural (the situational words of a market or a station) without turning the lesson into a learn lesson. **The one grammar point is [synth]**: it is the unit's grammar, recapped, not a new rule.
 
 **review** lessons close the unit and carry the souvenir.
-- **0–1 recap slide; 8–12 exercises (≥ 4 types); dialogue 4–6 lines; 0 new words.** This is a retrieval-only checkpoint [24][26] with interleaved grammar contrasts [18]. It gets more exercises because there is no teaching to fit in. The 7-minute time cap still applies.
+- **0–1 recap slide; 8–12 exercises (≥ 4 types); dialogue 4–6 lines; 0 new words.** This is a retrieval-only checkpoint [24][26] with interleaved grammar contrasts [18]. It gets more exercises because there is no teaching to fit in. The time cap (7 minutes, 8 at BIPA 5–7) still applies.
 
 The count caps alone do not guarantee the time cap. Four slides with 3 examples each (240 s) plus ten translate exercises (400 s) already passes 10 minutes. **The time estimate is the binding cap**, and the counts are guard rails.
 
@@ -178,7 +178,7 @@ Where a lesson's theme allows, at least one new word is an Arabic loan with the 
 ## 5. Curriculum pacing
 
 ### 5.1 Fixed lesson length, growing lesson counts
-Higher levels need more hours (Cervantes 90 → 120 → 150 → 180 h per level [43]; Cambridge's widening cumulative gaps [42]). Kabar keeps the **lesson length fixed (≤ 7 min) and gives each unit more lessons as levels rise.** Illustrative shape [synth]: BIPA 1 about 5 lessons per unit, rising by about one lesson per unit per level to about 10 at BIPA 6–7. Javanese follows the same pattern from J1. The unit structure stays as learn lessons → practice → review (souvenir).
+Higher levels need more hours (Cervantes 90 → 120 → 150 → 180 h per level [43]; Cambridge's widening cumulative gaps [42]). Kabar keeps the **lesson length fixed (≤ 7 min; ≤ 8 min at BIPA 5–7 for longer listening) and gives each unit more lessons as levels rise.** Illustrative shape [synth]: BIPA 1 about 5 lessons per unit, rising by about one lesson per unit per level to about 10 at BIPA 6–7. Javanese follows the same pattern from J1. The unit structure stays as learn lessons → practice → review (souvenir).
 
 > **Current shape (October 2026):** every lesson is ≤ 7 min, and lessons per unit grow with the level:
 >
@@ -219,7 +219,7 @@ The gap closes **without longer lessons and without raising the daily caps** (§
 
 ## 6. How Kabar enforces it
 
-- **Validator (`crates/content`).** Every lesson file in `content/lessons/**` is checked against §3.1 for its `kind`: slide count, examples per slide, exercise count, distinct exercise types, dialogue lines, new-word count and grammar-point count. It also checks that **estimated time ≤ 7 min** under the §3.2 model. If a lesson file breaks a cap, `just check` fails. The caps and time-model constants live in one place, `kabar_core::lesson::pacing`, so the validator, the Lesson Player and the coach use the same numbers. It also checks that every new word comes back in **≥ 3 of the lesson's own exercises across ≥ 2 exercise types** (§4.2; tags in `words:` and the target text both count), and that each level's planned **vocabulary size** (§5.3) grows along the track.
+- **Validator (`crates/content`).** Every lesson file in `content/lessons/**` is checked against §3.1 for its `kind`: slide count, examples per slide, exercise count, distinct exercise types, dialogue lines, new-word count and grammar-point count. It also checks that **estimated time ≤ 7 min (8 at BIPA 5–7)** under the §3.2 model. If a lesson file breaks a cap, `just check` fails. The caps and time-model constants live in one place, `kabar_core::lesson::pacing`, so the validator, the Lesson Player and the coach use the same numbers. It also checks that every new word comes back in **≥ 3 of the lesson's own exercises across ≥ 2 exercise types** (§4.2; tags in `words:` and the target text both count), and that each level's planned **vocabulary size** (§5.3) grows along the track.
 - **Curriculum `minutes`.** For each lesson in `curriculum/*.yaml`, `minutes` = **the time-model estimate rounded up to the next whole minute**. The validator flags any mismatch, so a hand-typed number can't drift away from the content. Every curriculum lesson must be ≤ 7.
 - **Coach daily plan (`crates/core`).** The plan builder sizes *Rencana Hari Ini* to §3.3. The order is: reviews first (card cap and time share), then the next lesson or lesson part (resumable with *Lanjut*), then weak spot, then reading/listening at 30 min. It enforces the per-day new-word and grammar caps across all devices through the synced attempt log. After a break it offers the comeback plan.
 - **Outside-cap content** (Radio, Pagi, games, tests) keeps its own validator rules (Radio 3–8 min already exists; tests ≤ 30 min in sections).
