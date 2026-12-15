@@ -76,12 +76,22 @@ impl AudioCache {
         (dir.join(format!("{id}.mp3")), dir.join(format!("{id}.json")))
     }
 
-    /// A downloaded episode, if it's on the device. On the web its sound is
-    /// read into memory with [`AudioCache::load_track`] before it plays.
-    pub fn track(&self, id: &str) -> Option<Track> {
+    /// A downloaded episode, if it's on the device and was made from these
+    /// `reqs` (the episode's lines as they are now). A track downloaded
+    /// before the episode's text changed is stale: its line starts no longer
+    /// match the cues, so it counts as not downloaded and the learner is
+    /// offered the download again. Tracks saved before the lines were
+    /// fingerprinted are kept while their line count still matches. On the
+    /// web its sound is read into memory with [`AudioCache::load_track`]
+    /// before it plays.
+    pub fn track(&self, id: &str, reqs: &[TtsRequest]) -> Option<Track> {
         let (mp3, starts) = self.track_files(id);
-        let starts: Vec<f64> = serde_json::from_slice(&files::read_loaded(&starts).ok()?).ok()?;
-        files::size(&mp3).is_some().then_some(Track { path: mp3, starts })
+        let saved: SavedStarts = serde_json::from_slice(&files::read_loaded(&starts).ok()?).ok()?;
+        let starts = match saved {
+            SavedStarts::Keyed { lines, starts } => (lines == lines_key(reqs)).then_some(starts)?,
+            SavedStarts::Legacy(starts) => starts,
+        };
+        (starts.len() == reqs.len() && files::size(&mp3).is_some()).then_some(Track { path: mp3, starts })
     }
 
     /// Reads a downloaded episode's sound so [`data_url`] finds it (the web
@@ -114,7 +124,8 @@ impl AudioCache {
             at += mp3_seconds(files::size(part).unwrap_or(0), TTS_MP3_KBPS);
         }
         join(&parts, &mp3).await.map_err(saving)?;
-        let json = serde_json::to_vec(&starts).map_err(|e| saving(e.into()))?;
+        let saved = SavedStarts::Keyed { lines: lines_key(reqs), starts: starts.clone() };
+        let json = serde_json::to_vec(&saved).map_err(|e| saving(e.into()))?;
         files::write(&starts_file, json).await.map_err(saving)?;
         for part in &parts {
             files::remove(part);
@@ -140,6 +151,25 @@ impl AudioCache {
     pub fn remove_downloads(&self) {
         files::remove_dir_all(&self.dir.join("episodes"));
     }
+}
+
+/// What `episodes/<id>.json` holds: where each line starts, and since
+/// 2026-12-15 a fingerprint of the lines the track was made from.
+#[derive(serde::Serialize, serde::Deserialize)]
+#[serde(untagged)]
+enum SavedStarts {
+    Keyed { lines: String, starts: Vec<f64> },
+    Legacy(Vec<f64>),
+}
+
+/// One fingerprint for a whole episode: every line's [`key`], in order.
+fn lines_key(reqs: &[TtsRequest]) -> String {
+    let mut hash = Sha256::new();
+    for req in reqs {
+        hash.update(key(req));
+        hash.update(b"\n");
+    }
+    hash.finalize().iter().map(|b| format!("{b:02x}")).collect()
 }
 
 /// A downloaded episode: one MP3, and the second each line starts at.
@@ -279,11 +309,39 @@ mod tests {
         let track = runtime.block_on(cache.download_track("radio.bipa1.u01", &lines, |_, _| {})).unwrap();
         assert_eq!(track.starts, [0.0, 1.0]);
         assert_eq!(std::fs::metadata(&track.path).unwrap().len(), 9_000);
-        assert_eq!(cache.track("radio.bipa1.u01"), Some(track));
+        assert_eq!(cache.track("radio.bipa1.u01", &lines), Some(track));
         assert!(lines.iter().all(|l| cache.cached(l).is_none()), "the single lines live in the track now");
         assert_eq!(cache.downloads(), Usage { files: 1, bytes: 9_000 });
         cache.remove_downloads();
-        assert_eq!(cache.track("radio.bipa1.u01"), None);
+        assert_eq!(cache.track("radio.bipa1.u01", &lines), None);
         assert_eq!(cache.downloads(), Usage::default());
+    }
+
+    #[test]
+    fn a_track_made_from_older_lines_counts_as_not_downloaded() {
+        let dir = tempfile::tempdir().unwrap();
+        let audio = dir.path().join("audio");
+        let cache = AudioCache::new(audio.clone(), CloudLink::default());
+        let lines = [line(Voice::IdGadis, "Selamat pagi!", 0, 0), line(Voice::IdArdi, "Pagi, Gadis!", 0, 0)];
+        write_atomically(&audio, &cache.path(&lines[0]), &[0; 6_000]).unwrap();
+        write_atomically(&audio, &cache.path(&lines[1]), &[1; 3_000]).unwrap();
+        let runtime = tokio::runtime::Builder::new_current_thread().build().unwrap();
+        let track = runtime.block_on(cache.download_track("radio.bipa1.u01", &lines, |_, _| {})).unwrap();
+        assert_eq!(cache.track("radio.bipa1.u01", &lines), Some(track.clone()));
+
+        // A line reworded, a line added, a voice changed: stale.
+        let reworded = [lines[0].clone(), line(Voice::IdArdi, "Pagi juga, Gadis!", 0, 0)];
+        let added = [lines[0].clone(), lines[1].clone(), line(Voice::IdGadis, "Apa kabar?", 0, 0)];
+        let revoiced = [lines[0].clone(), line(Voice::IdGadis, "Pagi, Gadis!", 0, 0)];
+        for now in [&reworded[..], &added[..], &revoiced[..]] {
+            assert_eq!(cache.track("radio.bipa1.u01", now), None);
+        }
+
+        // A track saved before the fingerprint (a bare list of starts) is
+        // kept while the line count matches, and stale once it doesn't.
+        let (_, starts) = cache.track_files("radio.bipa1.u01");
+        std::fs::write(&starts, b"[0.0,1.0]").unwrap();
+        assert_eq!(cache.track("radio.bipa1.u01", &lines), Some(track));
+        assert_eq!(cache.track("radio.bipa1.u01", &added), None);
     }
 }

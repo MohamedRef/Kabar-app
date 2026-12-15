@@ -507,8 +507,9 @@ fn cached_lines_play_as_neural_audio_and_download_into_one_track() {
     }
     let text = visible(&app.html());
     assert!(text.contains("✓ Downloaded"), "{text}");
-    let track =
-        crate::audio::AudioCache::new(dir.path().into(), Default::default()).track("sinetron.tid").unwrap();
+    let track = crate::audio::AudioCache::new(dir.path().into(), Default::default())
+        .track("sinetron.tid", &player::requests(&program("id")))
+        .unwrap();
     assert_eq!(track.starts.len(), 3);
     assert!(track.starts.windows(2).all(|w| w[0] < w[1]));
 
@@ -531,7 +532,9 @@ fn cached_lines_play_as_neural_audio_and_download_into_one_track() {
     app.click("Remove download");
     assert!(app.has("click", "Download"));
     assert!(
-        crate::audio::AudioCache::new(dir.path().into(), Default::default()).track("sinetron.tid").is_none()
+        crate::audio::AudioCache::new(dir.path().into(), Default::default())
+            .track("sinetron.tid", &player::requests(&program("id")))
+            .is_none()
     );
 }
 
@@ -577,7 +580,10 @@ fn downloads_show_their_size_and_free_up_space() {
     let episodes = dir.path().join("episodes");
     std::fs::create_dir_all(&episodes).unwrap();
     std::fs::write(episodes.join("radio.bipa1.u01.mp3"), vec![0u8; 2_500_000]).unwrap();
-    std::fs::write(episodes.join("radio.bipa1.u01.json"), "[0.0]").unwrap();
+    // A track saved before tracks were fingerprinted: a bare list of starts,
+    // one per line the episode has now.
+    let r = SHOWS.radio.iter().flatten().find(|r| r.id == "radio.bipa1.u01").unwrap();
+    std::fs::write(episodes.join("radio.bipa1.u01.json"), legacy_starts(&Program::radio(r))).unwrap();
     let mut app = App::new(listen, Setup { audio_dir: Some(dir.path().into()), ..Setup::default() });
     app.click("Kabar Radio");
     let text = visible(&app.html());
@@ -626,6 +632,12 @@ fn not_done_first_puts_unwatched_episodes_and_unheard_shows_on_top() {
     assert!(list.last().unwrap().contains(&r.title.target), "{list:?}");
 }
 
+/// A bare list of line starts, one per cue, as tracks were saved before
+/// 2026-12-15.
+fn legacy_starts(p: &Program) -> String {
+    serde_json::to_string(&(0..p.cues.len()).map(|i| i as f64).collect::<Vec<_>>()).unwrap()
+}
+
 #[test]
 fn a_downloaded_episode_is_marked_in_the_list() {
     let dir = tempfile::tempdir().unwrap();
@@ -633,13 +645,22 @@ fn a_downloaded_episode_is_marked_in_the_list() {
     let episodes = dir.path().join("episodes");
     std::fs::create_dir_all(&episodes).unwrap();
     std::fs::write(episodes.join(format!("{}.mp3", s.id)), vec![0u8; 1000]).unwrap();
-    std::fs::write(episodes.join(format!("{}.json", s.id)), "[0.0]").unwrap();
+    std::fs::write(episodes.join(format!("{}.json", s.id)), legacy_starts(&Program::sinetron(s))).unwrap();
     let app = App::new(
         listen,
         Setup { store: Some(placed("bipa2")), audio_dir: Some(dir.path().into()), ..Setup::default() },
     );
     let text = visible(&app.html());
     assert!(text.contains("⤓ Downloaded"), "{text}");
+
+    // Once the episode's text gains a line, that track is stale: no mark.
+    std::fs::write(episodes.join(format!("{}.json", s.id)), "[0.0]").unwrap();
+    let app = App::new(
+        listen,
+        Setup { store: Some(placed("bipa2")), audio_dir: Some(dir.path().into()), ..Setup::default() },
+    );
+    let text = visible(&app.html());
+    assert!(!text.contains("⤓ Downloaded"), "{text}");
 }
 
 #[test]
