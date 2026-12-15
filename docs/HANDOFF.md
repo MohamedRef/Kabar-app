@@ -515,7 +515,13 @@ Rules (Mohamed's decisions; all in force):
     Fixture: `fixtures/lessons/bipa5.long.yaml`. They only send their
     `words:` to review. An app build older than this rejects a content
     bundle that uses them (the bundle check fails, nothing breaks silently),
-    so ship the app before content that uses them.
+    so ship the app before content that uses them. Lessons add them only as
+    new exercise ids appended after the last one (ids never move or change
+    type), inside the kind's exercise cap and the 7-minute limit (a reading
+    costs 30 s + 20 s per question + 2 s per 5 words, a writing 120 s + 4 s
+    per `min_words`, a speaking prompt 90 s). `kabar-tools coverage` also
+    measures every `reading` text (item `lesson#eNN`, kind `reading`),
+    counting words glossed in that exercise's `explain` as glossed.
 12. **Arabic-script pronunciation** (`kabar_core::pron`, guide rows in
     `crates/app/src/pron.rs`; scheme in the module doc). Arabic letters plus
     پ for p (Mohamed approved the change 2026-12-02, «غيّرها»): ŋ is «نْغ», ŋg
@@ -632,12 +638,24 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
 - Critique 2026-12-01 (code lane, 2026-12-02): options shuffled from the
   first showing; `kabar-tools lint` (answer position, used-before-taught,
   length per level); `reading` / `writing` / `speaking_prompt` kinds in the
-  player and level tests. No lesson uses the new kinds yet: content lanes
-  add them (BIPA 4+, J5). The dialect check also scans Javanese grammar
-  entries, speech levels and gloss examples and fails on a hit (2026-12-14:
-  ~1,340 hits fixed or allowed per form, `ADVISORY` off in `dialect.rs`).
-  The Javanese frequency list folds é/è/ê to e from the next
-  `kabar-tools freq jv` run.
+  player and level tests. First content (2026-12-14, all draft and, for
+  Javanese, unverified): 33 exercises. BIPA 4: readings in u05–u07, writing
+  in u02–u04 and u09, speaking prompts in u03–u10. BIPA 5: writing in u01,
+  speaking prompts in u04 and u06–u09. J5: readings in u01 and u03–u06,
+  speaking prompts in all six units, writing in u06. Five structure slides
+  (BIPA 4 u02.l09, u03.l09, u04.l09, u09.l08; BIPA 5 u01.l11) were folded
+  into the writing task's prompt and checklist to make room. Still missing,
+  because the lessons are full (exercise cap or the 7-minute limit, and ids
+  can't be removed): a reading in BIPA 4 u01–u04, u08–u10 and in all of BIPA
+  5–7; writing in BIPA 4 u01, u05–u08, u10, BIPA 5 u02–u10, J5 u01–u05;
+  anything in BIPA 4 u01, BIPA 5 u02, u03, u05, u10, BIPA 6–7 and J6. Needs
+  Mohamed's choice: a longer limit for lessons that hold a long kind, a
+  dedicated long-text lesson per unit (renumbers the review lesson, so needs
+  an id migration), or retiring some short exercises (also an id migration).
+  The dialect check also scans Javanese grammar entries, speech levels and
+  gloss examples and fails on a hit (2026-12-14: ~1,340 hits fixed or
+  allowed per form, `ADVISORY` off in `dialect.rs`). The Javanese frequency
+  list folds é/è/ê to e from the next `kabar-tools freq jv` run.
 - Reading coverage (2026-12-14): no lesson dialogue is over its
   unknown-word limit and `content/freq/dialogue-over.tsv` lists none, so CI's
   advisory `coverage --warn` names any new one as "new". It stays advisory
@@ -722,6 +740,7 @@ Mohamed can paste this into any new chat or account to continue:
 - 2026-12-14: Kabar Radio BIPA 3–5 episodes are longer (Mohamed 2026-12-02: radio length growing by level): each of the 30 got a second scene on its unit's topic and culture, more intro and word-spotlight lines, notes for new words and `minutes` to match (median 277/285/261 → 470/523/608 words; BIPA 2 is 431). Unverified; audio is TTS from the text and offline packs hold lessons only, so nothing to regenerate.
 - 2026-12-14: Radio BIPA 6 and 7 are longer (radio length by level): every episode gains a discussion segment (opinion, implied meaning, formal vs casual register, Egyptian links) plus intro, spotlight, recap and outro lines, all with ar_eg/ar/en and notes; lint medians BIPA 6 282 → 677 words (7 min), BIPA 7 288 → 754 (now 8 min, the cap). New facts are listed per file in `review.notes`; all stays draft/unverified. Radio audio is TTS at play time, so no pack or audio rebuild.
 - 2026-12-14: fewer words used before the lesson that teaches them: 578 changed lines in 143 BIPA 3–7 lessons swap an untaught word for a taught one (translations, meanings and explanations follow); lint's early words fall from 93/147/210 to 74/104/91 at BIPA 3/4/5, no level rises, and the demand ratchet holds.
+- 2026-12-14: first `reading` / `writing` / `speaking_prompt` content: 33 draft exercises appended to BIPA 4, BIPA 5 and J5 practice lessons (§ 9 Open work lists where and what is still missing); `kabar-tools coverage` now measures reading texts too.
 - 2026-12-14: the Mac nightly of 2026-12-13 failed on a timing test, not a bug: `store::contention`'s UI write gave up after 2.3 s on a loaded hosted runner (budget 750 ms) against a 2.25 s bound; the bound is now the sync thread's 5 s, which is what the test proves. `kabar-tools explains`'s own test ran the CLI with `--warn` on real stdout, so every CI run carried a false "bipa3: 1 of 2 closed items" warning; it runs without `--warn` now. serde 1.0.229 was yanked: Cargo.lock moves to 1.0.230 (`cargo audit` otherwise clean: warnings only).
 - 2026-12-14: Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12: the WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first: Maven Central answered 429 (Too Many Requests) and failed the run on main.
