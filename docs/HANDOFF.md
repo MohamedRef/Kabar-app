@@ -500,6 +500,12 @@ Rules (Mohamed's decisions; all in force):
     6–7 (Mohamed 2026-12-02): BIPA 6 median ~680 words at 7 minutes, BIPA 7
     ~750 at 8 minutes, the validator's cap (PEDAGOGY "Radio ≤ 8 min"); going
     past ~800 words needs that cap raised first.
+    Fixing an early word: swap it for a
+    taught word (Top-300 words: rewrite, don't teach early; see
+    `scripts/curriculum/README.md`), and check the word's other early uses
+    with `--early` on the later levels too, since removing only its first
+    use moves it to the next level's count. Glosses and slide bodies don't
+    count; accepted alternative answers do.
 13. **Upper-level exercise kinds** (same lesson engine, `kabar.lesson/v1`):
     `reading` (a longer text, optional title/audio/meaning, 2–6 questions in
     the learner's language, right only when all are), `writing` (prompt,
@@ -612,6 +618,17 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
   the pattern. Its Sinetron `e108` unlocks after j4.u07 but lists after the
   season finale `e107` (episodes sort by number; renumbering would repurpose ids).
 
+- Used before taught (`kabar-tools lint`, 2026-12-14): early words per
+  level are BIPA 1–7 65/61/74/104/91/80/48 and J1–J6 55/24/57/25/22/15
+  (were 65/61/93/147/210/80/48 and the same for J). What's left is mostly
+  everyday words that are only "taught" late as part of a BIPA 6–7 phrase
+  card (sosial, ekonomi, artikel, nilai, data, laporan, keuangan,
+  sederhana, agama, hewan, Islam, berubah): they need teaching as words at
+  BIPA 3–4 (Mohamed's call, new_words caps and review cards), not
+  rewording. Also left: words that are the lesson's own theme (asap,
+  limbah, semen, antibiotik), accepted alternative answers, and
+  morphology distractors (kunjungi, menanamkan). BIPA 1–2, 6–7 and J1–J6
+  are untouched.
 - Critique 2026-12-01 (code lane, 2026-12-02): options shuffled from the
   first showing; `kabar-tools lint` (answer position, used-before-taught,
   length per level); `reading` / `writing` / `speaking_prompt` kinds in the
@@ -704,6 +721,7 @@ Mohamed can paste this into any new chat or account to continue:
 - 2026-12-14: Javanese unit j4.u07 «Omongan Madiun» (Mohamed 2026-12-02): Madiun everyday ngoko (nang, teko, sek, nemen, ae, panggah, lagek, jingklong) taught to say with Madiun friends, and when to switch back to Jogja speech or krama; 12 lessons, grammar `jv.dialect.madiun-ngoko`, 32 new glosses (batch 39) and Madiun notes on six old ones, `radio.j4.u07`, Sinetron `e108`, four j4.test items, guard `allow:` entries, a brem souvenir card. All draft and unverified; j5.u07 (madya) is still open.
 - 2026-12-14: Kabar Radio BIPA 3–5 episodes are longer (Mohamed 2026-12-02: radio length growing by level): each of the 30 got a second scene on its unit's topic and culture, more intro and word-spotlight lines, notes for new words and `minutes` to match (median 277/285/261 → 470/523/608 words; BIPA 2 is 431). Unverified; audio is TTS from the text and offline packs hold lessons only, so nothing to regenerate.
 - 2026-12-14: Radio BIPA 6 and 7 are longer (radio length by level): every episode gains a discussion segment (opinion, implied meaning, formal vs casual register, Egyptian links) plus intro, spotlight, recap and outro lines, all with ar_eg/ar/en and notes; lint medians BIPA 6 282 → 677 words (7 min), BIPA 7 288 → 754 (now 8 min, the cap). New facts are listed per file in `review.notes`; all stays draft/unverified. Radio audio is TTS at play time, so no pack or audio rebuild.
+- 2026-12-14: fewer words used before the lesson that teaches them: 578 changed lines in 143 BIPA 3–7 lessons swap an untaught word for a taught one (translations, meanings and explanations follow); lint's early words fall from 93/147/210 to 74/104/91 at BIPA 3/4/5, no level rises, and the demand ratchet holds.
 - 2026-12-14: the Mac nightly of 2026-12-13 failed on a timing test, not a bug: `store::contention`'s UI write gave up after 2.3 s on a loaded hosted runner (budget 750 ms) against a 2.25 s bound; the bound is now the sync thread's 5 s, which is what the test proves. `kabar-tools explains`'s own test ran the CLI with `--warn` on real stdout, so every CI run carried a false "bipa3: 1 of 2 closed items" warning; it runs without `--warn` now. serde 1.0.229 was yanked: Cargo.lock moves to 1.0.230 (`cargo audit` otherwise clean: warnings only).
 - 2026-12-14: Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12: the WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first: Maven Central answered 429 (Too Many Requests) and failed the run on main.
