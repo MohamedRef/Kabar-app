@@ -496,11 +496,10 @@ Rules (Mohamed's decisions; all in force):
     except the shown-position check. Radio grows by level: each BIPA 3–5
     episode has a second dialogue scene (a role-play, interview or live
     report on the unit's topic) recycling the unit's words, and its
-    `minutes` is at least its spoken words / 100, rounded up (3–8).
-    except the shown-position check. Radio grows by level (Mohamed
-    2026-12-02): BIPA 6 median ~680 words at 7 minutes, BIPA 7 ~750 at 8
-    minutes, the validator's cap (PEDAGOGY "Radio ≤ 8 min"); going past ~800
-    words needs that cap raised first.
+    `minutes` is at least its spoken words / 100, rounded up (3–8). BIPA
+    6–7 (Mohamed 2026-12-02): BIPA 6 median ~680 words at 7 minutes, BIPA 7
+    ~750 at 8 minutes, the validator's cap (PEDAGOGY "Radio ≤ 8 min"); going
+    past ~800 words needs that cap raised first.
 13. **Upper-level exercise kinds** (same lesson engine, `kabar.lesson/v1`):
     `reading` (a longer text, optional title/audio/meaning, 2–6 questions in
     the learner's language, right only when all are), `writing` (prompt,
@@ -574,9 +573,7 @@ Rules (Mohamed's decisions; all in force):
 
 ## 9. Current state (2026-12-02)
 
-Curriculum fix round (2026-12-02), from the 2026-12-01 critique (`/mnt/project-files/kabar/critique-2026-12-01*.md`, brief and follow-ups in `/mnt/project-files/kabar/FIX-BRIEF-2026-12-02.md`): options shuffled from the first showing; ~45 core words moved into BIPA 1–2; yang + passive and -kan/-i recycled in BIPA 3–4 reviews; KBBI spellings; 31 long texts (150–420 words) in BIPA 5–7; Javanese elders/shops addressed in krama from J1 ("market kit"), sampeyan = madya (Mohamed 2026-12-02); Madiun and krama madya recognition slides in J5; Javanese frequency list rebuilt without Arek forms; J1 stories graded; ~1,230 new glosses; new Arabic-script pron rule (ng «نْغ», p «پ», faded weak e). Next rounds (Mohamed 2026-12-02): full Madiun and madya units (j4.u07/j5.u07), radio length growing by level. j4.u07 «Omongan Madiun» is in (2026-12-14, draft, unverified); j5.u07 (krama madya) is still to write, see Open work.
-Curriculum fix round (2026-12-02), from the 2026-12-01 critique (`/mnt/project-files/kabar/critique-2026-12-01*.md`, brief and follow-ups in `/mnt/project-files/kabar/FIX-BRIEF-2026-12-02.md`): options shuffled from the first showing; ~45 core words moved into BIPA 1–2; yang + passive and -kan/-i recycled in BIPA 3–4 reviews; KBBI spellings; 31 long texts (150–420 words) in BIPA 5–7; Javanese elders/shops addressed in krama from J1 ("market kit"), sampeyan = madya (Mohamed 2026-12-02); Madiun and krama madya recognition slides in J5; Javanese frequency list rebuilt without Arek forms; J1 stories graded; ~1,230 new glosses; new Arabic-script pron rule (ng «نْغ», p «پ», faded weak e). Next rounds (Mohamed 2026-12-02): full Madiun and madya units (j4.u07/j5.u07), radio length growing by level (BIPA 3–5 done 2026-12-14: median 470, 523 and 608 words after BIPA 2's 431, one more scene per episode; BIPA 6–7 is a separate change).
-Curriculum fix round (2026-12-02), from the 2026-12-01 critique (`/mnt/project-files/kabar/critique-2026-12-01*.md`, brief and follow-ups in `/mnt/project-files/kabar/FIX-BRIEF-2026-12-02.md`): options shuffled from the first showing; ~45 core words moved into BIPA 1–2; yang + passive and -kan/-i recycled in BIPA 3–4 reviews; KBBI spellings; 31 long texts (150–420 words) in BIPA 5–7; Javanese elders/shops addressed in krama from J1 ("market kit"), sampeyan = madya (Mohamed 2026-12-02); Madiun and krama madya recognition slides in J5; Javanese frequency list rebuilt without Arek forms; J1 stories graded; ~1,230 new glosses; new Arabic-script pron rule (ng «نْغ», p «پ», faded weak e). Next rounds (Mohamed 2026-12-02): full Madiun and madya units (j4.u07/j5.u07), radio length growing by level (BIPA 6–7 done 2026-12-14: medians 677 and 754 words; BIPA 3–5 on a separate branch; Javanese J1–J6 still ~230–260 words).
+Curriculum fix round (2026-12-02), from the 2026-12-01 critique (`/mnt/project-files/kabar/critique-2026-12-01*.md`, brief and follow-ups in `/mnt/project-files/kabar/FIX-BRIEF-2026-12-02.md`): options shuffled from the first showing; ~45 core words moved into BIPA 1–2; yang + passive and -kan/-i recycled in BIPA 3–4 reviews; KBBI spellings; 31 long texts (150–420 words) in BIPA 5–7; Javanese elders/shops addressed in krama from J1 ("market kit"), sampeyan = madya (Mohamed 2026-12-02); Madiun and krama madya recognition slides in J5; Javanese frequency list rebuilt without Arek forms; J1 stories graded; ~1,230 new glosses; new Arabic-script pron rule (ng «نْغ», p «پ», faded weak e). Next rounds (Mohamed 2026-12-02): full Madiun and madya units (j4.u07/j5.u07), radio length growing by level (BIPA 3–7 done 2026-12-14: medians 470, 523, 608, 677 and 754 words after BIPA 2's 431, one more scene per episode; Javanese J1–J6 still ~230–260 words). j4.u07 «Omongan Madiun» is in (2026-12-14, draft, unverified); j5.u07 (krama madya) is still to write, see Open work.
 
 The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 
@@ -666,9 +663,8 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
   unifying insyaallah spellings outside the grammar library). Every entry is
   still `status: draft`, `verified: false`; Mohamed approves level by level
   (curriculum/README.md § Reviewing).
-- Radio length by level (2026-12-14): BIPA 3–5 medians are 470/523/608
-  words; BIPA 6–7 (282/288) are lengthened in a separate change, and until
-  it lands `kabar-tools lint --warn` reports the dip at BIPA 6. All new
+- Radio length by level (2026-12-14): BIPA 3–7 medians are
+  470/523/608/677/754 words; BIPA 7 is at the 8-minute cap. All new
   radio lines are unverified. A Radio or Sinetron episode downloaded
   before its text changed keeps its old joined track (`episodes/<id>.mp3`,
   one start per old line) and the player doesn't notice the new line
