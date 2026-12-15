@@ -631,10 +631,12 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
   rewording alone reached 74/104/91 at BIPA 3–5, and the new reading,
   listening, radio and Javanese text added some back). What's left is mostly
   everyday words that are only "taught" late as part of a BIPA 6–7 phrase
-  card (sosial, ekonomi, artikel, nilai, data, laporan, keuangan,
-  sederhana, agama, hewan, Islam, berubah): they need teaching as words at
-  BIPA 3–4 (Mohamed's call, new_words caps and review cards), not
-  rewording. Also left: words that are the lesson's own theme (asap,
+  card (artikel, nilai, data, laporan, keuangan, sederhana): they need
+  teaching as words at BIPA 3–4, not rewording. Six of them are now taught
+  there (Mohamed 2026-12-15): Islam and agama in bipa3.u01.l08, hewan in
+  bipa3.u02.l09, berubah in bipa3.u09.l06 (moved from bipa5.u09.l09),
+  sosial in bipa4.u02.l02, ekonomi in bipa4.u06.l04; early words are now
+  BIPA 1–7 65/61/74/108/102/97/49. Also left: words that are the lesson's own theme (asap,
   limbah, semen, antibiotik), accepted alternative answers, and
   morphology distractors (kunjungi, menanamkan). BIPA 1–2, 6–7 and J1–J6
   are untouched.
@@ -750,6 +752,7 @@ Mohamed can paste this into any new chat or account to continue:
 - 2026-12-14: Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-15: the nine curriculum PRs (#804–#812) merged together; five BIPA 5 lessons (u01.l11, u04.l09, u06.l11, u07.l10, u09.l10) went over the 7-minute cap once longer listening met the new reading/speaking items, so their `listen`/dictation texts lost a sentence (restorable if the cap rises); BIPA 5's listening floor in `content/demand-limits.tsv` is 39.0 (was 39.7).
 - 2026-12-15: BIPA 5–7 lessons may run to 8 minutes (Mohamed's choice; `pacing::max_lesson_seconds`, 7 minutes everywhere else): the five BIPA 5 lessons trimmed at the merge got their sentences back, and every BIPA 5–7 `listen` text grew on its topic (means 39.7 / 43.2 / 48.4 → 48.6 / 61.8 / 78.2 words; `meaning` translations follow, questions and options unchanged); `content/demand-limits.tsv` column 4 raised to the new means; curriculum `minutes` follow the estimates; packs rebuilt (TTS text now ~866k chars, so a first full run takes 4 months at the default budget, was 3). All new text stays unverified.
+- 2026-12-15: six everyday words get taught as words at BIPA 3–4 (Mohamed's choice): Islam, agama (bipa3.u01.l08), hewan (bipa3.u02.l09), berubah (bipa3.u09.l06, dropped from bipa5.u09.l09's new_words, so that lesson's berubah card is no longer added; the word is reviewed from BIPA 3), sosial (bipa4.u02.l02), ekonomi (bipa4.u06.l04); each comes back in three of its lesson's exercises; two exercises added (bipa3.u01.l08 e10, bipa4.u02.l02 e09); packs rebuilt. All unverified.
 - 2026-12-12: the WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first: Maven Central answered 429 (Too Many Requests) and failed the run on main.
 - 2026-12-12: the new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.
 - 2026-12-12: tidy Actions: `alerts.yml` and `main-clock.yml` are gone; each watched workflow ends with an `Alert if main breaks` job (study-libs #71), so about half the runs in the Actions list disappear. Actions moved to Node 24 versions, every job has a clear name, and content advisories go in the job summary (`scripts/ci-advisory.sh`) instead of warning annotations.

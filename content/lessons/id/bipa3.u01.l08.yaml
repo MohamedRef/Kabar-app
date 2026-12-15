@@ -57,7 +57,11 @@ exercises:
         ar_eg: سامحني في الظاهر والباطن
         ar: سامحني ظاهرًا وباطنًا
         en: forgive my wrongs, outward and inward
-    words: [silaturahmi, keluarga besar, salam hangat, lahir dan batin]
+      - text: agama
+        ar_eg: دين
+        ar: دين
+        en: religion
+    words: [silaturahmi, keluarga besar, salam hangat, lahir dan batin, agama]
   - id: e02
     type: multiple_choice
     question_meaning:
@@ -102,16 +106,17 @@ exercises:
   - id: e05
     type: build_sentence
     source:
-      ar_eg: العيد وقت لصلة الرحم.
-      ar: العيد وقت لصلة الرحم.
-      en: Eid is a time for visiting family and friends.
-    answer: Lebaran adalah waktu untuk silaturahmi.
+      ar_eg: عند المسلمين، العيد وقت لصلة الرحم.
+      ar: عند المسلمين، العيد وقت لصلة الرحم.
+      en: For Muslims, Eid is a time for visiting family and friends.
+    answer: Bagi umat Islam, Lebaran adalah waktu untuk silaturahmi.
+    alternatives: ["Lebaran adalah waktu untuk silaturahmi bagi umat Islam."]
     distractors: [kepada, tentang]
-    words: [silaturahmi, Lebaran]
+    words: [silaturahmi, Lebaran, Islam]
     explain:
-      ar_eg: "صلة الرحم = silaturahmi، وadalah بتعرّف: Lebaran adalah waktu untuk silaturahmi. kepada وtentang مش لازمين هنا."
-      ar: "صلة الرحم silaturahmi، وadalah للتعريف: Lebaran adalah waktu untuk silaturahmi. ولا حاجة إلى kepada أو tentang."
-      en: "Visiting family is silaturahmi, and adalah defines: Lebaran adalah waktu untuk silaturahmi. kepada and tentang aren't needed."
+      ar_eg: "«عند المسلمين» = bagi umat Islam، وصلة الرحم = silaturahmi، وadalah بتعرّف: Lebaran adalah waktu untuk silaturahmi. kepada وtentang مش لازمين هنا."
+      ar: "«عند المسلمين» bagi umat Islam، وصلة الرحم silaturahmi، وadalah للتعريف: Lebaran adalah waktu untuk silaturahmi. ولا حاجة إلى kepada أو tentang."
+      en: "\"For Muslims\" is bagi umat Islam, visiting family is silaturahmi, and adalah defines: Lebaran adalah waktu untuk silaturahmi. kepada and tentang aren't needed."
   - id: e06
     type: translate
     direction: to_target
@@ -151,12 +156,26 @@ exercises:
     words: [keluarga besar, mudik]
   - id: e09
     type: speaking
-    text: Semoga kita bisa bersilaturahmi lagi tahun depan.
+    text: Dalam agama Islam, silaturahmi sangat penting.
     meaning:
-      ar_eg: يا رب نتزاور تاني السنة الجاية.
-      ar: عسى أن نتزاور مرة أخرى في العام القادم.
-      en: I hope we can visit each other again next year.
-    words: [silaturahmi]
+      ar_eg: في الإسلام، صلة الرحم مهمة جدًا.
+      ar: صلة الرحم مهمة جدًّا في دين الإسلام.
+      en: In Islam, keeping family ties is very important.
+    words: [silaturahmi, agama, Islam]
+  - id: e10
+    type: fill_blank
+    sentence: ___ saya Islam, jadi saya merayakan Lebaran.
+    meaning:
+      ar_eg: ديني الإسلام، فأنا بحتفل بالعيد.
+      ar: ديني الإسلام، لذلك أحتفل بالعيد.
+      en: My religion is Islam, so I celebrate Eid.
+    options: [Kartu, Agama, Salam]
+    answers: [Agama]
+    words: [agama, Islam, Lebaran]
+    explain:
+      ar_eg: "«ديني» = agama saya. Kartu = كارت، وSalam = سلام، وميمشوش مع Islam هنا."
+      ar: "«ديني» agama saya. أما Kartu فبطاقة، وSalam تحية، ولا تستقيمان مع Islam هنا."
+      en: "\"My religion\" is agama saya. Kartu (card) and Salam (greeting) don't fit with Islam here."
 dialogue:
   title: Menulis kartu untuk Pak Irwan
   lines:
@@ -207,6 +226,17 @@ new_words:
     ar_eg: سلامات حارة (ختام جواب)
     ar: تحيات حارّة (ختام رسالة)
     en: warm regards (letter closing)
+  - word: Islam
+    pos: noun
+    ar_eg: الإسلام (umat Islam = المسلمين)
+    ar: الإسلام (umat Islam = المسلمون)
+    en: Islam (umat Islam = Muslims)
+    arabic: إسلام
+  - word: agama
+    pos: noun
+    ar_eg: دين
+    ar: دين
+    en: religion
 review:
   status: draft
   verified: false
