@@ -402,7 +402,7 @@ pub fn ProgramPlayer(
         program: CopyValue::new(program.clone()),
         title: CopyValue::new(title.clone()),
         native: Signal::new(false),
-        track: Signal::new(cache.as_ref().and_then(|c| c.track(&program.id))),
+        track: Signal::new(cache.as_ref().and_then(|c| c.track(&program.id, &requests(&program)))),
         cache: CopyValue::new(cache.clone()),
         cloud,
         engine: Signal::new(None),

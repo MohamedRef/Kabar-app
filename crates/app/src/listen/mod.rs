@@ -189,7 +189,8 @@ fn Lists(tab: Tab, revision: u32, on_open: EventHandler<Open>, on_changed: Event
         BTreeSet::new()
     });
     let start = db.0.borrow().placement().ok().flatten().map(|p| p.start_level);
-    let has_track = |id: &str| cache.as_ref().is_some_and(|c| c.track(id).is_some());
+    let has_track =
+        |p: Program| cache.as_ref().is_some_and(|c| c.track(&p.id, &player::requests(&p)).is_some());
     let usage = cache.as_ref().map(AudioCache::downloads).unwrap_or_default();
 
     let list = match tab {
@@ -234,7 +235,7 @@ fn Lists(tab: Tab, revision: u32, on_open: EventHandler<Open>, on_changed: Event
                                                     if completed.contains(&s.id) {
                                                         span { class: "pill good", "✓ {tt(lang, T::Watched)}" }
                                                     }
-                                                    if has_track(&s.id) {
+                                                    if has_track(Program::sinetron(s)) {
                                                         span { class: "pill lx-offline", "⤓ {tt(lang, T::Downloaded)}" }
                                                     }
                                                 }
@@ -321,7 +322,7 @@ fn Lists(tab: Tab, revision: u32, on_open: EventHandler<Open>, on_changed: Event
                                                 if completed.contains(&r.id) {
                                                     span { class: "pill good", "✓ {tt(lang, T::Listened)}" }
                                                 }
-                                                if has_track(&r.id) {
+                                                if has_track(Program::radio(r)) {
                                                     span { class: "pill lx-offline", "⤓ {tt(lang, T::Downloaded)}" }
                                                 }
                                             }
