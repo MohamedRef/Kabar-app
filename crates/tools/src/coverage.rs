@@ -34,6 +34,11 @@ pub struct Args {
     /// Rewrite content/freq/dialogue-over.tsv from the dialogues over a limit now.
     #[arg(long)]
     pub baseline: bool,
+    /// Fail when a Sinetron episode, Radio script or reading text is over a
+    /// limit, or a lesson dialogue is over one and not listed in
+    /// content/freq/dialogue-over.tsv (Mohamed 2026-12-15: CI fails on it).
+    #[arg(long)]
+    pub check: bool,
 }
 
 const BASELINE: &str = "content/freq/dialogue-over.tsv";
@@ -121,18 +126,24 @@ pub fn report_to(root: &Root, args: Args, out: &mut dyn std::io::Write) -> Resul
         std::fs::write(&path, tsv)?;
         writeln!(out, "wrote {} rows to {BASELINE}", over_dialogues.len())?;
     }
+    let known: BTreeSet<String> = std::fs::read_to_string(&path)
+        .unwrap_or_default()
+        .lines()
+        .filter(|l| !l.starts_with('#'))
+        .filter_map(|l| l.split('\t').next())
+        .filter(|id| !id.is_empty())
+        .map(str::to_owned)
+        .collect();
+    let failing: Vec<&str> = items
+        .iter()
+        .filter(|i| i.over() || i.raw_over())
+        .filter(|i| i.kind != "dialogue" || !known.contains(&i.id))
+        .map(|i| i.id.as_str())
+        .collect();
     if args.warn {
         for i in items.iter().filter(|i| (i.over() || i.raw_over()) && i.kind != "dialogue") {
             writeln!(out, "{}", warning(i, ""))?;
         }
-        let known: BTreeSet<String> = std::fs::read_to_string(&path)
-            .unwrap_or_default()
-            .lines()
-            .filter(|l| !l.starts_with('#'))
-            .filter_map(|l| l.split('\t').next())
-            .filter(|id| !id.is_empty())
-            .map(str::to_owned)
-            .collect();
         for i in over_dialogues.iter().filter(|i| !known.contains(&i.id)) {
             writeln!(out, "{}", warning(i, &format!(" (new: not in {BASELINE})")))?;
         }
@@ -149,6 +160,13 @@ pub fn report_to(root: &Root, args: Args, out: &mut dyn std::io::Write) -> Resul
             over_dialogues.len(),
             known.len()
         )?;
+    }
+    if args.check && !failing.is_empty() {
+        anyhow::bail!(
+            "{} item(s) over the reading-coverage limit: {} (teach or reword; a lesson dialogue already over goes in {BASELINE})",
+            failing.len(),
+            failing.join(", ")
+        );
     }
     Ok(())
 }
@@ -176,7 +194,7 @@ mod tests {
     }
 
     fn args() -> Args {
-        Args { warn: false, all: false, words: false, baseline: false }
+        Args { warn: false, all: false, words: false, baseline: false, check: false }
     }
 
     #[test]
@@ -217,6 +235,23 @@ mod tests {
             s.write(BASELINE, "");
             let warned = report(&s, Args { warn: true, ..args() });
             assert!(warned.contains(&format!("{id} has")) && warned.contains("(new: not in"), "{warned}");
+        }
+    }
+
+    #[test]
+    fn check_fails_only_on_items_the_baseline_does_not_list() {
+        let s = content();
+        report(&s, Args { baseline: true, ..args() });
+        let mut out = Vec::new();
+        report_to(&s.root(), Args { check: true, ..args() }, &mut out).expect("listed dialogues pass");
+        let rows: Vec<String> =
+            s.read(BASELINE).lines().filter(|l| !l.starts_with('#')).map(str::to_owned).collect();
+        if let Some(first) = rows.first() {
+            let id = first.split('\t').next().unwrap().to_owned();
+            s.write(BASELINE, "");
+            let mut out = Vec::new();
+            let err = report_to(&s.root(), Args { check: true, ..args() }, &mut out).unwrap_err();
+            assert!(err.to_string().contains(&id), "{err}");
         }
     }
 

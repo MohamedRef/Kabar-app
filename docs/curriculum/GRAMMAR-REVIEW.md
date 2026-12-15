@@ -34,14 +34,14 @@ The rules are in [curriculum/README.md § Reviewing](../../curriculum/README.md#
 - **Medium confidence: 7 entries.** `id.confix.men-i`, `id.conjunction.bukan-hanya`, `jv.particle.basic`, `jv.intensifier`, `jv.imperative.ngoko`, `jv.krama-inggil.nouns`, `jv.dialect.madiun`.
 - **High, no change: 155 entries.**
 
-### Decisions only you can make
+### Decisions (Mohamed, 2026-12-15)
 
-1. **insyaallah in the lessons.** KBBI writes *insyaallah* (one word); `id.hope.semoga` now does too and mentions *insya Allah* as the common variant. The rest of the content (lessons, packs, sinetron, glosses) still mixes them: about 36 two-word *Insya Allah* / *InsyaAllah* against 63 one-word *insyaallah*. Unify them to KBBI, or keep the mix as real-world spelling?
-2. **`id.conjunction.bukan-hanya`:** add one line that *bukan … melainkan* also works before a verb or clause (its example 5 already does this)?
-3. **`id.confix.men-i`:** soften "never *mengingati*" to "for *commemorate* use *memperingati*" (KBBI lists *mengingati* in other senses)?
-4. **`jv.imperative.ngoko`:** drop the aside "Surabaya says -no: Tukokno!" (only a spelling difference), and/or add the formal *-ana* command for -i verbs (*tulungana*, *wenehana*)?
-5. **`jv.krama-inggil.nouns`:** is *Astanipun Simbah sakit* right, or would you say *gerah* for an elder's hand too?
-6. **Madiun claims** in `jv.dialect.madiun`, `jv.particle.basic` and `jv.intensifier` (ae / sek / teko / nemen, stretched *uenak*) still need a Madiun speaker, as the entries themselves say.
+1. **insyaallah in the lessons:** unified to KBBI's one word in lessons and the curriculum; lessons that explain the spelling still name *insya Allah* as the common variant, and translation answers keep accepting it. Javanese glosses keep their own spelling.
+2. **`id.conjunction.bukan-hanya`:** done, one line says *bukan … melainkan* also works before a verb or clause.
+3. **`id.confix.men-i`:** done, softened to "for *commemorate* use *memperingati*, not *mengingati*".
+4. **`jv.imperative.ngoko`:** done, the Surabaya aside is gone and the more careful *-ana* command for -i verbs is in (*Tulungana!*, *Wenehana!*).
+5. **`jv.krama-inggil.nouns`:** *Astanipun Simbah sakit* stays.
+6. **Madiun claims** in `jv.dialect.madiun`, `jv.particle.basic` and `jv.intensifier`: stay draft and unverified until a Madiun speaker checks them (same for unit j4.u07).
 
 ## BIPA 1 (36 entries)
 
