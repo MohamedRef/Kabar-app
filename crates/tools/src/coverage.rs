@@ -1,5 +1,6 @@
 //! `kabar-tools coverage`: unknown-word share of every Sinetron episode,
-//! Radio script and lesson dialogue at the point the learner meets it (#138).
+//! Radio script, lesson dialogue and long reading text at the point the
+//! learner meets it (#138).
 //! The measuring lives in `kabar_content::coverage`.
 //!
 //! Lesson dialogues ratchet (#371): `content/freq/dialogue-over.tsv` lists the
@@ -18,9 +19,10 @@ use crate::paths::Root;
 
 #[derive(ClapArgs)]
 pub struct Args {
-    /// Print a GitHub Actions warning for every Sinetron episode and Radio
-    /// script over either limit, and for every lesson dialogue whose state
-    /// differs from content/freq/dialogue-over.tsv (never fails).
+    /// Print a GitHub Actions warning for every Sinetron episode, Radio
+    /// script and long reading text over either limit, and for every lesson
+    /// dialogue whose state differs from content/freq/dialogue-over.tsv
+    /// (never fails).
     #[arg(long)]
     pub warn: bool,
     /// List every item, not only those over a limit.
@@ -87,7 +89,7 @@ pub fn report_to(root: &Root, args: Args, out: &mut dyn std::io::Write) -> Resul
         "{:<9} {:>6} {:>8} {:>6} {:>8} {:>6}",
         "kind", "items", "median", "over", "raw med", "over"
     )?;
-    for kind in ["sinetron", "radio", "dialogue"] {
+    for kind in ["sinetron", "radio", "dialogue", "reading"] {
         let of: Vec<&Item> = items.iter().filter(|i| i.kind == kind).collect();
         let over = of.iter().filter(|i| i.over()).count();
         let raw_over = of.iter().filter(|i| i.raw_over()).count();

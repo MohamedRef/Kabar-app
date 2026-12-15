@@ -1,5 +1,5 @@
 //! Reading coverage (#138): the share of word tokens in a Sinetron episode,
-//! Kabar Radio script or lesson dialogue that the curriculum has not taught by
+//! Kabar Radio script, lesson dialogue or long `reading` exercise that the curriculum has not taught by
 //! the time the learner meets it. Comfortable reading needs about 95–98% known
 //! words (Laufer 1989; Hu & Nation 2000), so items above [`Item::limit`] get
 //! flagged for glossing or re-wording. Glosses in notes may close the gap, but
@@ -35,9 +35,9 @@ use crate::{LoadError, yaml_files, yaml_value};
 pub struct Item {
     /// `sinetron.e07`, `radio.bipa1.u03` or a lesson id.
     pub id: String,
-    /// `sinetron`, `radio` or `dialogue`.
+    /// `sinetron`, `radio`, `dialogue` or `reading` (a lesson's long text).
     pub kind: &'static str,
-    /// The unit (or, for a dialogue, the lesson) it is measured against.
+    /// The unit (or, for a dialogue or reading, the lesson) it is measured against.
     pub after: String,
     /// Index of the level `after` belongs to, from 0.
     pub level: usize,
@@ -453,7 +453,26 @@ fn item(
     Item { id, kind, after, level, tokens, unknown, raw }
 }
 
-/// Coverage of every Sinetron episode, Radio script and lesson dialogue.
+/// Every long `reading` exercise of a lesson as `(exercise id, one line)`,
+/// the line's note being the exercise's `explain`, where its words are
+/// glossed like in the lesson's other exercises.
+fn reading_texts(lesson: &Value) -> Vec<(String, Value)> {
+    let exercises = lesson.get("exercises").and_then(Value::as_array).into_iter().flatten();
+    exercises
+        .filter(|e| str_field(e, "type") == Some("reading"))
+        .filter_map(|e| {
+            let line = serde_json::json!({
+                "speaker": "",
+                "text": str_field(e, "text")?,
+                "note": e.get("explain").cloned().unwrap_or(Value::Null),
+            });
+            Some((str_field(e, "id")?.to_owned(), serde_json::json!({ "lines": [line] })))
+        })
+        .collect()
+}
+
+/// Coverage of every Sinetron episode, Radio script, lesson dialogue and
+/// long reading text.
 pub fn report(root: &Path) -> Result<Vec<Item>, LoadError> {
     let tracks = tracks(root)?;
     let names = cast_names(root)?;
@@ -461,8 +480,12 @@ pub fn report(root: &Path) -> Result<Vec<Item>, LoadError> {
     for t in &tracks {
         for (pos, id) in t.order.iter().enumerate() {
             let doc = yaml_value(&root.join(format!("content/lessons/{}/{id}.yaml", t.lang)))?;
+            let at = (pos, t.lesson_level[id]);
             if let Some(d) = doc.get("dialogue") {
-                items.push(item(t, &names, id.clone(), "dialogue", id.clone(), (pos, t.lesson_level[id]), d));
+                items.push(item(t, &names, id.clone(), "dialogue", id.clone(), at, d));
+            }
+            for (ex, text) in reading_texts(&doc) {
+                items.push(item(t, &names, format!("{id}#{ex}"), "reading", id.clone(), at, &text));
             }
         }
     }
@@ -609,6 +632,22 @@ mod tests {
         t.taught = [("menapa".to_owned(), 0)].into_iter().collect();
         let (_, u) = measure(&t, &BTreeSet::new(), 0, "napa-napa menapa-menapa", &ex(""));
         assert!(u.is_empty(), "{u:?}");
+    }
+
+    #[test]
+    fn a_reading_text_is_glossed_by_its_explain() {
+        let lesson = serde_json::json!({"exercises": [
+            {"id": "e01", "type": "listen", "text": "Pecel enak."},
+            {"id": "e02", "type": "reading", "text": "Saya makan pecel. Pecel enak.",
+             "explain": {"en": "pecel = salad with peanut sauce"}},
+        ]});
+        let texts = reading_texts(&lesson);
+        assert_eq!(texts.len(), 1);
+        let (ex, doc) = &texts[0];
+        let i = item(&track(), &BTreeSet::new(), format!("a#{ex}"), "reading", "a".into(), (0, 0), doc);
+        assert_eq!((i.id.as_str(), i.tokens), ("a#e02", 5));
+        assert_eq!(i.unknown, vec!["enak".to_owned()]);
+        assert_eq!(i.raw.len(), 3);
     }
 
     #[test]
