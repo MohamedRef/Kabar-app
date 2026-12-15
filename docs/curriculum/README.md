@@ -9,5 +9,6 @@ Thread names in them no longer exist; any agent can do that work now.
 | `JAVANESE-FOCUS.md` | Javanese = Yogyakarta + Madiun: settings, cast moves, banned Arek/Semarangan forms |
 | `INDONESIAN-STREET.md` | Indonesian street speech in dialogues, formal forms elsewhere |
 | `jv-id-twins.md` | Javanese/Indonesian look-alike words |
+| `GRAMMAR-REVIEW.md` | Fact-check of all 164 grammar entries, by level, for approval (2026-12-14) |
 
 The lesson-writing toolkit and its rules are in `scripts/curriculum/README.md`.
