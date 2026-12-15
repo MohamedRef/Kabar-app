@@ -503,10 +503,23 @@ Rules (Mohamed's decisions; all in force):
     final e is open, and in Javanese so is an e in a closed final syllable
     except krama -aken and the listed ə words (wontên, sênêng). g2p_id has no
     names, months or many loanwords: add them as `id` overrides (Indonesia,
-    Mesir, Desember). Javanese pron stays unverified. Golden lists:
-    `must_be_open_e_indonesian`, `javanese_open_and_weak_e` in
-    `crates/core/src/pron/tests.rs`; `kabar-tools pron show --lang jv <words>`
-    prints codes and script.
+    Mesir, Desember). Javanese has its own list, `content/pron/jv.tsv`
+    (overrides first, then the list, then the rules): the 1,000 most frequent
+    lemmas of the Javanese glosses and lessons (ranked by `content/freq/jv.tsv`),
+    built by `kabar-tools pron jv` with a source per row (`override`, `jvwiki`
+    = how Javanese Wikipedia marks é/è when its dump is in `data/raw/`, else
+    `rules`). Never hand-edit it: fix a word in `overrides.tsv` and rebuild.
+    **Javanese ɔ vs o** (critique #7, 2026-12-14): ɔ is «ـَوٰ» (a small alif on
+    the و instead of the sukun, as in «الصلوٰة»), o stays «ـَوْ», so lara
+    لَوٰرَوٰ (sick) and loro لَوْرَوْ (two) differ. ɔ is a final open-syllable a
+    and the a before it (apa, kanca), and the letter o in a closed syllable
+    (wong, pondhok), before i or u (kopi), or before a final ɔ or a closed
+    final è (ora, ngomong, golèk); chat spellings that write ɔ as o are `ò`
+    overrides (opo òpò, iso isò). U+0670 is the only mark beyond the basic
+    set (the guide has a row for it). Javanese pron stays unverified. Golden
+    lists: `must_be_open_e_indonesian`, `javanese_open_and_weak_e`,
+    `javanese_open_o` in `crates/core/src/pron/tests.rs`;
+    `kabar-tools pron show --lang jv <words>` prints codes and script.
 
 ## 8. Testing
 
@@ -570,7 +583,7 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
 | Brand | K2 since 2026-11-08: kawung launcher icon on batik indigo; the same mark beside the name (`brand.rs`) |
 | Start over | «ابدأ من الأول» per level or the whole course (ported from Batna #1341): one synced marker `reset.<level>` / `reset.all` in `settings`, its row HLC is the cutoff; nothing deleted, undo removes it (see § 2 Start over) |
 | Coverage | 94.42% when last measured 2026-11-04 (floor 93) |
-| Arabic-script pronunciation | 2026-12-02 fix of the 2026-12-01 critique: ŋ «نْغ» vs ŋg «نْج», p «پ», faded weak e, ~140 `id` overrides (names, months, loanwords) and ~210 `jv` overrides plus the Javanese closed-final è rule (§ 7 rule 12). Javanese stays unverified; a full ~1,000-lemma Javanese list and the ɔ/o mark (critique #7) are still open |
+| Arabic-script pronunciation | 2026-12-02 fix of the 2026-12-01 critique: ŋ «نْغ» vs ŋg «نْج», p «پ», faded weak e, ~140 `id` overrides (names, months, loanwords) and ~275 `jv` overrides plus the Javanese closed-final è rule (§ 7 rule 12); 2026-12-14: the 1,000-lemma Javanese list `content/pron/jv.tsv` (`kabar-tools pron jv`) and the ɔ mark «ـَوٰ» (critique #7). Javanese stays unverified; the list was built without the Javanese Wikipedia dump (882 rows from the rules, 118 from hand overrides): rerun `kabar-tools pron jv` on the Mac after `scripts/fetch-sources.sh jvwiki` to add Wikipedia's é/è |
 
 ### Open work and known gaps
 
@@ -647,6 +660,7 @@ Mohamed can paste this into any new chat or account to continue:
 ## 11. Log
 
 - 2026-12-14: grammar fact-check: all 164 entries checked against KBBI, standard Javanese spelling, their lessons and § 7; `docs/curriculum/GRAMMAR-REVIEW.md` is the level-by-level approval list (2 fixes, 7 medium, 6 decisions for Mohamed). Nothing approved or verified.
+- 2026-12-14: Javanese Arabic-script pronunciation (critique 2026-12-01 #7): a 1,000-lemma list `content/pron/jv.tsv` built by `kabar-tools pron jv` (glosses + lessons, by frequency; overrides, Javanese Wikipedia's é/è when the dump is there, rules), looked up after the overrides and before the rules; ɔ is «ـَوٰ» and o «ـَوْ», with o→ɔ rules (closed syllable, before i/u, before a lax final) and ~65 new `jv` overrides; new guide row (§ 7 rule 12). All unverified.
 - 2026-12-14: the Mac nightly of 2026-12-13 failed on a timing test, not a bug: `store::contention`'s UI write gave up after 2.3 s on a loaded hosted runner (budget 750 ms) against a 2.25 s bound; the bound is now the sync thread's 5 s, which is what the test proves. `kabar-tools explains`'s own test ran the CLI with `--warn` on real stdout, so every CI run carried a false "bipa3: 1 of 2 closed items" warning; it runs without `--warn` now. serde 1.0.229 was yanked: Cargo.lock moves to 1.0.230 (`cargo audit` otherwise clean: warnings only).
 - 2026-12-14: Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
 - 2026-12-12: the WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first: Maven Central answered 429 (Too Many Requests) and failed the run on main.

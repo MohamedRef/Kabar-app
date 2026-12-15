@@ -272,14 +272,24 @@ const ROWS: &[Row] = &[
         en: "Javanese only: d and t with the tongue tip curled back. Heavy, but not a full Arabic emphatic.",
     },
     Row {
-        sign: "بَوْ",
+        sign: "بَوٰ",
         latin: "a",
         example: "apa",
         lang: Lang::Javanese,
         weak_sign: false,
-        ar_eg: "في الجاوي، الـ a في آخر الكلمة (واللي قبلها) بتتقال o مفتوحة.",
-        ar: "في الجاوية تنطق a في آخر الكلمة (وما قبلها) o مفتوحة.",
-        en: "In Javanese, a final a (and the a before it) sounds like an open o.",
+        ar_eg: "الواو اللي فوقها ألف صغيرة (زي واو «الصلوٰة») دي o مفتوحة، بين الـ a والـ o، زي o في dog الإنجليزي. في الجاوي الـ a اللي في آخر الكلمة (واللي قبلها) بتتقال كده.",
+        ar: "الواو التي فوقها ألف صغيرة (كواو «الصلوٰة») هي o مفتوحة بين a وo، كـ o في dog الإنجليزية. وبها تنطق a في آخر الكلمة الجاوية (وما قبلها).",
+        en: "A و with a small alif on top (as in «الصلوٰة») is the open o, between a and o, like the o in British \"dog\". In Javanese a final a (and the a before it) sounds like this.",
+    },
+    Row {
+        sign: "بَوٰ",
+        latin: "o",
+        example: "wong",
+        lang: Lang::Javanese,
+        weak_sign: false,
+        ar_eg: "والـ o الجاوي بتتقال مفتوحة كمان في المقطع المقفول (wong) وقبل i أو u (kopi). من غير الألف الصغيرة هي o عادية زي «يَوْم»: loro (اتنين) غير lara (عيّان).",
+        ar: "وتنطق o الجاوية مفتوحة أيضًا في المقطع المغلق (wong) وقبل i أو u (kopi)، وبلا الألف الصغيرة هي o المعتادة كـ «يَوْم»: loro (اثنان) غير lara (مريض).",
+        en: "Javanese o is open too in a closed syllable (wong) and before i or u (kopi). Without the small alif it is the plain o of «يَوْم»: loro (two) is not lara (sick).",
     },
 ];
 
