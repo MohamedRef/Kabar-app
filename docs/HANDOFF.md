@@ -625,8 +625,10 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
   season finale `e107` (episodes sort by number; renumbering would repurpose ids).
 
 - Used before taught (`kabar-tools lint`, 2026-12-14): early words per
-  level are BIPA 1–7 65/61/74/104/91/80/48 and J1–J6 55/24/57/25/22/15
-  (were 65/61/93/147/210/80/48 and the same for J). What's left is mostly
+  level are BIPA 1–7 65/61/74/111/104/97/49 and J1–J6 55/24/60/27/26/15
+  after the 2026-12-15 curriculum merge (were 65/61/93/147/210/80/48; the
+  rewording alone reached 74/104/91 at BIPA 3–5, and the new reading,
+  listening, radio and Javanese text added some back). What's left is mostly
   everyday words that are only "taught" late as part of a BIPA 6–7 phrase
   card (sosial, ekonomi, artikel, nilai, data, laporan, keuangan,
   sederhana, agama, hewan, Islam, berubah): they need teaching as words at
@@ -744,6 +746,7 @@ Mohamed can paste this into any new chat or account to continue:
 - 2026-12-14: longer listening at BIPA 5–7: every lesson `listen` item is a short monologue or exchange on the lesson topic (means 39.7 / 43.2 / 48.4 words, were 17.5 / 22.6 / 28.2), bounded by the 7-minute cap; the 15 level-test listen items became 37–61-word passages with a "which sentence was said, word for word" question and an `explain`; `content/demand-limits.tsv` column 4 raised to the new means; curriculum `minutes` follow the new estimates; packs rebuilt (TTS text +59k chars, still a 3-month first run). All new text stays unverified.
 - 2026-12-14: the Mac nightly of 2026-12-13 failed on a timing test, not a bug: `store::contention`'s UI write gave up after 2.3 s on a loaded hosted runner (budget 750 ms) against a 2.25 s bound; the bound is now the sync thread's 5 s, which is what the test proves. `kabar-tools explains`'s own test ran the CLI with `--warn` on real stdout, so every CI run carried a false "bipa3: 1 of 2 closed items" warning; it runs without `--warn` now. serde 1.0.229 was yanked: Cargo.lock moves to 1.0.230 (`cargo audit` otherwise clean: warnings only).
 - 2026-12-14: Release pages look like RustDesk's (Mohamed): the shared study-libs `release-page` action writes a download table (columns Android, macOS, web; row ARM64), first-time steps and the changelog, and names the files `<App>-<version>-android-arm64.apk` and `<App>-<version>-macos-arm64.zip` (`scripts/release-notes.sh` is gone). A dry run now builds the page into the run's summary, unsigned, and publishes nothing. The update feeds keep their file names.
+- 2026-12-15: the nine curriculum PRs (#804–#812) merged together; five BIPA 5 lessons (u01.l11, u04.l09, u06.l11, u07.l10, u09.l10) went over the 7-minute cap once longer listening met the new reading/speaking items, so their `listen`/dictation texts lost a sentence (restorable if the cap rises); BIPA 5's listening floor in `content/demand-limits.tsv` is 39.0 (was 39.7).
 - 2026-12-12: the WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first: Maven Central answered 429 (Too Many Requests) and failed the run on main.
 - 2026-12-12: the new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.
 - 2026-12-12: tidy Actions: `alerts.yml` and `main-clock.yml` are gone; each watched workflow ends with an `Alert if main breaks` job (study-libs #71), so about half the runs in the Actions list disappear. Actions moved to Node 24 versions, every job has a clear name, and content advisories go in the job summary (`scripts/ci-advisory.sh`) instead of warning annotations.
