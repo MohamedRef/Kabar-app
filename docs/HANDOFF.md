@@ -250,7 +250,7 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 
 | Workflow | Runs on | What |
 |---|---|---|
-| `ci.yml` | PR + push to main (newer run cancels older) | PR: `check` (fmt, clippy, tests, content, ids, What's new file; lesson demand per level (`kabar-tools demand --check`, #633, #655); level progression (`kabar-tools lint --warn --check`: shown answer position fails, the rest warns); advisory: README numbers, reading coverage, explanations; the Javanese dialect check fails, since 2026-11-13, and since 2026-12-14 also on grammar entries, speech levels and gloss examples) + Android arm64 clippy. Main only: wasm32 core/protocol, web build, Cloud Worker build + local e2e. |
+| `ci.yml` | PR + push to main (newer run cancels older) | PR: `check` (fmt, clippy, tests, content, ids, What's new file; lesson demand per level (`kabar-tools demand --check`, #633, #655); level progression (`kabar-tools lint --warn --check`: shown answer position fails, the rest warns); reading coverage (`kabar-tools coverage --warn --check`, fails since 2026-12-15); advisory: README numbers, explanations; the Javanese dialect check fails, since 2026-11-13, and since 2026-12-14 also on grammar entries, speech levels and gloss examples) + Android arm64 clippy. Main only: wasm32 core/protocol, web build, Cloud Worker build + local e2e. |
 | `android-preview.yml` | manual only (schedule dropped 2026-12-07: releases carry every change) | signed preview APK → `preview` release + feed (skips if main unchanged) |
 | `coverage.yml` | every 4 h on main (GitHub fires 1–3 a day) + manual | line-coverage floor (93%). Red → fix in its own PR. |
 | `settings-browser.yml` | every 4 h + manual; PR only when its test changes | Playwright check of Settings on the web build; the shared study-libs action `.github/actions/apt-install` (pinned by commit) first points apt at an Ubuntu mirror that answers (Azure, archive.ubuntu.com, kernel.org, MIT; it rewrites any `*.archive.ubuntu.com` and security.ubuntu.com source), since `--with-deps` calls apt |
@@ -273,7 +273,7 @@ replaced Mac's own "Mac nightly failed" report job). `main-clock.yml` is gone
 the same day: GitHub's cron fires again, so coverage and the Settings check
 run from their own schedules.
 
-Advisory output (big Rust files, reading coverage, answer explanations,
+Advisory output (big Rust files, answer explanations,
 level progression) goes in the job summary through `scripts/ci-advisory.sh`,
 not in warning annotations, so a yellow annotation means something to act
 on; errors still show. Actions are pinned by commit on Node 24 versions
@@ -545,7 +545,7 @@ Rules (Mohamed's decisions; all in force):
     (wong, pondhok), before i or u (kopi), or before a final ɔ or a closed
     final è (ora, ngomong, golèk); chat spellings that write ɔ as o are `ò`
     overrides (opo òpò, iso isò). U+0670 is the only mark beyond the basic
-    set (the guide has a row for it). Javanese pron stays unverified. Golden
+    set (the guide has a row for it); Mohamed approved it on 2026-12-15. Javanese pron stays unverified. Golden
     lists: `must_be_open_e_indonesian`, `javanese_open_and_weak_e`,
     `javanese_open_o` in `crates/core/src/pron/tests.rs`;
     `kabar-tools pron show --lang jv <words>` prints codes and script.
@@ -658,14 +658,14 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
   gloss examples and fails on a hit (2026-12-14: ~1,340 hits fixed or
   allowed per form, `ADVISORY` off in `dialect.rs`). The Javanese frequency
   list folds é/è/ê to e from the next `kabar-tools freq jv` run.
-- Reading coverage (2026-12-14): no lesson dialogue is over its
-  unknown-word limit and `content/freq/dialogue-over.tsv` lists none, so CI's
-  advisory `coverage --warn` names any new one as "new". It stays advisory
-  (never fails), like the other reading checks; making it fail is
-  Mohamed's call. Lesson dialogue lines can't carry glosses (no `note`), so
-  a dialogue is fixed by teaching or rewording. j1.u05.l04 teaches the card
-  `adem` but every sentence writes `adhem` (j5.u03.l07 teaches `adhem`);
-  renaming the card cuts its review history, so it waits for Mohamed.
+- Reading coverage (2026-12-15, Mohamed): CI runs `coverage --warn --check`
+  and fails on any Sinetron episode, Radio script or reading text over its
+  unknown-word limit, or any lesson dialogue over it that
+  `content/freq/dialogue-over.tsv` doesn't list (it lists none today). Lesson
+  dialogue lines can't carry glosses (no `note`), so a dialogue is fixed by
+  teaching or rewording. The j1.u05.l04 card is now `adhem`, like every
+  sentence and j5.u03.l07 (Mohamed 2026-12-15; the old card's review history
+  doesn't carry over).
 
 - #655 (longest option is the answer): measured by `kabar-tools demand`, held by the ratchet. Wrong options rewritten at BIPA 2–7 and J1–J6 (about 1,090 items, 2026-11-16): listening went from 46–90% to 7–36% per level, multiple choice from 37–71% to 16–35%; "pick the shortest" stays under ~35%. BIPA 1 (38/35%) was already under 40% and untouched. Left alone on purpose: single-word items whose distractors are pinned by `words:`, proper names, aksara/spelling pairs. All rewrites unverified until Mohamed reviews them.
 - #633 (BIPA 5–7 task demand): all six content batches merged (#642, #644, #645, #646, #647, #643); Arabic-only listen options are 0% at BIPA 5–7 and the ratchet holds them there. The README keeps "(aim)" on BIPA 5–7 CEFR labels: the mappings stay low-confidence and listening texts are still short of C1 length. Listening texts grew on 2026-12-14 (lesson means 17.5 / 22.6 / 28.2 → 39.7 / 43.2 / 48.4 words at BIPA 5 / 6 / 7, held by column 4 of `content/demand-limits.tsv`; level-test listen items are now passages with a "which sentence was said" question). The aim of ~45 / 60 / 75 words is not reached: most lessons now sit at 390–415 s of the 420 s cap, so the rest needs Mohamed's call (trim other exercises, or let C1 lessons run longer than 7 minutes). Drop "(aim)" in `readme.rs cefr_label` only when Mohamed decides.
@@ -696,8 +696,9 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
   all 164 grammar entries by level (first lesson that teaches each), one line
   each: what it teaches, what was checked, what changed, confidence. Two
   entries fixed (`id.number.ordinal` ar_eg, `id.hope.semoga` KBBI insyaallah),
-  seven medium with reasons, six decisions for Mohamed at its top (including
-  unifying insyaallah spellings outside the grammar library). Every entry is
+  seven medium with reasons. Mohamed settled its six decisions on 2026-12-15
+  (they are at its top: insyaallah unified, three entries edited, *sakit*
+  kept, Madiun claims stay unverified). Every entry is
   still `status: draft`, `verified: false`; Mohamed approves level by level
   (curriculum/README.md § Reviewing).
 - Radio length by level (2026-12-14): BIPA 3–7 medians are
@@ -750,6 +751,7 @@ Mohamed can paste this into any new chat or account to continue:
 - 2026-12-12: the WebView renderer tests resolve Gradle plugins and test libraries from Google's mirror of Maven Central first: Maven Central answered 429 (Too Many Requests) and failed the run on main.
 - 2026-12-12: the new `Alert if main breaks` job failed on every main run: the shared action's description held an expression, which GitHub evaluates. Fixed in study-libs #72 and re-pinned; its test now refuses an expression outside `runs`.
 - 2026-12-12: tidy Actions: `alerts.yml` and `main-clock.yml` are gone; each watched workflow ends with an `Alert if main breaks` job (study-libs #71), so about half the runs in the Actions list disappear. Actions moved to Node 24 versions, every job has a clear name, and content advisories go in the job summary (`scripts/ci-advisory.sh`) instead of warning annotations.
+- 2026-12-15: Mohamed's calls on the open review points: `coverage` fails CI on a new item over its limit (`--check`); insyaallah is one word in lessons and the curriculum; `bukan … melainkan` before a verb, a softer `mengingati` line and the `-ana` command (Surabaya aside dropped) are in the grammar; the j1.u05.l04 card is `adhem` (and the `words:` lists and two J5 sentences that wrote `adem`; j5.u03.l07 no longer re-teaches it); the Javanese ɔ mark «ـَوٰ» is approved; *Astanipun Simbah sakit* stays; Madiun forms stay unverified until a Madiun speaker checks them.
 - 2026-12-07: Stats has «وقت المذاكرة», the shared study time dashboard (Mohamed; study-libs #68, `stats/time.rs`): time per day, week and month against the one before, minutes per day with the goal line, time per level and unit, hours, weekdays and feedback lines; the streak is the Pelita.
 - 2026-12-07: the Android preview APK runs by hand only (Mohamed: releases carry every change now): its cron is gone and `main-clock.yml` no longer starts it (the clock now times itself from the last coverage run and starts coverage and Settings browser). `release.yml` saves the `android-preview` Rust cache itself, since the preview no longer warms it.
 - 2026-12-07: a quiet study timer in the lesson's top bar (Mohamed; shared `study_ui::StudyTimer`, study-libs #66; `lesson/timer.rs`): a ring fills toward Kak Nur's daily plan minutes (`DailyPlan::size`), with today's minutes (the activity log's `history::day` seconds plus this lesson's active time) and what is left; `.lp-top` is the `study-bar` container, so a narrow bar puts the minutes inside the ring. A press opens a popover card with «اخفي العدّاد» (synced setting `study_timer_hidden`). The page script counts only visible, focused time with input in the last 3 minutes. Not on placement tests («ومفيش عدّاد»).

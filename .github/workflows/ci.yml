@@ -84,11 +84,13 @@ jobs:
             echo "README numbers are stale; the daily refresh or just readme updates them."
             echo "README numbers are stale; the daily refresh or \`just readme\` updates them." >> "$GITHUB_STEP_SUMMARY"
           fi
-      # Advisory (#138): share of words in each Sinetron episode, Radio script
-      # and lesson dialogue that the curriculum hasn't taught by that point.
-      # Dialogues ratchet against content/freq/dialogue-over.tsv (#371).
-      - name: Reading coverage (advisory)
-        run: scripts/ci-advisory.sh "Reading coverage" cargo run -q -p kabar-tools -- coverage --warn
+      # #138: share of words in each Sinetron episode, Radio script, reading
+      # text and lesson dialogue that the curriculum hasn't taught by that
+      # point. Dialogues ratchet against content/freq/dialogue-over.tsv (#371).
+      # Fails since 2026-12-15 (Mohamed): an item over the limit that the
+      # baseline doesn't list stops the PR.
+      - name: Reading coverage
+        run: cargo run -q -p kabar-tools -- coverage --warn --check
       # Advisory (#140): closed exercises that don't say why the answer is right.
       - name: Answer explanations (advisory)
         run: scripts/ci-advisory.sh "Answer explanations" cargo run -q -p kabar-tools -- explains --warn
