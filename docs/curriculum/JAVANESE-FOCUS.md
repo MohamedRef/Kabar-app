@@ -94,9 +94,9 @@ Madiun-specific everyday words can be added. Mark each one **unverified** until 
 
 ## 5. Guard (owner: curriculum lead)
 
-`content/javanese/dialect-guard.yaml` lists the forms from table 3. The content validator reports any of them as whole words in Javanese lessons, Sinetron and Radio.
+`content/javanese/dialect-guard.yaml` lists the forms from table 3. The content validator reports any of them as whole words in Javanese lessons, Sinetron, Radio, grammar entries, the speech-level table and gloss examples.
 
-It starts as an **advisory CI warning**. It becomes an **error** once the rewrites above have merged.
+It started as an **advisory CI warning** and is now an **error** everywhere (lessons, Sinetron and Radio since 2026-11-13; grammar, speech levels and glosses since 2026-12-14).
 
 Exceptions go in its `allow` list, each with a reason (for example a gloss note or a quoted song title).
 
