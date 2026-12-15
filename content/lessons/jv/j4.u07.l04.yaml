@@ -1,0 +1,251 @@
+schema: kabar.lesson/v1
+id: j4.u07.l04
+language: jv
+title: Kutha Pendekar
+can_do:
+  ar_eg: تحضر تمرين بنشاك سيلات في ماديون، وتتكلم عن المدرسة والحزام والحركات والأخوّة.
+  ar: أن تحضر تدريب البنشاك سيلات في ماديون، وتتحدث عن المدرسة والحزام والحركات والأخوّة.
+  en: Watch a pencak silat practice in Madiun and talk about the school, the belt, the moves and the brotherhood.
+slides:
+  - title: Pencak silat nang Madiun
+    body:
+      ar_eg: |
+        ماديون اسمها «Kutha Pendekar»، مدينة المقاتلين، علشان فيها مدارس بنشاك سيلات (فن قتال إندونيسي) كتير.
+        - perguruan = مدرسة سيلات، pesilat = اللي بيلعب سيلات، pendekar = البطل الكبير.
+        - latihan = تمرين، jurus = حركة، sabuk = حزام.
+        - seduluran = الأخوّة: أهم حاجة عندهم، أهم من الفوز.
+        Mas Gilang، ابن خالة Mbak Ayu، بيكلمك نجوكو ماديون: nemen وsek وae.
+      ar: |
+        تُسمّى ماديون «Kutha Pendekar»، مدينة المقاتلين، لكثرة مدارس البنشاك سيلات (فنّ قتال إندونيسي) فيها.
+        - perguruan = مدرسة سيلات، وpesilat = لاعب السيلات، وpendekar = البطل المتمرّس.
+        - latihan = تدريب، وjurus = حركة، وsabuk = حزام.
+        - seduluran = الأخوّة: أهم عندهم من الفوز.
+        يكلّمك Mas Gilang، ابن خالة Mbak Ayu، بنغوكو ماديون: nemen وsek وae.
+      en: |
+        Madiun is called "Kutha Pendekar", the town of fighters, because it has so many pencak silat (Indonesian martial art) schools.
+        - perguruan = silat school, pesilat = silat fighter, pendekar = master fighter, champion.
+        - latihan = practice, jurus = move, sabuk = belt.
+        - seduluran = brotherhood: what matters most to them, more than winning.
+        Mas Gilang, Mbak Ayu's cousin, talks to you in Madiun ngoko: nemen, sek and ae.
+    examples:
+      - text: Latihane saben Selasa bengi.
+        ar_eg: التمرين كل يوم تلات بالليل.
+        ar: التدريب كل ثلاثاء مساءً.
+        en: Practice is every Tuesday night.
+      - text: Mas Gilang pesilat saka perguruan gedhe.
+        ar_eg: ماس جيلانج بيلعب سيلات في مدرسة كبيرة.
+        ar: Mas Gilang لاعب سيلات من مدرسة كبيرة.
+        en: Mas Gilang is a fighter from a big school.
+      - text: Sing penting seduluran, dudu menang.
+        ar_eg: المهم الأخوّة، مش المكسب.
+        ar: المهم الأخوّة لا الفوز.
+        en: What matters is brotherhood, not winning.
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: pendekar
+        ar_eg: بطل، مقاتل كبير
+        ar: بطل، مقاتل متمرّس
+        en: master fighter
+      - text: pesilat
+        ar_eg: لاعب سيلات
+        ar: لاعب سيلات
+        en: silat fighter
+      - text: perguruan
+        ar_eg: مدرسة سيلات
+        ar: مدرسة سيلات
+        en: silat school
+      - text: latihan
+        ar_eg: تمرين
+        ar: تدريب
+        en: practice, training
+    words: [pendekar, pesilat, perguruan, latihan]
+  - id: e02
+    type: match_pairs
+    pairs:
+      - text: sabuk
+        ar_eg: حزام
+        ar: حزام
+        en: belt
+      - text: jurus
+        ar_eg: حركة (في القتال)
+        ar: حركة قتالية
+        en: move, technique
+      - text: seduluran
+        ar_eg: أخوّة
+        ar: أخوّة
+        en: brotherhood
+    words: [sabuk, jurus, seduluran]
+  - id: e03
+    type: listen
+    text: Latihane saben Selasa bengi nang perguruan.
+    question:
+      ar_eg: التمرين إمتى؟
+      ar: متى التدريب؟
+      en: When is practice?
+    options: [saben Selasa bengi, saben Setu esuk, saben Senen sore]
+    answer: 0
+    meaning:
+      ar_eg: التمرين كل تلات بالليل في المدرسة.
+      ar: التدريب كل ثلاثاء مساءً في المدرسة.
+      en: Practice is every Tuesday night at the school.
+    words: [latihan, perguruan]
+  - id: e04
+    type: fill_blank
+    sentence: Kowe wis entuk ___ kuning?
+    meaning:
+      ar_eg: إنت خدت الـ ___ الأصفر؟
+      ar: هل حصلتَ على الـ ___ الأصفر؟
+      en: Have you got the yellow ___ yet?
+    options: [sabuk, jurus, pendekar]
+    answers: [sabuk]
+    words: [sabuk, jurus, pendekar]
+    explain:
+      ar_eg: الحزام = sabuk. jurus حركة، وpendekar بطل.
+      ar: الحزام = sabuk، أما jurus فحركة، وpendekar بطل.
+      en: The belt is sabuk. jurus is a move, pendekar a master fighter.
+  - id: e05
+    type: fill_blank
+    sentence: Sing penting ___, dudu menang.
+    meaning:
+      ar_eg: المهم ___، مش المكسب.
+      ar: المهم ___ لا الفوز.
+      en: What matters is ___, not winning.
+    options: [seduluran, latihan, pesilat]
+    answers: [seduluran]
+    words: [seduluran, latihan, pesilat]
+    explain:
+      ar_eg: 'أهم حاجة عند الـ pesilat الأخوّة: seduluran.'
+      ar: 'أهم ما عند لاعبي السيلات الأخوّة: seduluran.'
+      en: 'What fighters value most is brotherhood: seduluran.'
+  - id: e06
+    type: multiple_choice
+    question: Madiun jenenge Kutha ___, akeh perguruan silat.
+    question_meaning:
+      ar_eg: ماديون اسمها مدينة الـ ___، فيها مدارس سيلات كتير.
+      ar: تُسمّى ماديون مدينة الـ ___، ففيها مدارس سيلات كثيرة.
+      en: Madiun is called the Town of ___, with many silat schools.
+    options: [Jurus, Pendekar, Pesilat]
+    answer: 1
+    explain:
+      ar_eg: Kutha Pendekar = مدينة المقاتلين، الاسم الرسمي لماديون.
+      ar: Kutha Pendekar = مدينة المقاتلين، لقب ماديون الرسمي.
+      en: Kutha Pendekar = Town of Fighters, Madiun's official nickname.
+    words: [pendekar, perguruan, pesilat, jurus]
+  - id: e07
+    type: multiple_choice
+    question: Mas Gilang nuduhake ___ anyar marang bocah-bocah.
+    question_meaning:
+      ar_eg: ماس جيلانج بيوري العيال ___ جديدة.
+      ar: يُري Mas Gilang الأطفال ___ جديدة.
+      en: Mas Gilang shows the kids a new ___.
+    options: [latihan, sabuk, jurus]
+    answer: 2
+    explain:
+      ar_eg: الحركة اللي بيوريها = jurus. sabuk حزام، وlatihan التمرين نفسه.
+      ar: الحركة التي يعرضها = jurus، أما sabuk فحزام، وlatihan التدريب نفسه.
+      en: A move he shows is a jurus. sabuk is a belt, latihan the practice itself.
+    words: [jurus, sabuk, latihan]
+  - id: e08
+    type: build_sentence
+    source:
+      ar_eg: ماس جيلانج بيلعب سيلات من مدرسة كبيرة.
+      ar: Mas Gilang لاعب سيلات من مدرسة كبيرة.
+      en: Mas Gilang is a fighter from a big school.
+    answer: Mas Gilang pesilat saka perguruan gedhe.
+    distractors: [sabuk, jurus]
+    words: [pesilat, perguruan, sabuk, jurus]
+    explain:
+      ar_eg: pesilat = لاعب السيلات، وsaka perguruan gedhe = من مدرسة كبيرة.
+      ar: pesilat = لاعب السيلات، وsaka perguruan gedhe = من مدرسة كبيرة.
+      en: pesilat = silat fighter; saka perguruan gedhe = from a big school.
+  - id: e09
+    type: translate
+    direction: from_target
+    source_text: Pendekar sejati njaga seduluran.
+    answers_meaning:
+      ar_eg: [البطل الحقيقي بيحافظ على الأخوّة, المقاتل الحقيقي بيحمي الأخوّة]
+      ar: [البطل الحقيقي يحافظ على الأخوّة, المقاتل الحقّ يصون الأخوّة]
+      en: [A true master fighter keeps the brotherhood, A real champion protects the brotherhood]
+    words: [pendekar, seduluran]
+  - id: e10
+    type: speaking
+    text: Aku pengin melu latihan, Mas.
+    meaning:
+      ar_eg: نفسي أشارك في التمرين يا ماس.
+      ar: أودّ أن أشارك في التدريب يا أخي.
+      en: I'd like to join the practice, Mas.
+    words: [latihan]
+dialogue:
+  title: Latihan silat
+  lines:
+    - speaker: Mas Gilang
+      text: Mohamed, iki perguruanku. Latihane saben Selasa bengi.
+      ar_eg: يا محمد، دي مدرستي. التمرين كل تلات بالليل.
+      ar: يا محمد، هذه مدرستي. التدريب كل ثلاثاء مساءً.
+      en: Mohamed, this is my school. Practice is every Tuesday night.
+    - speaker: Mohamed
+      text: Wah, pesilate akeh nemen, Mas!
+      ar_eg: يا خبر، اللعيبة كتير أوي يا ماس!
+      ar: يا للكثرة، اللاعبون كثيرون جدًّا يا أخي!
+      en: Wow, there are so many fighters, Mas!
+    - speaker: Mas Gilang
+      text: Iya. Madiun kan Kutha Pendekar.
+      ar_eg: آه. ماديون مدينة المقاتلين بقى.
+      ar: نعم. فماديون مدينة المقاتلين.
+      en: Yes. Madiun is the Town of Fighters, after all.
+    - speaker: Mohamed
+      text: Sabuk ireng kuwi angel, ta?
+      ar_eg: الحزام الأسود ده صعب، مش كده؟
+      ar: الحزام الأسود صعب، أليس كذلك؟
+      en: The black belt is hard, isn't it?
+    - speaker: Mas Gilang
+      text: Angel. Nanging sing penting seduluran.
+      ar_eg: صعب. بس المهم الأخوّة.
+      ar: صعب. لكن المهم الأخوّة.
+      en: Hard. But what matters is brotherhood.
+    - speaker: Mohamed
+      text: Sek, aku pengin nyoba siji jurus ae.
+      ar_eg: استنى، نفسي أجرّب حركة واحدة بس.
+      ar: انتظر، أودّ أن أجرّب حركة واحدة فقط.
+      en: Hang on, I want to try just one move.
+new_words:
+  - word: pendekar
+    pos: noun
+    ar_eg: بطل، مقاتل كبير
+    ar: بطل، مقاتل متمرّس
+    en: master fighter, champion
+  - word: pesilat
+    pos: noun
+    ar_eg: لاعب سيلات
+    ar: لاعب سيلات
+    en: silat fighter
+  - word: perguruan
+    pos: noun
+    ar_eg: مدرسة (سيلات)
+    ar: مدرسة (سيلات)
+    en: (martial arts) school
+  - word: latihan
+    pos: noun
+    ar_eg: تمرين
+    ar: تدريب
+    en: practice, training
+  - word: sabuk
+    pos: noun
+    ar_eg: حزام
+    ar: حزام
+    en: belt
+  - word: jurus
+    pos: noun
+    ar_eg: حركة قتال
+    ar: حركة قتالية
+    en: move, technique
+  - word: seduluran
+    pos: noun
+    ar_eg: أخوّة
+    ar: أخوّة
+    en: brotherhood, kinship
+review:
+  status: draft
+  verified: false

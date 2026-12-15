@@ -1,0 +1,263 @@
+schema: kabar.lesson/v1
+id: j4.u07.l07
+language: jv
+title: Ganti logat
+can_do:
+  ar_eg: تعرف إمتى تتكلم ماديون وإمتى ترجع لكلام يوجيا، وتتكلم عن اللهجة التقيلة والكلام اللي مش لايق.
+  ar: أن تعرف متى تتكلم بلهجة ماديون ومتى تعود إلى كلام يوجياكرتا، وتتحدث عن اللهجة الثقيلة والكلام غير اللائق.
+  en: Know when to speak Madiun and when to switch back to Jogja speech, and talk about a thick accent and words that sound out of place.
+slides:
+  - title: Kapan ngomong Madiun?
+    body:
+      ar_eg: |
+        بعد أسبوع في ماديون، لهجتك بقت medhok (تقيلة) ماديون! بس:
+        - مع صحابك من ماديون: nemen وae وsek وnang، ده wajar (طبيعي) وkaprah (منتشر).
+        - مع الكبار: كراما. «nemen» قدّام جدّة في الكراتون wagu (مش لايقة).
+        - مع صحابك في يوجيا: ارجع banget وwae وsik وneng.
+        nyampur = تخلط لهجتين، وده بيحصل. أهل ماديون semanak (ودودين)، ومحدش هيـ ngeyel (يجادل) معاك.
+        keprungu = بيتسمع: «لهجتك بتتسمع من بعيد!»
+      ar: |
+        بعد أسبوع في ماديون صارت لهجتك medhok (ثقيلة) ماديونية! لكن:
+        - مع أصدقائك من ماديون: nemen وae وsek وnang، وهذا wajar (طبيعي) وkaprah (شائع).
+        - مع الكبار: الكراما، فقول «nemen» أمام جدّة في الكراتون wagu (غير لائق).
+        - مع أصدقائك في يوجياكرتا: عُد إلى banget وwae وsik وneng.
+        nyampur = أن تخلط لهجتين، وهذا يحدث. وأهل ماديون semanak (ودودون)، ولن يـ ngeyel (يجادلك) أحد.
+        keprungu = يُسمَع: «لهجتك تُسمَع من بعيد!»
+      en: |
+        After a week in Madiun, your accent has gone medhok (thick) Madiun! But:
+        - with Madiun friends: nemen, ae, sek and nang are wajar (natural) and kaprah (common).
+        - with elders: krama. "nemen" in front of a grandmother at the Kraton is wagu (out of place).
+        - with friends in Jogja: go back to banget, wae, sik and neng.
+        nyampur = mixing two accents, and that happens. Madiun people are semanak (friendly), and nobody will ngeyel (argue) with you.
+        keprungu = can be heard: "Your accent can be heard from far away!"
+    examples:
+      - text: Logatmu wis medhok Madiun, lho!
+        ar_eg: لهجتك بقت ماديون تقيلة على فكرة!
+        ar: صارت لهجتك ماديونية ثقيلة!
+        en: Your accent's gone thick Madiun, you know!
+      - text: Nyampur logat kuwi wajar.
+        ar_eg: إنك تخلط اللهجات ده طبيعي.
+        ar: خلط اللهجات أمر طبيعي.
+        en: Mixing accents is natural.
+      - text: Karo simbah, ngomong nemen kuwi wagu.
+        ar_eg: مع الجدّة، إنك تقول nemen مش لايق.
+        ar: مع الجدّة، قول nemen غير لائق.
+        en: With a grandmother, saying nemen sounds out of place.
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: wagu
+        ar_eg: مش لايق، غريب
+        ar: غير لائق
+        en: awkward, out of place
+      - text: medhok
+        ar_eg: لهجة تقيلة
+        ar: لهجة ثقيلة
+        en: thick (accent)
+      - text: kaprah
+        ar_eg: منتشر، معروف
+        ar: شائع
+        en: common, usual
+      - text: nyampur
+        ar_eg: يخلط
+        ar: يخلط
+        en: mix
+    words: [wagu, medhok, kaprah, nyampur]
+  - id: e02
+    type: match_pairs
+    pairs:
+      - text: wajar
+        ar_eg: طبيعي
+        ar: طبيعي
+        en: natural, normal
+      - text: ngeyel
+        ar_eg: يجادل وراسه ناشفة
+        ar: يجادل بعناد
+        en: argue stubbornly
+      - text: semanak
+        ar_eg: ودود، بيتصاحب بسرعة
+        ar: ودود
+        en: friendly, easy-going
+      - text: keprungu
+        ar_eg: بيتسمع
+        ar: يُسمَع
+        en: can be heard
+    words: [wajar, ngeyel, semanak, keprungu]
+  - id: e03
+    type: listen
+    text: Logatmu saiki medhok Madiun, keprungu saka adoh!
+    question:
+      ar_eg: Mbak Ayu بتهزّر معاه في إيه؟
+      ar: بماذا تمازحه Mbak Ayu؟
+      en: What is Mbak Ayu teasing him about?
+    options: [لهجته بقت ماديون تقيلة, صوته واطي أوي, كلامه كله إندونيسي]
+    answer: 0
+    meaning:
+      ar_eg: لهجتك دلوقتي ماديون تقيلة، بتتسمع من بعيد!
+      ar: صارت لهجتك ماديونية ثقيلة، تُسمَع من بعيد!
+      en: Your accent is thick Madiun now, people can hear it from far away!
+    words: [medhok, keprungu]
+  - id: e04
+    type: fill_blank
+    sentence: Nyampur basa Madiun karo basa Jogja kuwi ___.
+    meaning:
+      ar_eg: إنك تخلط كلام ماديون بكلام يوجيا ده ___.
+      ar: خلط كلام ماديون بكلام يوجياكرتا أمر ___.
+      en: Mixing Madiun and Jogja speech is ___.
+    options: [wajar, wagu, ngeyel]
+    answers: [wajar]
+    words: [wajar, wagu, ngeyel, nyampur]
+    explain:
+      ar_eg: خلط اللهجات wajar (طبيعي). wagu مش لايق، وngeyel يجادل.
+      ar: خلط اللهجات wajar (طبيعي)، أما wagu فغير لائق، وngeyel الجدال بعناد.
+      en: Mixing accents is wajar (natural). wagu is 'out of place', ngeyel 'argue stubbornly'.
+  - id: e05
+    type: fill_blank
+    sentence: Wong Madiun ___, gampang dadi kanca.
+    meaning:
+      ar_eg: أهل ماديون ___، بتصاحبهم بسهولة.
+      ar: أهل ماديون ___، تصادقهم بسهولة.
+      en: Madiun people are ___, it's easy to become friends.
+    options: [medhok, semanak, kaprah]
+    answers: [semanak]
+    words: [semanak, medhok, kaprah]
+    explain:
+      ar_eg: بتصاحبهم بسهولة = semanak (ودودين).
+      ar: تصادقهم بسهولة لأنهم semanak (ودودون).
+      en: 'Easy to befriend: semanak (friendly).'
+  - id: e06
+    type: multiple_choice
+    question: Ngomong "nemen" marang simbah nang Kraton kuwi ___.
+    question_meaning:
+      ar_eg: إنك تقول «nemen» لجدّة في الكراتون ده ___.
+      ar: قول «nemen» لجدّة في الكراتون ___.
+      en: Saying "nemen" to a grandmother at the Kraton is ___.
+    options: [semanak, wajar, wagu]
+    answer: 2
+    explain:
+      ar_eg: مع الكبار كراما، فكلمة ماديون نجوكو هنا wagu (مش لايقة).
+      ar: مع الكبار الكراما، فلفظ ماديون النغوكو هنا wagu (غير لائق).
+      en: Elders get krama, so a Madiun ngoko word there is wagu (out of place).
+    words: [wagu, semanak, wajar, nemen]
+  - id: e07
+    type: multiple_choice
+    question: '"Teko" kanggo "saka" kuwi wis ___ nang Madiun.'
+    question_meaning:
+      ar_eg: «teko» بمعنى «saka» ده ___ في ماديون.
+      ar: «teko» بمعنى «saka» ___ في ماديون.
+      en: '"Teko" for "saka" is ___ in Madiun.'
+    options: [keprungu, kaprah, ngeyel]
+    answer: 1
+    explain:
+      ar_eg: kaprah = منتشر، الكل بيقوله.
+      ar: kaprah = شائع يقوله الجميع.
+      en: kaprah = common, everyone says it.
+    words: [kaprah, ngeyel, keprungu, teko]
+  - id: e08
+    type: build_sentence
+    source:
+      ar_eg: ما تجادلش يا ماس، لهجة ماديون مختلفة.
+      ar: لا تجادل يا أخي، لهجة ماديون مختلفة.
+      en: Don't argue, Mas, the Madiun accent is different.
+    answer: Aja ngeyel, Mas, logat Madiun beda.
+    distractors: [wagu, kaprah]
+    words: [ngeyel, logat, beda, wagu, kaprah]
+    explain:
+      ar_eg: aja ngeyel = ما تجادلش. logat Madiun beda = لهجة ماديون مختلفة.
+      ar: aja ngeyel = لا تجادل، وlogat Madiun beda = لهجة ماديون مختلفة.
+      en: aja ngeyel = don't argue; logat Madiun beda = the Madiun accent is different.
+  - id: e09
+    type: translate
+    direction: from_target
+    source_text: Aku nyampur logat, nanging ora apa-apa.
+    answers_meaning:
+      ar_eg: [أنا بخلط اللهجات، بس مفيش مشكلة, بلخبط بين اللهجتين، بس عادي]
+      ar: [أخلط اللهجات، لكن لا بأس, أمزج بين اللهجتين، ولا مشكلة]
+      en: ['I mix accents, but it''s fine', 'I''m mixing accents, but that''s okay']
+    words: [nyampur, logat]
+  - id: e10
+    type: speaking
+    text: Logatku saiki medhok Madiun!
+    meaning:
+      ar_eg: لهجتي دلوقتي ماديون تقيلة!
+      ar: صارت لهجتي ماديونية ثقيلة!
+      en: My accent's thick Madiun now!
+    words: [medhok, logat]
+dialogue:
+  title: Logat medhok
+  lines:
+    - speaker: Mbak Ayu
+      text: Mohamed, logatmu wis medhok Madiun, lho!
+      ar_eg: يا محمد، لهجتك بقت ماديون تقيلة على فكرة!
+      ar: يا محمد، صارت لهجتك ماديونية ثقيلة!
+      en: Mohamed, your accent's gone thick Madiun!
+    - speaker: Mohamed
+      text: Masa? Aku mung ngomong nemen karo ae.
+      ar_eg: بجد؟ أنا بقول nemen وae بس.
+      ar: حقًّا؟ أنا أقول nemen وae فقط.
+      en: Really? I only say nemen and ae.
+    - speaker: Mbak Ayu
+      text: Wajar. Wong Madiun semanak, dadi kowe melu.
+      ar_eg: طبيعي. أهل ماديون ودودين، فإنت مشيت معاهم.
+      ar: طبيعي. أهل ماديون ودودون، فجاريتهم.
+      en: That's natural. Madiun people are friendly, so you go along with them.
+    - speaker: Mohamed
+      text: Nanging nang Jogja keprungu wagu, ta?
+      ar_eg: بس في يوجيا هتبان مش لايقة، مش كده؟
+      ar: لكنها تبدو غير لائقة في يوجياكرتا، أليس كذلك؟
+      en: But in Jogja it would sound out of place, wouldn't it?
+    - speaker: Mbak Ayu
+      text: Rada. Karo kanca Jogja, ngomong banget karo wae.
+      ar_eg: شوية. مع صحابك في يوجيا، قول banget وwae.
+      ar: قليلًا. مع أصدقائك في يوجياكرتا قل banget وwae.
+      en: A bit. With Jogja friends, say banget and wae.
+    - speaker: Mohamed
+      text: Siap, Mbak. Aku ora ngeyel.
+      ar_eg: تمام يا مباك. مش هجادل.
+      ar: حاضر يا أختي. لن أجادل.
+      en: Got it, Mbak. I won't argue.
+new_words:
+  - word: wagu
+    pos: adjective
+    ar_eg: مش لايق، غريب
+    ar: غير لائق
+    en: awkward, out of place
+  - word: medhok
+    pos: adjective
+    ar_eg: (لهجة) تقيلة
+    ar: (لهجة) ثقيلة
+    en: thick (of an accent)
+  - word: kaprah
+    pos: adjective
+    ar_eg: منتشر، معروف
+    ar: شائع
+    en: common, usual
+  - word: nyampur
+    pos: verb
+    ar_eg: يخلط
+    ar: يخلط
+    en: mix
+  - word: wajar
+    pos: adjective
+    ar_eg: طبيعي
+    ar: طبيعي
+    en: natural, normal
+  - word: ngeyel
+    pos: verb
+    ar_eg: يجادل وراسه ناشفة
+    ar: يجادل بعناد
+    en: argue stubbornly
+  - word: semanak
+    pos: adjective
+    ar_eg: ودود
+    ar: ودود
+    en: friendly, easy-going
+  - word: keprungu
+    pos: verb
+    ar_eg: بيتسمع
+    ar: يُسمَع
+    en: can be heard
+review:
+  status: draft
+  verified: false

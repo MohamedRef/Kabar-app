@@ -1,0 +1,167 @@
+schema: kabar.lesson/v1
+id: j4.u07.l11
+language: jv
+title: Crita sepur
+can_do:
+  ar_eg: 'تحكي رحلتك من يوجيا لماديون: القطر والمحطة والبيت والسهرة في الميدان.'
+  ar: 'أن تحكي رحلتك من يوجياكرتا إلى ماديون: القطار والمحطة والبيت والسهرة في الساحة.'
+  en: 'Tell the story of your trip from Jogja to Madiun: the train, the station, the house and the night at the square.'
+exercises:
+  - id: e01
+    type: listen
+    text: Aku munggah sepur nang Tugu, gerbong telu, jam pitu esuk.
+    question:
+      ar_eg: ركب الساعة كام؟
+      ar: في أي ساعة ركب؟
+      en: What time did he get on?
+    options: [jam pitu esuk, jam pitu bengi, jam sanga bengi]
+    answer: 0
+    meaning:
+      ar_eg: ركبت القطر من محطة توجو، العربية تلاتة، الساعة سبعة الصبح.
+      ar: ركبت القطار من محطة توغو، العربة الثالثة، في السابعة صباحًا.
+      en: I got on the train at Tugu, carriage three, at seven in the morning.
+    words: [nang, gerbong]
+  - id: e02
+    type: multiple_choice
+    question: Tekan Madiun, Mbak Ayu wis ngenteni nang peron.
+    question_meaning:
+      ar_eg: مين كان مستني على الرصيف؟
+      ar: من كان ينتظر على الرصيف؟
+      en: Who was waiting on the platform?
+    options: [Mas Gilang, Mbak Ayu, Ibune Mbak Ayu]
+    answer: 1
+    explain:
+      ar_eg: Mbak Ayu wis ngenteni = Mbak Ayu كانت مستنية.
+      ar: Mbak Ayu wis ngenteni = كانت Mbak Ayu تنتظر.
+      en: Mbak Ayu wis ngenteni = Mbak Ayu was waiting.
+    words: [peron]
+  - id: e03
+    type: multiple_choice
+    question: Bengine aku ngeteh nang alun-alun, akeh jingklong!
+    question_meaning:
+      ar_eg: إيه اللي ضايقه في الميدان؟
+      ar: ما الذي أزعجه في الساحة؟
+      en: What bothered him at the square?
+    options: [Swarane gamelan., Akeh lemut., Teh adhem.]
+    answer: 1
+    explain:
+      ar_eg: jingklong = lemut (ناموس).
+      ar: jingklong = lemut (بعوض).
+      en: jingklong = lemut (mosquitoes).
+    words: [jingklong, ngeteh]
+  - id: e04
+    type: fill_blank
+    sentence: Omahe Mbak Ayu ___ nemen, ana kipase.
+    meaning:
+      ar_eg: بيت مباك أيو ___ أوي، فيه مروحة.
+      ar: بيت Mbak Ayu ___ جدًّا، فيه مروحة.
+      en: Mbak Ayu's house is really ___, there's a fan.
+    options: [kepenak, medhok, wagu]
+    answers: [kepenak]
+    words: [kepenak, kipas, nemen]
+    explain:
+      ar_eg: فيه مروحة، يبقى البيت kepenak (مريح).
+      ar: فيه مروحة، فالبيت kepenak (مريح).
+      en: There's a fan, so the house is kepenak (comfortable).
+  - id: e05
+    type: fill_blank
+    sentence: Esuk-esuk aku tangi krungu ___ subuh.
+    meaning:
+      ar_eg: الصبح بدري صحيت على ___ الفجر.
+      ar: استيقظت باكرًا على ___ الفجر.
+      en: Early in the morning I woke to the dawn ___.
+    options: [adzan, guyonan, swara]
+    answers: [adzan]
+    words: [adzan, guyonan, swara]
+    explain:
+      ar_eg: 'الصحيان على الأدان: adzan subuh.'
+      ar: 'الاستيقاظ على الأذان: adzan subuh.'
+      en: 'Waking to the call to prayer: adzan subuh.'
+  - id: e06
+    type: build_sentence
+    source:
+      ar_eg: أنا أشتريت كرتونتين بريم للهدية.
+      ar: اشتريت صندوقين من البريم هدية.
+      en: I bought two boxes of brem as gifts.
+    answer: Aku tuku brem rong kardus kanggo oleh-oleh.
+    distractors: [kerupuk, gorengan]
+    words: [kardus, brem, kerupuk, gorengan]
+    explain:
+      ar_eg: rong kardus = كرتونتين. kanggo oleh-oleh = للهدية.
+      ar: rong kardus = صندوقان، وkanggo oleh-oleh = هديةً.
+      en: rong kardus = two boxes; kanggo oleh-oleh = as gifts.
+  - id: e07
+    type: translate
+    direction: from_target
+    source_text: Mas Gilang pesilat, latihane saben Selasa bengi.
+    answers_meaning:
+      ar_eg: [ماس جيلانج بيلعب سيلات، وتمرينه كل تلات بالليل, ماس جيلانج لاعب سيلات وبيتمرّن كل تلات بالليل]
+      ar: [Mas Gilang لاعب سيلات، وتدريبه كل ثلاثاء مساءً, Mas Gilang لاعب سيلات يتدرّب كل ثلاثاء ليلًا]
+      en: [Mas Gilang is a silat fighter; he practises every Tuesday night, Mas Gilang does silat; practice is every Tuesday night]
+    words: [pesilat, latihan]
+  - id: e08
+    type: translate
+    direction: to_target
+    source_meaning:
+      ar_eg: ماديون مدينة ودودة، وأنا عايز أرجع.
+      ar: ماديون مدينة ودودة، وأريد أن أعود.
+      en: Madiun is a friendly town, and I want to come back.
+    answers:
+      - Madiun kutha sing semanak, aku pengin bali.
+      - Madiun kuthane semanak, aku pengin bali.
+      - Madiun kutha sing semanak, aku pengin mrene maneh.
+      - Madiun kuthane semanak, aku pengin mrene maneh.
+    words: [semanak]
+  - id: e09
+    type: dictation
+    text: Dhek wingi aku nang Madiun.
+    meaning:
+      ar_eg: امبارح كنت في ماديون.
+      ar: كنت في ماديون أمس.
+      en: Yesterday I was in Madiun.
+    words: [dhek, nang]
+  - id: e10
+    type: speaking
+    text: Madiun semanak nemen, aku pengin bali!
+    meaning:
+      ar_eg: ماديون ودودة أوي، نفسي أرجعلها!
+      ar: ماديون ودودة جدًّا، أودّ أن أعود إليها!
+      en: Madiun is so friendly, I want to go back!
+    words: [semanak, nemen]
+dialogue:
+  title: Mulih nang Jogja
+  lines:
+    - speaker: Mas Dimas
+      text: Piye Madiun, Mohamed?
+      ar_eg: ماديون كانت عاملة إزاي يا محمد؟
+      ar: كيف كانت ماديون يا محمد؟
+      en: How was Madiun, Mohamed?
+    - speaker: Mohamed
+      text: Enak nem... eh, enak banget, Mas!
+      ar_eg: حلوة أوي... قصدي حلوة جدًا يا ماس!
+      ar: جميلة جدًّا... أقصد جميلة للغاية يا أخي!
+      en: Really goo... er, really good, Mas!
+    - speaker: Mas Dimas
+      text: Hahaha, logatmu nyampur!
+      ar_eg: ههههه، لهجتك مخلوطة!
+      ar: ههههه، لهجتك مختلطة!
+      en: Hahaha, your accent's all mixed up!
+    - speaker: Mohamed
+      text: Wajar, ta? Seminggu nang Madiun.
+      ar_eg: طبيعي، مش كده؟ أسبوع في ماديون.
+      ar: طبيعي، أليس كذلك؟ أسبوع في ماديون.
+      en: That's natural, isn't it? A week in Madiun.
+    - speaker: Mas Dimas
+      text: Wajar. Nggawa brem ora?
+      ar_eg: طبيعي. جبت بريم؟
+      ar: طبيعي. هل أحضرت البريم؟
+      en: Natural. Did you bring brem?
+    - speaker: Mohamed
+      text: Nggawa, Mas. Siji kardus kanggo kowe.
+      ar_eg: جبت يا ماس. كرتونة ليك.
+      ar: أحضرت يا أخي. صندوق لك.
+      en: I did, Mas. One box is for you.
+new_words: []
+review:
+  status: draft
+  verified: false

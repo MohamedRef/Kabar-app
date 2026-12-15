@@ -79,6 +79,8 @@ Chat spellings (piro, opo, ora → gk) are fine. They are how people type in Jog
 
 Madiun-specific everyday words can be added. Mark each one **unverified** until it has been checked against a source. Never use a Madiun word that contradicts the Jogja standard.
 
+Update (Mohamed, 2026-12-02): unit **j4.u07 «Omongan Madiun»** teaches nang, teko, sek, nemen and ae (with panggah, lagek, jingklong) as Madiun everyday ngoko to *say* with Madiun friends, while elders get krama and Jogja friends get neng, saka, sik, banget, wae. Each lesson that uses them has an `allow:` line in the dialect guard. gak, onok, koen and the other Surabaya forms stay out. Unit **j5.u07** (krama madya, sampeyan = madya) is next.
+
 ## 4. Level work (owners)
 
 - **J1 (owner: J1–J2 thread):** relocate u01–u07 to Jogja. Rewrite **u05 "Arek Suroboyo"** as a casual Jogja ngoko unit, e.g. "Piye, cah?". It teaches karo, nganti, mung, neng, mengko, mau, nongkrong, yen, banget, kakehan, ngapura in place of the Arek set. Also j1.u02.l04 "arek" → bocah, and the Arek particles across u03–u07. Update the J1 titles in `curriculum/javanese.yaml`: level title, u01 "Piye kabare, Mas?", u04 "Sik, tak lapor", u05.

@@ -1,0 +1,257 @@
+schema: kabar.lesson/v1
+id: j4.u07.l06
+language: jv
+title: Nginep nang omahe Mbak Ayu
+can_do:
+  ar_eg: 'تبات عند عيلة Mbak Ayu: البلكونة والحوش والمروحة، وتلبس الصندل والسارونج، وتصحى على الأدان.'
+  ar: 'أن تبيت عند عائلة Mbak Ayu: الشرفة والساحة والمروحة، وتلبس الصندل والسارونغ، وتستيقظ على الأذان.'
+  en: 'Stay the night with Mbak Ayu''s family: the veranda, the yard and the fan, sandals and a sarong, and waking to the call to prayer.'
+slides:
+  - title: Omah nang Madiun
+    body:
+      ar_eg: |
+        بيت Mbak Ayu في ماديون:
+        - teras = البلكونة / المدخل المسقوف، latar = الحوش قدّام البيت.
+        - sandal = صندل: بتقلعه في الـ teras قبل ما تدخل.
+        - kipas = مروحة، علشان ماديون حر. kepenak = مريح.
+        - sarung = سارونج، بتلبسه للصلاة. adzan = الأدان.
+        مامة Mbak Ayu بتكلمك كراما (هي كبيرة)، وإنت ترد كراما. ومع Mbak Ayu نجوكو ماديون.
+      ar: |
+        بيت Mbak Ayu في ماديون:
+        - teras = الشرفة / المدخل المسقوف، وlatar = الساحة أمام البيت.
+        - sandal = صندل تخلعه في الـ teras قبل الدخول.
+        - kipas = مروحة، لأن ماديون حارّة، وkepenak = مريح.
+        - sarung = السارونغ تلبسه للصلاة، وadzan = الأذان.
+        تكلّمك أمّ Mbak Ayu بالكراما (فهي كبيرة) وتردّ بالكراما، ومع Mbak Ayu نغوكو ماديون.
+      en: |
+        Mbak Ayu's house in Madiun:
+        - teras = veranda, latar = the yard in front of the house.
+        - sandal = sandals: you leave them on the teras before going in.
+        - kipas = fan, because Madiun is hot. kepenak = comfortable.
+        - sarung = sarong, worn for prayer. adzan = the call to prayer.
+        Mbak Ayu's mother speaks krama to you (she's older), and you answer in krama. With Mbak Ayu, Madiun ngoko.
+    examples:
+      - text: Sandale nang teras ae, Mohamed.
+        ar_eg: الصندل في البلكونة وخلاص يا محمد.
+        ar: اترك الصندل في الشرفة يا محمد.
+        en: Just leave your sandals on the veranda, Mohamed.
+      - text: Kamare ana kipase, kepenak.
+        ar_eg: الأوضة فيها مروحة، مريحة.
+        ar: في الغرفة مروحة، مريحة.
+        en: The room has a fan, it's comfortable.
+      - text: Esuk-esuk krungu adzan saka masjid.
+        ar_eg: الصبح بدري بتسمع الأدان من الجامع.
+        ar: تسمع الأذان من المسجد في الصباح الباكر.
+        en: Early in the morning you hear the call to prayer from the mosque.
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: teras
+        ar_eg: بلكونة، مدخل مسقوف
+        ar: شرفة
+        en: veranda
+      - text: latar
+        ar_eg: حوش
+        ar: ساحة الدار
+        en: yard
+      - text: kipas
+        ar_eg: مروحة
+        ar: مروحة
+        en: fan
+      - text: sarung
+        ar_eg: سارونج
+        ar: سارونغ (إزار)
+        en: sarong
+    words: [teras, latar, kipas, sarung]
+  - id: e02
+    type: match_pairs
+    pairs:
+      - text: sandal
+        ar_eg: صندل
+        ar: صندل
+        en: sandals
+      - text: kepenak
+        ar_eg: مريح
+        ar: مريح
+        en: comfortable
+      - text: adzan
+        ar_eg: أدان
+        ar: أذان
+        en: call to prayer
+    words: [sandal, kepenak, adzan]
+  - id: e03
+    type: listen
+    text: Yen sumuk, kipase nang kamar ngarep, Mas.
+    question:
+      ar_eg: المروحة فين؟
+      ar: أين المروحة؟
+      en: Where is the fan?
+    options: [nang kamar ngarep, nang teras ngarep omah, nang latar mburi omah]
+    answer: 0
+    meaning:
+      ar_eg: لو حرّان، المروحة في الأوضة اللي قدّام يا ماس.
+      ar: إن شعرت بالحرّ فالمروحة في الغرفة الأمامية يا أخي.
+      en: If you're hot, the fan is in the front room, Mas.
+    words: [kipas, teras, latar]
+  - id: e04
+    type: fill_blank
+    sentence: Sandale dicopot nang ___ sek.
+    meaning:
+      ar_eg: الصندل يتقلع في الـ ___ الأول.
+      ar: يُخلع الصندل في الـ ___ أولًا.
+      en: Take your sandals off on the ___ first.
+    options: [teras, kipas, sarung]
+    answers: [teras]
+    words: [sandal, teras, kipas, sarung]
+    explain:
+      ar_eg: 'الصندل بيتقلع برّه في البلكونة: teras.'
+      ar: 'يُخلع الصندل خارجًا في الشرفة: teras.'
+      en: 'Sandals come off outside, on the veranda: teras.'
+  - id: e05
+    type: fill_blank
+    sentence: Esuk-esuk krungu ___ saka masjid.
+    meaning:
+      ar_eg: الصبح بدري بتسمع ___ من الجامع.
+      ar: تسمع ___ من المسجد في الصباح الباكر.
+      en: Early in the morning you hear the ___ from the mosque.
+    options: [adzan, kipas, sandal]
+    answers: [adzan]
+    words: [adzan, kipas, sandal]
+    explain:
+      ar_eg: اللي بيتسمع من الجامع = الأدان، adzan.
+      ar: ما يُسمع من المسجد = الأذان، adzan.
+      en: What you hear from the mosque is the adzan.
+  - id: e06
+    type: multiple_choice
+    question: Turu nang kene ___ ta, Mas?
+    question_meaning:
+      ar_eg: النوم هنا ___، مش كده يا ماس؟
+      ar: النوم هنا ___، أليس كذلك يا أخي؟
+      en: Sleeping here is ___, isn't it, Mas?
+    options: [latar, kepenak, teras]
+    answer: 1
+    explain:
+      ar_eg: kepenak = مريح. latar حوش وteras بلكونة، دول أماكن.
+      ar: kepenak = مريح، أما latar وteras فمكانان.
+      en: kepenak = comfortable. latar and teras are places.
+    words: [kepenak, latar, teras]
+  - id: e07
+    type: multiple_choice
+    question: Bapak lagek nyapu latar.
+    question_meaning:
+      ar_eg: بابا بيعمل إيه؟
+      ar: ماذا يفعل الأب؟
+      en: What is Dad doing?
+    options: [بيلبس الصندل في البلكونة, بيكنس الحوش, بيقعد تحت المروحة]
+    answer: 1
+    explain:
+      ar_eg: nyapu latar = بيكنس الحوش. lagek = lagi (دلوقتي).
+      ar: nyapu latar = يكنس الساحة، وlagek = lagi (الآن).
+      en: nyapu latar = sweeping the yard. lagek = lagi (right now).
+    words: [latar, sandal, teras]
+  - id: e08
+    type: build_sentence
+    source:
+      ar_eg: هلبس سارونج للجامع.
+      ar: سألبس السارونغ إلى المسجد.
+      en: I'll wear a sarong to the mosque.
+    answer: Aku nganggo sarung nang masjid.
+    distractors: [kipas, latar]
+    words: [sarung, kipas, latar]
+    explain:
+      ar_eg: nganggo sarung = يلبس سارونج. nang masjid = للجامع.
+      ar: nganggo sarung = يلبس السارونغ، وnang masjid = إلى المسجد.
+      en: nganggo sarung = wear a sarong; nang masjid = to the mosque.
+  - id: e09
+    type: translate
+    direction: from_target
+    source_text: Omahe Mbak Ayu kepenak nemen, ana teras lan latar.
+    answers_meaning:
+      ar_eg: [بيت مباك أيو مريح أوي، فيه بلكونة وحوش, بيت Mbak Ayu مريح جدًا، وفيه بلكونة وحوش]
+      ar: [بيت Mbak Ayu مريح جدًّا، فيه شرفة وساحة, بيت Mbak Ayu مريح للغاية، وله شرفة وساحة]
+      en: ['Mbak Ayu''s house is really comfortable, with a veranda and a yard', 'Mbak Ayu''s home is very comfortable; it has a veranda and a yard']
+    words: [kepenak, teras, latar]
+  - id: e10
+    type: speaking
+    text: Wis adzan subuh, ayo tangi.
+    meaning:
+      ar_eg: أدان الفجر أدّن، يلا اصحى.
+      ar: أُذّن للفجر، هيا انهض.
+      en: That's the dawn call to prayer, let's get up.
+    words: [adzan]
+dialogue:
+  title: Kula nuwun
+  lines:
+    - speaker: Ibu
+      text: Mangga, Nak Mohamed, mlebet. Sandalipun wonten teras kemawon.
+      ar_eg: اتفضل يا محمد يا ابني، ادخل. الصندل سيبه في البلكونة.
+      ar: تفضّل يا بني محمد، ادخل. اترك الصندل في الشرفة.
+      en: Come in, Mohamed. Just leave your sandals on the veranda.
+    - speaker: Mohamed
+      text: Inggih, Bu. Matur nuwun.
+      ar_eg: حاضر يا طنط. متشكر.
+      ar: حسنًا يا سيدتي. شكرًا.
+      en: Yes, ma'am. Thank you.
+    - speaker: Mbak Ayu
+      text: Mohamed, kamarmu nang ngarep. Ana kipase, ora sumuk.
+      ar_eg: يا محمد، أوضتك اللي قدّام. فيها مروحة، مش حر.
+      ar: يا محمد، غرفتك في الأمام. فيها مروحة، فلن تشعر بالحر.
+      en: Mohamed, your room's at the front. It has a fan, so it's not stuffy.
+    - speaker: Mohamed
+      text: Wah, kepenak nemen, Mbak.
+      ar_eg: الله، مريحة أوي يا مباك.
+      ar: رائع، مريحة جدًّا يا أختي.
+      en: Oh, it's really comfortable, Mbak.
+    - speaker: Mbak Ayu
+      text: Sesuk esuk krungu adzan saka masjid cedhak latar.
+      ar_eg: بكرة الصبح هتسمع الأدان من الجامع اللي جنب الحوش.
+      ar: ستسمع غدًا صباحًا الأذان من المسجد قرب الساحة.
+      en: Tomorrow morning you'll hear the call to prayer from the mosque by the yard.
+    - speaker: Mohamed
+      text: Ora apa-apa. Aku nggawa sarung, arep melu.
+      ar_eg: مفيش مشكلة. أنا جايب سارونج، وهروح أصلي.
+      ar: لا بأس. أحضرتُ سارونغًا وسأشارك.
+      en: That's fine. I've brought a sarong, I'll join in.
+new_words:
+  - word: teras
+    pos: noun
+    ar_eg: بلكونة، مدخل مسقوف
+    ar: شرفة
+    en: veranda
+  - word: latar
+    pos: noun
+    ar_eg: حوش (≠ الإندونيسية latar = خلفية)
+    ar: ساحة الدار (≠ الإندونيسية latar = خلفية)
+    en: yard (in front of a house) (≠ Indonesian latar "setting, background")
+    false_friend: latar
+  - word: kipas
+    pos: noun
+    ar_eg: مروحة
+    ar: مروحة
+    en: fan
+  - word: sarung
+    pos: noun
+    ar_eg: سارونج
+    ar: سارونغ (إزار)
+    en: sarong
+  - word: sandal
+    pos: noun
+    ar_eg: صندل
+    ar: صندل
+    en: sandals
+  - word: kepenak
+    pos: adjective
+    ar_eg: مريح
+    ar: مريح
+    en: comfortable
+  - word: adzan
+    pos: noun
+    arabic: أذان
+    bridge: azan
+    ar_eg: أدان
+    ar: أذان
+    en: call to prayer
+review:
+  status: draft
+  verified: false

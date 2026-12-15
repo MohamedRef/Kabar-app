@@ -1,0 +1,264 @@
+schema: kabar.lesson/v1
+id: j4.u07.l01
+language: jv
+title: Teko Jogja, nang Madiun
+can_do:
+  ar_eg: تنزل من القطر في ماديون، وتقول إنت جاي منين ورايح فين بكلام ماديون.
+  ar: أن تنزل من القطار في ماديون وتقول من أين جئت وإلى أين تذهب بكلام ماديون.
+  en: Get off the train in Madiun and say where you're from and where you're going, the Madiun way.
+slides:
+  - title: nang, teko, sek
+    body:
+      ar_eg: |
+        القطر من يوجيا وصل ماديون، وMbak Ayu مستنياك على الرصيف. هنا صحابك بيقولوا:
+        - nang = neng (لـ / في): «Aku nang peron loro.»
+        - teko = saka (من): «Aku teko Jogja.» وكمان teko = teka (جه).
+        - sek = sik / dhisik (الأول، استنى): «Ngenteni sek, ya.»
+        ماديون بتقول ora وana وkowe زي يوجيا. gak وonok وkoen دي سورابايا، مش هنا.
+        مع صحابك من ماديون قول nang وteko وsek. ومع الكبار كراما زي ما اتعلمت.
+      ar: |
+        وصل القطار من يوجياكرتا إلى ماديون، وMbak Ayu تنتظرك على الرصيف. هنا يقول أصدقاؤك:
+        - nang = neng (إلى / في): «Aku nang peron loro.»
+        - teko = saka (من): «Aku teko Jogja.» وteko أيضًا = teka (جاء).
+        - sek = sik / dhisik (أولًا، انتظر): «Ngenteni sek, ya.»
+        تقول ماديون ora وana وkowe كيوجياكرتا، أما gak وonok وkoen فمن سورابايا لا من هنا.
+        قل nang وteko وsek مع أصدقائك من ماديون، وتكلّم مع الكبار بالكراما كما تعلّمت.
+      en: |
+        The train from Jogja has reached Madiun, and Mbak Ayu is waiting on the platform. Here your friends say:
+        - nang = neng (to / at): "Aku nang peron loro."
+        - teko = saka (from): "Aku teko Jogja." teko is also teka (came).
+        - sek = sik / dhisik (first, hang on): "Ngenteni sek, ya."
+        Madiun says ora, ana and kowe, like Jogja. gak, onok and koen are Surabaya, not here.
+        With Madiun friends, say nang, teko and sek. With elders, krama as you learned.
+    grammar: jv.dialect.madiun-ngoko
+    examples:
+      - text: Aku teko Jogja, Mbak.
+        ar_eg: 'أنا جاي من يوجيا يا مباك. (يوجيا: saka Jogja)'
+        ar: 'أنا قادم من يوجياكرتا يا أختي. (يوجياكرتا: saka Jogja)'
+        en: 'I''ve come from Jogja, Mbak. (Jogja: saka Jogja)'
+      - text: Aku ngenteni nang peron loro.
+        ar_eg: 'أنا مستنية على رصيف اتنين. (يوجيا: neng peron)'
+        ar: 'أنا أنتظر على الرصيف الثاني. (يوجياكرتا: neng peron)'
+        en: 'I''m waiting on platform two. (Jogja: neng peron)'
+      - text: Sek, kopore abot.
+        ar_eg: 'استنى، الشنطة تقيلة. (يوجيا: sik)'
+        ar: 'انتظر، الحقيبة ثقيلة. (يوجياكرتا: sik)'
+        en: 'Hang on, the suitcase is heavy. (Jogja: sik)'
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: nang
+        ar_eg: لـ / في (ماديون)
+        ar: إلى / في (ماديون)
+        en: to / at (Madiun)
+      - text: teko
+        ar_eg: من (ماديون)
+        ar: من (ماديون)
+        en: from (Madiun)
+      - text: sek
+        ar_eg: الأول، استنى (ماديون)
+        ar: أولًا، انتظر (ماديون)
+        en: first, hang on (Madiun)
+      - text: peron
+        ar_eg: رصيف المحطة
+        ar: رصيف المحطة
+        en: platform
+    words: [nang, teko, sek, peron]
+  - id: e02
+    type: match_pairs
+    pairs:
+      - text: gerbong
+        ar_eg: عربية القطر
+        ar: عربة القطار
+        en: train carriage
+      - text: kopor
+        ar_eg: شنطة سفر
+        ar: حقيبة سفر
+        en: suitcase
+      - text: methuk
+        ar_eg: يستقبل حد جاي
+        ar: يستقبل قادمًا
+        en: pick someone up, meet
+      - text: nyusul
+        ar_eg: يحصّل / ييجي بعدين
+        ar: يلحق / يأتي لاحقًا
+        en: follow on, catch up
+    words: [gerbong, kopor, methuk, nyusul]
+  - id: e03
+    type: listen
+    text: Mohamed, aku ngenteni nang peron loro, cedhak gerbong lima.
+    question:
+      ar_eg: Mbak Ayu مستنياه فين؟
+      ar: أين تنتظره Mbak Ayu؟
+      en: Where is Mbak Ayu waiting?
+    options: [nang peron loro, nang gerbong loro, nang peron sepuluh]
+    answer: 0
+    meaning:
+      ar_eg: يا محمد، أنا مستنياك على رصيف اتنين، جنب العربية خمسة.
+      ar: يا محمد، أنتظرك على الرصيف الثاني قرب العربة الخامسة.
+      en: Mohamed, I'm waiting on platform two, near carriage five.
+    words: [nang, peron, gerbong]
+  - id: e04
+    type: fill_blank
+    sentence: Aku ___ Jogja, Mbak. Sepure telat sithik.
+    meaning:
+      ar_eg: أنا ___ يوجيا يا مباك. القطر اتأخر شوية.
+      ar: أنا ___ يوجياكرتا يا أختي. تأخّر القطار قليلًا.
+      en: I'm ___ Jogja, Mbak. The train was a bit late.
+    options: [teko, nang, sek]
+    answers: [teko]
+    words: [teko, nang, sek]
+    explain:
+      ar_eg: «جاي من» يوجيا = teko (= saka). nang = لـ، وsek = الأول.
+      ar: «قادم من» يوجياكرتا = teko (= saka)، أما nang فإلى، وsek أولًا.
+      en: '''From'' Jogja is teko (= saka). nang is ''to'', sek is ''first''.'
+  - id: e05
+    type: fill_blank
+    sentence: Mbak Ayu arep ___ aku nang stasiun.
+    meaning:
+      ar_eg: Mbak Ayu هتـ ___ ني في المحطة.
+      ar: ستـ ___ ني Mbak Ayu في المحطة.
+      en: Mbak Ayu is going to ___ me at the station.
+    options: [methuk, nyusul, kopor]
+    answers: [methuk]
+    words: [methuk, nyusul, kopor]
+    explain:
+      ar_eg: تستقبل حد جاي = methuk. nyusul يعني ييجي بعدين، وkopor شنطة.
+      ar: استقبال القادم = methuk، أما nyusul فاللحاق لاحقًا، وkopor حقيبة.
+      en: Meeting someone who arrives is methuk. nyusul is 'come along later', kopor a suitcase.
+  - id: e06
+    type: multiple_choice
+    question: Ngenteni sek, ya. Kancaku nyusul.
+    question_meaning:
+      ar_eg: Mbak Ayu بتقول إيه عن صاحبها؟
+      ar: ماذا تقول Mbak Ayu عن صديقها؟
+      en: What does Mbak Ayu say about her friend?
+    options: [Kancane teka mengko., Kancane wis nang peron., Kancane wis mulih.]
+    answer: 0
+    explain:
+      ar_eg: nyusul = ييجي بعدين ويحصّلنا. عشان كده «استنى شوية».
+      ar: nyusul = يأتي لاحقًا فيلحق بنا، ولذلك «انتظر قليلًا».
+      en: nyusul means coming along later to catch up, hence 'wait a moment'.
+    words: [nyusul, sek, peron]
+  - id: e07
+    type: multiple_choice
+    question: Aku arep nang peron.
+    question_meaning:
+      ar_eg: قولها بكلام يوجيا.
+      ar: قلها بكلام يوجياكرتا.
+      en: Say it the Jogja way.
+    options: [Aku arep neng peron., Aku arep saka peron., Aku arep sik peron.]
+    answer: 0
+    explain:
+      ar_eg: nang = neng (لـ). saka = teko (من)، وsik = sek (الأول).
+      ar: nang = neng (إلى)، أما saka فتقابل teko (من)، وsik تقابل sek (أولًا).
+      en: nang is neng ('to'). saka matches teko ('from'), sik matches sek ('first').
+    words: [nang, peron, teko, sek]
+  - id: e08
+    type: build_sentence
+    source:
+      ar_eg: استنى، أنا هشيل الشنطة بنفسي.
+      ar: انتظر، سأحمل الحقيبة بنفسي.
+      en: Hang on, I'll carry the suitcase myself.
+    answer: Sek, kopore tak gawa dhewe.
+    distractors: [nang, peron]
+    words: [sek, kopor, nang, peron]
+    explain:
+      ar_eg: sek في الأول = «استنى». tak gawa = هشيلها أنا.
+      ar: sek في البداية = «انتظر»، وtak gawa = سأحملها أنا.
+      en: 'sek opens the sentence: ''hang on''. tak gawa = I''ll carry it.'
+  - id: e09
+    type: translate
+    direction: from_target
+    source_text: Mbak Ayu methuk aku nang stasiun Madiun.
+    answers_meaning:
+      ar_eg: [مباك أيو استقبلتني في محطة ماديون, Mbak Ayu جت تاخدني من محطة ماديون]
+      ar: [استقبلتني Mbak Ayu في محطة ماديون, جاءت Mbak Ayu لتستقبلني في محطة ماديون]
+      en: [Mbak Ayu picked me up at Madiun station, Mbak Ayu met me at Madiun station]
+    words: [methuk, nang]
+  - id: e10
+    type: speaking
+    text: Aku teko Jogja, Mbak. Gerbong telu.
+    meaning:
+      ar_eg: أنا جاي من يوجيا يا مباك. العربية تلاتة.
+      ar: أنا قادم من يوجياكرتا يا أختي. العربة الثالثة.
+      en: I've come from Jogja, Mbak. Carriage three.
+    words: [teko, gerbong]
+dialogue:
+  title: Ing Stasiun Madiun
+  lines:
+    - speaker: Mbak Ayu
+      text: Mohamed! Aku nang kene, cedhak peron loro!
+      ar_eg: يا محمد! أنا هنا، جنب رصيف اتنين!
+      ar: يا محمد! أنا هنا قرب الرصيف الثاني!
+      en: Mohamed! I'm over here, near platform two!
+    - speaker: Mohamed
+      text: Mbak Ayu! Suwun wis methuk aku.
+      ar_eg: مباك أيو! متشكر إنك جيتي تستقبليني.
+      ar: Mbak Ayu! شكرًا لأنك جئتِ لاستقبالي.
+      en: Mbak Ayu! Thanks for picking me up.
+    - speaker: Mbak Ayu
+      text: Kowe teko Jogja jam pira?
+      ar_eg: إنت مشيت من يوجيا الساعة كام؟
+      ar: في أي ساعة غادرت يوجياكرتا؟
+      en: What time did you leave Jogja?
+    - speaker: Mohamed
+      text: Jam pitu, Mbak. Koporku abot, lho.
+      ar_eg: الساعة سبعة يا مباك. شنطتي تقيلة على فكرة.
+      ar: في السابعة يا أختي. حقيبتي ثقيلة.
+      en: At seven, Mbak. My suitcase is heavy, mind.
+    - speaker: Mbak Ayu
+      text: Sek, tak gawakne. Adhiku nyusul nggawa montor.
+      ar_eg: استنى، هشيلهالك. أخويا الصغير جاي ورانا بالعربية.
+      ar: انتظر، سأحملها عنك. أخي الصغير سيلحق بنا بالسيارة.
+      en: Hang on, I'll carry it for you. My little brother's following with the car.
+    - speaker: Mohamed
+      text: Wah, Madiun panas, ya, Mbak!
+      ar_eg: يا ساتر، ماديون حر يا مباك!
+      ar: يا للحرّ في ماديون يا أختي!
+      en: Wow, Madiun is hot, Mbak!
+new_words:
+  - word: nang
+    pos: preposition
+    ar_eg: لـ، في (ماديون؛ يوجيا neng)
+    ar: إلى، في (ماديون؛ يوجياكرتا neng)
+    en: to, at (Madiun; Jogja neng)
+  - word: teko
+    pos: preposition
+    ar_eg: من (ماديون؛ يوجيا saka)
+    ar: من (ماديون؛ يوجياكرتا saka)
+    en: from (Madiun; Jogja saka)
+  - word: sek
+    pos: adverb
+    ar_eg: الأول، استنى (ماديون؛ يوجيا sik)
+    ar: أولًا، انتظر (ماديون؛ يوجياكرتا sik)
+    en: first, hang on (Madiun; Jogja sik)
+  - word: peron
+    pos: noun
+    ar_eg: رصيف المحطة
+    ar: رصيف المحطة
+    en: platform
+  - word: gerbong
+    pos: noun
+    ar_eg: عربية القطر
+    ar: عربة القطار
+    en: train carriage
+  - word: kopor
+    pos: noun
+    ar_eg: شنطة سفر
+    ar: حقيبة سفر
+    en: suitcase
+  - word: methuk
+    pos: verb
+    ar_eg: يستقبل حد جاي
+    ar: يستقبل قادمًا
+    en: pick up, meet (someone arriving)
+  - word: nyusul
+    pos: verb
+    ar_eg: ييجي بعدين ويحصّل
+    ar: يلحق لاحقًا
+    en: follow on, catch up later
+review:
+  status: draft
+  verified: false

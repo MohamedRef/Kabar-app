@@ -111,7 +111,7 @@ the honorific or the name (`crates/core/src/packs.rs`).
 | `kaka-yohana` | Kaka Yohana | Sorong | lessons, chat | bipa7.u01, bipa7.u04, bipa7.u06, bipa7.u07, bipa7.u09 |
 | `mbak-gadis` | Mbak Gadis | Jakarta | chat | 6 units, bipa1.u02 … bipa4.u01 |
 | `mas-ardi` | Mas Ardi | Bali | chat, placement | 6 units, bipa1.u02 … bipa4.u05 |
-| `mas-dimas` | Mas Dimas | Yogyakarta | chat, lessons, games | 16 units, j1.u01 … j6.u06 |
+| `mas-dimas` | Mas Dimas | Yogyakarta | chat, lessons, games | 17 units, j1.u01 … j6.u06 |
 | `bu-siti` | Bu Siti | Solo (Pasar Gede) | chat, lessons, games | 8 units, bipa2.u04 … j3.u06 |
 | `kak-tiara` | Kak Tiara | Jakarta | radio | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7 |
 | `kak-reza` | Kak Reza | Bandung | radio | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7 |
@@ -124,9 +124,9 @@ the honorific or the name (`crates/core/src/packs.rs`).
 | `pak-karto` | Pak Karto | Solo | games | j3.u04, j4.u04 |
 | `pak-harsono` | Pak Harsono | Yogyakarta | lessons | j4.u01, j4.u03, j4.u06 |
 | `bu-harsono` | Bu Harsono | Yogyakarta | lessons | j4.u01, j4.u02, j4.u03 |
-| `mbak-ayu` | Mbak Ayu | Semarang | lessons, chat | 6 units, j5.u01 … j5.u06 |
+| `mbak-ayu` | Mbak Ayu | Madiun | lessons, chat | 7 units, j4.u07 … j5.u06 |
 | `pak-slamet` | Pak Slamet | Kotagede | lessons, chat | 7 units, j4.u02 … j6.u06 |
-| `pak-budi` | Pak Budi | Madiun | sinetron, lessons | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7, j2 |
+| `pak-budi` | Pak Budi | Madiun | sinetron, lessons | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7, j2, j4, j5 |
 | `bu-rahayu` | Bu Rahayu | Madiun | sinetron, lessons | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7, j2 |
 | `sari` | Sari | Madiun (studies in Cairo) | sinetron, lessons | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7, j2 |
 | `bayu` | Bayu | Madiun | sinetron, lessons | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7, j2 |
