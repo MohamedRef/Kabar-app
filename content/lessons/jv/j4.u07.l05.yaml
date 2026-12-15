@@ -1,0 +1,263 @@
+schema: kabar.lesson/v1
+id: j4.u07.l05
+language: jv
+title: Jagung bakar nang Alun-alun
+can_do:
+  ar_eg: 'تقضي سهرة في ميدان ماديون: درة مشوية وشاي وهزار، وتشتكي من الناموس بكلمة ماديون.'
+  ar: 'أن تقضي سهرة في ساحة ماديون: ذرة مشوية وشاي ومزاح، وتشكو البعوض بلفظ ماديون.'
+  en: 'Spend an evening at Madiun''s alun-alun: grilled corn, tea and jokes, and grumble about mosquitoes with a Madiun word.'
+slides:
+  - title: Bengi nang Alun-alun
+    body:
+      ar_eg: |
+        بالليل الشباب في ماديون بيقعدوا في الـ Alun-alun (الميدان) ياكلوا ويهزّروا:
+        - jagung bakar = درة مشوية، ngeteh = يشرب شاي.
+        - guyonan = هزار، نكت. lucu = بيضحّك.
+        - swara = صوت، kemul = يتلفّ ببطانية أو جاكيت.
+        - jingklong = ناموس بكلام ماديون. في يوجيا هتسمع «lemut».
+        وطبعًا nemen في كل جملة: «Lucu nemen!»
+      ar: |
+        في الليل يجلس شباب ماديون في الـ Alun-alun (الساحة) يأكلون ويمزحون:
+        - jagung bakar = ذرة مشوية، وngeteh = يشرب الشاي.
+        - guyonan = مزاح، نكات، وlucu = مضحك.
+        - swara = صوت، وkemul = يتلفّع ببطانية أو سترة.
+        - jingklong = البعوض بكلام ماديون، وستسمع في يوجياكرتا «lemut».
+        وبالطبع nemen في كل جملة: «Lucu nemen!»
+      en: |
+        At night young people in Madiun sit at the Alun-alun (town square), eating and joking:
+        - jagung bakar = grilled corn, ngeteh = have tea.
+        - guyonan = jokes, banter. lucu = funny.
+        - swara = sound, voice; kemul = wrap up in a blanket or jacket.
+        - jingklong = mosquito in Madiun speech. In Jogja you'll hear "lemut".
+        And of course nemen in every sentence: "Lucu nemen!"
+    examples:
+      - text: Ayo tuku jagung bakar karo ngeteh.
+        ar_eg: يلا نشتري درة مشوية ونشرب شاي.
+        ar: هيا نشترِ ذرة مشوية ونشرب الشاي.
+        en: Let's get grilled corn and have tea.
+      - text: Jingklonge akeh nemen bengi iki.
+        ar_eg: 'الناموس كتير أوي الليلة. (يوجيا: lemut)'
+        ar: 'البعوض كثير جدًّا الليلة. (يوجياكرتا: lemut)'
+        en: 'There are loads of mosquitoes tonight. (Jogja: lemut)'
+      - text: Guyonane Mas Gilang lucu nemen.
+        ar_eg: هزار ماس جيلانج بيضحّك أوي.
+        ar: مزاح Mas Gilang مضحك جدًّا.
+        en: Mas Gilang's jokes are really funny.
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: guyonan
+        ar_eg: هزار، نكت
+        ar: مزاح، نكات
+        en: jokes, banter
+      - text: jingklong
+        ar_eg: ناموس (ماديون)
+        ar: بعوض (ماديون)
+        en: mosquito (Madiun)
+      - text: jagung
+        ar_eg: درة
+        ar: ذرة
+        en: corn
+      - text: bakar
+        ar_eg: مشوي
+        ar: مشوي
+        en: grilled
+    words: [guyonan, jingklong, jagung, bakar]
+  - id: e02
+    type: match_pairs
+    pairs:
+      - text: kemul
+        ar_eg: يتلفّ ببطانية
+        ar: يتلفّع ببطانية
+        en: wrap up (in a blanket)
+      - text: ngeteh
+        ar_eg: يشرب شاي
+        ar: يشرب الشاي
+        en: have tea
+      - text: lucu
+        ar_eg: بيضحّك
+        ar: مضحك
+        en: funny
+      - text: swara
+        ar_eg: صوت
+        ar: صوت
+        en: sound, voice
+    words: [kemul, ngeteh, lucu, swara]
+  - id: e03
+    type: listen
+    text: Jingklonge akeh nemen, aku tak kemul jaket ae.
+    question:
+      ar_eg: Mbak Ayu هتعمل إيه مع الناموس؟
+      ar: ماذا ستفعل Mbak Ayu مع البعوض؟
+      en: What will Mbak Ayu do about the mosquitoes?
+    options: [هتتلفّ بالجاكيت, هتروّح البيت على طول, هتشتري درة مشوية]
+    answer: 0
+    meaning:
+      ar_eg: الناموس كتير أوي، هتلفّ بالجاكيت وخلاص.
+      ar: البعوض كثير جدًّا، سأتلفّع بالسترة فقط.
+      en: There are loads of mosquitoes, I'll just wrap up in my jacket.
+    words: [jingklong, kemul, nemen]
+  - id: e04
+    type: fill_blank
+    sentence: Ayo tuku jagung ___ karo ngeteh.
+    meaning:
+      ar_eg: يلا نشتري درة ___ ونشرب شاي.
+      ar: هيا نشترِ ذرة ___ ونشرب الشاي.
+      en: Let's get ___ corn and have tea.
+    options: [bakar, lucu, swara]
+    answers: [bakar]
+    words: [bakar, lucu, swara, jagung, ngeteh]
+    explain:
+      ar_eg: jagung bakar = درة مشوية. lucu بيضحّك، وswara صوت.
+      ar: jagung bakar = ذرة مشوية، أما lucu فمضحك، وswara صوت.
+      en: jagung bakar = grilled corn. lucu is 'funny', swara 'sound'.
+  - id: e05
+    type: fill_blank
+    sentence: Guyonane Mas Gilang ___ nemen, aku ngguyu terus.
+    meaning:
+      ar_eg: هزار ماس جيلانج ___ أوي، فضلت أضحك.
+      ar: مزاح Mas Gilang ___ جدًّا، وظللتُ أضحك.
+      en: Mas Gilang's jokes are really ___, I kept laughing.
+    options: [kemul, lucu, bakar]
+    answers: [lucu]
+    words: [lucu, guyonan, kemul, bakar]
+    explain:
+      ar_eg: بيضحّك = lucu، وعلشان كده «ngguyu terus».
+      ar: المضحك = lucu، ولذلك «ngguyu terus».
+      en: Funny is lucu, hence 'I kept laughing'.
+  - id: e06
+    type: multiple_choice
+    question: ___ gamelan saka panggung banter nemen.
+    question_meaning:
+      ar_eg: ___ الجاميلان من المسرح عالي أوي.
+      ar: ___ الغاميلان من المسرح عالٍ جدًّا.
+      en: The ___ of the gamelan from the stage is really loud.
+    options: [Swarane, Guyonane, Jagunge]
+    answer: 0
+    explain:
+      ar_eg: الصوت = swara، وswarane = صوته. banter = عالي.
+      ar: الصوت = swara، وswarane = صوتها، وbanter = عالٍ.
+      en: Sound is swara; swarane = its sound. banter = loud.
+    words: [swara, guyonan, jagung]
+  - id: e07
+    type: multiple_choice
+    question: Nang Madiun wong ngomong "jingklong". Nang Jogja?
+    question_meaning:
+      ar_eg: في يوجيا الناموس اسمه إيه؟
+      ar: ما اسم البعوض في يوجياكرتا؟
+      en: What's the Jogja word for it?
+    options: [kemul, lemut, jagung]
+    answer: 1
+    explain:
+      ar_eg: jingklong في ماديون = lemut في يوجيا (ناموس).
+      ar: jingklong في ماديون = lemut في يوجياكرتا (بعوض).
+      en: Madiun jingklong = Jogja lemut (mosquito).
+    words: [jingklong, kemul]
+  - id: e08
+    type: build_sentence
+    source:
+      ar_eg: يلا نشرب شاي في الميدان، الجو برد.
+      ar: هيا نشرب الشاي في الساحة، الجو بارد.
+      en: Let's have tea at the alun-alun, it's cold.
+    answer: Ayo ngeteh nang alun-alun, hawane adhem.
+    distractors: [kemul, jagung]
+    words: [ngeteh, nang, kemul, jagung]
+    explain:
+      ar_eg: ngeteh = نشرب شاي، nang alun-alun = في الميدان.
+      ar: ngeteh = نشرب الشاي، وnang alun-alun = في الساحة.
+      en: ngeteh = have tea; nang alun-alun = at the town square.
+  - id: e09
+    type: translate
+    direction: from_target
+    source_text: Guyonane lucu, nanging swarane alon nemen.
+    answers_meaning:
+      ar_eg: [الهزار بيضحّك، بس صوته واطي أوي, النكت حلوة، بس الصوت واطي خالص]
+      ar: [المزاح مضحك، لكن صوته خافت جدًّا, النكات مضحكة، لكن الصوت منخفض جدًّا]
+      en: ['The jokes are funny, but the voice is really quiet', 'The banter is funny, but it''s very quiet']
+    words: [guyonan, lucu, swara]
+  - id: e10
+    type: speaking
+    text: Jagung bakare enak nemen!
+    meaning:
+      ar_eg: الدرة المشوية حلوة أوي!
+      ar: الذرة المشوية لذيذة جدًّا!
+      en: The grilled corn is really good!
+    words: [jagung, bakar]
+dialogue:
+  title: Bengi nang Alun-alun
+  lines:
+    - speaker: Mbak Ayu
+      text: Bengi-bengi nang alun-alun rame nemen, ta?
+      ar_eg: الميدان بالليل زحمة أوي، مش كده؟
+      ar: الساحة مزدحمة جدًّا ليلًا، أليس كذلك؟
+      en: The square is really busy at night, isn't it?
+    - speaker: Mohamed
+      text: Iya, Mbak. Swara gamelane tekan kene.
+      ar_eg: آه يا مباك. صوت الجاميلان واصل لحد هنا.
+      ar: نعم يا أختي. صوت الغاميلان يصل إلى هنا.
+      en: Yes, Mbak. You can hear the gamelan from here.
+    - speaker: Mbak Ayu
+      text: Ayo tuku jagung bakar karo ngeteh.
+      ar_eg: يلا نشتري درة مشوية ونشرب شاي.
+      ar: هيا نشترِ ذرة مشوية ونشرب الشاي.
+      en: Let's get grilled corn and have tea.
+    - speaker: Mohamed
+      text: Ayo! Nanging jingklonge akeh, Mbak.
+      ar_eg: يلا! بس الناموس كتير يا مباك.
+      ar: هيا! لكن البعوض كثير يا أختي.
+      en: Let's! But there are loads of mosquitoes, Mbak.
+    - speaker: Mbak Ayu
+      text: Hahaha, kemul jaket ae. Wong Jogja ngomong lemut, lho.
+      ar_eg: ههههه، اتلفّ بالجاكيت وخلاص. أهل يوجيا بيقولوا lemut على فكرة.
+      ar: ههههه، تلفّع بالسترة فقط. أهل يوجياكرتا يقولون lemut.
+      en: Hahaha, just wrap up in your jacket. Jogja people say lemut, you know.
+    - speaker: Mohamed
+      text: Lemut, jingklong... guyonane wong Madiun lucu nemen!
+      ar_eg: lemut، jingklong... هزار أهل ماديون بيضحّك أوي!
+      ar: lemut، jingklong... مزاح أهل ماديون مضحك جدًّا!
+      en: Lemut, jingklong... Madiun banter is so funny!
+new_words:
+  - word: guyonan
+    pos: noun
+    ar_eg: هزار، نكت
+    ar: مزاح، نكات
+    en: jokes, banter
+  - word: jingklong
+    pos: noun
+    ar_eg: ناموس (ماديون؛ يوجيا lemut)
+    ar: بعوض (ماديون؛ يوجياكرتا lemut)
+    en: mosquito (Madiun; Jogja lemut)
+  - word: jagung
+    pos: noun
+    ar_eg: درة
+    ar: ذرة
+    en: corn
+  - word: bakar
+    pos: adjective
+    ar_eg: مشوي
+    ar: مشوي
+    en: grilled
+  - word: kemul
+    pos: verb
+    ar_eg: يتلفّ ببطانية
+    ar: يتلفّع ببطانية
+    en: wrap up (in a blanket)
+  - word: ngeteh
+    pos: verb
+    ar_eg: يشرب شاي
+    ar: يشرب الشاي
+    en: have tea
+  - word: lucu
+    pos: adjective
+    ar_eg: بيضحّك
+    ar: مضحك
+    en: funny
+  - word: swara
+    pos: noun
+    ar_eg: صوت
+    ar: صوت
+    en: sound, voice
+review:
+  status: draft
+  verified: false

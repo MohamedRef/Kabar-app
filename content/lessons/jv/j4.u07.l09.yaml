@@ -1,0 +1,155 @@
+schema: kabar.lesson/v1
+id: j4.u07.l09
+language: jv
+title: VN saka pasar
+can_do:
+  ar_eg: تسمع رسايل صوتية قصيرة بلهجة ماديون من السوق، وتفهم مين عايز إيه وبكام.
+  ar: أن تسمع رسائل صوتية قصيرة بلهجة ماديون من السوق، وتفهم من يريد ماذا وبكم.
+  en: Listen to short Madiun voice notes from the market and catch who wants what, and for how much.
+exercises:
+  - id: e01
+    type: listen
+    text: Mas, breme loro ae. Siji kanggo Ibu, siji kanggo kancaku.
+    question:
+      ar_eg: عايزة كام بريم؟
+      ar: كم بريمًا تريد؟
+      en: How many brem does she want?
+    options: [loro, siji, telu]
+    answer: 0
+    meaning:
+      ar_eg: يا ماس، اتنين بريم بس. واحد لماما وواحد لصاحبي.
+      ar: يا أخي، اثنان من البريم فقط. واحد لأمي وواحد لصديقي.
+      en: Mas, just two brem. One for Mum, one for my friend.
+    words: [ae]
+  - id: e02
+    type: listen
+    text: Kerupuke gurih nemen, regane panggah limang ewu.
+    question:
+      ar_eg: الكروبوك بكام؟
+      ar: بكم الكروبوك؟
+      en: How much are the crackers?
+    options: [limang ewu, sepuluh ewu, rong puluh ewu]
+    answer: 0
+    meaning:
+      ar_eg: الكروبوك مقرمش وطعمه حلو أوي، وسعره زي ما هو خمسة آلاف.
+      ar: الكروبوك شهيّ جدًّا، وسعره ما زال خمسة آلاف.
+      en: The crackers are really tasty, still five thousand.
+    words: [kerupuk, nemen, panggah]
+  - id: e03
+    type: listen
+    text: Sek, Mbak, aku lagek mbungkus gorengane.
+    question:
+      ar_eg: البيّاع بيعمل إيه؟
+      ar: ماذا يفعل البائع؟
+      en: What is the seller doing?
+    options: [بيلفّ المقليات, بيدوق المقليات, بيقلي المقليات]
+    answer: 0
+    meaning:
+      ar_eg: استني يا مباك، أنا بلفّ الحاجات المقلية.
+      ar: انتظري يا أختي، أنا أغلّف المقليات.
+      en: Hang on, Mbak, I'm wrapping the fried snacks.
+    words: [sek, lagek, bungkus, gorengan]
+  - id: e04
+    type: listen
+    text: Aku teko Ponorogo, Mbak. Mrene mung tuku jagung.
+    question:
+      ar_eg: الراجل جاي منين؟
+      ar: من أين جاء الرجل؟
+      en: Where has the man come from?
+    options: [saka Ponorogo, saka Jogja, saka Caruban]
+    answer: 0
+    meaning:
+      ar_eg: أنا جاي من بونوروجو يا مباك. جيت أشتري درة بس.
+      ar: أنا قادم من بونوروغو يا أختي. جئت لأشتري الذرة فقط.
+      en: I've come from Ponorogo, Mbak. I only came to buy corn.
+    words: [teko, jagung]
+  - id: e05
+    type: multiple_choice
+    question: Wis ngicipi sek, Mas? Enak nemen, lho.
+    question_meaning:
+      ar_eg: البيّاعة بتقول إيه؟
+      ar: ماذا تقول البائعة؟
+      en: What is the seller saying?
+    options: [Duke wis entek., 'Dicoba dhisik, enak banget.', Regane mundhak.]
+    answer: 1
+    explain:
+      ar_eg: ngicipi sek = دوق الأول، يعني dicoba dhisik. nemen = banget.
+      ar: ngicipi sek = تذوّق أولًا، أي dicoba dhisik، وnemen = banget.
+      en: ngicipi sek = taste first, i.e. dicoba dhisik. nemen = banget.
+    words: [ngicipi, sek, nemen]
+  - id: e06
+    type: fill_blank
+    sentence: Mas, kerupuke tak ___ ae, ora usah kardus.
+    meaning:
+      ar_eg: يا ماس، الكروبوك ___ وخلاص، مش لازم كرتونة.
+      ar: يا أخي، ___ الكروبوك فقط، ولا داعي للصندوق.
+      en: Mas, just ___ the crackers, no need for a box.
+    options: [bungkus, icipi, kemul]
+    answers: [bungkus]
+    words: [bungkus, kardus, kerupuk]
+    explain:
+      ar_eg: يلفّ = bungkus. icipi يدوق، وkemul يتلفّ ببطانية.
+      ar: يغلّف = bungkus، أما icipi فيتذوّق، وkemul يتلفّع ببطانية.
+      en: Wrap = bungkus. icipi is 'taste', kemul 'wrap yourself up'.
+  - id: e07
+    type: dictation
+    text: Breme enak nemen, pantes larang.
+    meaning:
+      ar_eg: البريم حلو أوي، علشان كده غالي.
+      ar: البريم لذيذ جدًّا، لا عجب أنه غالٍ.
+      en: The brem is really good, no wonder it's pricey.
+    words: [nemen, pantes]
+  - id: e08
+    type: translate
+    direction: from_target
+    source_text: Dhek wingi regane panggah, saiki mundhak sithik.
+    answers_meaning:
+      ar_eg: [امبارح السعر كان زي ما هو، النهارده غلي شوية, امبارح كان نفس السعر، ودلوقتي زاد شوية]
+      ar: [أمس كان السعر كما هو، واليوم ارتفع قليلًا, كان السعر على حاله أمس، والآن زاد قليلًا]
+      en: ['Yesterday the price was the same, now it''s gone up a bit', 'The price hadn''t changed yesterday; now it''s a little higher']
+    words: [dhek, panggah]
+  - id: e09
+    type: speaking
+    text: Siji ae, Mbak. Dibungkus, nggih.
+    meaning:
+      ar_eg: واحدة بس يا مباك. لفّيها لو سمحتي.
+      ar: واحدة فقط يا أختي. غلّفيها من فضلك.
+      en: Just one, Mbak. Wrapped, please.
+    words: [ae, bungkus]
+dialogue:
+  title: Nang lapak brem
+  lines:
+    - speaker: Penjual
+      text: Monggo, Mas. Breme enak nemen, ngicipi sek.
+      ar_eg: اتفضل يا ماس. البريم حلو أوي، دوق الأول.
+      ar: تفضّل يا أخي. البريم لذيذ جدًّا، تذوّقه أولًا.
+      en: Go ahead, Mas. The brem's really good, have a taste first.
+    - speaker: Mohamed
+      text: Wah, legi kecut. Regane pira, Mas?
+      ar_eg: الله، مسكّر وحامض. بكام يا ماس؟
+      ar: رائع، حلو حامض. بكم يا أخي؟
+      en: Oh, sweet and sour. How much, Mas?
+    - speaker: Penjual
+      text: Panggah, telung puluh ewu siji kardus.
+      ar_eg: زي ما هو، تلاتين ألف الكرتونة.
+      ar: كما هو، ثلاثون ألفًا للصندوق.
+      en: Same as ever, thirty thousand a box.
+    - speaker: Mohamed
+      text: Loro ae, Mas. Siji kanggo Pak Budi.
+      ar_eg: اتنين بس يا ماس. واحدة لبابا بودي.
+      ar: اثنان فقط يا أخي. واحد لـPak Budi.
+      en: Just two, Mas. One's for Pak Budi.
+    - speaker: Penjual
+      text: Sek, tak bungkuse. Teko Jogja, ta?
+      ar_eg: استنى، هلفّهم. إنت جاي من يوجيا، مش كده؟
+      ar: انتظر، سأغلّفهما. أنت من يوجياكرتا، أليس كذلك؟
+      en: Hang on, I'll wrap them. You're from Jogja, aren't you?
+    - speaker: Mohamed
+      text: Iya, Mas. Logatku keprungu, ya?
+      ar_eg: آه يا ماس. لهجتي باينة، صح؟
+      ar: نعم يا أخي. لهجتي واضحة، صحيح؟
+      en: Yes, Mas. My accent gives me away, huh?
+new_words: []
+review:
+  status: draft
+  verified: false

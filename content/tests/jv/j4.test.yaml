@@ -19,7 +19,7 @@ intro:
     You've reached Yogya, the Sultan's city! Here you'll honour elders with krama inggil (dhahar, tindak, asma, dalem), lower yourself with krama andhap (matur, sowan, nyuwun, ngaturaken), get through a whole visit with its etiquette, choose between ngoko alus and krama alus, and tell who is talking to whom in wayang.
     Take your time. The golden rule is always the same: the raised words are a gift for the other person, never for you. Standard or chat spelling (kulo, monggo, nggih), with or without accents, is all accepted.
     If you came through "Take a flight" to skip J4, welcome: these are the same questions.
-minutes: 35
+minutes: 37
 pass_mark: 0.75
 scoring: Score = points earned / points available (closed items 1 point unless set; translate items are graded against reference answers first, standard or chat spelling, with or without accents, then AI grade_answer; writing_task and speaking_task are graded by AI against their rubric, each criterion an equal share of the item's points). Pass at >= 0.75. Passing marks J4 complete and opens J5; the same rule applies when the test is taken as the "Take a flight" skip-ahead over J4. Below the mark, show the per-skill results and suggest the units behind the missed items, with no penalty and an open retry. Javanese items stay unverified until the learner approves them.
 sections:
@@ -98,6 +98,25 @@ sections:
           ar: أستأذنكِ في الانصراف يا سيدتي.
           en: Please excuse me, ma'am, I'll be going.
         words: [nyuwun pamit, rumiyin]
+      - id: t39
+        unit: j4.u07
+        type: listen
+        text: Mohamed, aku ngenteni nang peron loro. Kopormu tak gawakne, adhiku nyusul.
+        question:
+          ar_eg: Mbak Ayu مستنية فين؟
+          ar: أين تنتظر Mbak Ayu؟
+          en: Where is Mbak Ayu waiting?
+        options: ["nang peron loro", "nang gerbong loro", "nang omahe adhine"]
+        answer: 0
+        meaning:
+          ar_eg: يا محمد، أنا مستنياك على رصيف اتنين. هشيلك شنطتك، وأخويا جاي ورانا.
+          ar: يا محمد، أنتظرك على الرصيف الثاني. سأحمل حقيبتك، وأخي سيلحق بنا.
+          en: Mohamed, I'm waiting on platform two. I'll carry your suitcase; my little brother is following on.
+        explain:
+          ar_eg: nang = neng (في)، كلام ماديون. peron = رصيف المحطة، وgerbong = عربية القطر.
+          ar: nang = neng (في) من كلام ماديون، وperon = رصيف المحطة، وgerbong = عربة القطار.
+          en: nang = neng (at), Madiun speech. peron is the platform; gerbong is a carriage.
+        words: [nang, peron, kopor, nyusul]
   - id: reading
     skill: reading
     title:
@@ -240,6 +259,23 @@ sections:
           ar: بينهم نغوكو ومزاح (guyon)، أما مع سيدهم الفارس فالكراما؛ فالمستوى جزء من الحكاية.
           en: Among themselves it's ngoko and jokes (guyon), but with their knight it's krama. The level is part of the drama.
         words: [punakawan, guyon]
+      - id: t40
+        unit: j4.u07
+        type: multiple_choice
+        question: |
+          Mbak Ayu: Sek, aku lagek nang pasar. Breme enak nemen, regane panggah.
+          Mohamed: Titip siji ae, Mbak!
+        question_meaning:
+          ar_eg: Mbak Ayu بتقول إيه عن سعر البريم؟
+          ar: ماذا تقول Mbak Ayu عن سعر البريم؟
+          en: What does Mbak Ayu say about the price of brem?
+        options: ["Regane mundhak.", "Regane pancet kaya wingi.", "Regane murah nemen."]
+        answer: 1
+        explain:
+          ar_eg: panggah بكلام ماديون = pancet في يوجيا (لسه زي ما هو).
+          ar: panggah في كلام ماديون = pancet في يوجياكرتا (ما زال على حاله).
+          en: Madiun panggah = Jogja pancet (still the same).
+        words: [panggah, lagek, nemen, ae]
   - id: vocabulary
     skill: vocabulary
     title:
@@ -377,6 +413,31 @@ sections:
           ar: انتبه! gerah في الإندونيسية تعني «الحرّ الخانق»، أما في الجاوية فهي krama inggil لـ «مريض».
           en: Careful! Indonesian gerah means "hot and stuffy", but in Javanese it's the krama inggil for "ill".
         words: [gerah]
+      - id: t41
+        unit: j4.u07
+        type: match_pairs
+        pairs:
+          - text: nemen
+            ar_eg: banget (أوي)، كلام ماديون
+            ar: banget (جدًّا)، كلام ماديون
+            en: banget (very), Madiun speech
+          - text: teko
+            ar_eg: saka (من)، كلام ماديون
+            ar: saka (من)، كلام ماديون
+            en: saka (from), Madiun speech
+          - text: jingklong
+            ar_eg: lemut (ناموس)، كلام ماديون
+            ar: lemut (بعوض)، كلام ماديون
+            en: lemut (mosquito), Madiun speech
+          - text: semanak
+            ar_eg: ودود
+            ar: ودود
+            en: friendly, easy-going
+          - text: medhok
+            ar_eg: (لهجة) تقيلة
+            ar: (لهجة) ثقيلة
+            en: thick (of an accent)
+        words: [nemen, teko, jingklong, semanak, medhok]
   - id: grammar
     skill: grammar
     title:
@@ -584,6 +645,20 @@ sections:
         alternatives: ["Kula ngaturaken oleh-oleh saking Mesir, Pak."]
         distractors: [maringi, kagem]
         words: [ngaturaken]
+      - id: t42
+        unit: j4.u07
+        type: multiple_choice
+        question_meaning:
+          ar_eg: في ماديون، جدّة كبيرة بتسألك البيتشل عامل إيه. تقول إيه؟
+          ar: في ماديون تسألك جدّة كبيرة عن طعم البيتشل. ماذا تقول؟
+          en: In Madiun, an elderly grandmother asks how the pecel is. What do you say?
+        options: ["Enak nemen, Mbah!", "Enak banget, Mbah!", "Eco sanget, Mbah."]
+        answer: 2
+        explain:
+          ar_eg: "nemen (ماديون) وbanget (يوجيا) نجوكو للصحاب. مع الكبير كراما: eco sanget. nemen هنا wagu."
+          ar: "nemen (ماديون) وbanget (يوجياكرتا) نغوكو للأصدقاء، أما الكبير فله الكراما: eco sanget، وnemen هنا wagu."
+          en: "nemen (Madiun) and banget (Jogja) are ngoko for friends. An elder gets krama: eco sanget. nemen would be wagu here."
+        words: [nemen, wagu]
   - id: writing
     skill: writing
     title:

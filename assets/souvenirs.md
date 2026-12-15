@@ -151,6 +151,7 @@ Generated from `curriculum/*.yaml` and the lessons by `crates/app/src/souvenir_a
 | j4.u04 | Taman Sari | Taman Sari (Taman Sari water palace) | `j4.u04.png` |
 | j4.u05 | Kotabaru | Kotabaru (Kotabaru colonial quarter) | `j4.u05.png` |
 | j4.u06 | Prambanan | Sendratari Ramayana Prambanan (Ramayana ballet at Prambanan) | `j4.u06.png` |
+| j4.u07 | Pasar Besar Madiun | Brem Madiun (Brem Madiun) | `j4.u07.png` |
 
 ## J5 · Kutha Pendekar (Madiun)
 
@@ -174,4 +175,4 @@ Generated from `curriculum/*.yaml` and the lessons by `crates/app/src/souvenir_a
 | j6.u05 | Imogiri | Pasarean Imogiri (Imogiri royal cemetery) | `j6.u05.png` |
 | j6.u06 | Plered | Kitab Pegon (Pesantren manuscript) | `j6.u06.png` |
 
-**107 of 107 units have their own card.**
+**108 of 108 units have their own card.**

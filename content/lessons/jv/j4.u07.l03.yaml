@@ -1,0 +1,265 @@
+schema: kabar.lesson/v1
+id: j4.u07.l03
+language: jv
+title: Panggah, lagek, dhek wingi
+can_do:
+  ar_eg: 'تعرف كلمات ماديون اللي بتفرق عن يوجيا: panggah وlagek وdhek wingi، وتتكلم عن اللهجة.'
+  ar: 'أن تعرف ألفاظ ماديون التي تختلف عن يوجياكرتا: panggah وlagek وdhek wingi، وتتحدث عن اللهجة.'
+  en: Know the Madiun words that differ from Jogja (panggah, lagek, dhek wingi) and talk about accents.
+slides:
+  - title: Tembung Madiun
+    body:
+      ar_eg: |
+        شوية كلمات ماديون جنب كلمات يوجيا:
+        - panggah = pancet (لسه زي ما هو، ما اتغيرش): «Regane panggah.»
+        - lagek = lagi (بيعمل دلوقتي): «Aku lagek mangan.»
+        - dhek قبل وقت فات: «dhek wingi» = امبارح، «dhek biyen» = زمان.
+        وكمان في ماديون «luwe» (جعان) أكتر من «ngelih» بتاعة يوجيا.
+        logat = لهجة. الجاوي واحد، والـ logat بيفرق شوية بين المدن.
+      ar: |
+        بعض ألفاظ ماديون بجوار ألفاظ يوجياكرتا:
+        - panggah = pancet (ما زال على حاله): «Regane panggah.»
+        - lagek = lagi (في أثناء): «Aku lagek mangan.»
+        - dhek قبل الزمن الماضي: «dhek wingi» = أمس، «dhek biyen» = قديمًا.
+        وفي ماديون يكثر «luwe» (جائع) أكثر من «ngelih» في يوجياكرتا.
+        logat = لهجة. الجاوية واحدة، وتختلف اللهجة قليلًا بين المدن.
+      en: |
+        Some Madiun words beside the Jogja ones:
+        - panggah = pancet (still the same, unchanged): "Regane panggah."
+        - lagek = lagi (in the middle of): "Aku lagek mangan."
+        - dhek before a past time: "dhek wingi" = yesterday, "dhek biyen" = long ago.
+        In Madiun you also hear "luwe" (hungry) more than Jogja's "ngelih".
+        logat = accent. Javanese is one language; the accent shifts a little from town to town.
+    grammar: jv.dialect.madiun-ngoko
+    examples:
+      - text: Regane pecel panggah, ora mundhak.
+        ar_eg: 'سعر البيتشل زي ما هو، ما غليش. (يوجيا: pancet)'
+        ar: 'سعر البيتشل كما هو لم يرتفع. (يوجياكرتا: pancet)'
+        en: 'The price of pecel is still the same, it hasn''t gone up. (Jogja: pancet)'
+      - text: Ibu lagek masak nang pawon.
+        ar_eg: 'ماما بتطبخ في المطبخ. (يوجيا: lagi)'
+        ar: 'أمي تطبخ في المطبخ. (يوجياكرتا: lagi)'
+        en: 'Mum is cooking in the kitchen. (Jogja: lagi)'
+      - text: Dhek wingi aku nang Caruban.
+        ar_eg: امبارح كنت في كاروبان.
+        ar: كنت في كاروبان أمس.
+        en: Yesterday I was in Caruban.
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: panggah
+        ar_eg: لسه زي ما هو (ماديون)
+        ar: ما زال على حاله (ماديون)
+        en: still the same (Madiun)
+      - text: pancet
+        ar_eg: لسه زي ما هو (يوجيا)
+        ar: ما زال على حاله (يوجياكرتا)
+        en: still the same (Jogja)
+      - text: lagek
+        ar_eg: بيعمل دلوقتي (ماديون)
+        ar: في أثناء (ماديون)
+        en: in the middle of (Madiun)
+      - text: dhek
+        ar_eg: (وقت فات) امبارح، زمان
+        ar: (زمن ماضٍ) أمس، قديمًا
+        en: back when (past time)
+    words: [panggah, pancet, lagek, dhek]
+  - id: e02
+    type: match_pairs
+    pairs:
+      - text: kulina
+        ar_eg: متعوّد
+        ar: معتاد
+        en: used to
+      - text: logat
+        ar_eg: لهجة
+        ar: لهجة
+        en: accent
+      - text: aneh
+        ar_eg: غريب
+        ar: غريب
+        en: strange
+      - text: beda
+        ar_eg: مختلف
+        ar: مختلف
+        en: different
+    words: [kulina, logat, aneh, beda]
+  - id: e03
+    type: listen
+    text: Dhek wingi aku nang Caruban, regane pecel panggah.
+    question:
+      ar_eg: Mbak Ayu بتقول إيه عن سعر البيتشل؟
+      ar: ماذا تقول Mbak Ayu عن سعر البيتشل؟
+      en: What does Mbak Ayu say about the price of pecel?
+    options: [السعر زي ما هو, السعر غلي أوي خالص, السعر بقى أرخص شوية]
+    answer: 0
+    meaning:
+      ar_eg: امبارح كنت في كاروبان، وسعر البيتشل زي ما هو.
+      ar: كنت في كاروبان أمس، وسعر البيتشل كما هو.
+      en: Yesterday I was in Caruban, and the price of pecel is still the same.
+    words: [dhek, panggah]
+  - id: e04
+    type: fill_blank
+    sentence: Nang Jogja wong ngomong "___", nang Madiun "panggah".
+    meaning:
+      ar_eg: في يوجيا الناس بتقول «___»، وفي ماديون «panggah».
+      ar: يقول الناس في يوجياكرتا «___»، وفي ماديون «panggah».
+      en: In Jogja people say "___", in Madiun "panggah".
+    options: [pancet, lagek, beda]
+    answers: [pancet]
+    words: [pancet, lagek, beda, panggah]
+    explain:
+      ar_eg: panggah ماديون = pancet يوجيا (لسه زي ما هو).
+      ar: panggah في ماديون = pancet في يوجياكرتا (ما زال على حاله).
+      en: Madiun panggah = Jogja pancet (still the same).
+  - id: e05
+    type: fill_blank
+    sentence: Aku ___ mangan, mengko tak telpon.
+    meaning:
+      ar_eg: أنا ___ باكل، هكلمك بعدين.
+      ar: أنا ___ آكل، سأتصل بك لاحقًا.
+      en: I'm ___ eating, I'll call you later.
+    options: [lagek, panggah, dhek]
+    answers: [lagek]
+    words: [lagek, panggah, dhek]
+    explain:
+      ar_eg: بيعمل دلوقتي = lagek (= lagi). panggah لسه زي ما هو، وdhek لوقت فات.
+      ar: في أثناء = lagek (= lagi)، أما panggah فما زال على حاله، وdhek للماضي.
+      en: In the middle of is lagek (= lagi). panggah is 'still the same', dhek marks the past.
+  - id: e06
+    type: multiple_choice
+    question: Logate wong Madiun karo wong Jogja ___ sithik.
+    question_meaning:
+      ar_eg: لهجة أهل ماديون وأهل يوجيا ___ شوية.
+      ar: لهجة أهل ماديون وأهل يوجياكرتا ___ قليلًا.
+      en: The accents of Madiun and Jogja people are a little ___.
+    options: [kulina, aneh, beda]
+    answer: 2
+    explain:
+      ar_eg: 'beda = مختلف: اللهجة بتفرق شوية. kulina متعوّد، وaneh غريب.'
+      ar: 'beda = مختلف: تختلف اللهجة قليلًا، أما kulina فمعتاد، وaneh غريب.'
+      en: 'beda = different: the accents differ a little. kulina is ''used to'', aneh ''strange''.'
+    words: [logat, beda, kulina, aneh]
+  - id: e07
+    type: multiple_choice
+    question: Aku durung kulina karo logat Madiun.
+    question_meaning:
+      ar_eg: محمد بيقول إيه؟
+      ar: ماذا يقول محمد؟
+      en: What is Mohamed saying?
+    options: [بيحب لهجة ماديون أوي, لسه مش متعوّد على لهجة ماديون, مش فاهم ولا كلمة من ماديون]
+    answer: 1
+    explain:
+      ar_eg: durung kulina = لسه مش متعوّد. logat = لهجة.
+      ar: durung kulina = لم يعتد بعد، وlogat = لهجة.
+      en: durung kulina = not used to yet. logat = accent.
+    words: [kulina, logat]
+  - id: e08
+    type: build_sentence
+    source:
+      ar_eg: غريبة، الكلمة مختلفة في يوجيا.
+      ar: غريب، الكلمة مختلفة في يوجياكرتا.
+      en: Strange, the word is different in Jogja.
+    answer: Aneh, tembunge beda nang Jogja.
+    distractors: [pancet, lagek]
+    words: [aneh, beda, nang, pancet, lagek]
+    explain:
+      ar_eg: aneh = غريب، beda = مختلف، nang Jogja = في يوجيا.
+      ar: aneh = غريب، وbeda = مختلف، وnang Jogja = في يوجياكرتا.
+      en: aneh = strange, beda = different, nang Jogja = in Jogja.
+  - id: e09
+    type: translate
+    direction: from_target
+    source_text: Dhek wingi aku durung kulina, saiki wis.
+    answers_meaning:
+      ar_eg: [امبارح ماكنتش متعوّد، دلوقتي اتعودت, امبارح كنت لسه مش متعوّد، ودلوقتي خلاص]
+      ar: [لم أكن معتادًا أمس، والآن اعتدت, أمس لم أعتد بعد، أما الآن فنعم]
+      en: ['Yesterday I wasn''t used to it, now I am', 'I wasn''t used to it yet yesterday, now I am']
+    words: [dhek, kulina]
+  - id: e10
+    type: speaking
+    text: Logatku panggah Jogja, Mbak!
+    meaning:
+      ar_eg: لهجتي لسه يوجيا يا مباك!
+      ar: ما زالت لهجتي من يوجياكرتا يا أختي!
+      en: My accent's still Jogja, Mbak!
+    words: [logat, panggah]
+dialogue:
+  title: Tembung anyar
+  lines:
+    - speaker: Mbak Ayu
+      text: Lho, kowe lagek nulis apa, Mohamed?
+      ar_eg: إيه ده، إنت بتكتب إيه يا محمد؟
+      ar: ماذا تكتب يا محمد؟
+      en: Oh, what are you writing, Mohamed?
+    - speaker: Mohamed
+      text: Tembung Madiun sing aneh, Mbak.
+      ar_eg: الكلمات الغريبة بتاعة ماديون يا مباك.
+      ar: ألفاظ ماديون الغريبة يا أختي.
+      en: The strange Madiun words, Mbak.
+    - speaker: Mbak Ayu
+      text: Apa? Tembung apa sing aneh?
+      ar_eg: إيه؟ أنهي كلمة غريبة؟
+      ar: ماذا؟ أيّ كلمة غريبة؟
+      en: What? Which word is strange?
+    - speaker: Mohamed
+      text: Panggah! Nang Jogja wong ngomong pancet.
+      ar_eg: panggah! في يوجيا بيقولوا pancet.
+      ar: panggah! يقولون في يوجياكرتا pancet.
+      en: Panggah! In Jogja people say pancet.
+    - speaker: Mbak Ayu
+      text: Bener. Logate beda, nanging basane padha.
+      ar_eg: صح. اللهجة مختلفة، بس اللغة واحدة.
+      ar: صحيح. اللهجة مختلفة، لكن اللغة واحدة.
+      en: Right. The accent is different, but the language is the same.
+    - speaker: Mohamed
+      text: Dhek wingi durung kulina, saiki wis sithik.
+      ar_eg: امبارح ماكنتش متعوّد، دلوقتي اتعودت شوية.
+      ar: لم أعتد أمس، والآن اعتدت قليلًا.
+      en: Yesterday I wasn't used to it, now I am a bit.
+new_words:
+  - word: panggah
+    pos: adverb
+    ar_eg: لسه زي ما هو (ماديون؛ يوجيا pancet)
+    ar: ما زال على حاله (ماديون؛ يوجياكرتا pancet)
+    en: still the same (Madiun; Jogja pancet)
+  - word: pancet
+    pos: adverb
+    ar_eg: لسه زي ما هو
+    ar: ما زال على حاله
+    en: still the same, unchanged
+  - word: lagek
+    pos: adverb
+    ar_eg: بيعمل دلوقتي (ماديون؛ يوجيا lagi)
+    ar: في أثناء (ماديون؛ يوجياكرتا lagi)
+    en: in the middle of (Madiun; Jogja lagi)
+  - word: dhek
+    pos: particle
+    ar_eg: (قبل وقت فات) dhek wingi = امبارح
+    ar: (قبل الزمن الماضي) dhek wingi = أمس
+    en: 'back when (before a past time): dhek wingi = yesterday'
+  - word: kulina
+    pos: adjective
+    ar_eg: متعوّد
+    ar: معتاد
+    en: used to, accustomed
+  - word: logat
+    pos: noun
+    arabic: لغة
+    ar_eg: لهجة
+    ar: لهجة
+    en: accent
+  - word: aneh
+    pos: adjective
+    ar_eg: غريب
+    ar: غريب
+    en: strange
+  - word: beda
+    pos: adjective
+    ar_eg: مختلف
+    ar: مختلف
+    en: different
+review:
+  status: draft
+  verified: false

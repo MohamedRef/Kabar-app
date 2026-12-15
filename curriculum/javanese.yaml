@@ -668,11 +668,33 @@ levels:
           - { id: j4.u06.l10, kind: practice, title: "Petruk lan Gareng", can_do: "Listen to a punakawan scene and tell who is talking to whom.", minutes: 6 }
           - { id: j4.u06.l11, kind: practice, title: "Bengi ing Prambanan", can_do: "Read a short ngoko post about the Ramayana show and retell it in krama.", minutes: 6 }
           - { id: j4.u06.l12, kind: review, title: "Ulangan J4.6", can_do: "Tag each line's level.", minutes: 7 }
+      - id: j4.u07
+        title: { target: "Omongan Madiun", en: "Madiun everyday speech", ar: "كلام ماديون اليومي" }
+        stop: Pasar Besar Madiun
+        can_do:
+          - Chat in Madiun everyday ngoko with Madiun friends (nang, teko, sek, nemen, ae, panggah, lagek)
+          - Tell Madiun words from Jogja ones and switch back to Jogja speech or krama when the person calls for it
+        grammar: [jv.dialect.madiun-ngoko]
+        vocabulary: ["Madiun everyday words", "train and station", "silat and the town square", "a Madiun home"]
+        culture: { souvenir: Brem Madiun, note: "Madiun (Mataraman) ngoko sounds close to Jogja (ora, ana, kowe) with its own words: nang, teko, sek, nemen, ae, panggah, lagek. Madiun calls itself Kutha Pendekar for its many pencak silat schools." }
+        lessons:
+          - { id: j4.u07.l01, kind: learn, title: "Teko Jogja, nang Madiun", can_do: "Get off the train in Madiun and say where you're from and where you're going, the Madiun way.", grammar: [jv.dialect.madiun-ngoko], minutes: 7 }
+          - { id: j4.u07.l02, kind: learn, title: "Enak nemen, iki ae", can_do: "Buy brem and crackers at Madiun's market, and say 'really good' and 'just this' the Madiun way.", grammar: [jv.dialect.madiun-ngoko], minutes: 7 }
+          - { id: j4.u07.l03, kind: learn, title: "Panggah, lagek, dhek wingi", can_do: "Know the Madiun words that differ from Jogja (panggah, lagek, dhek wingi) and talk about accents.", grammar: [jv.dialect.madiun-ngoko], minutes: 7 }
+          - { id: j4.u07.l04, kind: learn, title: "Kutha Pendekar", can_do: "Watch a pencak silat practice in Madiun and talk about the school, the belt, the moves and the brotherhood.", minutes: 7 }
+          - { id: j4.u07.l05, kind: learn, title: "Jagung bakar nang Alun-alun", can_do: "Spend an evening at Madiun's alun-alun: grilled corn, tea and jokes, and grumble about mosquitoes with a Madiun word.", minutes: 7 }
+          - { id: j4.u07.l06, kind: learn, title: "Nginep nang omahe Mbak Ayu", can_do: "Stay the night with Mbak Ayu's family: the veranda, the yard and the fan, sandals and a sarong, and waking to the call to prayer.", minutes: 7 }
+          - { id: j4.u07.l07, kind: learn, title: "Ganti logat", can_do: "Know when to speak Madiun and when to switch back to Jogja speech, and talk about a thick accent and words that sound out of place.", minutes: 7 }
+          - { id: j4.u07.l08, kind: practice, title: "Chat karo Mbak Ayu", can_do: "Read a WhatsApp chat from Mbak Ayu in Madiun speech and answer in the same style.", minutes: 6 }
+          - { id: j4.u07.l09, kind: practice, title: "VN saka pasar", can_do: "Listen to short Madiun voice notes from the market and catch who wants what, and for how much.", minutes: 5 }
+          - { id: j4.u07.l10, kind: practice, title: "Madiun utawa Jogja?", can_do: "Tell Madiun speech from Jogja speech and pick the right words for each person.", minutes: 5 }
+          - { id: j4.u07.l11, kind: practice, title: "Crita sepur", can_do: "Tell the story of your trip from Jogja to Madiun: the train, the station, the house and the night at the square.", minutes: 6 }
+          - { id: j4.u07.l12, kind: review, title: "Ulangan J4.7", can_do: "Review all of the Madiun speech: the words, how they differ from Jogja, and when to use them.", minutes: 6 }
     level_test:
       id: j4.test
-      minutes: 35
+      minutes: 37
       pass_mark: 0.75
-      covers: ["krama inggil vs andhap", "honorific nouns", "etiquette phrases", "ngoko alus", "five Respect Meter situations"]
+      covers: ["krama inggil vs andhap", "honorific nouns", "etiquette phrases", "ngoko alus", "five Respect Meter situations", "Madiun everyday speech and when to switch"]
 
   # ───────────────────────────── J5 · Madiun, Kutha Pendekar (branch line) ─────────────────────────────
   - id: j5
