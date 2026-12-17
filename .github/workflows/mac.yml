@@ -65,6 +65,26 @@ jobs:
   # issue (created the first time), and close it once a nightly passes again.
   # Only scheduled runs get here, never pull requests, and the job checks
   # nothing out.
+  # Hosted macOS runners are sometimes all busy: GitHub cancels the job after
+  # ~15 min with "The job was not acquired by Runner" and the night shows red
+  # with nothing tested (Batna 2026-12-14, 12-15, 12-17). A scheduled run that
+  # did not pass starts the workflow once more by hand-dispatch; that second
+  # run never retries itself, so a real break costs one extra run at most.
+  retry:
+    name: Retry if no Mac runner
+    needs: [macos]
+    if: ${{ !cancelled() && github.event_name == 'schedule' && needs.macos.result != 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Start the Mac workflow again
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run mac.yml --ref main
+
   # Last job: opens one "<workflow> failed on main" issue when this fails on
   # main and closes it on the next pass (study-libs failure-alert). A job
   # here, not a separate workflow, so the Actions list shows real runs only.
