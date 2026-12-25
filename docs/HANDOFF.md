@@ -255,7 +255,7 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 | `coverage.yml` | every 4 h on main (GitHub fires 1–3 a day) + manual | line-coverage floor (93%). Red → fix in its own PR. |
 | `settings-browser.yml` | every 4 h + manual; PR only when its test changes | Playwright check of Settings on the web build; the shared study-libs action `.github/actions/apt-install` (pinned by commit) first points apt at an Ubuntu mirror that answers (Azure, archive.ubuntu.com, kernel.org, MIT; it rewrites any `*.archive.ubuntu.com` and security.ubuntu.com source), since `--with-deps` calls apt |
 | `android-webview-regression.yml` | `android/**` changes + manual | Kotlin/JVM tests |
-| `mac.yml` | nightly + manual, **never on PRs** | macOS build. Never wait on it to merge. |
+| `mac.yml` | nightly (02:47 UTC) + afternoon second try (14:29 UTC, on macos-26, only if no Mac run passed today) + manual (runner choice), **never on PRs** | macOS build. Never wait on it to merge. |
 | `web-deploy.yml` | push to main touching app/core/protocol/content/web, and after a release | deploys Worker `kabar-web`, stamped with the preview version and build (`scripts/version.sh preview`, like the preview APK) |
 | `cloud-deploy.yml` | push to main touching server/protocol + manual | deploys Worker `kabar-cloud` (finds/creates D1, migrations, signing key, allowlist) |
 | `release.yml` | manual only | alpha/beta/stable release (§ 6) |
@@ -738,6 +738,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-25: the Mac nightly and its immediate dispatched retry both got no macos-15 runner on 2026-12-24. The retry job is replaced by a second cron at 14:29 UTC that builds on macos-26 (its own runner pool) only when no Mac run passed that day, as in Batna and Steps; `release.yml` gets a `mac_runner` input (macos-15 or macos-26), and the Mac alert reads every job through `needs-json`.
 - 2026-12-17: the Mac nightly was red on 12-14, 12-15 and 12-17 with nothing tested: no hosted macOS runner picked the job up in 15 min (GitHub capacity). `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
 - 2026-12-14: grammar fact-check: all 164 entries checked against KBBI, standard Javanese spelling, their lessons and § 7; `docs/curriculum/GRAMMAR-REVIEW.md` is the level-by-level approval list (2 fixes, 7 medium, 6 decisions for Mohamed). Nothing approved or verified.
 - 2026-12-14: Javanese Arabic-script pronunciation (critique 2026-12-01 #7): a 1,000-lemma list `content/pron/jv.tsv` built by `kabar-tools pron jv` (glosses + lessons, by frequency; overrides, Javanese Wikipedia's é/è when the dump is there, rules), looked up after the overrides and before the rules; ɔ is «ـَوٰ» and o «ـَوْ», with o→ɔ rules (closed syllable, before i/u, before a lax final) and ~65 new `jv` overrides; new guide row (§ 7 rule 12). All unverified.
