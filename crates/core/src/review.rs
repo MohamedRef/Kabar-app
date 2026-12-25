@@ -223,7 +223,7 @@ pub fn retention(log: &[ReviewEvent], since_ms: u64) -> Option<f32> {
             passed += u32::from(e.rating != Rating::Again);
         }
     }
-    (total > 0).then(|| passed as f32 / total as f32)
+    (total > 0).then_some(passed as f32 / total as f32)
 }
 
 /// Card kinds that work as a quick glance-and-sort (Card Wall, Burst).

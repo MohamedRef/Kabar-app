@@ -126,7 +126,7 @@ impl PenLab {
             coalesced_avg: mean(&self.coalesced),
             predicted_avg: mean(&self.predicted),
             pen_move_rate_hz: (self.pen_down_ms > 0.0)
-                .then(|| self.pen_moves_down as f64 / (self.pen_down_ms / 1000.0)),
+                .then_some(self.pen_moves_down as f64 / (self.pen_down_ms / 1000.0)),
             input_delay_ms: percentiles(&self.input_delay),
             frame_delay_ms: percentiles(&self.frame_delay),
         }

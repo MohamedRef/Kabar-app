@@ -54,7 +54,7 @@ pub fn weekly_report(
         minutes,
         days_studied,
         new_words: words.len() as u32,
-        retention: (reviews > 0).then(|| reviews_correct as f32 / reviews as f32),
+        retention: (reviews > 0).then_some(reviews_correct as f32 / reviews as f32),
         streak,
         strongest,
         weakest,

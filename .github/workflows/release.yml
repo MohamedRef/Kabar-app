@@ -41,6 +41,11 @@ on:
         type: boolean
         required: false
         default: false
+      mac_runner:
+        description: "Hosted Apple Silicon image for the Mac package (macos-26 when macos-15 gets no runner)"
+        type: choice
+        options: [macos-15, macos-26]
+        default: macos-15
 
 concurrency:
   group: release
@@ -217,7 +222,7 @@ jobs:
   mac:
     name: Release Kabar.app
     needs: prepare
-    runs-on: macos-15
+    runs-on: ${{ inputs.mac_runner }}
     timeout-minutes: 75
     env:
       KABAR_BUILD: ${{ needs.prepare.outputs.build }}

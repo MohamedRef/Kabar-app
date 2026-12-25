@@ -37,7 +37,7 @@ pub fn pace(totals: &BTreeMap<LocalDate, DayTotal>, today: LocalDate) -> Option<
     let first = totals.iter().find(|(_, t)| t.minutes > 0).map(|(d, _)| *d)?;
     let days = (today.days_since(first) + 1).clamp(MIN_PACE_DAYS, PACE_WINDOW_DAYS);
     let minutes: u32 = totals.range(today.add_days(1 - days)..=today).map(|(_, t)| t.minutes).sum();
-    (minutes > 0).then(|| Pace { minutes_per_day: minutes as f32 / days as f32, days: days as u32 })
+    (minutes > 0).then_some(Pace { minutes_per_day: minutes as f32 / days as f32, days: days as u32 })
 }
 
 /// 1–7 for `bipa1`…`bipa7` (also `bipa-2`); `None` for other tracks.

@@ -216,7 +216,7 @@ pub struct Tally {
 
 impl Tally {
     pub fn share(&self) -> Option<f32> {
-        (self.total > 0).then(|| self.passed as f32 / self.total as f32)
+        (self.total > 0).then_some(self.passed as f32 / self.total as f32)
     }
 
     fn add(&mut self, passed: bool) {
