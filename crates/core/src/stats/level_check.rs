@@ -211,7 +211,7 @@ pub fn check_stats(
         .fold((0u32, 0u32), |(c, t), (_, s)| (c + s.reviews_correct, t + s.reviews));
     CheckStats {
         level_test,
-        review_accuracy: (total > 0).then(|| correct as f32 / total as f32),
+        review_accuracy: (total > 0).then_some(correct as f32 / total as f32),
         retention,
         active_days,
     }
