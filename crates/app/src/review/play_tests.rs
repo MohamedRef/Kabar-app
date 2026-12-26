@@ -139,6 +139,35 @@ fn a_classic_round_rates_undoes_and_finishes_with_a_summary() {
 }
 
 /// Finishing with nothing answered just goes back home.
+/// Leaving the Review screen mid-session and coming back carries on: the
+/// same session, the card that was in hand, nothing answered twice.
+#[test]
+fn leaving_the_screen_mid_session_keeps_the_session() {
+    let mut sim = open(WidthClass::Compact, UiLanguage::ArEg, seed_bridge_deck());
+    sim.click(|n| n.has_class("rev-mode") && n.has_class("card-action") && !n.has_class("mode-burst"));
+    sim.click(|n| n.has_class("reveal-btn"));
+    sim.click(|n| n.has_class("rating") && n.has_class("good"));
+    assert_eq!(log_len(&mut sim), 1);
+    let before = sim.html();
+    let count =
+        |html: &str| html.split("ltr-count").nth(1).and_then(|t| t.split('<').next()).map(str::to_string);
+    let shown = count(&before);
+    assert!(shown.is_some(), "{before}");
+    let go = |sim: &mut Sim, to: Screen| sim.with(|| consume_context::<Ui>().screen.set(to));
+    go(&mut sim, Screen::Today);
+    assert!(!sim.html().contains("review-classic"));
+    go(&mut sim, Screen::Review);
+    let after = sim.html();
+    assert!(after.contains("id=\"review-classic\""), "{after}");
+    assert_eq!(count(&after), shown, "the same place in the session");
+    assert_eq!(log_len(&mut sim), 1);
+    // Finish ends it for good; the next visit opens the home page.
+    sim.click(|n| n.attr("data-back") == Some("true"));
+    go(&mut sim, Screen::Today);
+    go(&mut sim, Screen::Review);
+    assert!(sim.html().contains("rev-modes"));
+}
+
 #[test]
 fn finishing_before_answering_goes_home() {
     let mut sim = open(WidthClass::Compact, UiLanguage::ArEg, seed_bridge_deck());
