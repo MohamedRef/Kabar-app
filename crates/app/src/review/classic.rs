@@ -210,6 +210,16 @@ pub(super) fn Classic() -> Element {
         let engine = engine.clone();
         move || engine.pull().map(|id| (id, now_ms()))
     });
+    // Leaving the screen with a card in hand puts it back on top of the
+    // session, so coming back shows it again.
+    use_drop({
+        let engine = engine.clone();
+        move || {
+            if let Some((id, _)) = hand.peek().clone() {
+                engine.put_back(id);
+            }
+        }
+    });
     let mut revealed = use_signal(|| false);
     let mut typed = use_signal(String::new);
     let mut checked = use_signal(|| None::<AnswerMatch>);
@@ -373,7 +383,7 @@ pub(super) fn Classic() -> Element {
             if revealed() {
                 p { class: "rev-ask", id: "rev-ask",
                     strong { "{ui.t(Msg::RevHowWell)}" }
-                    span { class: "muted small", " {ui.t(ReviewMsg::RevRateHint)}" }
+                    span { class: "muted small", "data-study-extra": "true", " {ui.t(ReviewMsg::RevRateHint)}" }
                 }
                 div { class: "rate-row rating-row", role: "group", aria_labelledby: "rev-ask",
                     for (i, p) in previews.iter().enumerate() {
@@ -418,7 +428,7 @@ pub(super) fn Classic() -> Element {
             }
             }
             div { class: "rev-foot",
-                span { class: "muted small kbd-hint", {ui.digits(ui.t(ReviewMsg::RevKeysHint))} }
+                span { class: "muted small kbd-hint", "data-study-extra": "true", {ui.digits(ui.t(ReviewMsg::RevKeysHint))} }
                 SessionActions { on_undo: move |_| undo.call(()) }
             }
             if wide {
@@ -434,7 +444,7 @@ pub(super) fn ContentRow(card: Card) -> Element {
     let ui = use_context::<Ui>();
     let engine = use_context::<Engine>();
     rsx! {
-        div { class: "rev-content", role: "status",
+        div { class: "rev-content", role: "status", "data-study-extra": "true",
             if card.verified {
                 span { class: "muted small", "{ui.t(Msg::RevContentChecked)}" }
             } else {
@@ -541,7 +551,7 @@ pub(super) fn SessionBar(left: usize) -> Element {
             }
             // The card in hand out of the session, read left to right.
             span { class: "muted small ltr-count", dir: "ltr", "{ui.num((done + 1) as u64)} / {ui.num(total as u64)}" }
-            span { class: "muted small", {ui.t(ReviewMsg::RevLeft).replace("{n}", &ui.num((left + 1) as u64))} }
+            span { class: "muted small", "data-study-extra": "true", {ui.t(ReviewMsg::RevLeft).replace("{n}", &ui.num((left + 1) as u64))} }
         }
     }
 }

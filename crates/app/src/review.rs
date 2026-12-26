@@ -103,6 +103,14 @@ enum View {
     Done,
 }
 
+/// The running session, the view and the last summary live past the Review
+/// screen: leaving it mid-session (a tab, Today, a word's page) and coming
+/// back continues where he was, instead of dropping the session. Its answers
+/// were always saved; now its place and its count toward today's goal are too.
+static SESSION: GlobalSignal<Option<Session>> = Signal::global(|| None);
+static VIEW: GlobalSignal<View> = Signal::global(|| View::Home);
+static SUMMARY: GlobalSignal<Option<Summary>> = Signal::global(|| None);
+
 /// Review state shared by the review views.
 #[derive(Clone)]
 struct Engine {
@@ -206,10 +214,18 @@ pub fn ReviewScreen() -> Element {
         coach,
         sched: sched.clone(),
         deck,
-        session: Signal::new(None),
-        view: Signal::new(View::Home),
-        summary: Signal::new(None),
+        session: SESSION.signal(),
+        view: VIEW.signal(),
+        summary: SUMMARY.signal(),
         error: Signal::new(None),
+    });
+    // A summary he already saw, or a session that ended while away, opens
+    // the home page; a running session carries on.
+    use_hook(|| {
+        let running = SESSION.peek().is_some();
+        if !running && *VIEW.peek() != View::Home {
+            *VIEW.write() = View::Home;
+        }
     });
     let ui = use_context::<Ui>();
     let view = *engine.view.read();

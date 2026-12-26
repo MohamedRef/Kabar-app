@@ -40,6 +40,15 @@ pub(super) fn CardWall() -> Element {
                 .collect::<Vec<_>>()
         }
     });
+    // Leaving the screen puts the dealt cards back (see Classic).
+    use_drop({
+        let engine = engine.clone();
+        move || {
+            for slot in slots.peek().iter().rev().flatten() {
+                engine.put_back(slot.card_id.clone());
+            }
+        }
+    });
     let mut last_sort = use_signal(now_ms);
     let mut freed = use_signal(Vec::<usize>::new);
 

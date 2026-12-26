@@ -291,6 +291,7 @@ pub fn Today() -> Element {
                     Recap { profile: profile.clone(), plan: plan.clone(), today }
                 }
                 crate::lesson::PlacementInvite {}
+                super::weak::WeakTopicsCard {}
                 crate::play::PagiTodayCard {}
                 crate::stats::TodayCards {}
             }

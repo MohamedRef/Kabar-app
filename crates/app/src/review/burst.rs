@@ -14,6 +14,15 @@ pub(super) fn Burst() -> Element {
         let engine = engine.clone();
         move || engine.pull().map(|id| (id, now_ms()))
     });
+    // Leaving the screen puts the card in hand back (see Classic).
+    use_drop({
+        let engine = engine.clone();
+        move || {
+            if let Some((id, _)) = hand.peek().clone() {
+                engine.put_back(id);
+            }
+        }
+    });
     let mut revealed = use_signal(|| false);
     let mut tick = use_signal(now_ms);
 

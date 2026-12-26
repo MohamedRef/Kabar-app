@@ -1238,3 +1238,33 @@ fn plan_due_at_waits_for_rollover_between_midnight_and_four_am() {
     assert_eq!(plan_due_at(midnight_thirty, day, offset), four_am);
     assert_eq!(plan_due_at(nine_am, day, offset), nine_am);
 }
+
+#[test]
+fn today_lists_the_weakest_topics_and_each_opens_its_place() {
+    let db = db_with(Some(profile()));
+    let date = today_of(MORNING);
+    let practice = |topic: &str, correct: u32| ActivityKind::Practice {
+        skill: kabar_protocol::coach::Skill::Vocabulary,
+        topic: topic.into(),
+        correct,
+        total: 5,
+    };
+    // Fresh: no card until something was answered poorly.
+    let app = today_app(En, db.clone(), MORNING);
+    assert!(app.by_class("weak-topics").is_empty());
+    seed(&db, practice("rupiah", 1), date.add_days(-2), 60);
+    seed(&db, practice("pasar", 2), date.add_days(-1), 60);
+    seed(&db, practice("kabar-pagi", 5), date.add_days(-1), 60); // all right: not weak
+    let mut app = today_app(En, db, MORNING);
+    let card = app.by_class("weak-topics")[0];
+    let text = app.text(card);
+    assert!(text.contains(tt(En, T::WeakHead)), "{text}");
+    assert!(!text.contains("Kabar Pagi"), "{text}");
+    // Weakest first: Rupiah (1/5), then Pasar (2/5).
+    let rupiah = text.find(&labels::topic_title(En, "rupiah")).expect("rupiah");
+    let pasar = text.find(&labels::topic_title(En, "pasar")).expect("pasar");
+    assert!(rupiah < pasar, "{text}");
+    app.click_text(&labels::topic_title(En, "rupiah"));
+    assert_eq!(app.screen_now(), Screen::Play);
+    assert_eq!(*app.ctx::<crate::play::PlayNav>().0.peek(), crate::play::Route::Rupiah);
+}

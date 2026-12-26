@@ -18,6 +18,7 @@ pub mod text;
 pub mod today;
 #[cfg(test)]
 mod ui_tests;
+pub mod weak;
 pub mod widgets;
 
 use dioxus::prelude::*;
