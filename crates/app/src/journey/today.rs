@@ -49,6 +49,13 @@ pub fn lesson_by_id(lesson_id: &str) -> Option<&'static kabar_core::journey::Les
     routes.id.lessons().chain(routes.jv.lessons()).find(|l| l.id == lesson_id)
 }
 
+/// The id of the lesson with this title, on either route (practice is
+/// logged by lesson title).
+pub fn lesson_id_by_title(title: &str) -> Option<String> {
+    let routes = ROUTES.as_ref().ok()?;
+    routes.id.lessons().chain(routes.jv.lessons()).find(|l| l.title == title).map(|l| l.id.clone())
+}
+
 /// A lesson's title in its own language (`None` for an unknown id).
 pub fn lesson_title(lesson_id: &str) -> Option<String> {
     let routes = ROUTES.as_ref().ok()?;
