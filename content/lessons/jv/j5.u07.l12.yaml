@@ -1,0 +1,224 @@
+schema: kabar.lesson/v1
+id: j5.u07.l12
+language: jv
+title: Ulangan J5.7
+can_do:
+  ar_eg: 'تراجع الـ madya: كلماته المتقصّرة، وبتتقال لمين، وإمتى تطلع لكراما ألوس أو تنزل لنجوكو.'
+  ar: 'أن تراجع الـ madya: ألفاظها المختصرة، ولمن تُقال، ومتى تصعد إلى الكراما ألوس أو تنزل إلى النغوكو.'
+  en: 'Review madya: its short forms, who gets it, and when to go up to krama alus or down to ngoko.'
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: napa
+        ar_eg: "إيه؟ (كراما: menapa)"
+        ar: "ماذا؟ (كراما: menapa)"
+        en: "what? (krama: menapa)"
+      - text: mawon
+        ar_eg: "بس (كراما: kemawon)"
+        ar: "فقط (كراما: kemawon)"
+        en: "just (krama: kemawon)"
+      - text: ajeng
+        ar_eg: "هـ، عايز (كراما: badhe)"
+        ar: "سوف، يريد (كراما: badhe)"
+        en: "going to (krama: badhe)"
+      - text: teng
+        ar_eg: "لـ، على (كراما: dhateng)"
+        ar: "إلى (كراما: dhateng)"
+        en: "to (krama: dhateng)"
+    words: [napa, mawon, ajeng, teng]
+  - id: e02
+    type: match_pairs
+    pairs:
+      - text: pun
+        ar_eg: "خلاص، قد (كراما: sampun)"
+        ar: "قد (كراما: sampun)"
+        en: "already (krama: sampun)"
+      - text: onten
+        ar_eg: "فيه، موجود (كراما: wonten)"
+        ar: "يوجد (كراما: wonten)"
+        en: "there is (krama: wonten)"
+      - text: sakniki
+        ar_eg: "دلوقتي (كراما: sapunika)"
+        ar: "الآن (كراما: sapunika)"
+        en: "now (krama: sapunika)"
+      - text: riyin
+        ar_eg: "الأول (كراما: rumiyin)"
+        ar: "أولًا (كراما: rumiyin)"
+        en: "first (krama: rumiyin)"
+    words: [pun, onten, sakniki, riyin]
+  - id: e03
+    type: listen
+    text: Mas, sampeyan ajeng teng pundi? Ongkose kalih dasa ewu mawon.
+    question:
+      ar_eg: مين بيتكلم غالبًا؟
+      ar: من المتكلّم غالبًا؟
+      en: Who is most likely speaking?
+    options: ["سوّاق بيتشاك", "موظف الكيلوراهان", "صاحبك ديماس اللي من سنك"]
+    answer: 0
+    meaning:
+      ar_eg: يا ماس، رايح فين؟ الأجرة عشرين ألف بس.
+      ar: يا ماس، إلى أين؟ الأجرة عشرون ألفًا فقط.
+      en: Mas, where to? The fare's just twenty thousand.
+    words: [ajeng, teng, ongkos]
+  - id: e04
+    type: listen
+    text: Kembang turine pun telas, Mas. Kecambah mawon, nggih?
+    question:
+      ar_eg: إيه اللي خلص؟
+      ar: ما الذي نفد؟
+      en: What has run out?
+    options: [البنبت, ورد التوري, صوص الفول]
+    answer: 1
+    meaning:
+      ar_eg: ورد التوري خلص يا ماس. بنبت بس، ماشي؟
+      ar: نفد زهر التوري يا ماس. البراعم فقط، حسنًا؟
+      en: The turi flowers are gone, Mas. Just bean sprouts, okay?
+    words: [turi, telas, kecambah]
+  - id: e05
+    type: multiple_choice
+    question_meaning:
+      ar_eg: مامة Mbak Ayu بتسألك رايح فين. ترد إزاي؟
+      ar: أمّ Mbak Ayu تسألك إلى أين. كيف تجيب؟
+      en: Mbak Ayu's mother asks where you're going. How do you answer?
+    options: ['Ajeng teng pasar, Bu.', 'Arep menyang pasar, Bu.', 'Badhe dhateng pasar, Bu.']
+    answer: 2
+    explain:
+      ar_eg: 'للكبيرة كراما ألوس: badhe dhateng. ajeng teng للي في سنّك.'
+      ar: 'للكبيرة الكراما ألوس: badhe dhateng، أما ajeng teng فلمن في سنّك.'
+      en: 'Krama alus for an elder: badhe dhateng. ajeng teng is for someone your age.'
+    words: [badhe, dhateng, ajeng, teng]
+  - id: e06
+    type: multiple_choice
+    question: Mbak, endhog bebek onten?
+    question_meaning:
+      ar_eg: الجملة دي مناسبة لمين؟
+      ar: لمن تناسب هذه الجملة؟
+      en: Who is this line right for?
+    options: ['Bakul sing sapantaran.', 'Pegawai ing kelurahan.', 'Simbahe Mbak Ayu.']
+    answer: 0
+    explain:
+      ar_eg: onten = madya، للبياعة اللي في سنّك. الموظف والجدّة wonten وكراما ألوس.
+      ar: onten = madya، للبائعة المقاربة لسنّك، أما الموظف والجدّة فلهما wonten والكراما ألوس.
+      en: onten is madya, for a seller your age. The official and the grandmother get wonten and krama alus.
+    words: [onten, bebek, sapantaran, kelurahan, pegawai]
+  - id: e07
+    type: multiple_choice
+    question: Mas Fajar, sampeyan pun nedha?
+    question_meaning:
+      ar_eg: نفس السؤال لـ Mas Dimas صاحبك. أنهي؟
+      ar: السؤال نفسه لـ Mas Dimas صديقك. أيّها؟
+      en: The same question to your friend Mas Dimas. Which one?
+    options: ['Mas, panjenengan sampun dhahar?', 'Mas, kowe wis mangan?', 'Mas, sampeyan sampun nedha?']
+    answer: 1
+    explain:
+      ar_eg: 'صاحبك = نجوكو: kowe wis mangan.'
+      ar: 'صديقك = نغوكو: kowe wis mangan.'
+      en: 'Your friend gets ngoko: kowe wis mangan.'
+    words: [kowe, wis, mangan]
+  - id: e08
+    type: fill_blank
+    sentence: Nggih, Mbak, ___ mawon. Kula bayar riyin.
+    meaning:
+      ar_eg: ماشي يا مباك، خلّيها ___. هدفع الأول.
+      ar: حسنًا يا مباك، فليكن ___. سأدفع أولًا.
+      en: Okay, Mbak, let's leave it ___. I'll pay first.
+    options: [ngoten, niku, onten]
+    answers: [ngoten]
+    words: [ngoten, mawon, riyin]
+    explain:
+      ar_eg: ngoten mawon = خلّيها كده، اتفقنا.
+      ar: ngoten mawon = فليكن هكذا، اتفقنا.
+      en: ngoten mawon = leave it like that, deal.
+  - id: e09
+    type: fill_blank
+    sentence: Giliran kula ronda ___ pos, Mas.
+    meaning:
+      ar_eg: دوري في الحراسة ___ الكشك يا ماس.
+      ar: دوري في الحراسة ___ الكشك يا ماس.
+      en: It's my turn on watch ___ the post, Mas.
+    options: [teng, ajeng, pun]
+    answers: [teng]
+    words: [giliran, pos ronda, teng]
+    explain:
+      ar_eg: teng = في (madya لـ dhateng).
+      ar: teng = في (madya لـ dhateng).
+      en: teng = at (madya for dhateng).
+  - id: e10
+    type: build_sentence
+    source:
+      ar_eg: عايز أطلب خمس باكوهات سامبل، تتبعت لمصر.
+      ar: أريد أن أطلب خمس عبوات سامبل تُرسَل إلى مصر.
+      en: I'd like to order five packs of sambel, sent to Egypt.
+    answer: Kula ajeng pesen sambel gangsal bungkus, dikirim teng Mesir.
+    distractors: [dhateng, pun]
+    words: [ajeng, pesen, gangsal, bungkus, dikirim]
+    explain:
+      ar_eg: ajeng pesen = عايز أطلب، وgangsal bungkus = خمس باكوهات، وdikirim teng = تتبعت لـ.
+      ar: ajeng pesen = أريد أن أطلب، وgangsal bungkus = خمس عبوات، وdikirim teng = تُرسَل إلى.
+      en: ajeng pesen = going to order; gangsal bungkus = five packs; dikirim teng = sent to.
+  - id: e11
+    type: translate
+    direction: from_target
+    source_text: Kangkung niku taseh seger napa mboten, Mbak?
+    answers_meaning:
+      ar_eg:
+        - الكانجكونج اللي هناك لسه فريش ولا لأ يا مباك؟
+        - الكانجكونج ده لسه طازة يا مباك؟
+      ar:
+        - هل ذلك الكانغكونغ ما زال طازجًا أم لا يا مباك؟
+        - أما زال ذلك الكانغكونغ طازجًا يا مباك؟
+      en:
+        - Is that water spinach still fresh or not, Mbak?
+        - Is that water spinach still fresh, Mbak?
+    words: [niku, taseh, seger, napa]
+  - id: e12
+    type: speaking
+    text: Mbak, sambel pecel onten? Niki mawon, ngoten nggih.
+    meaning:
+      ar_eg: يا مباك، فيه سامبل بيتشل؟ ده بس، كده تمام.
+      ar: يا مباك، هل يوجد سامبل بيتشل؟ هذا فقط، هكذا إذن.
+      en: Mbak, have you got sambel pecel? Just this one, that's it then.
+    words: [onten, niki, mawon, ngoten]
+dialogue:
+  title: Pamit saka Pasar Sleko
+  lines:
+    - speaker: Mbak Rini
+      text: Mas Mohamed, sampeyan ajeng wangsul teng Jogja?
+      ar_eg: ماس محمد، إنت راجع يوجيا؟
+      ar: ماس محمد، هل ستعود إلى يوجياكرتا؟
+      en: Mas Mohamed, are you going back to Jogja?
+    - speaker: Mohamed
+      text: Nggih, Mbak. Benjing enjing sepure.
+      ar_eg: أيوه يا مباك. القطر بكرة الصبح.
+      ar: نعم يا مباك. القطار صباح الغد.
+      en: Yes, Mbak. The train's tomorrow morning.
+    - speaker: Mbak Rini
+      text: Niki sambel pecel kalih bungkus, kagem oleh-oleh.
+      ar_eg: اتفضل باكوين سامبل بيتشل، هدية للسفر.
+      ar: تفضّل عبوتي سامبل بيتشل، هدية للأهل.
+      en: Here are two packs of sambel pecel, as gifts to take home.
+    - speaker: Mohamed
+      text: Wah, matur nuwun sanget, Mbak!
+      ar_eg: الله، متشكر أوي يا مباك!
+      ar: رائع، شكرًا جزيلًا يا مباك!
+      en: Oh, thank you so much, Mbak!
+    - speaker: Mbak Rini
+      text: Sami-sami. Mangke mriki malih, nggih.
+      ar_eg: العفو. ابقى تعالى تاني.
+      ar: عفوًا. عُد إلينا ثانية.
+      en: You're welcome. Come back again.
+new_words: []
+souvenir:
+  id: j5.u07.souvenir
+  title: Sambel pecel Madiun
+  note:
+    ar_eg: |
+      سامبل بيتشل ماديون: صوص فول سوداني ناشف بالشطة والسكر الأحمر، بيتباع في باكوهات، تحطله مية سخنة ويبقى صوص البيتشل. أشهر حاجة بيشيلها الناس من ماديون. وجبت معاه كمان الـ madya: sampeyan وnapa وniki وmawon وajeng وteng وpun، وعرفت تقوله لمين، وإمتى تطلع لكراما ألوس.
+    ar: |
+      سامبل بيتشل ماديون: صلصة فول سوداني جافة بالفلفل الحار والسكر الأحمر، تُباع في عبوات، تضيف إليها ماءً ساخنًا فتصير صلصة البيتشل، وهي أشهر ما يحمله الناس من ماديون. وحملت معها الـ madya: sampeyan وnapa وniki وmawon وajeng وteng وpun، وعرفت لمن تقولها ومتى تصعد إلى الكراما ألوس.
+    en: |
+      Sambel pecel Madiun: a dry peanut paste with chilli and palm sugar, sold in packs; add hot water and it becomes pecel sauce. It's what people carry home from Madiun. You're taking madya home too (sampeyan, napa, niki, mawon, ajeng, teng, pun), and you know who gets it and when to go up to krama alus.
+review:
+  status: draft
+  verified: false

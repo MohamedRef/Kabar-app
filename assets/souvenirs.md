@@ -163,6 +163,7 @@ Generated from `curriculum/*.yaml` and the lessons by `crates/app/src/souvenir_a
 | j5.u04 | Ambarawa | Museum Kereta Api Ambarawa (Ambarawa railway museum) | `j5.u04.png` |
 | j5.u05 | Kudus | Menara Kudus (Menara Kudus) | `j5.u05.png` |
 | j5.u06 | Demak | Masjid Agung Demak (Demak Great Mosque) | `j5.u06.png` |
+| j5.u07 | Pasar Sleko | Sambel pecel Madiun (Madiun peanut-chilli sauce) | `j5.u07.png` |
 
 ## J6 · Kotagede, old Mataram capital
 
@@ -175,4 +176,4 @@ Generated from `curriculum/*.yaml` and the lessons by `crates/app/src/souvenir_a
 | j6.u05 | Imogiri | Pasarean Imogiri (Imogiri royal cemetery) | `j6.u05.png` |
 | j6.u06 | Plered | Kitab Pegon (Pesantren manuscript) | `j6.u06.png` |
 
-**108 of 108 units have their own card.**
+**109 of 109 units have their own card.**

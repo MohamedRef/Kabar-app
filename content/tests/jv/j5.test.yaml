@@ -19,7 +19,7 @@ intro:
     You've finished J5: Madiun, with its day trips to Kudus and Demak! Here you'll read an encyclopedia-style article, a news item in the passive, a short story (cerkak) and a post mixing Javanese, Indonesian and English; you'll turn chat spelling back into standard spelling, and explain a song.
     Take your time. You don't need every word: find the skeleton (iku, kang, dening, banjur, pungkasane) and the meaning appears. Standard spelling only matters in the items that ask about it; elsewhere, with or without accents, all is accepted.
     If you came through "Take a flight" to skip J5, welcome: these are the same questions.
-minutes: 40
+minutes: 42
 pass_mark: 0.7
 scoring: Score = points earned / points available (closed items 1 point unless set; translate items are graded against reference answers first, with or without accents, then AI grade_answer; the spelling-normalisation item requires standard spelling; writing_task and speaking_task are graded by AI against their rubric, each criterion an equal share of the item's points). Pass at >= 0.7 (the curriculum's J5 mark). Passing marks J5 complete and opens J6; the same rule applies when the test is taken as the "Take a flight" skip-ahead over J5. Below the mark, show the per-skill results and suggest the units behind the missed items, with no penalty and an open retry. Javanese items stay unverified until the learner approves them.
 sections:
@@ -112,6 +112,24 @@ sections:
           ar: بُنيت محطة ماديون في العهد الهولندي.
           en: Madiun Station was built in the Dutch era.
         words: [dibangun, jaman]
+      - id: t40
+        unit: j5.u07
+        type: listen
+        text: Sampeyan ajeng teng pundi, Mas?
+        question:
+          ar_eg: البياعة بتسأل عن إيه؟
+          ar: عمّ تسأل البائعة؟
+          en: What is the seller asking about?
+        options:
+          - رايح فين
+          - عايز تشتري إيه
+          - جاي منين
+        answer: 0
+        meaning:
+          ar_eg: حضرتك رايح فين يا Mas؟ (كراما مادْيا)
+          ar: إلى أين أنت ذاهب يا Mas؟ (كراما مادْيا)
+          en: Where are you going, Mas? (krama madya)
+        words: [sampeyan, ajeng, teng]
   - id: reading
     skill: reading
     title:
@@ -387,6 +405,27 @@ sections:
           ar: wus صيغة قديمة شعرية لـ wis (= sudah).
           en: wus is the old, poetic form of wis (= sudah).
         words: [wus, tembang]
+      - id: t41
+        unit: j5.u07
+        type: match_pairs
+        pairs:
+          - text: napa
+            ar_eg: إيه؟ (مادْيا)
+            ar: ماذا؟ (مادْيا)
+            en: what? (madya)
+          - text: mawon
+            ar_eg: بس، وخلاص (مادْيا)
+            ar: فقط (مادْيا)
+            en: just, only (madya)
+          - text: ajeng
+            ar_eg: هـ / عايز (مادْيا)
+            ar: سوف / يريد (مادْيا)
+            en: going to, want to (madya)
+          - text: riyin
+            ar_eg: الأول (مادْيا)
+            ar: أولًا (مادْيا)
+            en: first (madya)
+        words: [napa, mawon, ajeng, riyin]
   - id: grammar
     skill: grammar
     title:
@@ -580,6 +619,35 @@ sections:
         answer: Kudus iku sawijining kutha ing Jawa Tengah.
         distractors: [kang, dening, neng]
         words: [iku, sawijining]
+      - id: t42
+        unit: j5.u07
+        type: multiple_choice
+        question: Mbak, kangkunge ___ seger?
+        question_meaning:
+          ar_eg: بتسأل بياعة من سنّك في Pasar Sleko بالمادْيا. تحط إيه في الفراغ؟
+          ar: تسأل بائعة من سنّك في Pasar Sleko بالمادْيا. ماذا تضع في الفراغ؟
+          en: You ask a seller your age at Pasar Sleko, in madya. What goes in the gap?
+        options: [isih, taseh, taksih]
+        answer: 1
+        explain:
+          ar_eg: taseh هي المادْيا. isih نجوكو للصحاب، وtaksih كراما كاملة للكبار.
+          ar: taseh هي المادْيا. أما isih فنغوكو للأصدقاء، وtaksih كراما تامة للكبار.
+          en: taseh is madya. isih is ngoko for friends; taksih is full krama for elders.
+        words: [taseh, seger, kangkung]
+      - id: t43
+        unit: j5.u07
+        type: multiple_choice
+        question_meaning:
+          ar_eg: في الكيلوراهان، موظف كبير في السن بيسألك عن ورقك. تقوله إيه؟
+          ar: في الكيلوراهان يسألك موظف مسنّ عن أوراقك. ماذا تقول له؟
+          en: At the kelurahan an older clerk asks about your papers. What do you tell him?
+        options: ["Niki paspor kula, Pak.", "Menika paspor kula, Pak.", "Iki pasporku, Pak."]
+        answer: 1
+        explain:
+          ar_eg: "مع الكبير ارجع للكراما الكاملة: menika. niki مادْيا لصاحب من سنّك، وiki نجوكو."
+          ar: "مع الكبير عُد إلى الكراما التامة: menika. أما niki فمادْيا لمن هو في سنّك، وiki نغوكو."
+          en: "With an elder, go back to full krama: menika. niki is madya for someone your age, iki is ngoko."
+        words: [paspor, kelurahan]
   - id: writing
     skill: writing
     title:

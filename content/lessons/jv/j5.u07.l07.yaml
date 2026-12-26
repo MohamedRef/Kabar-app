@@ -1,0 +1,234 @@
+schema: kabar.lesson/v1
+id: j5.u07.l07
+language: jv
+title: Telpon pesen sambel
+can_do:
+  ar_eg: تتصل بمحل بالـ madya، تطلب سامبل بيتشل، وتدّي العنوان، وتسأل هيوصل إمتى.
+  ar: أن تتصل بمتجر بالـ madya، فتطلب سامبل بيتشل وتعطي العنوان وتسأل متى يصل.
+  en: Phone a shop in madya to order sambel pecel, give an address and ask when it will come.
+slides:
+  - title: Telpon nganggo madya
+    body:
+      ar_eg: |
+        عايز تبعت باكو سامبل بيتشل لمصر، فبتكلّم محل في ماديون. البياعة على التليفون في سنّك ومش شايفاك، فالـ madya هو الأنسب:
+        - «Halo, Mbak. Sambel pecel onten?»
+        - «Kula ajeng pesen gangsal bungkus.»
+        - «Saged dikirim teng Jalan Pahlawan? Kurire dugi jam pinten?»
+        gang = حارة صغيرة، وnomer = نمرة البيت. ولو حد كبير ردّ، اطلع كراما ألوس.
+      ar: |
+        تريد أن ترسل عبوات سامبل بيتشل إلى مصر، فتتصل بمتجر في ماديون. البائعة على الهاتف في مثل سنّك ولا تراك، فالـ madya أنسب:
+        - «Halo, Mbak. Sambel pecel onten?»
+        - «Kula ajeng pesen gangsal bungkus.»
+        - «Saged dikirim teng Jalan Pahlawan? Kurire dugi jam pinten?»
+        gang = زقاق، وnomer = رقم البيت. وإن ردّ كبير فاصعد إلى الكراما ألوس.
+      en: |
+        You want to send packs of sambel pecel to Egypt, so you phone a shop in Madiun. The seller on the phone is about your age and can't see you, so madya fits best:
+        - "Halo, Mbak. Sambel pecel onten?"
+        - "Kula ajeng pesen gangsal bungkus."
+        - "Saged dikirim teng Jalan Pahlawan? Kurire dugi jam pinten?"
+        gang = a narrow lane, nomer = house number. If an older person answers, go up to krama alus.
+    examples:
+      - text: Kula ajeng pesen sambel pecel gangsal bungkus.
+        ar_eg: عايز أطلب خمس باكوهات سامبل بيتشل.
+        ar: أريد أن أطلب خمس عبوات سامبل بيتشل.
+        en: I'd like to order five packs of sambel pecel.
+      - text: Alamate Gang Mawar nomer pitu.
+        ar_eg: العنوان حارة مَوار نمرة سبعة.
+        ar: العنوان زقاق مَوار رقم سبعة.
+        en: The address is Gang Mawar, number seven.
+      - text: Kurire dugi jam pinten, Mbak?
+        ar_eg: المندوب هيوصل الساعة كام يا مباك؟
+        ar: في أي ساعة يصل المندوب يا مباك؟
+        en: What time will the courier come, Mbak?
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: kurir
+        ar_eg: مندوب توصيل
+        ar: مندوب التوصيل
+        en: courier
+      - text: gang
+        ar_eg: حارة صغيرة
+        ar: زقاق
+        en: narrow lane
+      - text: nomer
+        ar_eg: نمرة
+        ar: رقم
+        en: number
+      - text: dikirim
+        ar_eg: يتبعت
+        ar: يُرسَل
+        en: be sent, delivered
+    words: [kurir, nomer, dikirim, kirim]
+  - id: e02
+    type: listen
+    text: Halo, Mas. Sambele onten, sebungkus selawe ewu. Ajeng pesen pinten?
+    question:
+      ar_eg: الباكو الواحد بكام؟
+      ar: كم ثمن العبوة الواحدة؟
+      en: How much is one pack?
+    options: [خمسة وعشرين ألف, خمستاشر ألف, خمسين ألف]
+    answer: 0
+    meaning:
+      ar_eg: ألو يا ماس. السامبل موجود، الباكو بخمسة وعشرين ألف. عايز كام؟
+      ar: ألو يا ماس. السامبل موجود، العبوة بخمسة وعشرين ألفًا. كم تريد؟
+      en: Hello, Mas. We have the sambel, twenty-five thousand a pack. How many would you like?
+    words: [onten, selawe, pesen, dikirim]
+  - id: e03
+    type: fill_blank
+    sentence: Saged ___ teng Gang Mawar, Mbak?
+    meaning:
+      ar_eg: ممكن ___ لحارة مَوار يا مباك؟
+      ar: هل يمكن أن ___ إلى زقاق مَوار يا مباك؟
+      en: Can it be ___ to Gang Mawar, Mbak?
+    options: [dikirim, kurir, nomer]
+    answers: [dikirim]
+    words: [dikirim, teng, kirim]
+    explain:
+      ar_eg: «يتبعت» = dikirim. kurir الشخص اللي بيوصّل، وnomer نمرة.
+      ar: «يُرسَل» = dikirim، أما kurir فمن يوصل، وnomer رقم.
+      en: '''Be sent'' is dikirim. kurir is the person who delivers; nomer is a number.'
+  - id: e04
+    type: fill_blank
+    sentence: Kurire ___ dugi jam sekawan sonten.
+    meaning:
+      ar_eg: المندوب ___ يوصل الساعة أربعة العصر.
+      ar: ___ يصل المندوب في الرابعة عصرًا.
+      en: The courier ___ arrive at four in the afternoon.
+    options: [ajeng, pun, riyin]
+    answers: [ajeng]
+    words: [ajeng, kurir, dugi]
+    explain:
+      ar_eg: لسه هيوصل = ajeng dugi. pun = وصل خلاص.
+      ar: سيصل = ajeng dugi، أما pun فقد وصل.
+      en: Will arrive is ajeng dugi; pun would mean he's already there.
+  - id: e05
+    type: multiple_choice
+    question: Nyuwun sewu, Mas, sambel pedhese pun telas. Ingkang sedheng mawon napa pripun?
+    question_meaning:
+      ar_eg: البياعة بتقول إيه؟
+      ar: ماذا تقول البائعة؟
+      en: What is the seller saying?
+    options: ['Sing pedhes entek, sing sedheng isih ana.', 'Sing sedheng entek, sing pedhes isih ana.', 'Kabeh sambel entek.']
+    answer: 0
+    explain:
+      ar_eg: pedhese pun telas = الحرّاق خلص. فبتسأل لو الوسط ينفع.
+      ar: pedhese pun telas = نفد الحار، فتسأل إن كان المتوسط يصلح.
+      en: pedhese pun telas = the spicy one's sold out, so she offers medium.
+    words: [pedhes, telas, sedheng]
+  - id: e06
+    type: multiple_choice
+    question_meaning:
+      ar_eg: ردّ عليك صوت راجل كبير، صاحب المحل. تقول إيه؟
+      ar: ردّ عليك صوت رجل كبير، صاحب المتجر. ماذا تقول؟
+      en: An older man answers, the shop owner. What do you say?
+    options: ['Pak, sampeyan onten sambel?', 'Pak, wonten sambel pecel? Kula badhe pesen.', 'Pak, ana sambel? Aku arep pesen.']
+    answer: 1
+    explain:
+      ar_eg: 'للراجل الكبير كراما ألوس: wonten وbadhe. sampeyan وonten للي في سنّك.'
+      ar: 'للرجل الكبير الكراما ألوس: wonten وbadhe، أما sampeyan وonten فلمن يقاربك سنًّا.'
+      en: 'Krama alus for the older man: wonten, badhe. sampeyan and onten are for someone your age.'
+    words: [wonten, badhe, pesen]
+  - id: e07
+    type: build_sentence
+    source:
+      ar_eg: عايز أطلب خمس باكوهات يا مباك.
+      ar: أريد أن أطلب خمس عبوات يا مباك.
+      en: I'd like to order five packs, Mbak.
+    answer: Kula ajeng pesen gangsal bungkus, Mbak.
+    distractors: [pun, teng]
+    words: [ajeng, pesen, gangsal, bungkus]
+    explain:
+      ar_eg: ajeng pesen = عايز أطلب، وgangsal = خمسة (كراما).
+      ar: ajeng pesen = أريد أن أطلب، وgangsal = خمسة (كراما).
+      en: ajeng pesen = going to order; gangsal = five (krama).
+  - id: e08
+    type: translate
+    direction: from_target
+    source_text: Alamate Gang Mawar nomer pitu, cedhak masjid.
+    answers_meaning:
+      ar_eg:
+        - العنوان حارة مَوار نمرة سبعة، جنب الجامع.
+        - العنوان حارة موار رقم سبعة، قريب من الجامع.
+      ar:
+        - العنوان زقاق مَوار رقم سبعة، قرب المسجد.
+        - العنوان زقاق موار رقم سبعة، بجوار المسجد.
+      en:
+        - The address is Gang Mawar number seven, near the mosque.
+        - It's Gang Mawar, number seven, by the mosque.
+    words: [alamat, nomer]
+  - id: e09
+    type: listen
+    text: Pun kula kirim, Mas. Mangke sonten kurire dugi.
+    question:
+      ar_eg: المندوب هيوصل إمتى؟
+      ar: متى يصل المندوب؟
+      en: When will the courier come?
+    options: ["بكرة الصبح", "العصر ده", "دلوقتي حالًا"]
+    answer: 1
+    meaning:
+      ar_eg: بعتّه خلاص يا ماس. المندوب هيوصل العصر.
+      ar: أرسلته يا ماس. سيصل المندوب عصرًا.
+      en: I've sent it, Mas. The courier will come this afternoon.
+    words: [pun, kirim, kurir, sonten]
+  - id: e10
+    type: speaking
+    text: Halo, Mbak. Sambel pecel onten? Kula ajeng pesen.
+    meaning:
+      ar_eg: ألو يا مباك. فيه سامبل بيتشل؟ عايز أطلب.
+      ar: ألو يا مباك. هل يوجد سامبل بيتشل؟ أريد أن أطلب.
+      en: Hello, Mbak. Have you got sambel pecel? I'd like to order.
+    words: [onten, ajeng, pesen]
+dialogue:
+  title: Telpon toko sambel
+  lines:
+    - speaker: Mohamed
+      text: Halo, Mbak. Sambel pecel onten?
+      ar_eg: ألو يا مباك. فيه سامبل بيتشل؟
+      ar: ألو يا مباك. هل يوجد سامبل بيتشل؟
+      en: Hello, Mbak. Do you have sambel pecel?
+    - speaker: Mbak Dewi
+      text: Onten, Mas. Sampeyan ajeng pesen pinten?
+      ar_eg: فيه يا ماس. عايز كام؟
+      ar: يوجد يا ماس. كم تريد أن تطلب؟
+      en: We do, Mas. How many would you like?
+    - speaker: Mohamed
+      text: Gangsal bungkus, Mbak. Saged dikirim?
+      ar_eg: خمس باكوهات يا مباك. ممكن تتبعت؟
+      ar: خمس عبوات يا مباك. هل يمكن توصيلها؟
+      en: Five packs, Mbak. Can you deliver?
+    - speaker: Mbak Dewi
+      text: Saged, Mas. Alamate teng pundi?
+      ar_eg: ممكن يا ماس. العنوان فين؟
+      ar: يمكن يا ماس. ما العنوان؟
+      en: Yes, Mas. What's the address?
+    - speaker: Mohamed
+      text: Gang Mawar nomer pitu. Kurire dugi jam pinten?
+      ar_eg: حارة مَوار نمرة سبعة. المندوب هيوصل الساعة كام؟
+      ar: زقاق مَوار رقم سبعة. في أي ساعة يصل المندوب؟
+      en: Gang Mawar, number seven. What time will the courier come?
+    - speaker: Mbak Dewi
+      text: Mangke sonten, Mas. Ngoten nggih.
+      ar_eg: العصر يا ماس. كده تمام.
+      ar: عصرًا يا ماس. هكذا إذن.
+      en: This afternoon, Mas. That's settled, then.
+new_words:
+  - word: kurir
+    pos: noun
+    ar_eg: مندوب توصيل
+    ar: مندوب التوصيل
+    en: courier, delivery rider
+  - word: dikirim
+    pos: verb
+    ar_eg: يتبعت، يتوصّل
+    ar: يُرسَل، يُوصَل
+    en: be sent, be delivered
+  - word: kirim
+    pos: verb
+    ar_eg: يبعت
+    ar: يُرسِل
+    en: send
+review:
+  status: draft
+  verified: false

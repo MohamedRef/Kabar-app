@@ -1,0 +1,232 @@
+schema: kabar.lesson/v1
+id: j5.u07.l05
+language: jv
+title: Tangga teparo
+can_do:
+  ar_eg: تدردش مع جيران في سنّك في كامبونج Mbak Ayu بالـ madya، عن الحراسة بالليل، والتنضيف الجماعي، والقعدة الشهرية.
+  ar: أن تتحدث مع جيران في مثل سنّك في حيّ Mbak Ayu بالـ madya، عن الحراسة الليلية والتنظيف الجماعي واللقاء الشهري.
+  en: Chat with neighbours your age in Mbak Ayu's kampung in madya, about the night watch, the clean-up and the monthly gathering.
+slides:
+  - title: Tangga teparo
+    body:
+      ar_eg: |
+        tangga teparo = الجيران كلهم، اللي جنبك واللي آخر الشارع. في الكامبونج في ماديون الجيران اللي في سنّك بيكلموك madya لحد ما تبقوا صحاب:
+        - ronda: الرجالة بيسهروا بالدور في pos ronda (كشك الحراسة) يحرسوا الحتة.
+        - kerja bakti: يوم الحد الصبح، الكل بينضّف الشارع والمجاري سوا.
+        - arisan: قعدة شهرية، كل واحد يحط فلوس، وواحد ياخد الكل بالقرعة.
+        giliran = الدور: «Giliran sampeyan ronda malem Rebo.»
+      ar: |
+        tangga teparo = الجيران جميعًا، المجاور ومن في آخر الشارع. في أحياء ماديون يكلّمك الجيران المقاربون لسنّك بالـ madya حتى تصيروا أصدقاء:
+        - ronda: يسهر الرجال بالتناوب في pos ronda (كشك الحراسة) لحراسة الحيّ.
+        - kerja bakti: صباح الأحد ينظّف الجميع الشارع والمصارف معًا.
+        - arisan: لقاء شهري يضع فيه كلٌّ مالًا ويأخذ واحدٌ المجموع بالقرعة.
+        giliran = الدور: «Giliran sampeyan ronda malem Rebo.»
+      en: |
+        tangga teparo = the neighbours, next door and down the street. In a Madiun kampung, neighbours your age speak madya to you until you become friends:
+        - ronda: the men take turns staying up at the pos ronda (watch post) to guard the neighbourhood.
+        - kerja bakti: on Sunday morning everyone cleans the street and the gutters together.
+        - arisan: a monthly gathering where everyone puts in money and one person, drawn by lot, takes it all.
+        giliran = turn: "Giliran sampeyan ronda malem Rebo."
+    examples:
+      - text: Giliran sampeyan ronda malem Rebo, Mas.
+        ar_eg: دورك في الحراسة ليلة الأربع يا ماس.
+        ar: دورك في الحراسة ليلة الأربعاء يا ماس.
+        en: Your turn on the night watch is Tuesday night, Mas.
+      - text: Minggu enjing onten kerja bakti.
+        ar_eg: يوم الحد الصبح فيه تنضيف جماعي.
+        ar: صباح الأحد يوجد تنظيف جماعي.
+        en: There's a community clean-up on Sunday morning.
+      - text: Sampeyan ajeng tumut arisan?
+        ar_eg: هتيجي القعدة الشهرية؟
+        ar: هل ستحضر اللقاء الشهري؟
+        en: Are you coming to the arisan?
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: tangga teparo
+        ar_eg: الجيران
+        ar: الجيران
+        en: neighbours
+      - text: kerja bakti
+        ar_eg: تنضيف جماعي للحتة
+        ar: تنظيف جماعي للحيّ
+        en: community clean-up
+      - text: giliran
+        ar_eg: الدور
+        ar: الدور، النوبة
+        en: turn
+      - text: pos ronda
+        ar_eg: كشك حراسة الحتة
+        ar: كشك حراسة الحيّ
+        en: neighbourhood watch post
+    words: [tangga teparo, kerja bakti, giliran, pos ronda, got]
+  - id: e02
+    type: listen
+    text: Mas Mohamed, Minggu enjing kerja bakti, ngresiki got. Tumut nggih?
+    question:
+      ar_eg: الجار بيطلب إيه؟
+      ar: ماذا يطلب الجار؟
+      en: What is the neighbour asking?
+    options: ["ييجي ينضّف الحد", "يسلّفه مقشّة كبيرة", "يحرس الحارة ليلة الحد"]
+    answer: 0
+    meaning:
+      ar_eg: يا ماس محمد، يوم الحد الصبح تنضيف جماعي، هننضّف المجاري. هتيجي؟
+      ar: يا ماس محمد، صباح الأحد تنظيف جماعي، سننظّف المصارف. هل تشارك؟
+      en: Mas Mohamed, Sunday morning is the clean-up, we're clearing the gutters. Coming?
+    words: [kerja bakti, got, tumut, tangga teparo]
+  - id: e03
+    type: fill_blank
+    sentence: Malem niki ___ kula ronda teng pos.
+    meaning:
+      ar_eg: الليلة ___ ي أحرس في الكشك.
+      ar: الليلة ___ ي في الحراسة عند الكشك.
+      en: Tonight it's my ___ on watch at the post.
+    options: [giliran, arisan, kerja bakti]
+    answers: [giliran]
+    words: [giliran, pos ronda, teng, tangga teparo, got]
+    explain:
+      ar_eg: «دوري» = giliran kula. arisan قعدة فلوس، وkerja bakti تنضيف.
+      ar: «دوري» = giliran kula، أما arisan فلقاء مالي، وkerja bakti تنظيف.
+      en: My turn is giliran kula. arisan is the money gathering; kerja bakti the clean-up.
+  - id: e04
+    type: fill_blank
+    sentence: Arisane wulan ___ teng griyane Mbak Ayu.
+    meaning:
+      ar_eg: الأريسان الشهر ___ في بيت مباك أيو.
+      ar: الأريسان الشهر ___ في بيت مباك أيو.
+      en: The arisan ___ month is at Mbak Ayu's house.
+    options: [ngajeng, wingking, riyin]
+    answers: [ngajeng]
+    words: [arisan, wulan, ngajeng]
+    explain:
+      ar_eg: wulan ngajeng = الشهر الجاي (قدّام). wingking = ورا، وriyin = الأول.
+      ar: wulan ngajeng = الشهر القادم، أما wingking فخلف، وriyin أولًا.
+      en: wulan ngajeng = next month. wingking is 'behind'; riyin is 'first'.
+  - id: e05
+    type: multiple_choice
+    question: Pun, Mas, sampeyan mboten usah ronda. Sampeyan taseh tamu.
+    question_meaning:
+      ar_eg: الجار بيقول إيه لمحمد؟
+      ar: ماذا يقول الجار لمحمد؟
+      en: What does the neighbour tell Mohamed?
+    options: ['Bengi iki kudu ronda.', 'Dheweke telat ronda.', 'Ora usah ronda, isih tamu.']
+    answer: 2
+    explain:
+      ar_eg: mboten usah = مش لازم، وtaseh tamu = لسه ضيف.
+      ar: mboten usah = لا داعي، وtaseh tamu = ما زال ضيفًا.
+      en: mboten usah = no need; taseh tamu = still a guest.
+    words: [usah, pos ronda, tamu]
+  - id: e06
+    type: multiple_choice
+    question_meaning:
+      ar_eg: جار في سنّك بتشوفه لأول مرة. تسأله ساكن فين إزاي؟
+      ar: جار في مثل سنّك تراه أول مرة. كيف تسأله أين يسكن؟
+      en: A neighbour your age you've just met. How do you ask where he lives?
+    options: ['Griyane sampeyan teng pundi, Mas?', 'Omahmu ngendi, Mas?', 'Dalemipun panjenengan wonten pundi, Mas?']
+    answer: 0
+    explain:
+      ar_eg: جار في سنّك لسه ماتعرفوش = madya بـ sampeyan. omahmu للصاحب، وdalem للكبير.
+      ar: جار في مثل سنّك لا تعرفه = madya بـ sampeyan، أما omahmu فللصديق، وdalem للكبير.
+      en: A neighbour your age you don't know yet gets madya with sampeyan. omahmu is for a friend; dalem for an elder.
+    words: [griya, sampeyan, teng, pundi]
+  - id: e07
+    type: build_sentence
+    source:
+      ar_eg: يوم الحد الصبح فيه تنضيف جماعي، تيجي؟
+      ar: صباح الأحد تنظيف جماعي، أتشارك؟
+      en: There's a clean-up on Sunday morning, will you come?
+    answer: Minggu enjing onten kerja bakti, sampeyan tumut?
+    distractors: [arisan, riyin]
+    words: [onten, kerja bakti, tumut]
+    explain:
+      ar_eg: onten = فيه (madya)، وtumut = يشارك، ييجي معانا.
+      ar: onten = يوجد (madya)، وtumut = يشارك.
+      en: onten = there is (madya); tumut = join in.
+  - id: e08
+    type: translate
+    direction: from_target
+    source_text: Mas, sampeyan sing nembe teng mriki, nggih?
+    answers_meaning:
+      ar_eg:
+        - يا ماس، إنت اللي لسه جاي هنا، صح؟
+        - يا ماس، إنت الجديد هنا، مش كده؟
+      ar:
+        - يا ماس، أنت الذي وصل إلى هنا للتوّ، أليس كذلك؟
+        - يا ماس، أنت الجديد هنا، صحيح؟
+      en:
+        - Mas, you're the one who's just come here, right?
+        - Mas, you're new here, aren't you?
+    words: [sampeyan, nembe, teng]
+  - id: e09
+    type: translate
+    direction: to_target
+    source_meaning:
+      ar_eg: دوري في الحراسة ليلة الأربع.
+      ar: دوري في الحراسة ليلة الأربعاء.
+      en: My turn on the watch is Tuesday night.
+    answers:
+      - Giliran kula ronda malem Rebo.
+      - Giliranku ronda malem Rebo.
+      - Giliran kula ronda malem Rebo, Mas.
+    words: [giliran, pos ronda]
+  - id: e10
+    type: speaking
+    text: Nggih, Mas, Minggu enjing kula tumut kerja bakti.
+    meaning:
+      ar_eg: ماشي يا ماس، يوم الحد الصبح هاجي التنضيف.
+      ar: حسنًا يا ماس، صباح الأحد سأشارك في التنظيف.
+      en: Sure, Mas, I'll join the clean-up on Sunday morning.
+    words: [tumut, kerja bakti]
+dialogue:
+  title: Teng pos ronda
+  lines:
+    - speaker: Mas Fajar
+      text: Sugeng dalu, Mas. Sampeyan sing nembe teng griyane Mbak Ayu?
+      ar_eg: مساء الخير يا ماس. إنت اللي لسه جاي بيت مباك أيو؟
+      ar: مساء الخير يا ماس. أأنت من وصل للتوّ إلى بيت مباك أيو؟
+      en: Good evening, Mas. Are you the one who's just come to Mbak Ayu's house?
+    - speaker: Mohamed
+      text: Nggih, Mas. Kula Mohamed, saking Mesir.
+      ar_eg: أيوه يا ماس. أنا محمد، من مصر.
+      ar: نعم يا ماس. أنا محمد، من مصر.
+      en: Yes, Mas. I'm Mohamed, from Egypt.
+    - speaker: Mas Fajar
+      text: Kula Fajar, tangga sebelah. Malem niki giliran kula ronda.
+      ar_eg: أنا فجر، جاركم اللي جنبكم. الليلة دوري في الحراسة.
+      ar: أنا فجر، الجار المجاور. الليلة دوري في الحراسة.
+      en: I'm Fajar, from next door. Tonight it's my turn on the watch.
+    - speaker: Mohamed
+      text: Kula tumut lungguh riyin, nggih. Onten kopi?
+      ar_eg: هقعد معاك شوية، ماشي؟ فيه قهوة؟
+      ar: سأجلس معك قليلًا، حسنًا؟ هل توجد قهوة؟
+      en: I'll sit with you for a bit, okay? Is there coffee?
+    - speaker: Mas Fajar
+      text: Onten, Mas. Minggu enjing sampeyan tumut kerja bakti?
+      ar_eg: فيه يا ماس. يوم الحد الصبح هتيجي التنضيف؟
+      ar: توجد يا ماس. هل تشارك في التنظيف صباح الأحد؟
+      en: There is, Mas. Will you join the clean-up on Sunday morning?
+    - speaker: Mohamed
+      text: Nggih, mesthi. Ngoten mawon.
+      ar_eg: أكيد. اتفقنا.
+      ar: بالتأكيد. اتفقنا.
+      en: Sure, of course. It's a deal.
+new_words:
+  - word: tangga teparo
+    pos: noun
+    ar_eg: الجيران
+    ar: الجيران
+    en: neighbours (all around)
+  - word: pos ronda
+    pos: noun
+    ar_eg: كشك حراسة الحتة
+    ar: كشك حراسة الحيّ
+    en: neighbourhood watch post
+  - word: got
+    pos: noun
+    ar_eg: مجرى، بلاعة في الشارع
+    ar: مصرف الشارع
+    en: gutter, street drain
+review:
+  status: draft
+  verified: false

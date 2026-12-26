@@ -1,0 +1,234 @@
+schema: kabar.lesson/v1
+id: j5.u07.l04
+language: jv
+title: Pecel pincuk
+can_do:
+  ar_eg: تطلب بيتشل ماديون من فرشة بالـ madya، الخضار والصوص، حرّاق ولا خفيف، هنا ولا تيك أواي.
+  ar: أن تطلب بيتشل ماديون من بسطة بالـ madya، الخضار والصلصة، حارًّا أم خفيفًا، هنا أم سفريًّا.
+  en: Order Madiun pecel at a stall in madya, the greens, the sauce, spicy or mild, eat here or take away.
+slides:
+  - title: Pecel Madiun
+    body:
+      ar_eg: |
+        بيتشل ماديون: رز وخضار مسلوقة (سبانخ، كانجكونج، kecambah يعني بنبت الفول، لوبيا، وورد turi)، وفوقيه صوص فول سوداني حرّاق، ومعاه peyek. بيتحط في pincuk، ورقة موز متطبّقة.
+        البياعة اللي في سنّك هتسأل بالـ madya، ورد بيها:
+        - «Pedhes napa sedheng?» = حرّاق ولا وسط؟
+        - «Dhahar ngriki napa dibungkus?» = هتاكل هنا ولا تيك أواي؟
+        dhahar هنا من البياعة ليك احترام. إنت عن نفسك تقول nedha.
+      ar: |
+        بيتشل ماديون: أرز وخضار مسلوقة (سبانخ وكانغكونغ وkecambah أي براعم الفاصولياء ولوبيا وزهر turi)، فوقها صلصة فول سوداني حارة، ومعها peyek، وتُقدَّم في pincuk، ورقة موز مطوية.
+        ستسأل البائعة المقاربة لسنّك بالـ madya، فأجبها بها:
+        - «Pedhes napa sedheng?» = حار أم وسط؟
+        - «Dhahar ngriki napa dibungkus?» = تأكل هنا أم سفري؟
+        وdhahar هنا احترام من البائعة لك، أما أنت فتقول عن نفسك nedha.
+      en: |
+        Madiun pecel: rice and boiled greens (spinach, water spinach, kecambah or bean sprouts, long beans and turi flowers) under a spicy peanut sauce, with peyek on the side. It comes in a pincuk, a folded banana leaf.
+        A seller your age will ask in madya, and you answer in it:
+        - "Pedhes napa sedheng?" = spicy or medium?
+        - "Dhahar ngriki napa dibungkus?" = eating here or taking away?
+        dhahar here is the seller's respect to you. About yourself you say nedha.
+    examples:
+      - text: Pecel setunggal, sedheng mawon, Mbak.
+        ar_eg: بيتشل واحد، وسط بس يا مباك.
+        ar: بيتشل واحد، متوسط فقط يا مباك.
+        en: One pecel, just medium, Mbak.
+      - text: Kecambahe onten, Mbak?
+        ar_eg: فيه بنبت يا مباك؟
+        ar: هل يوجد براعم يا مباك؟
+        en: Are there bean sprouts, Mbak?
+      - text: Kula nedha ngriki mawon.
+        ar_eg: 'أنا هاكل هنا بس. (عن نفسك nedha، مش dhahar)'
+        ar: 'سآكل هنا فقط. (عن نفسك nedha لا dhahar)'
+        en: 'I''ll just eat here. (nedha for yourself, not dhahar)'
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: kecambah
+        ar_eg: بنبت الفول
+        ar: براعم الفاصولياء
+        en: bean sprouts
+      - text: turi
+        ar_eg: ورد turi (بيتاكل في البيتشل)
+        ar: زهر turi (يؤكل في البيتشل)
+        en: turi flower (eaten in pecel)
+      - text: sedheng
+        ar_eg: وسط، معتدل
+        ar: متوسط، معتدل
+        en: medium, moderate
+      - text: pincuk
+        ar_eg: ورقة موز متطبّقة للأكل
+        ar: ورقة موز مطوية للطعام
+        en: folded banana-leaf plate
+    words: [kecambah, turi, sedheng, pincuk, kiyat]
+  - id: e02
+    type: listen
+    text: Pecele kalih, Mbak. Setunggal pedhes, setunggal sedheng.
+    question:
+      ar_eg: محمد طلب إيه؟
+      ar: ماذا طلب محمد؟
+      en: What did Mohamed order?
+    options: [اتنين وسط, واحد حرّاق وواحد وسط, اتنين حرّاقين]
+    answer: 1
+    meaning:
+      ar_eg: اتنين بيتشل يا مباك. واحد حرّاق، وواحد وسط.
+      ar: اثنان من البيتشل يا مباك، واحد حار وواحد متوسط.
+      en: Two pecel, Mbak. One spicy, one medium.
+    words: [kalih, pedhes, sedheng, turi, kiyat]
+  - id: e03
+    type: fill_blank
+    sentence: Mbak, sambele ___ mawon, kula mboten kiyat pedhes.
+    meaning:
+      ar_eg: يا مباك، الصوص ___ بس، أنا مش بستحمل الحرّاق.
+      ar: يا مباك، الصلصة ___ فقط، فأنا لا أحتمل الحار.
+      en: Mbak, just ___ sauce, I can't handle spicy.
+    options: [sedheng, pedhes, kecambah]
+    answers: [sedheng]
+    words: [sedheng, pedhes, kecambah]
+    explain:
+      ar_eg: مش بيستحمل الحرّاق، يبقى sedheng (وسط).
+      ar: لا يحتمل الحار، فيختار sedheng (متوسط).
+      en: He can't take the heat, so sedheng (medium).
+  - id: e04
+    type: fill_blank
+    sentence: Dhahar ngriki napa ___, Mas?
+    meaning:
+      ar_eg: هتاكل هنا ولا ___ يا ماس؟
+      ar: هل تأكل هنا أم ___ يا ماس؟
+      en: Eating here or ___, Mas?
+    options: [dibungkus, sedheng, pincuk]
+    answers: [dibungkus]
+    words: [dibungkus, sedheng]
+    explain:
+      ar_eg: عكس «هنا» = dibungkus (تيك أواي، متغلّف).
+      ar: مقابل «هنا» = dibungkus (سفري، مغلّف).
+      en: The opposite of 'here' is dibungkus (wrapped, to take away).
+  - id: e05
+    type: multiple_choice
+    question: Pecel Madiun niku nganggo sambel kacang kalih peyek.
+    question_meaning:
+      ar_eg: البيتشل بيتاكل مع إيه؟
+      ar: مع ماذا يؤكل البيتشل؟
+      en: What is the pecel served with?
+    options: ['Santen lan lombok.', 'Iwak lan kerupuk.', 'Sambel kacang lan peyek.']
+    answer: 2
+    explain:
+      ar_eg: sambel kacang = صوص فول سوداني، وpeyek = بسكوت مقرمش بالفول.
+      ar: sambel kacang = صلصة الفول السوداني، وpeyek = رقائق مقرمشة بالفول.
+      en: sambel kacang = peanut sauce; peyek = crispy peanut cracker.
+    words: [sambel, kacang, peyek]
+  - id: e06
+    type: multiple_choice
+    question_meaning:
+      ar_eg: البياعة قالت لك «Dhahar ngriki?». ترد إزاي عن نفسك؟
+      ar: قالت لك البائعة «Dhahar ngriki?». كيف تجيب عن نفسك؟
+      en: The seller asks you 'Dhahar ngriki?'. How do you answer about yourself?
+    options: ['Nggih, kula dhahar ngriki.', 'Nggih, kula nedha ngriki.', 'Iya, aku mangan kene.']
+    answer: 1
+    explain:
+      ar_eg: dhahar احترام للتاني، عمرك ما تقولها عن نفسك. إنت nedha. والتالتة نجوكو للصحاب.
+      ar: dhahar احترام للآخر ولا تقولها عن نفسك، فأنت nedha، والثالثة نغوكو للأصدقاء.
+      en: dhahar honours the other person; never use it for yourself. You nedha. The third is ngoko for friends.
+    words: [dhahar, nedha]
+  - id: e07
+    type: build_sentence
+    source:
+      ar_eg: بيتشل واحد، وسط، تيك أواي يا مباك.
+      ar: بيتشل واحد، متوسط، سفري يا مباك.
+      en: One pecel, medium, to take away, Mbak.
+    answer: Pecel setunggal, sedheng, dibungkus nggih, Mbak.
+    distractors: [pedhes, ngriki]
+    words: [setunggal, sedheng, dibungkus]
+    explain:
+      ar_eg: setunggal = واحد (كراما)، sedheng = وسط، dibungkus = تيك أواي.
+      ar: setunggal = واحد (كراما)، وsedheng = متوسط، وdibungkus = سفري.
+      en: setunggal = one (krama), sedheng = medium, dibungkus = to take away.
+  - id: e08
+    type: translate
+    direction: from_target
+    source_text: Kembang turine pun telas, Mas. Kecambah mawon nggih?
+    answers_meaning:
+      ar_eg:
+        - ورد التوري خلص يا ماس. بنبت بس، ماشي؟
+        - التوري خلص يا ماس. أحطلك بنبت بس؟
+      ar:
+        - نفد زهر التوري يا ماس. البراعم فقط، حسنًا؟
+        - انتهى التوري يا ماس. أضع لك البراعم فقط؟
+      en:
+        - The turi flowers are gone, Mas. Just bean sprouts, okay?
+        - We're out of turi, Mas. Bean sprouts only, all right?
+    words: [turi, telas, kecambah, mawon]
+  - id: e09
+    type: listen
+    text: Ngunjuk napa, Mas? Wonten teh anget kalih es jeruk.
+    question:
+      ar_eg: فيه مشروبات إيه؟
+      ar: ما المشروبات الموجودة؟
+      en: What drinks are there?
+    options: [شاي سخن وبرتقان ساقع, قهوة وشاي ساقع, مية بس]
+    answer: 0
+    meaning:
+      ar_eg: تشرب إيه يا ماس؟ فيه شاي سخن وعصير برتقان بتلج.
+      ar: ماذا تشرب يا ماس؟ يوجد شاي ساخن وعصير برتقال مثلج.
+      en: What will you drink, Mas? There's hot tea and iced orange.
+    words: [ngunjuk, anget, jeruk]
+  - id: e10
+    type: speaking
+    text: Pecel setunggal, sedheng mawon. Kula nedha ngriki.
+    meaning:
+      ar_eg: بيتشل واحد، وسط بس. هاكل هنا.
+      ar: بيتشل واحد، متوسط فقط. سآكل هنا.
+      en: One pecel, just medium. I'll eat here.
+    words: [setunggal, sedheng, nedha]
+dialogue:
+  title: Warung pecel
+  lines:
+    - speaker: Mbak Rini
+      text: Monggo, Mas. Pecel? Pedhes napa sedheng?
+      ar_eg: اتفضل يا ماس. بيتشل؟ حرّاق ولا وسط؟
+      ar: تفضّل يا ماس. بيتشل؟ حار أم متوسط؟
+      en: Come in, Mas. Pecel? Spicy or medium?
+    - speaker: Mohamed
+      text: Sedheng mawon, Mbak. Kembang turine onten?
+      ar_eg: وسط بس يا مباك. فيه ورد توري؟
+      ar: متوسط فقط يا مباك. هل يوجد زهر التوري؟
+      en: Just medium, Mbak. Have you got turi flowers?
+    - speaker: Mbak Rini
+      text: Onten, Mas. Dhahar ngriki napa dibungkus?
+      ar_eg: فيه يا ماس. هتاكل هنا ولا تيك أواي؟
+      ar: يوجد يا ماس. تأكل هنا أم سفري؟
+      en: There are, Mas. Eating here or taking away?
+    - speaker: Mohamed
+      text: Nedha ngriki, Mbak. Ngangge pincuk, nggih.
+      ar_eg: هاكل هنا يا مباك. في ورقة الموز، لو سمحتي.
+      ar: سآكل هنا يا مباك. في ورقة الموز، من فضلك.
+      en: Eating here, Mbak. On a banana leaf, please.
+    - speaker: Mbak Rini
+      text: Niki, Mas. Peyeke monggo.
+      ar_eg: اتفضل يا ماس. والبيّك اتفضل منه.
+      ar: تفضّل يا ماس. والبيّك تفضّل منه.
+      en: Here you are, Mas. Help yourself to some peyek.
+    - speaker: Mohamed
+      text: Wah, enak sanget, Mbak!
+      ar_eg: الله، حلو أوي يا مباك!
+      ar: رائع، لذيذ جدًّا يا مباك!
+      en: Wow, really tasty, Mbak!
+new_words:
+  - word: kecambah
+    pos: noun
+    ar_eg: بنبت الفول
+    ar: براعم الفاصولياء
+    en: bean sprouts
+  - word: turi
+    pos: noun
+    ar_eg: شجرة turi، وردها بيتاكل في البيتشل
+    ar: شجرة turi، يؤكل زهرها في البيتشل
+    en: turi (sesbania), its flowers eaten in pecel
+  - word: kiyat
+    pos: verb
+    ar_eg: يستحمل، يقدر (كراما لـ kuwat)
+    ar: يحتمل، يقوى (كراما لـ kuwat)
+    en: can take, be strong enough (krama for kuwat)
+review:
+  status: draft
+  verified: false

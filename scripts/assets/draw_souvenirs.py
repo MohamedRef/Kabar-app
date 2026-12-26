@@ -2572,6 +2572,33 @@ def masjid_demak():
     return "".join(z)
 
 
+
+def sambel_pack(x, y, s=1.0):
+    """A plastic pack of sambel pecel: a pressed brown block, a folded top, a paper label."""
+    b = rect(-40, -110, 80, 110, "#9C5A2A", 8, C, 4)
+    b += rect(-40, -126, 80, 20, "#E3D3B5", 4, C, 3)
+    b += rect(-26, -74, 52, 34, P, 4, C, 3)
+    b += line(-18, -62, 18, -62, O, 4) + line(-14, -50, 14, -50, G, 4)
+    return group(b, x, y, s)
+
+
+@scene("j5.u07")
+def sambel_pecel_madiun():
+    """Pasar Sleko: a stall of sambel pecel packs, a stone mortar of peanut sauce, a seller and a buyer."""
+    z = [sky(sun=(760, 250), r=64)]
+    z.append(rect(X0, 800, W, 172, S))
+    z.append(stall(170, 800, 680, O, (G, "#9C5A2A", K)))
+    for k in range(6):
+        z.append(sambel_pack(250 + k * 104, 676, 0.9))
+    # the ulekan: a shallow stone mortar with sauce and a pestle
+    z.append(ellipse(512, 880, 150, 40, "#7A746C", C, 6) + ellipse(512, 868, 124, 26, "#9C5A2A", C, 4))
+    z.append(path("M560 860 L660 790", stroke="#7A746C", sw=22) + circle(662, 788, 16, "#7A746C", C, 4))
+    for k in range(5):
+        z.append(circle(450 + k * 28, 866 + (k % 2) * 6, 6, "#E8C178"))
+    z.append(person(250, 940, 0.8, K, scarf=O) + person(800, 940, 0.8, I))
+    return "".join(z)
+
+
 # ---------------------------------------------------------------- J6 · Kotagede and Imogiri
 
 

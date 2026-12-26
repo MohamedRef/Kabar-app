@@ -500,7 +500,11 @@ Rules (Mohamed's decisions; all in force):
     `minutes` is at least its spoken words / 100, rounded up (3–8). BIPA
     6–7 (Mohamed 2026-12-02): BIPA 6 median ~680 words at 7 minutes, BIPA 7
     ~750 at 8 minutes, the validator's cap (PEDAGOGY "Radio ≤ 8 min"); going
-    past ~800 words needs that cap raised first.
+    past ~800 words needs that cap raised first. Javanese J1–J6 (2026-12-26):
+    medians ~430/450/480/520/600/650, each episode with a second scene. An
+    episode has exactly two voices, its hosts, so a scene with a seller,
+    an elder or Mohamed is a role-play the hosts voice, opened by a casting
+    line ("Adegan liya. Sekar, kowe Bu Siti…").
     Fixing an early word: swap it for a
     taught word (Top-300 words: rewrite, don't teach early; see
     `scripts/curriculum/README.md`), and check the word's other early uses
@@ -584,9 +588,9 @@ Rules (Mohamed's decisions; all in force):
 - Shared plumbing with Batna: `docs/INFRA_PARITY.md` (audit F24, same file
   in both repos). A fix there says in its PR whether Batna needs it too.
 
-## 9. Current state (2026-12-02)
+## 9. Current state (2026-12-26)
 
-Curriculum fix round (2026-12-02), from the 2026-12-01 critique (`/mnt/project-files/kabar/critique-2026-12-01*.md`, brief and follow-ups in `/mnt/project-files/kabar/FIX-BRIEF-2026-12-02.md`): options shuffled from the first showing; ~45 core words moved into BIPA 1–2; yang + passive and -kan/-i recycled in BIPA 3–4 reviews; KBBI spellings; 31 long texts (150–420 words) in BIPA 5–7; Javanese elders/shops addressed in krama from J1 ("market kit"), sampeyan = madya (Mohamed 2026-12-02); Madiun and krama madya recognition slides in J5; Javanese frequency list rebuilt without Arek forms; J1 stories graded; ~1,230 new glosses; new Arabic-script pron rule (ng «نْغ», p «پ», faded weak e). Next rounds (Mohamed 2026-12-02): full Madiun and madya units (j4.u07/j5.u07), radio length growing by level (BIPA 3–7 done 2026-12-14: medians 470, 523, 608, 677 and 754 words after BIPA 2's 431, one more scene per episode; Javanese J1–J6 still ~230–260 words). j4.u07 «Omongan Madiun» is in (2026-12-14, draft, unverified); j5.u07 (krama madya) is still to write, see Open work.
+Curriculum fix round (2026-12-02), from the 2026-12-01 critique (`/mnt/project-files/kabar/critique-2026-12-01*.md`, brief and follow-ups in `/mnt/project-files/kabar/FIX-BRIEF-2026-12-02.md`): options shuffled from the first showing; ~45 core words moved into BIPA 1–2; yang + passive and -kan/-i recycled in BIPA 3–4 reviews; KBBI spellings; 31 long texts (150–420 words) in BIPA 5–7; Javanese elders/shops addressed in krama from J1 ("market kit"), sampeyan = madya (Mohamed 2026-12-02); Madiun and krama madya recognition slides in J5; Javanese frequency list rebuilt without Arek forms; J1 stories graded; ~1,230 new glosses; new Arabic-script pron rule (ng «نْغ», p «پ», faded weak e). Next rounds (Mohamed 2026-12-02): full Madiun and madya units (j4.u07/j5.u07), radio length growing by level (BIPA 3–7 done 2026-12-14: medians 470, 523, 608, 677 and 754 words after BIPA 2's 431, one more scene per episode; Javanese J1–J6 done 2026-12-26: medians 426/446/482/518/595/653). j4.u07 «Omongan Madiun» is in (2026-12-14) and j5.u07 «Basa madya» (2026-12-26), both draft and unverified.
 
 The code is MIT licensed since 2026-12-01 (`LICENSE`); third-party files and any book material keep their own licences (`ATTRIBUTION.md`).
 
@@ -617,13 +621,15 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
 
 ### Open work and known gaps
 
-- j5.u07, the krama madya unit (Mohamed 2026-12-02, sampeyan = madya), is not
-  written yet: curriculum entry (stop Pasar Sleko), a new grammar entry for
-  speaking madya (`jv.speechlevel.madya` is hear-only today), 12 lessons, glosses,
-  `radio.j5.u07`, Sinetron `e109`, Mbak Ayu's persona and cast units, j5.test
-  items and its souvenir card (`draw_souvenirs.py`). j4.u07 (2026-12-14) shows
-  the pattern. Its Sinetron `e108` unlocks after j4.u07 but lists after the
-  season finale `e107` (episodes sort by number; renumbering would repurpose ids).
+- j5.u07 «Basa madya» (2026-12-26, krama madya, sampeyan = madya) is in, draft
+  and unverified: grammar `jv.speechlevel.madya-speak` (say madya to sellers,
+  becak drivers and neighbours your age; elders, teachers and officials still
+  get krama alus with krama inggil), `jv.speechlevel.madya` no longer says
+  hear-only, 12 lessons at Pasar Sleko, glosses batch 40, `radio.j5.u07`,
+  Sinetron `e109`, j5.test t40–t43, the Sambel pecel Madiun card. A Madiun
+  speaker should check the madya forms (napa, niki/niku, mawon, ngoten, ajeng,
+  teng, pun, onten, sakniki, riyin, taseh). Sinetron `e108`/`e109` list after
+  the season finale `e107` (episodes sort by number).
 
 - Used before taught (`kabar-tools lint`, 2026-12-14): early words per
   level are BIPA 1–7 65/61/74/111/104/97/49 and J1–J6 55/24/60/27/26/15
@@ -704,9 +710,10 @@ Lesson and test choices can use several columns. Slides pair the teaching text w
   kept, Madiun claims stay unverified). Every entry is
   still `status: draft`, `verified: false`; Mohamed approves level by level
   (curriculum/README.md § Reviewing).
-- Radio length by level (2026-12-14): BIPA 3–7 medians are
-  470/523/608/677/754 words; BIPA 7 is at the 8-minute cap. All new
-  radio lines are unverified. A Radio or Sinetron episode downloaded
+- Radio length by level (2026-12-14, Javanese 2026-12-26): BIPA 3–7 medians
+  are 470/523/608/677/754 words, J1–J6 426/446/482/518/595/653; BIPA 7 and
+  three J6 episodes are at the 8-minute cap. All new radio lines are
+  unverified; each file's `review.notes` lists its new facts to check. A Radio or Sinetron episode downloaded
   before its text changed now counts as not downloaded and offers the
   download again (`AudioCache::track` checks a fingerprint of the lines,
   2026-12-15; older tracks are checked by line count).
@@ -738,6 +745,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-26: Javanese unit j5.u07 «Basa madya» (Mohamed 2026-12-02: krama madya as a full unit, sampeyan = madya): speak madya to sellers and neighbours your age, switch up to krama alus for elders; 12 lessons, grammar `jv.speechlevel.madya-speak`, 29 glosses (batch 40), `radio.j5.u07`, Sinetron `e109`, four j5.test items, souvenir Sambel pecel Madiun. Javanese Radio J1–J6 longer (radio length by level): a second host role-play scene per episode plus intro, spotlight and recap lines, medians 233–259 → 426/446/482/518/595/653 words. All draft and unverified.
 - 2026-12-25: the Mac nightly and its immediate dispatched retry both got no macos-15 runner on 2026-12-24. The retry job is replaced by a second cron at 14:29 UTC that builds on macos-26 (its own runner pool) only when no Mac run passed that day, as in Batna and Steps; `release.yml` gets a `mac_runner` input (macos-15 or macos-26), and the Mac alert reads every job through `needs-json`.
 - 2026-12-17: the Mac nightly was red on 12-14, 12-15 and 12-17 with nothing tested: no hosted macOS runner picked the job up in 15 min (GitHub capacity). `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
 - 2026-12-14: grammar fact-check: all 164 entries checked against KBBI, standard Javanese spelling, their lessons and § 7; `docs/curriculum/GRAMMAR-REVIEW.md` is the level-by-level approval list (2 fixes, 7 medium, 6 decisions for Mohamed). Nothing approved or verified.
