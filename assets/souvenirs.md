@@ -163,7 +163,7 @@ Generated from `curriculum/*.yaml` and the lessons by `crates/app/src/souvenir_a
 | j5.u04 | Ambarawa | Museum Kereta Api Ambarawa (Ambarawa railway museum) | `j5.u04.png` |
 | j5.u05 | Kudus | Menara Kudus (Menara Kudus) | `j5.u05.png` |
 | j5.u06 | Demak | Masjid Agung Demak (Demak Great Mosque) | `j5.u06.png` |
-| j5.u07 | Pasar Sleko | Sambel pecel Madiun (Madiun peanut-chilli sauce) | `j5.u07.png` |
+| j5.u07 | Pasar Sleko | Sambel pecel Madiun (Sambel pecel Madiun) | `j5.u07.png` |
 
 ## J6 · Kotagede, old Mataram capital
 
