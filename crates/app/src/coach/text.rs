@@ -36,6 +36,9 @@ pub enum T {
     StartNow,
     StartNowHint,
     TargetEstimateHint,
+    /// The weakest topics card on Today.
+    WeakHead,
+    WeakHint,
 }
 
 pub fn tt(lang: UiLanguage, msg: T) -> &'static str {
@@ -119,6 +122,12 @@ pub fn tt(lang: UiLanguage, msg: T) -> &'static str {
         (TargetEstimateHint, En) => {
             "This date estimates progress from your daily study time, not a guaranteed deadline. You can change it or continue without a target."
         }
+        (WeakHead, ArEg) => "أضعف 3 مواضيع عندك",
+        (WeakHead, Ar) => "أضعف 3 مواضيع لديك",
+        (WeakHead, En) => "Your 3 weakest topics",
+        (WeakHint, ArEg) => "من آخر أسبوعين. دوس على موضوع يفتحه على طول.",
+        (WeakHint, Ar) => "من آخر أسبوعين. اضغط على موضوع لفتحه مباشرة.",
+        (WeakHint, En) => "From the last two weeks. Tap a topic to open it.",
     }
 }
 

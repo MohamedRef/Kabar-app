@@ -586,6 +586,8 @@ Rules (Mohamed's decisions; all in force):
 
 ## 9. Current state (2026-12-26)
 
+Today has a «أضعف 3 مواضيع عندك» card (2026-12-26, as in Batna and Steps): the three practice topics answered worst over the last 14 days (`plan::weak_spots`, the plan's weak-spot rule: at least 3 answers, under 80% right), each opening where it is practised: its game, its lesson (practice is logged by lesson title, `journey::lesson_id_by_title`), Studio, Chat or Listen (`coach/weak.rs`). Hidden until a topic qualifies.
+
 Review sessions are kept when he leaves the Review screen mid-session and continue on return (2026-12-26); phone focus keeps only the essentials of a review card.
 
 Curriculum fix round (2026-12-02), from the 2026-12-01 critique (`/mnt/project-files/kabar/critique-2026-12-01*.md`, brief and follow-ups in `/mnt/project-files/kabar/FIX-BRIEF-2026-12-02.md`): options shuffled from the first showing; ~45 core words moved into BIPA 1–2; yang + passive and -kan/-i recycled in BIPA 3–4 reviews; KBBI spellings; 31 long texts (150–420 words) in BIPA 5–7; Javanese elders/shops addressed in krama from J1 ("market kit"), sampeyan = madya (Mohamed 2026-12-02); Madiun and krama madya recognition slides in J5; Javanese frequency list rebuilt without Arek forms; J1 stories graded; ~1,230 new glosses; new Arabic-script pron rule (ng «نْغ», p «پ», faded weak e). Next rounds (Mohamed 2026-12-02): full Madiun and madya units (j4.u07/j5.u07), radio length growing by level (BIPA 3–7 done 2026-12-14: medians 470, 523, 608, 677 and 754 words after BIPA 2's 431, one more scene per episode; Javanese J1–J6 still ~230–260 words). j4.u07 «Omongan Madiun» is in (2026-12-14, draft, unverified); j5.u07 (krama madya) is still to write, see Open work.
@@ -740,6 +742,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-26: Today shows the three weakest practice topics (last 14 days), each opening its game, lesson, Studio, Chat or Listen (`coach/weak.rs`).
 - 2026-12-26: a review session survives leaving the Review screen (a tab, Today, a word's page): its session, view and summary are globals (`review.rs` `SESSION`/`VIEW`/`SUMMARY`), cards in hand go back on top when the view unmounts, and coming back carries on; Finish still ends it. Phone focus hides `data-study-extra` marks (study-libs #78, study-ui pinned `2740672`).
 - 2026-12-25: the Mac nightly and its immediate dispatched retry both got no macos-15 runner on 2026-12-24. The retry job is replaced by a second cron at 14:29 UTC that builds on macos-26 (its own runner pool) only when no Mac run passed that day, as in Batna and Steps; `release.yml` gets a `mac_runner` input (macos-15 or macos-26), and the Mac alert reads every job through `needs-json`.
 - 2026-12-17: the Mac nightly was red on 12-14, 12-15 and 12-17 with nothing tested: no hosted macOS runner picked the job up in 15 min (GitHub capacity). `mac.yml` now ends with a `Retry if no Mac runner` job: a scheduled run that did not pass starts the workflow once more by dispatch (a dispatched run never retries itself).
