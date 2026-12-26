@@ -1,0 +1,247 @@
+schema: kabar.lesson/v1
+id: j5.u07.l02
+language: jv
+title: Ajeng teng pundi, Mas?
+can_do:
+  ar_eg: تركب بيتشاك بالـ madya، تقول رايح فين، وتسأل على الأجرة، وتقول إنك دفعت خلاص.
+  ar: أن تركب بيتشاك بالـ madya، فتقول إلى أين تذهب، وتسأل عن الأجرة، وتقول إنك دفعت.
+  en: Take a becak in madya, say where you're going, ask the fare and say you've already paid.
+slides:
+  - title: ajeng, teng, pun
+    body:
+      ar_eg: |
+        طالع من Pasar Sleko وشايل شنط، وسوّاق البيتشاك شاب في سنّك. كلّمه madya:
+        - ajeng = badhe (هـ / ناوي): «Kula ajeng wangsul.»
+        - teng (أو ten) = dhateng (لـ / في): «Ajeng teng pundi, Mas?»
+        - pun = sampun (خلاص / خلّصت): «Pun, Mas. Pun kula bayar.»
+        وكلمات الكراما اللي تعرفها زي ما هي: pundi، pinten، mandhap، kalih.
+        الأجرة اسمها ongkos. اتفق عليها قبل ما تركب.
+      ar: |
+        خرجت من Pasar Sleko تحمل أكياسًا، وسائق البيتشاك شاب في مثل سنّك. كلّمه بالـ madya:
+        - ajeng = badhe (سـ / ينوي): «Kula ajeng wangsul.»
+        - teng (أو ten) = dhateng (إلى / في): «Ajeng teng pundi, Mas?»
+        - pun = sampun (قد / انتهى): «Pun, Mas. Pun kula bayar.»
+        وتبقى ألفاظ الكراما التي تعرفها كما هي: pundi وpinten وmandhap وkalih.
+        والأجرة اسمها ongkos، فاتفق عليها قبل الركوب.
+      en: |
+        You come out of Pasar Sleko with your bags, and the becak driver is a young man about your age. Talk to him in madya:
+        - ajeng = badhe (going to): "Kula ajeng wangsul."
+        - teng (or ten) = dhateng (to / at): "Ajeng teng pundi, Mas?"
+        - pun = sampun (already, done): "Pun, Mas. Pun kula bayar."
+        The krama words you know stay as they are: pundi, pinten, mandhap, kalih.
+        The fare is ongkos. Agree it before you get on.
+    grammar: jv.speechlevel.madya-speak
+    examples:
+      - text: Ajeng teng pundi, Mas?
+        ar_eg: 'رايح فين يا ماس؟ (للكبير: Badhe tindak dhateng pundi, Pak?)'
+        ar: 'إلى أين يا ماس؟ (للكبير: Badhe tindak dhateng pundi, Pak?)'
+        en: 'Where to, Mas? (to an elder: Badhe tindak dhateng pundi, Pak?)'
+      - text: Kula ajeng teng stasiun.
+        ar_eg: 'أنا رايح المحطة. (نجوكو: Aku arep menyang stasiun.)'
+        ar: 'أنا ذاهب إلى المحطة. (نغوكو: Aku arep menyang stasiun.)'
+        en: 'I''m going to the station. (ngoko: Aku arep menyang stasiun.)'
+      - text: Pun kula bayar, Mas.
+        ar_eg: أنا دفعت خلاص يا ماس.
+        ar: لقد دفعت يا ماس.
+        en: I've already paid, Mas.
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: ajeng
+        ar_eg: هـ، ناوي (madya)
+        ar: سـ، ينوي (madya)
+        en: going to (madya)
+      - text: teng
+        ar_eg: لـ، في (madya)
+        ar: إلى، في (madya)
+        en: to, at (madya)
+      - text: pun
+        ar_eg: خلاص، قد (madya)
+        ar: قد، انتهى (madya)
+        en: already, done (madya)
+      - text: ongkos
+        ar_eg: الأجرة
+        ar: الأجرة
+        en: fare, cost
+    words: [ajeng, teng, pun, ongkos, dugi]
+  - id: e02
+    type: listen
+    text: Ongkose teng stasiun kalih dasa ewu, Mas.
+    question:
+      ar_eg: الأجرة للمحطة كام؟
+      ar: كم الأجرة إلى المحطة؟
+      en: What's the fare to the station?
+    options: ["خمستاشر ألف", "اتناشر ألف", "عشرين ألف"]
+    answer: 2
+    meaning:
+      ar_eg: الأجرة للمحطة عشرين ألف يا ماس.
+      ar: الأجرة إلى المحطة عشرون ألفًا يا ماس.
+      en: The fare to the station is twenty thousand, Mas.
+    words: [ongkos, teng, kalih dasa, dugi]
+  - id: e03
+    type: fill_blank
+    sentence: Mas, kula ___ teng alun-alun. Pinten?
+    meaning:
+      ar_eg: يا ماس، أنا ___ الميدان. بكام؟
+      ar: يا ماس، أنا ___ إلى الساحة. بكم؟
+      en: Mas, I'm ___ to the alun-alun. How much?
+    options: [ajeng, pun, teng]
+    answers: [ajeng]
+    words: [ajeng, pun, teng, alun-alun, dugi]
+    explain:
+      ar_eg: رايح (لسه هتروح) = ajeng. pun = خلاص، وteng = لـ.
+      ar: «ذاهب» (لم تذهب بعد) = ajeng، أما pun فقد انتهى، وteng = إلى.
+      en: Going (not there yet) is ajeng. pun is 'already'; teng is 'to'.
+  - id: e04
+    type: fill_blank
+    sentence: Mandhap ___ ngajeng masjid mawon, Mas.
+    meaning:
+      ar_eg: نزّلني ___ قدّام الجامع بس يا ماس.
+      ar: أنزلني ___ أمام المسجد فقط يا ماس.
+      en: Just drop me ___ the front of the mosque, Mas.
+    options: [teng, ajeng, napa]
+    answers: [teng]
+    words: [teng, mandhap, ngajeng]
+    explain:
+      ar_eg: teng = في / عند (= dhateng). ajeng = هـ، وnapa سؤال.
+      ar: teng = في / عند (= dhateng)، أما ajeng فـ «سـ»، وnapa سؤال.
+      en: teng = at (= dhateng). ajeng is 'going to'; napa is a question word.
+  - id: e05
+    type: multiple_choice
+    question: Pun, Mas, pun kula bayar wau.
+    question_meaning:
+      ar_eg: محمد بيقول إيه للسوّاق؟
+      ar: ماذا يقول محمد للسائق؟
+      en: What is Mohamed telling the driver?
+    options: ['Mengko mbayar neng stasiun.', 'Wis mbayar mau.', 'Ora duwe susuk.']
+    answer: 1
+    explain:
+      ar_eg: pun kula bayar wau = دفعت خلاص من شوية. pun = sampun.
+      ar: pun kula bayar wau = دفعت قبل قليل، وpun = sampun.
+      en: pun kula bayar wau = I already paid earlier. pun = sampun.
+    words: [pun, bayar, wau]
+  - id: e06
+    type: multiple_choice
+    question_meaning:
+      ar_eg: نفس الجملة لمامة Mbak Ayu. تقول إيه؟
+      ar: الجملة نفسها لأمّ Mbak Ayu. ماذا تقول؟
+      en: The same question to Mbak Ayu's mother. What do you say?
+    options: ['Ajeng teng pundi, Bu?', 'Arep menyang ngendi, Bu?', 'Badhe tindak dhateng pundi, Bu?']
+    answer: 2
+    explain:
+      ar_eg: 'مع الكبيرة اطلع: badhe وtindak (krama inggil) وdhateng. ajeng وteng للسوّاق اللي في سنّك.'
+      ar: 'مع الكبيرة اصعد: badhe وtindak (krama inggil) وdhateng، أما ajeng وteng فلسائق في سنّك.'
+      en: 'Go up for an elder: badhe, tindak (krama inggil), dhateng. ajeng and teng are for a driver your age.'
+    words: [badhe, tindak, dhateng, ajeng, teng]
+  - id: e07
+    type: build_sentence
+    source:
+      ar_eg: أنا رايح المحطة يا ماس، الأجرة كام؟
+      ar: أنا ذاهب إلى المحطة يا ماس، كم الأجرة؟
+      en: I'm going to the station, Mas, what's the fare?
+    answer: Kula ajeng teng stasiun, Mas, ongkose pinten?
+    distractors: [pun, napa]
+    words: [ajeng, teng, ongkos, pinten]
+    explain:
+      ar_eg: ajeng teng = رايح لـ. ongkose pinten = الأجرة كام.
+      ar: ajeng teng = ذاهب إلى، وongkose pinten = كم الأجرة.
+      en: ajeng teng = going to; ongkose pinten = how much is the fare.
+  - id: e08
+    type: translate
+    direction: from_target
+    source_text: Sampeyan ajeng wangsul jam pinten, Mas?
+    answers_meaning:
+      ar_eg:
+        - هترجع الساعة كام يا ماس؟
+        - راجع إمتى يا ماس؟
+      ar:
+        - متى سترجع يا ماس؟
+        - في أي ساعة ستعود يا ماس؟
+      en:
+        - What time are you going back, Mas?
+        - When are you going home, Mas?
+    words: [ajeng, wangsul]
+  - id: e09
+    type: translate
+    direction: to_target
+    source_meaning:
+      ar_eg: خلاص يا ماس، أنا دفعت.
+      ar: انتهينا يا ماس، لقد دفعت.
+      en: That's done, Mas, I've paid.
+    answers:
+      - Pun, Mas, kula pun bayar.
+      - Pun, Mas, pun kula bayar.
+      - Sampun, Mas, kula sampun bayar.
+    words: [pun, bayar]
+  - id: e10
+    type: speaking
+    text: Ajeng teng Pasar Sleko, Mas. Ongkose pinten?
+    meaning:
+      ar_eg: رايح Pasar Sleko يا ماس. الأجرة كام؟
+      ar: إلى Pasar Sleko يا ماس. كم الأجرة؟
+      en: To Pasar Sleko, Mas. What's the fare?
+    words: [ajeng, teng, ongkos]
+dialogue:
+  title: Numpak becak
+  lines:
+    - speaker: Mas Agus
+      text: Becak, Mas? Ajeng teng pundi?
+      ar_eg: بيتشاك يا ماس؟ رايح فين؟
+      ar: بيتشاك يا ماس؟ إلى أين؟
+      en: Becak, Mas? Where to?
+    - speaker: Mohamed
+      text: Teng Jalan Pahlawan, Mas. Ongkose pinten?
+      ar_eg: شارع باهلاوان يا ماس. الأجرة كام؟
+      ar: إلى شارع باهلاوان يا ماس. كم الأجرة؟
+      en: Jalan Pahlawan, Mas. What's the fare?
+    - speaker: Mas Agus
+      text: Kalih dasa ewu mawon, Mas. Monggo.
+      ar_eg: عشرين ألف بس يا ماس. اتفضل.
+      ar: عشرون ألفًا فقط يا ماس. تفضّل.
+      en: Just twenty thousand, Mas. Hop in.
+    - speaker: Mohamed
+      text: Nggih. Mandhap teng ngajeng toko roti, nggih.
+      ar_eg: ماشي. نزّلني قدّام محل العيش، ماشي.
+      ar: حسنًا. أنزلني أمام المخبز، من فضلك.
+      en: Okay. Drop me in front of the bakery, please.
+    - speaker: Mas Agus
+      text: Pun dugi, Mas.
+      ar_eg: وصلنا خلاص يا ماس.
+      ar: وصلنا يا ماس.
+      en: Here we are, Mas.
+    - speaker: Mohamed
+      text: Niki artane, Mas. Matur nuwun.
+      ar_eg: اتفضل الفلوس يا ماس. متشكر.
+      ar: هذا المال يا ماس. شكرًا.
+      en: Here's the money, Mas. Thank you.
+new_words:
+  - word: ajeng
+    pos: verb
+    ar_eg: هـ، ناوي (madya لـ badhe)
+    ar: سـ، ينوي (madya لـ badhe)
+    en: going to, will (madya for badhe)
+  - word: teng
+    pos: preposition
+    ar_eg: لـ، في (madya لـ dhateng؛ وكمان ten)
+    ar: إلى، في (madya لـ dhateng؛ ويقال ten)
+    en: to, at (madya for dhateng; also ten)
+  - word: pun
+    pos: adverb
+    ar_eg: خلاص، قد (madya لـ sampun)
+    ar: قد، انتهى (madya لـ sampun)
+    en: already, done (madya for sampun)
+    false_friend: pun
+  - word: ongkos
+    pos: noun
+    ar_eg: الأجرة
+    ar: الأجرة
+    en: fare, cost
+  - word: dugi
+    pos: verb
+    ar_eg: يوصل (كراما لـ tekan)
+    ar: يصل (كراما لـ tekan)
+    en: arrive (krama for tekan)
+review:
+  status: draft
+  verified: false

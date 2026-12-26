@@ -1,0 +1,181 @@
+schema: kabar.lesson/v1
+id: j5.u07.l08
+language: jv
+title: Blanja ing Pasar Sleko
+can_do:
+  ar_eg: تتابع لفّة كاملة في السوق بالـ madya، وترد على البياعين بنفس المستوى.
+  ar: أن تتابع جولة كاملة في السوق بالـ madya، وتجيب الباعة بالمستوى نفسه.
+  en: Follow a whole market round in madya and answer the sellers in the same level.
+slides:
+  - title: Sak puteran pasar
+    body:
+      ar_eg: |
+        النهارده لفّة كاملة في Pasar Sleko: الخضار، البيض، والبيتشل. كل البياعين في سنّك، فكله madya.
+        اسمع كويس: napa وniki/niku وmawon وajeng وteng وpun وonten وngoten. ورد بيهم إنت كمان.
+        ولو جت ست كبيرة، اطلع كراما ألوس.
+      ar: |
+        اليوم جولة كاملة في Pasar Sleko: الخضار والبيض والبيتشل، والباعة كلهم في مثل سنّك، فالكلام كله madya.
+        أصغِ جيدًا إلى napa وniki/niku وmawon وajeng وteng وpun وonten وngoten، وأجب بها أنت أيضًا.
+        وإن جاءت سيدة كبيرة فاصعد إلى الكراما ألوس.
+      en: |
+        Today is a whole round of Pasar Sleko: greens, eggs and pecel. The sellers are all about your age, so it's all madya.
+        Listen for napa, niki / niku, mawon, ajeng, teng, pun, onten and ngoten, and answer with them too.
+        If an older woman comes along, go up to krama alus.
+exercises:
+  - id: e01
+    type: listen
+    text: Mas, bayeme pun telas. Kangkung mawon napa?
+    question:
+      ar_eg: البياعة بتقترح إيه؟
+      ar: ماذا تقترح البائعة؟
+      en: What is the seller suggesting?
+    options: [كانجكونج بدل السبانخ, سبانخ بكرة الصبح, لوبيا بدل الكانجكونج]
+    answer: 0
+    meaning:
+      ar_eg: يا ماس، السبانخ خلص. كانجكونج بس؟
+      ar: يا ماس، نفدت السبانخ. الكانغكونغ فقط؟
+      en: Mas, the spinach is gone. Just water spinach?
+    words: [telas, kangkung, mawon, struk, sapantaran]
+  - id: e02
+    type: multiple_choice
+    question: Mas, sampeyan ajeng teng pundi malih?
+    question_meaning:
+      ar_eg: أحسن رد بالـ madya إيه؟
+      ar: ما أفضل جواب بالـ madya؟
+      en: What's the best answer in madya?
+    options: ['Kula ajeng teng warung pecel, Mbak.', 'Aku arep menyang warung pecel.', 'Kula badhe tindak dhateng warung pecel.']
+    answer: 0
+    explain:
+      ar_eg: 'البياعة في سنّك، فرد madya: ajeng teng. التانية نجوكو، والتالتة غلط لأن tindak للتاني مش ليك.'
+      ar: 'البائعة في مثل سنّك فأجب بالـ madya: ajeng teng. الثانية نغوكو، والثالثة خطأ لأن tindak للآخر لا لك.'
+      en: 'She''s your age, so madya: ajeng teng. The second is ngoko; the third is wrong because tindak honours others, not you.'
+    words: [ajeng, teng, tindak, struk]
+  - id: e03
+    type: fill_blank
+    sentence: Endhoge ___ kalih kilo, Mbak?
+    meaning:
+      ar_eg: فيه ___ كيلو بيض يا مباك؟
+      ar: هل ___ كيلوان من البيض يا مباك؟
+      en: ___ there two kilos of eggs, Mbak?
+    options: [onten, riyin, mawon]
+    answers: [onten]
+    words: [onten, endhog, sapantaran]
+    explain:
+      ar_eg: «فيه؟» = onten.
+      ar: «هل يوجد؟» = onten.
+      en: '''Is there?'' is onten.'
+  - id: e04
+    type: fill_blank
+    sentence: Kula ___ bayar, Mbak. Niki struke.
+    meaning:
+      ar_eg: أنا ___ دفعت يا مباك. ده الوصل.
+      ar: ___ دفعت يا مباك. هذا الإيصال.
+      en: I've ___ paid, Mbak. Here's the receipt.
+    options: [pun, ajeng, sakniki]
+    answers: [pun]
+    words: [pun, struk]
+    explain:
+      ar_eg: دفع خلاص وفي إيده الوصل = pun.
+      ar: دفع وبيده الإيصال = pun.
+      en: He has paid and holds the receipt, so pun.
+  - id: e05
+    type: multiple_choice
+    question: Wah, Bu, ngapunten. Menapa panjenengan badhe tumbas tempe ugi?
+    question_meaning:
+      ar_eg: محمد بيكلّم مين؟
+      ar: من يكلّم محمد؟
+      en: Who is Mohamed talking to?
+    options: ['Bakul sing sapantaran.', 'Ibu-ibu sing luwih sepuh.', 'Kancane dhewe.']
+    answer: 1
+    explain:
+      ar_eg: Bu وpanjenengan وbadhe = كراما ألوس لست كبيرة.
+      ar: Bu وpanjenengan وbadhe = كراما ألوس لسيدة أكبر.
+      en: Bu, panjenengan and badhe are krama alus for an older woman.
+    words: [panjenengan, badhe, sepuh]
+  - id: e06
+    type: build_sentence
+    source:
+      ar_eg: الكانجكونج ده بس، بكام يا مباك؟
+      ar: هذا الكانغكونغ فقط، بكم يا مباك؟
+      en: Just this water spinach, how much, Mbak?
+    answer: Kangkunge niki mawon, pinten, Mbak?
+    distractors: [onten, ajeng]
+    words: [kangkung, niki, mawon, pinten]
+    explain:
+      ar_eg: niki mawon = ده بس، وpinten = بكام.
+      ar: niki mawon = هذا فقط، وpinten = بكم.
+      en: niki mawon = just this; pinten = how much.
+  - id: e07
+    type: translate
+    direction: to_target
+    source_meaning:
+      ar_eg: أنا رايح فرشة البيتشل دلوقتي.
+      ar: أنا ذاهب إلى بسطة البيتشل الآن.
+      en: I'm going to the pecel stall now.
+    answers:
+      - Kula ajeng teng warung pecel sakniki.
+      - Sakniki kula ajeng teng warung pecel.
+      - Kula badhe dhateng warung pecel sapunika.
+    words: [ajeng, teng, sakniki]
+  - id: e08
+    type: translate
+    direction: from_target
+    source_text: Mangke mriki malih nggih, Mas. Tempene seger sakniki.
+    answers_meaning:
+      ar_eg:
+        - ابقى تعالى تاني يا ماس. التمبيه فريش دلوقتي.
+        - تعالى تاني بعدين يا ماس. التمبيه طازة دلوقتي.
+      ar:
+        - عُد إلى هنا لاحقًا يا ماس. التمبيه طازج الآن.
+        - تعال ثانية يا ماس. التمبيه طازج الآن.
+      en:
+        - Come back again later, Mas. The tempe is fresh now.
+        - Do come back, Mas. The tempe's fresh right now.
+    words: [mangke, seger, sakniki]
+dialogue:
+  title: Puteran pasar
+  lines:
+    - speaker: Mbak Rini
+      text: Mas Mohamed! Sampeyan malih. Tumbas napa sakniki?
+      ar_eg: ماس محمد! إنت تاني. هتشتري إيه النهارده؟
+      ar: ماس محمد! أنت مرة أخرى. ماذا تشتري الآن؟
+      en: Mas Mohamed! You again. What are you buying today?
+    - speaker: Mohamed
+      text: Kangkung kalih tempe, Mbak. Tempene onten?
+      ar_eg: كانجكونج وتمبيه يا مباك. فيه تمبيه؟
+      ar: كانغكونغ وتمبيه يا مباك. هل يوجد تمبيه؟
+      en: Water spinach and tempe, Mbak. Have you got tempe?
+    - speaker: Mbak Rini
+      text: Onten, niki taseh anget. Kalih mawon?
+      ar_eg: فيه، ده لسه سخن. اتنين بس؟
+      ar: يوجد، وهذا ما زال دافئًا. اثنان فقط؟
+      en: There is, this is still warm. Just two?
+    - speaker: Mohamed
+      text: Nggih, ngoten mawon. Pun pinten sedaya?
+      ar_eg: ماشي، خلّيها كده. كله بكام؟
+      ar: حسنًا، فليكن هكذا. كم الكل؟
+      en: Okay, that's it. How much altogether?
+    - speaker: Mbak Rini
+      text: Sedasa ewu, Mas. Sampeyan ajeng teng pundi malih?
+      ar_eg: عشرة آلاف يا ماس. رايح فين تاني؟
+      ar: عشرة آلاف يا ماس. إلى أين بعد ذلك؟
+      en: Ten thousand, Mas. Where are you off to next?
+    - speaker: Mohamed
+      text: Teng warung pecel, Mbak. Matur nuwun!
+      ar_eg: لفرشة البيتشل يا مباك. متشكر!
+      ar: إلى بسطة البيتشل يا مباك. شكرًا!
+      en: To the pecel stall, Mbak. Thank you!
+new_words:
+  - word: struk
+    pos: noun
+    ar_eg: وصل، فاتورة
+    ar: إيصال
+    en: receipt
+  - word: sapantaran
+    pos: adjective
+    ar_eg: في نفس السن
+    ar: من العمر نفسه
+    en: of the same age
+review:
+  status: draft
+  verified: false

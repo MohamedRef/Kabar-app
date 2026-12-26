@@ -1,0 +1,246 @@
+schema: kabar.lesson/v1
+id: j5.u07.l03
+language: jv
+title: Ngoten mawon
+can_do:
+  ar_eg: تتفق على سعر وطلب بالـ madya، وتقول «خلاص كده»، و«فيه؟»، و«دلوقتي» و«الأول».
+  ar: أن تتفق على سعر وطلب بالـ madya، فتقول «فليكن هكذا» و«هل يوجد؟» و«الآن» و«أولًا».
+  en: Agree a price and an order in madya, saying 'like that, then', 'is there any?', 'now' and 'first'.
+slides:
+  - title: ngoten, onten, sakniki, riyin
+    body:
+      ar_eg: |
+        عند فرشة البيض في Pasar Sleko هتفاصل وتتفق. أربع كلمات madya كمان:
+        - ngoten = mekaten (كده): «Ngoten mawon.» = خلّيها كده، اتفقنا.
+        - onten = wonten (فيه / موجود): «Endhoge onten?»
+        - sakniki = sapunika (دلوقتي): «Sakniki napa mangke?»
+        - riyin = rumiyin (الأول): «Kula bayar riyin.»
+        لو مش متأكد، الكراما الكامل (mekaten، wonten، sapunika، rumiyin) عمره ما يبقى غلط. بس madya أقرب وأدفى في السوق.
+      ar: |
+        عند بسطة البيض في Pasar Sleko ستساوم وتتّفق. وهذه أربع كلمات madya أخرى:
+        - ngoten = mekaten (هكذا): «Ngoten mawon.» = فليكن هكذا، اتفقنا.
+        - onten = wonten (يوجد): «Endhoge onten?»
+        - sakniki = sapunika (الآن): «Sakniki napa mangke?»
+        - riyin = rumiyin (أولًا): «Kula bayar riyin.»
+        وإن لم تكن متأكدًا فالكراما التامة (mekaten، wonten، sapunika، rumiyin) لا تخطئ أبدًا، لكن الـ madya أقرب وأدفأ في السوق.
+      en: |
+        At the egg stall in Pasar Sleko you'll haggle and agree. Four more madya words:
+        - ngoten = mekaten (like that): "Ngoten mawon." = let's leave it like that, deal.
+        - onten = wonten (there is): "Endhoge onten?"
+        - sakniki = sapunika (now): "Sakniki napa mangke?"
+        - riyin = rumiyin (first): "Kula bayar riyin."
+        If you're unsure, full krama (mekaten, wonten, sapunika, rumiyin) is never wrong. But madya is closer and warmer at the market.
+    grammar: jv.speechlevel.madya-speak
+    examples:
+      - text: Endhog sekilo onten, Mbak?
+        ar_eg: 'فيه كيلو بيض يا مباك؟ (نجوكو: ana)'
+        ar: 'هل يوجد كيلو بيض يا مباك؟ (نغوكو: ana)'
+        en: 'Is there a kilo of eggs, Mbak? (ngoko: ana)'
+      - text: Nggih, ngoten mawon.
+        ar_eg: 'ماشي، خلّيها كده. (نجوكو: ngono wae)'
+        ar: 'حسنًا، فليكن هكذا. (نغوكو: ngono wae)'
+        en: 'Okay, let''s leave it like that. (ngoko: ngono wae)'
+      - text: Kula bayar riyin, mangke mriki malih.
+        ar_eg: أنا هدفع الأول، وبعدين أرجع هنا تاني.
+        ar: سأدفع أولًا، ثم أعود إلى هنا ثانية.
+        en: I'll pay first, then come back here later.
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: ngoten
+        ar_eg: كده (madya)
+        ar: هكذا (madya)
+        en: like that (madya)
+      - text: onten
+        ar_eg: فيه، موجود (madya)
+        ar: يوجد (madya)
+        en: there is (madya)
+      - text: sakniki
+        ar_eg: دلوقتي (madya)
+        ar: الآن (madya)
+        en: now (madya)
+      - text: riyin
+        ar_eg: الأول (madya)
+        ar: أولًا (madya)
+        en: first (madya)
+    words: [ngoten, onten, sakniki, riyin, bebek]
+  - id: e02
+    type: listen
+    text: Endhog ayam pun telas, Mas. Ingkang onten endhog bebek mawon.
+    question:
+      ar_eg: فيه بيض إيه عند البياعة؟
+      ar: أي بيض عند البائعة؟
+      en: What eggs does the seller have?
+    options: [بيض بط بس, بيض فراخ بس, الاتنين]
+    answer: 0
+    meaning:
+      ar_eg: بيض الفراخ خلص يا ماس. اللي فيه بيض بط بس.
+      ar: نفد بيض الدجاج يا ماس، والموجود بيض البط فقط.
+      en: The chicken eggs are gone, Mas. All there is is duck eggs.
+    words: [endhog, telas, onten, bebek]
+  - id: e03
+    type: fill_blank
+    sentence: Kula bayar ___, Mbak, mangke kula pendhet.
+    meaning:
+      ar_eg: هدفع ___ يا مباك، وبعدين آجي آخده.
+      ar: سأدفع ___ يا مباك، ثم آخذه لاحقًا.
+      en: I'll pay ___, Mbak, and pick it up later.
+    options: [riyin, sakniki, ngoten]
+    answers: [riyin]
+    words: [riyin, sakniki, ngoten, pendhet]
+    explain:
+      ar_eg: الأول (قبل الاستلام) = riyin. sakniki = دلوقتي، وngoten = كده.
+      ar: «أولًا» (قبل الاستلام) = riyin، أما sakniki فالآن، وngoten هكذا.
+      en: First (before collecting) is riyin. sakniki is 'now'; ngoten is 'like that'.
+  - id: e04
+    type: fill_blank
+    sentence: Selawe ewu? Nggih pun, ___ mawon.
+    meaning:
+      ar_eg: خمسة وعشرين ألف؟ طيب خلاص، خلّيها ___.
+      ar: خمسة وعشرون ألفًا؟ حسنًا، فليكن ___.
+      en: Twenty-five thousand? Fine, let's leave it ___.
+    options: [ngoten, onten, riyin]
+    answers: [ngoten]
+    words: [ngoten, selawe]
+    explain:
+      ar_eg: «خلّيها كده» = ngoten mawon. onten = فيه، وriyin = الأول.
+      ar: «فليكن هكذا» = ngoten mawon، أما onten فيوجد، وriyin أولًا.
+      en: '''Leave it like that'' is ngoten mawon. onten is ''there is''; riyin is ''first''.'
+  - id: e05
+    type: multiple_choice
+    question: Sakniki napa mangke sonten, Mas?
+    question_meaning:
+      ar_eg: البياعة بتسأل على إيه؟
+      ar: عمّ تسأل البائعة؟
+      en: What is the seller asking?
+    options: ['Endhog sing endi.', 'Kapan dijupuk.', 'Pira akehe.']
+    answer: 1
+    explain:
+      ar_eg: sakniki napa mangke sonten = دلوقتي ولا بالليل العصر؟ يعني هياخدهم إمتى.
+      ar: sakniki napa mangke sonten = الآن أم بعد العصر؟ أي متى سيأخذها.
+      en: sakniki napa mangke sonten = now or this afternoon? So, when he'll take them.
+    words: [sakniki, napa, sonten]
+  - id: e06
+    type: multiple_choice
+    question_meaning:
+      ar_eg: البياعة اللي في سنّك قالت «تلاتين ألف». عايز تفاصل بأدب بالـ madya. تقول إيه؟
+      ar: قالت البائعة المقاربة لسنّك «ثلاثون ألفًا». تريد أن تساوم بأدب بالـ madya. ماذا تقول؟
+      en: The seller your age says 'thirty thousand'. You want to haggle politely in madya. What do you say?
+    options: ['Kirang napa mboten, Mbak? Selawe nggih?', 'Larang banget! Selawe wae.', 'Menapa saged kirang sakedhik, Bu?']
+    answer: 0
+    explain:
+      ar_eg: madya مع البياعة في سنّك. التانية نجوكو ناشفة، والتالتة كراما كامل وBu للكبيرة.
+      ar: الـ madya مع البائعة المقاربة لسنّك. الثانية نغوكو جافة، والثالثة كراما تامة مع Bu للكبيرة.
+      en: Madya for a seller your age. The second is blunt ngoko; the third is full krama with Bu, for an older woman.
+    words: [kirang, napa, selawe]
+  - id: e07
+    type: build_sentence
+    source:
+      ar_eg: فيه بيض بط دلوقتي يا مباك؟
+      ar: هل يوجد بيض بط الآن يا مباك؟
+      en: Are there duck eggs now, Mbak?
+    answer: Endhog bebek onten sakniki, Mbak?
+    distractors: [riyin, ngoten]
+    words: [endhog, bebek, onten, sakniki]
+    explain:
+      ar_eg: onten = فيه، sakniki = دلوقتي.
+      ar: onten = يوجد، وsakniki = الآن.
+      en: onten = there is; sakniki = now.
+  - id: e08
+    type: translate
+    direction: from_target
+    source_text: Onten kresek, Mbak? Kula mboten bekta tas.
+    answers_meaning:
+      ar_eg:
+        - فيه كيس بلاستيك يا مباك؟ أنا ما جبتش شنطة.
+        - عندك كيس يا مباك؟ مش معايا شنطة.
+      ar:
+        - هل عندكِ كيس بلاستيك يا مباك؟ لم أحضر حقيبة.
+        - هل يوجد كيس يا مباك؟ ليست معي حقيبة.
+      en:
+        - Is there a plastic bag, Mbak? I didn't bring a bag.
+        - Do you have a carrier bag, Mbak? I haven't got a bag with me.
+    words: [onten, kresek, bekta]
+  - id: e09
+    type: translate
+    direction: to_target
+    source_meaning:
+      ar_eg: ماشي يا مباك، خلّيها كده.
+      ar: حسنًا يا مباك، فليكن هكذا.
+      en: Okay, Mbak, let's leave it like that.
+    answers:
+      - Nggih, Mbak, ngoten mawon.
+      - Nggih Mbak, ngoten mawon.
+      - Inggih, Mbak, mekaten kemawon.
+    words: [ngoten, mawon]
+  - id: e10
+    type: speaking
+    text: Kula bayar riyin nggih, Mbak. Ngoten mawon.
+    meaning:
+      ar_eg: هدفع الأول يا مباك. خلّيها كده.
+      ar: سأدفع أولًا يا مباك. فليكن هكذا.
+      en: I'll pay first, Mbak. Let's leave it like that.
+    words: [riyin, ngoten, mawon]
+dialogue:
+  title: Nawar endhog
+  lines:
+    - speaker: Mohamed
+      text: Mbak, endhog bebek onten?
+      ar_eg: يا مباك، فيه بيض بط؟
+      ar: يا مباك، هل يوجد بيض بط؟
+      en: Mbak, are there any duck eggs?
+    - speaker: Mbak Rini
+      text: Onten, Mas. Sekilo tigang dasa ewu.
+      ar_eg: فيه يا ماس. الكيلو بتلاتين ألف.
+      ar: يوجد يا ماس. الكيلو بثلاثين ألفًا.
+      en: There are, Mas. Thirty thousand a kilo.
+    - speaker: Mohamed
+      text: Kirang napa mboten, Mbak? Selawe nggih?
+      ar_eg: ممكن تنزلي شوية يا مباك؟ خمسة وعشرين؟
+      ar: هل يمكن أن تنقصي يا مباك؟ خمسة وعشرون؟
+      en: Could you go a bit lower, Mbak? Twenty-five?
+    - speaker: Mbak Rini
+      text: Wolulikur mawon, Mas. Sakniki napa mangke?
+      ar_eg: تمانية وعشرين بس يا ماس. دلوقتي ولا بعدين؟
+      ar: ثمانية وعشرون فقط يا ماس. الآن أم لاحقًا؟
+      en: Twenty-eight, Mas. Now or later?
+    - speaker: Mohamed
+      text: Nggih, ngoten mawon. Kula bayar riyin.
+      ar_eg: ماشي، خلّيها كده. هدفع الأول.
+      ar: حسنًا، فليكن هكذا. سأدفع أولًا.
+      en: Okay, deal. I'll pay first.
+    - speaker: Mbak Rini
+      text: Matur nuwun, Mas. Mangke mriki malih, nggih.
+      ar_eg: متشكرة يا ماس. ابقى تعالى تاني.
+      ar: شكرًا يا ماس. عُد إلينا ثانية.
+      en: Thank you, Mas. Come back again.
+new_words:
+  - word: ngoten
+    pos: adverb
+    ar_eg: كده (madya لـ mekaten)
+    ar: هكذا (madya لـ mekaten)
+    en: like that (madya for mekaten)
+  - word: onten
+    pos: verb
+    ar_eg: فيه، موجود (madya لـ wonten)
+    ar: يوجد (madya لـ wonten)
+    en: there is, to be there (madya for wonten)
+  - word: sakniki
+    pos: adverb
+    ar_eg: دلوقتي (madya لـ sapunika)
+    ar: الآن (madya لـ sapunika)
+    en: now (madya for sapunika)
+  - word: riyin
+    pos: adverb
+    ar_eg: الأول (madya لـ rumiyin)
+    ar: أولًا (madya لـ rumiyin)
+    en: first, beforehand (madya for rumiyin)
+  - word: bebek
+    pos: noun
+    ar_eg: بطّة
+    ar: بطّة
+    en: duck
+review:
+  status: draft
+  verified: false

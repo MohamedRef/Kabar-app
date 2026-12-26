@@ -59,7 +59,7 @@ titles).
 | Bu Lestari | the Balikpapan HR head (BIPA 5) | Sinetron e60 → Bu Laksmi (the same academic as e70) |
 | Kaka Yohana | the Sorong radio reporter (BIPA 7) | Sinetron e67 Bu Yohana → Bu Theresia |
 | Mbah Putri | Dimas's grandmother, also the `uu.grandmother` scene (was Mbah Sri) | j3.u04 Mbah Darmi → Mbah Karsih |
-| Mbak Ayu | the Semarang reader (J5) | bipa4.u04 Kak Ayu → Kak Nirmala |
+| Mbak Ayu | the Madiun reader and madya partner (J5) | bipa4.u04 Kak Ayu → Kak Nirmala |
 | Kak Nur | the coach | bipa3.u08 Bu Nur → Bu Endah; j5.u05 Bu Nur → Bu Retno |
 | Andi | the Makassar friend (BIPA 4) | bipa1.u02 Mas Andi → Mas Taufik; Kabar Pagi Andi → Adit |
 | Rina | the Jakarta friend (lessons and Kabar Pagi are the same Rina) | j1.u06 Mbak Wulan → Mbak Indri (so Wulan is no longer a recurring name) |
@@ -78,7 +78,7 @@ persona lists the units it is written for in `units:`.
 | BIPA 7 | Kaka Yohana | Sorong radio newsroom (news, Papuan Malay, hoaxes) | Indonesian |
 | J1–J3 | Mas Dimas, Bu Siti | Yogyakarta angkringan, Solo market | Javanese ngoko / krama |
 | J4 | Mbah Putri | a village near Yogyakarta (krama inggil, wayang) | Javanese krama |
-| J5 | Mbak Ayu | Semarang (written Javanese, news, posts, cerkak) | Javanese ngoko |
+| J5 | Mbak Ayu | Madiun (written Javanese, news, posts, cerkak; krama madya in j5.u07) | Javanese ngoko |
 | J6 | Pak Slamet | Kotagede silver workshop (aksara Jawa, Pegon) | Javanese ngoko alus |
 
 ## Voices
@@ -111,7 +111,7 @@ the honorific or the name (`crates/core/src/packs.rs`).
 | `kaka-yohana` | Kaka Yohana | Sorong | lessons, chat | bipa7.u01, bipa7.u04, bipa7.u06, bipa7.u07, bipa7.u09 |
 | `mbak-gadis` | Mbak Gadis | Jakarta | chat | 6 units, bipa1.u02 … bipa4.u01 |
 | `mas-ardi` | Mas Ardi | Bali | chat, placement | 6 units, bipa1.u02 … bipa4.u05 |
-| `mas-dimas` | Mas Dimas | Yogyakarta | chat, lessons, games | 17 units, j1.u01 … j6.u06 |
+| `mas-dimas` | Mas Dimas | Yogyakarta | chat, lessons, games | 18 units, j1.u01 … j6.u06 |
 | `bu-siti` | Bu Siti | Solo (Pasar Gede) | chat, lessons, games | 8 units, bipa2.u04 … j3.u06 |
 | `kak-tiara` | Kak Tiara | Jakarta | radio | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7 |
 | `kak-reza` | Kak Reza | Bandung | radio | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7 |
@@ -124,7 +124,7 @@ the honorific or the name (`crates/core/src/packs.rs`).
 | `pak-karto` | Pak Karto | Solo | games | j3.u04, j4.u04 |
 | `pak-harsono` | Pak Harsono | Yogyakarta | lessons | j4.u01, j4.u03, j4.u06 |
 | `bu-harsono` | Bu Harsono | Yogyakarta | lessons | j4.u01, j4.u02, j4.u03 |
-| `mbak-ayu` | Mbak Ayu | Madiun | lessons, chat | 7 units, j4.u07 … j5.u06 |
+| `mbak-ayu` | Mbak Ayu | Madiun | lessons, chat | 8 units, j4.u07 … j5.u07 |
 | `pak-slamet` | Pak Slamet | Kotagede | lessons, chat | 7 units, j4.u02 … j6.u06 |
 | `pak-budi` | Pak Budi | Madiun | sinetron, lessons | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7, j2, j4, j5 |
 | `bu-rahayu` | Bu Rahayu | Madiun | sinetron, lessons | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7, j2 |
@@ -132,9 +132,9 @@ the honorific or the name (`crates/core/src/packs.rs`).
 | `bayu` | Bayu | Madiun | sinetron, lessons | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7, j2 |
 | `nadia` | Nadia | Cairo | sinetron | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7 |
 | `karim` | Karim | Cairo (comes to Madiun) | sinetron | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7 |
-| `mas-joko` | Mas Joko | Madiun | sinetron | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7 |
+| `mas-joko` | Mas Joko | Madiun | sinetron | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa6, bipa7, j2, j5 |
 | `hagga-fatma` | Hagga Fatma | Cairo | sinetron | levels bipa1, bipa2, bipa3, bipa4, bipa5, bipa7 |
-| `bu-tini` | Bu Tini | Madiun | sinetron | levels bipa2, bipa3, bipa4, bipa5, bipa6 |
+| `bu-tini` | Bu Tini | Madiun | sinetron | levels bipa2, bipa3, bipa4, bipa5, bipa6, j5 |
 | `kak-nella` | Kak Nella | Sorong | sinetron | bipa7.u02, bipa7.u03, bipa7.u04, bipa7.u06, bipa7.u07 |
 | `omar` | Omar | Yogyakarta (from Egypt) | pagi | levels bipa1, bipa2 |
 | `adit` | Adit | Yogyakarta | pagi | levels bipa1 |

@@ -13,7 +13,7 @@ hosts:
   voice: jv-ID-SitiNeural
 - name: Mas Danang
   voice: jv-ID-DimasNeural
-minutes: 5
+minutes: 7
 segments:
 - kind: intro
   title: Stasiun Madiun
@@ -46,6 +46,20 @@ segments:
       ar_eg: "كلمات: cilik = صغير."
       ar: "مفردات: cilik = صغير."
       en: "Words: cilik = small, little = kecil."
+  - speaker: Mas Danang
+    text: Ing ngarep stasiun ana warung pecel, lan wis akeh wong sarapan. Ambune enak banget!
+    ar_eg: قدّام المحطة فيه مطعم بيتشل، وناس كتير بتفطر خلاص. ريحته حلوة أوي!
+    ar: أمام المحطّة مطعم بيتشل، وقد جلس كثيرون للفطور. رائحته طيّبة جدًّا!
+    en: In front of the station there's a pecel stall, and lots of people are already having breakfast. It smells so good!
+  - speaker: Mbak Sekar
+    text: Mengko kowe sing nulis artikel cekak babagan kuthamu dhewe, Danang!
+    ar_eg: وبعدين انت اللي هتكتب مقالة قصيّرة عن مدينتك انت يا دانانج!
+    ar: ثمّ تكتب أنت يا دانانغ مقالة قصيرة عن مدينتك.
+    en: Later you're the one writing a short article about your own town, Danang!
+    note:
+      ar_eg: 'كلمات: artikel = مقالة؛ cekak = قصيّر.'
+      ar: 'مفردات: artikel = مقالة؛ cekak = قصير.'
+      en: 'Words: artikel = article; cekak = short.'
 - kind: dialogue
   title: Maca artikel Madiun
   lines:
@@ -128,6 +142,113 @@ segments:
       ar_eg: "brem = حلويات من الرز المتخمّر، بيضا وناشفة وبتدوب في البُق وتسيب إحساس ساقع. هديّة ماديون المشهورة. كلمات: sebagai = كـ، بصفته."
       ar: "البريم حلوى من الأرز المخمّر، بيضاء جافّة تذوب في الفم وتترك إحساسًا باردًا. هديّة ماديون الشهيرة. مفردات: sebagai = بصفته، كـ"
       en: "Brem is a sweet of fermented rice: white, dry, it melts in your mouth with a cool feeling. Madiun's famous souvenir. Words: sebagai = as (in the role of)."
+- kind: dialogue
+  title: Nulis artikel bareng
+  lines:
+  - speaker: Mbak Sekar
+    text: Saiki kowe sing nulis, Danang. Artikel cekak babagan tlatah Madiun, kaya ing Wikipedia. Aku sing maca.
+    ar_eg: دلوقتي انت اللي تكتب يا دانانج. مقالة قصيّرة عن منطقة ماديون، زي ويكيبيديا. وأنا اللي أقرا.
+    ar: الآن تكتب أنت يا دانانغ مقالة قصيرة عن منطقة ماديون على طريقة ويكيبيديا، وأنا أقرأ.
+    en: Now you write, Danang. A short article about the Madiun area, like on Wikipedia. I'll read it.
+  - speaker: Mas Danang
+    text: Oke. Ukara pisanan, "Madiun iku sawijining kutha ing provinsi Jawa Timur, kang dumunung ing sisih kulon."
+    ar_eg: 'ماشي. أوّل جملة: «ماديون مدينة في محافظة جاوة الشرقية، واقعة في الغرب.»'
+    ar: 'حسنًا. الجملة الأولى: «ماديون مدينة في إقليم جاوة الشرقية، تقع في غربه.»'
+    en: 'OK. First sentence: "Madiun is a city in East Java province, located in the west."'
+    note:
+      ar_eg: 'كلمات: pisanan = أوّل.'
+      ar: 'مفردات: pisanan = الأوّل.'
+      en: 'Words: pisanan = first.'
+  - speaker: Mbak Sekar
+    text: Apik. Sawijining lan dumunung, tembung tulisan tenan. Terus apa?
+    ar_eg: حلو. sawijining وdumunung كلام كتابة بجد. وبعدين إيه؟
+    ar: جميل. sawijining وdumunung كلمات كتابة حقًّا. ثمّ ماذا؟
+    en: Nice. Sawijining and dumunung, real written words. What next?
+  - speaker: Mas Danang
+    text: Saka Madiun, yen ora ana pedhut, kowe bisa weruh gunung loro. Gunung Wilis ing sisih wetan, Gunung Lawu ing sisih kulon.
+    ar_eg: 'من ماديون، لو مفيش شبّورة، تقدر تشوف جبلين: جبل ويليس في الشرق، وجبل لاوو في الغرب.'
+    ar: 'من ماديون، إن لم يكن ضباب، ترى جبلين: جبل ويليس شرقًا وجبل لاوو غربًا.'
+    en: "From Madiun, when there's no mist, you can see two mountains: Mount Wilis to the east and Mount Lawu to the west."
+  - speaker: Mbak Sekar
+    text: Wah, kowe nganggo pedhut, tembung saka pelajaran! Terus, pira cacahe pedunung?
+    ar_eg: واو، استخدمت pedhut، كلمة من الدرس! وبعدين، عدد السكّان كام؟
+    ar: رائع، استعملت pedhut، كلمة من الدرس! ثمّ كم عدد السكّان؟
+    en: Wow, you used pedhut, a word from the lesson! So, how many inhabitants?
+  - speaker: Mas Danang
+    text: Cacahe pedunung kutha Madiun kurang luwih rong atus ewu wong. Kutha cilik, ora kaya Surabaya.
+    ar_eg: عدد سكّان مدينة ماديون حوالي ميتين ألف نفر. مدينة صغيّرة، مش زي سورابايا.
+    ar: عدد سكّان مدينة ماديون نحو مئتي ألف نسمة. مدينة صغيرة، ليست كسورابايا.
+    en: The population of the city of Madiun is about two hundred thousand. A small city, not like Surabaya.
+  - speaker: Mbak Sekar
+    text: Rong atus ewu wong. Lan kali? Ing artikel geografi mesthi ana kali.
+    ar_eg: ميتين ألف. والنهر؟ في مقالات الجغرافيا لازم يكون فيه نهر.
+    ar: مئتا ألف. والنهر؟ في مقالات الجغرافيا لا بدّ من نهر.
+    en: Two hundred thousand. And the river? A geography article always has a river.
+    note:
+      ar_eg: 'كلمات: geografi = جغرافيا.'
+      ar: 'مفردات: geografi = الجغرافيا.'
+      en: 'Words: geografi = geography.'
+  - speaker: Mas Danang
+    text: Kali Madiun mili menyang sisih lor, nganti tekan Bengawan Solo ing tlatah Ngawi.
+    ar_eg: نهر ماديون بيجري ناحية الشمال، لحدّ ما يوصل لنهر بنجاوان سولو في منطقة نجاوي.
+    ar: يجري نهر ماديون شمالًا حتّى يبلغ نهر بنغاوان سولو في منطقة نغاوي.
+    en: The Madiun river flows north until it reaches the Bengawan Solo in the Ngawi area.
+    note:
+      ar_eg: 'كلمات: mili = يجري (المية)؛ bengawan = نهر كبير.'
+      ar: 'مفردات: mili = يجري (الماء)؛ bengawan = نهر كبير.'
+      en: 'Words: mili = to flow; bengawan = great river.'
+  - speaker: Mbak Sekar
+    text: Bengawan Solo, kali sing paling dawa ing pulo Jawa! Kowe kudu nulis kuwi, lho.
+    ar_eg: بنجاوان سولو، أطول نهر في جزيرة جاوة! لازم تكتب دي على فكرة.
+    ar: بنغاوان سولو أطول نهر في جزيرة جاوة! عليك أن تكتب ذلك.
+    en: The Bengawan Solo, the longest river on Java! You have to write that.
+  - speaker: Mas Danang
+    text: Bener. "Bengawan Solo minangka kali kang paling dawa ing pulo Jawa." Saiki bab riwayat.
+    ar_eg: صح. «بنجاوان سولو هو أطول نهر في جزيرة جاوة.» دلوقتي جزء التاريخ.
+    ar: صحيح. «بنغاوان سولو أطول نهر في جزيرة جاوة.» والآن قسم التاريخ.
+    en: Right. "The Bengawan Solo is the longest river on Java." Now the history part.
+    note:
+      ar_eg: 'كلمات: bab = جزء، فصل.'
+      ar: 'مفردات: bab = باب، فصل.'
+      en: 'Words: bab = section, chapter.'
+  - speaker: Mbak Sekar
+    text: Bab riwayat, aku wae. "Ing jaman Walanda, Madiun dadi kutha sepur kang penting."
+    ar_eg: جزء التاريخ، أنا هكتبه. «في زمن الهولنديين، ماديون بقت مدينة سكّة حديد مهمّة.»
+    ar: 'قسم التاريخ أكتبه أنا: «في العهد الهولندي صارت ماديون مدينة سكك حديدية مهمّة.»'
+    en: I'll do the history part. "In the Dutch era, Madiun became an important railway town."
+  - speaker: Mas Danang
+    text: Lan nganti saiki isih. INKA, pabrik sepur, ana ing Madiun. Akeh gerbong anyar ing Indonesia digawe ing kene.
+    ar_eg: ولحدّ دلوقتي لسه. إينكا، مصنع القطورات، في ماديون. عربيّات قطر جديدة كتير في إندونيسيا بتتعمل هنا.
+    ar: وما زالت كذلك. إينكا، مصنع القطارات، في ماديون، وتُصنع هنا عربات جديدة كثيرة لإندونيسيا.
+    en: And it still is. INKA, the train factory, is in Madiun. Many new carriages in Indonesia are made here.
+    note:
+      ar_eg: 'كلمات: pabrik = مصنع؛ gerbong = عربية قطر؛ digawe = بيتعمل، اتعمل.'
+      ar: 'مفردات: pabrik = مصنع؛ gerbong = عربة قطار؛ digawe = يُصنع.'
+      en: 'Words: pabrik = factory; gerbong = railway carriage; digawe = is made.'
+  - speaker: Mbak Sekar
+    text: Pungkasan, apa sing kondhang? Pecel, brem, lan pencak silat?
+    ar_eg: آخر حاجة، إيه المشهور؟ البيتشل، والبريم، والبنتشاك سيلات؟
+    ar: وأخيرًا، بمَ تشتهر؟ البيتشل والبريم والبنتشاك سيلات؟
+    en: Last, what's it famous for? Pecel, brem and pencak silat?
+  - speaker: Mas Danang
+    text: Bener. "Madiun kondhang minangka kutha pecel lan Kutha Pendekar." Brem uga saka tlatah Madiun.
+    ar_eg: صح. «ماديون مشهورة بإنها مدينة البيتشل ومدينة المقاتلين.» والبريم كمان من منطقة ماديون.
+    ar: صحيح. «تشتهر ماديون بأنّها مدينة البيتشل ومدينة المقاتلين.» والبريم أيضًا من منطقة ماديون.
+    en: Right. "Madiun is famous as the town of pecel and the City of Fighters." Brem comes from the Madiun area too.
+  - speaker: Mbak Sekar
+    text: Wis dadi! Artikelmu duwe kabeh, ing ngendi, pira pedununge, kali, riwayat, lan apa sing kondhang.
+    ar_eg: 'خلصت! مقالتك فيها كل حاجة: فين، كام ساكن، النهر، التاريخ، وإيه المشهور.'
+    ar: 'اكتملت! مقالتك فيها كلّ شيء: الموقع وعدد السكّان والنهر والتاريخ وما تشتهر به.'
+    en: "Done! Your article has everything: where, how many people, the river, the history and what it's famous for."
+  - speaker: Mas Danang
+    text: Nulis gaya Wikipedia ora angel, ya. Iku, kang, minangka, dumunung. Ukarane dadi resmi, nanging isih gampang.
+    ar_eg: الكتابة بأسلوب ويكيبيديا مش صعبة أهو. iku وkang وminangka وdumunung. الجملة بتبقى رسمية، بس لسه سهلة.
+    ar: 'الكتابة بأسلوب ويكيبيديا ليست صعبة إذن: iku وkang وminangka وdumunung. تصير الجملة رسمية وتبقى سهلة.'
+    en: Writing Wikipedia-style isn't hard, is it? Iku, kang, minangka, dumunung. The sentences get formal but stay easy.
+    note:
+      ar_eg: 'كلمات: gaya = أسلوب.'
+      ar: 'مفردات: gaya = أسلوب.'
+      en: 'Words: gaya = style.'
 - kind: word_spotlight
   title: Iku, yaiku, kang, dening
   lines:
@@ -151,6 +272,33 @@ segments:
     ar_eg: لو انت بتعرف إندونيسي، ويكيبيديا الجاوي مش صعبة. تركيب الجملة تقريبًا نفس الحاجة.
     ar: إن كنت تعرف الإندونيسية فويكيبيديا الجاوية ليست صعبة. بنية الجملة متشابهة تقريبًا.
     en: If you know Indonesian, Javanese Wikipedia isn't hard. The sentence structure is nearly the same.
+  - speaker: Mbak Sekar
+    text: Tembung geografi. Tlatah lan wewengkon, kaya daerah. Dumunung, kaya terletak. Pedunung, kaya penduduk.
+    ar_eg: 'كلمات جغرافيا: tlatah وwewengkon يعني منطقة. dumunung يعني واقع. pedunung يعني سكّان.'
+    ar: 'مفردات الجغرافيا: tlatah وwewengkon أي منطقة، dumunung أي يقع، pedunung أي السكّان.'
+    en: Geography words. Tlatah and wewengkon, like daerah, area. Dumunung, like terletak, located. Pedunung, like penduduk, inhabitants.
+    note:
+      ar_eg: 'الكلمات الإندونيسي للمقارنة: daerah = منطقة؛ terletak = واقع؛ penduduk = سكّان.'
+      ar: 'الكلمات الإندونيسية للمقارنة: daerah = منطقة؛ terletak = يقع؛ penduduk = سكّان.'
+      en: 'Indonesian words for comparison: daerah = area; terletak = located; penduduk = inhabitants.'
+  - speaker: Mas Danang
+    text: Cacah, kaya jumlah. Kondhang lan misuwur, kaya terkenal. Wates, kaya batas. Pedhut, kabut ing gunung.
+    ar_eg: cacah يعني عدد. kondhang وmisuwur يعني مشهور. wates يعني حدود. pedhut شبّورة الجبل.
+    ar: cacah أي العدد، kondhang وmisuwur أي مشهور، wates أي الحدّ، pedhut ضباب الجبل.
+    en: Cacah, like jumlah, number. Kondhang and misuwur, like terkenal, famous. Wates, like batas, border. Pedhut, mist on the mountain.
+    note:
+      ar_eg: 'الكلمات الإندونيسي للمقارنة: jumlah = عدد؛ terkenal = مشهور؛ batas = حدود؛ kabut = شبّورة.'
+      ar: 'الكلمات الإندونيسية للمقارنة: jumlah = عدد؛ terkenal = مشهور؛ batas = حدّ؛ kabut = ضباب.'
+      en: 'Indonesian words for comparison: jumlah = number; terkenal = famous; batas = border; kabut = fog.'
+  - speaker: Mbak Sekar
+    text: Pola artikel gampang. Jeneng papan, banjur iku, banjur dumunung ing ngendi, pira pedununge, lan kondhang apa.
+    ar_eg: 'شكل المقالة سهل: اسم المكان، وبعدين iku، وبعدين واقع فين، سكّانه كام، ومشهور بإيه.'
+    ar: 'نمط المقالة سهل: اسم المكان ثمّ iku ثمّ موقعه وعدد سكّانه وبمَ يشتهر.'
+    en: The article pattern is easy. Place name, then iku, then where it lies, how many people and what it's famous for.
+    note:
+      ar_eg: 'كلمات: pola = شكل، نمط.'
+      ar: 'مفردات: pola = نمط.'
+      en: 'Words: pola = pattern.'
 - kind: recap
   title: Baleni, ya!
   lines:
@@ -204,6 +352,36 @@ segments:
     ar_eg: مشهورة بإنها مدينة المقاتلين.
     ar: تشتهر بأنّها مدينة المقاتلين.
     en: Famous as the City of Fighters.
+  - speaker: Mbak Sekar
+    text: Madiun dumunung ing sisih kulon Jawa Timur.
+    ar_eg: ماديون واقعة في غرب جاوة الشرقية.
+    ar: تقع ماديون في غرب جاوة الشرقية.
+    en: Madiun lies in the west of East Java.
+  - speaker: Mas Danang
+    text: Madiun dumunung ing sisih kulon Jawa Timur.
+    ar_eg: ماديون واقعة في غرب جاوة الشرقية.
+    ar: تقع ماديون في غرب جاوة الشرقية.
+    en: Madiun lies in the west of East Java.
+  - speaker: Mbak Sekar
+    text: Cacahe pedunung kurang luwih rong atus ewu.
+    ar_eg: عدد السكّان حوالي ميتين ألف.
+    ar: عدد السكّان نحو مئتي ألف.
+    en: The population is about two hundred thousand.
+  - speaker: Mas Danang
+    text: Cacahe pedunung kurang luwih rong atus ewu.
+    ar_eg: عدد السكّان حوالي ميتين ألف.
+    ar: عدد السكّان نحو مئتي ألف.
+    en: The population is about two hundred thousand.
+  - speaker: Mbak Sekar
+    text: Bengawan Solo minangka kali kang paling dawa ing pulo Jawa.
+    ar_eg: بنجاوان سولو أطول نهر في جزيرة جاوة.
+    ar: بنغاوان سولو أطول نهر في جزيرة جاوة.
+    en: The Bengawan Solo is the longest river on Java.
+  - speaker: Mas Danang
+    text: Bengawan Solo minangka kali kang paling dawa ing pulo Jawa.
+    ar_eg: بنجاوان سولو أطول نهر في جزيرة جاوة.
+    ar: بنغاوان سولو أطول نهر في جزيرة جاوة.
+    en: The Bengawan Solo is the longest river on Java.
 - kind: outro
   title: Kairo ing Wikipedia
   lines:
@@ -226,6 +404,11 @@ segments:
     ar_eg: واجبك، اقرا مقالة «القاهرة في ويكيبيديا» في الدرس، ودوّر على iku وyaiku وkang.
     ar: 'واجبك: اقرأ مقال «القاهرة في ويكيبيديا» في الدرس وابحث عن iku وyaiku وkang.'
     en: 'Your homework: read the "Cairo on Wikipedia" article in the lesson and find iku, yaiku and kang.'
+  - speaker: Mas Danang
+    text: Lan yen sampeyan gelem, wacanen artikel Wikipedia Jawa babagan Madiun. Sampeyan bakal ngerti akeh tembung!
+    ar_eg: ولو حابب، اقرا مقالة ويكيبيديا الجاوي عن ماديون. هتفهم كلمات كتير!
+    ar: وإن شئت فاقرأ مقالة ويكيبيديا الجاوية عن ماديون، وستفهم كلمات كثيرة!
+    en: And if you like, read the Javanese Wikipedia article on Madiun. You'll understand lots of words!
   - speaker: Mbak Sekar
     text: Sesuk kita dolan neng INKA, pabrik sepur, lan maca warta. Nganti pinanggih malih!
     ar_eg: بكرة رايحين إينكا، مصنع القطورات، ونقرا الأخبار. إلى اللقاء!
@@ -244,7 +427,10 @@ words:
 - ibukutha
 - lawas
 - lor
+- dumunung
+- pedunung
+- pedhut
 review:
   status: draft
   verified: false
-  notes: 'Reading encyclopedic written ngoko with formal connectors, at Stasiun Madiun, Danang''s home town. The article lines are paraphrased, not quoted from Wikipedia. Facts used: Madiun is a city in western East Java (capital Surabaya); it is called Kutha Pendekar for its pencak silat schools and is known for pecel and brem; the station dates from the Dutch railway era (19th century).'
+  notes: "Reading encyclopedic written ngoko with formal connectors, at Stasiun Madiun, Danang's home town. The article lines are paraphrased, not quoted from Wikipedia. Facts used: Madiun is a city in western East Java (capital Surabaya); it is called Kutha Pendekar for its pencak silat schools and is known for pecel and brem; the station dates from the Dutch railway era (19th century). 2026-12-26 longer episode: second scene Danang drafts a Wikipedia-style article on Madiun and Sekar reads it; new facts: Mount Wilis lies east and Mount Lawu west of Madiun, the city has about 200,000 inhabitants (2020 census about 195,000), the Madiun river flows north into the Bengawan Solo in the Ngawi area, the Bengawan Solo is Java's longest river, INKA in Madiun builds railway carriages, brem comes from the Madiun area."

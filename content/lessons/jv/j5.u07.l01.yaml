@@ -1,0 +1,247 @@
+schema: kabar.lesson/v1
+id: j5.u07.l01
+language: jv
+title: Sampeyan tumbas napa?
+can_do:
+  ar_eg: تشتري من فرشة في Pasar Sleko بالـ madya، تسأل البياعة عندها إيه، وتقول «ده بس» و«داك».
+  ar: أن تشتري من بسطة في Pasar Sleko بالـ madya، فتسأل البائعة عمّا عندها وتقول «هذا فقط» و«ذاك».
+  en: Buy at a Pasar Sleko stall in madya, ask what the seller has, and say 'just this one' and 'that one'.
+slides:
+  - title: sampeyan, napa, niki, niku, mawon
+    body:
+      ar_eg: |
+        في Pasar Sleko في ماديون، البياعة اللي في سنّك مش هتكلمك نجوكو ولا كراما كامل. هتكلمك madya، وإنت ترد بيه:
+        - sampeyan = حضرتك (للي في سنّك، مش للكبير).
+        - napa = menapa (إيه / ولا؟): «Sampeyan tumbas napa?»
+        - niki = menika (ده)، niku = داك اللي بعيد شوية.
+        - mawon = kemawon (بس): «Niki mawon.»
+        madya يعني كراما متقصّر. مع الكبير لسه panjenengan وmenapa وkemawon.
+      ar: |
+        في Pasar Sleko بماديون لن تكلّمك البائعة المقاربة لسنّك بالنغوكو ولا بالكراما التامة، بل بالـ madya، وتجيبها بها:
+        - sampeyan = حضرتك (لمن يقارب سنّك، لا للكبير).
+        - napa = menapa (ماذا / أم؟): «Sampeyan tumbas napa?»
+        - niki = menika (هذا)، وniku = ذاك الأبعد قليلًا.
+        - mawon = kemawon (فقط): «Niki mawon.»
+        الـ madya كراما مختصرة، أما مع الكبير فما زالت panjenengan وmenapa وkemawon.
+      en: |
+        At Pasar Sleko in Madiun, a seller about your age won't speak ngoko to you, or full krama. She speaks madya, and you answer in it:
+        - sampeyan = you (for people your age, not elders).
+        - napa = menapa (what / or?): "Sampeyan tumbas napa?"
+        - niki = menika (this), niku = that one a bit further off.
+        - mawon = kemawon (just): "Niki mawon."
+        Madya is shortened krama. With an elder it's still panjenengan, menapa, kemawon.
+    grammar: jv.speechlevel.madya-speak
+    examples:
+      - text: Sampeyan tumbas napa, Mas?
+        ar_eg: 'عايز تشتري إيه يا ماس؟ (للكبير: Panjenengan kersa tumbas menapa?)'
+        ar: 'ماذا تريد أن تشتري يا ماس؟ (للكبير: Panjenengan kersa tumbas menapa?)'
+        en: 'What are you buying, Mas? (to an elder: Panjenengan kersa tumbas menapa?)'
+      - text: Bayeme niki mawon, Mbak.
+        ar_eg: 'السبانخ ده بس يا مباك. (نجوكو: iki wae)'
+        ar: 'هذه السبانخ فقط يا مباك. (نغوكو: iki wae)'
+        en: 'Just this spinach, Mbak. (ngoko: iki wae)'
+      - text: Kangkung niku pinten?
+        ar_eg: الكانجكونج اللي هناك ده بكام؟
+        ar: بكم ذلك الكانغكونغ؟
+        en: How much is that water spinach?
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: napa
+        ar_eg: إيه / ولا؟ (madya)
+        ar: ماذا / أم؟ (madya)
+        en: what / or? (madya)
+      - text: niku
+        ar_eg: داك (madya)
+        ar: ذاك (madya)
+        en: that (madya)
+      - text: mawon
+        ar_eg: بس (madya)
+        ar: فقط (madya)
+        en: just, only (madya)
+      - text: kangkung
+        ar_eg: كانجكونج (سبانخ مية)
+        ar: كانغكونغ (سبانخ الماء)
+        en: water spinach
+    words: [napa, niku, mawon, kangkung, taseh, madya]
+  - id: e02
+    type: listen
+    text: Mas, sampeyan tumbas napa? Bayeme taseh seger.
+    question:
+      ar_eg: البياعة بتقول إيه عن السبانخ؟
+      ar: ماذا تقول البائعة عن السبانخ؟
+      en: What does the seller say about the spinach?
+    options: [لسه فريش, خلص خلاص, غالي النهارده]
+    answer: 0
+    meaning:
+      ar_eg: يا ماس، عايز تشتري إيه؟ السبانخ لسه فريش.
+      ar: يا ماس، ماذا تريد أن تشتري؟ السبانخ ما زالت طازجة.
+      en: Mas, what are you buying? The spinach is still fresh.
+    words: [napa, bayem, seger, madya]
+  - id: e03
+    type: fill_blank
+    sentence: Mbak, kangkunge ___ mawon. Pinten?
+    meaning:
+      ar_eg: يا مباك، الكانجكونج ___ بس. بكام؟
+      ar: يا مباك، الكانغكونغ ___ فقط. بكم؟
+      en: Mbak, just ___ water spinach. How much?
+    options: [niki, napa, mawon]
+    answers: [niki]
+    words: [niki, napa, mawon, kangkung]
+    explain:
+      ar_eg: «ده بس» = niki mawon. napa سؤال، وmawon هي «بس» نفسها.
+      ar: «هذا فقط» = niki mawon، أما napa فسؤال، وmawon هي «فقط» نفسها.
+      en: '''Just this'' is niki mawon. napa is a question word; mawon is ''just'' itself.'
+  - id: e04
+    type: fill_blank
+    sentence: Sampeyan pados tempe ___ tahu, Mas?
+    meaning:
+      ar_eg: بتدوّر على تمبيه ___ توفو يا ماس؟
+      ar: هل تبحث عن تمبيه ___ توفو يا ماس؟
+      en: Are you after tempe ___ tofu, Mas?
+    options: [napa, niku, mawon]
+    answers: [napa]
+    words: [napa, tempe, tahu]
+    explain:
+      ar_eg: napa بين حاجتين = «ولا». زي menapa في الكراما الكامل.
+      ar: napa بين شيئين = «أم»، كـ menapa في الكراما التامة.
+      en: napa between two things means 'or', like menapa in full krama.
+  - id: e05
+    type: multiple_choice
+    question: Kacang dawane niku mawon, Mbak.
+    question_meaning:
+      ar_eg: محمد عايز إيه؟
+      ar: ماذا يريد محمد؟
+      en: What does Mohamed want?
+    options: ['Kabeh kacang dawa sing ana.', 'Kacang dawa sing kana wae.', 'Kacang dawa lan bayem.']
+    answer: 1
+    explain:
+      ar_eg: niku = داك اللي هناك، وmawon = بس. يعني اللوبيا اللي هناك دي بس.
+      ar: niku = ذاك هناك، وmawon = فقط، أي تلك اللوبيا هناك فحسب.
+      en: niku is 'that one there' and mawon 'just', so only those long beans.
+    words: [niku, mawon, dawa]
+  - id: e06
+    type: multiple_choice
+    question_meaning:
+      ar_eg: البياعة في سنّك. تسألها عندها إيه إزاي؟
+      ar: البائعة في مثل سنّك. كيف تسألها عمّا عندها؟
+      en: The seller is about your age. How do you ask what she has?
+    options: ['Kowe duwe apa, Mbak?', 'Sampeyan gadhah napa, Mbak?', 'Panjenengan kagungan menapa, Mbak?']
+    answer: 1
+    explain:
+      ar_eg: 'madya مع البياعة اللي في سنّك: sampeyan وnapa. kowe نجوكو للصحاب، وkagungan للكبير.'
+      ar: 'الـ madya مع البائعة المقاربة لسنّك: sampeyan وnapa. أما kowe فنغوكو للأصدقاء، وkagungan للكبير.'
+      en: 'Madya for a seller your age: sampeyan, napa. kowe is ngoko for friends; kagungan is for an elder.'
+    words: [sampeyan, napa, gadhah, madya]
+  - id: e07
+    type: build_sentence
+    source:
+      ar_eg: السبانخ ده بس يا مباك، بكام؟
+      ar: هذه السبانخ فقط يا مباك، بكم؟
+      en: Just this spinach, Mbak, how much?
+    answer: Bayeme niki mawon, Mbak, pinten?
+    distractors: [niku, napa]
+    words: [bayem, niki, mawon, pinten]
+    explain:
+      ar_eg: niki = ده (قريب منك)، mawon = بس، وpinten = بكام.
+      ar: niki = هذا (قريب منك)، وmawon = فقط، وpinten = بكم.
+      en: niki = this (near you), mawon = just, pinten = how much.
+  - id: e08
+    type: translate
+    direction: from_target
+    source_text: Kangkung niku taseh seger napa mboten, Mbak?
+    answers_meaning:
+      ar_eg: [الكانجكونج اللي هناك لسه فريش ولا لأ يا مباك؟, الكانجكونج ده لسه طازة ولا لأ يا مباك؟]
+      ar: [هل ذلك الكانغكونغ ما زال طازجًا أم لا يا مباك؟, أما زال ذلك الكانغكونغ طازجًا يا مباك؟]
+      en:
+        - Is that water spinach still fresh or not, Mbak?
+        - Is that water spinach still fresh, Mbak?
+    words: [kangkung, niku, seger, napa]
+  - id: e09
+    type: translate
+    direction: to_target
+    source_meaning:
+      ar_eg: ده بس يا مباك.
+      ar: هذا فقط يا مباك.
+      en: Just this one, Mbak.
+    answers:
+      - Niki mawon, Mbak.
+      - Niki mawon Mbak.
+      - Menika kemawon, Mbak.
+    words: [niki, mawon]
+  - id: e10
+    type: speaking
+    text: Sampeyan gadhah tempe, Mbak? Niki mawon, nggih.
+    meaning:
+      ar_eg: عندك تمبيه يا مباك؟ ده بس، ماشي.
+      ar: هل عندكِ تمبيه يا مباك؟ هذا فقط، حسنًا.
+      en: Do you have tempe, Mbak? Just this one, okay.
+    words: [sampeyan, niki, mawon]
+dialogue:
+  title: Ing Pasar Sleko
+  lines:
+    - speaker: Mbak Rini
+      text: Monggo, Mas. Sampeyan tumbas napa?
+      ar_eg: اتفضل يا ماس. عايز تشتري إيه؟
+      ar: تفضّل يا ماس. ماذا تريد أن تشتري؟
+      en: Come on in, Mas. What are you buying?
+    - speaker: Mohamed
+      text: Bayem kalih kangkung, Mbak. Taseh seger?
+      ar_eg: سبانخ وكانجكونج يا مباك. لسه فريش؟
+      ar: سبانخ وكانغكونغ يا مباك. أما زالت طازجة؟
+      en: Spinach and water spinach, Mbak. Still fresh?
+    - speaker: Mbak Rini
+      text: Seger, Mas. Bayeme niki napa niku?
+      ar_eg: فريش يا ماس. السبانخ ده ولا اللي هناك؟
+      ar: طازجة يا ماس. هذه السبانخ أم تلك؟
+      en: Fresh, Mas. This spinach or that one?
+    - speaker: Mohamed
+      text: Niki mawon, Mbak. Pinten sedaya?
+      ar_eg: ده بس يا مباك. كله بكام؟
+      ar: هذه فقط يا مباك. بكم الكل؟
+      en: Just this one, Mbak. How much for everything?
+    - speaker: Mbak Rini
+      text: Sedaya pitung ewu, Mas.
+      ar_eg: كله بسبعة آلاف يا ماس.
+      ar: الكل بسبعة آلاف يا ماس.
+      en: Seven thousand altogether, Mas.
+    - speaker: Mohamed
+      text: Nggih, Mbak. Matur nuwun.
+      ar_eg: ماشي يا مباك. متشكر.
+      ar: حسنًا يا مباك. شكرًا.
+      en: Okay, Mbak. Thank you.
+new_words:
+  - word: napa
+    pos: pronoun
+    ar_eg: إيه، ولا؟ (madya لـ menapa)
+    ar: ماذا، أم؟ (madya لـ menapa)
+    en: what, or? (madya for menapa)
+  - word: niku
+    pos: pronoun
+    ar_eg: داك، ديك (madya لـ menika)
+    ar: ذاك، تلك (madya لـ menika)
+    en: that (madya for menika)
+  - word: mawon
+    pos: adverb
+    ar_eg: بس (madya لـ kemawon)
+    ar: فقط (madya لـ kemawon)
+    en: just, only (madya for kemawon)
+  - word: kangkung
+    pos: noun
+    ar_eg: كانجكونج (سبانخ مية)
+    ar: كانغكونغ (سبانخ الماء)
+    en: water spinach
+  - word: taseh
+    pos: adverb
+    ar_eg: لسه (كراما لـ isih)
+    ar: ما زال (كراما لـ isih)
+    en: still (krama for isih)
+  - word: madya
+    pos: noun
+    ar_eg: الكراما مادْيا، المستوى الوسط (كراما متقصّر)
+    ar: الكراما مادْيا، المستوى الأوسط (كراما مختصرة)
+    en: krama madya, the middle level (shortened krama)
+review:
+  status: draft
+  verified: false

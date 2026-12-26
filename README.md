@@ -76,47 +76,47 @@ every morning. CI warns when the table below is behind the content.
 
 | Level | Journey | CEFR (approx.) | Units | Lessons written | Exercises | New words | Known / target | Lesson time | Level test items |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|
-| BIPA 1 | Jakarta | A1 | 10 | 98 | 940 | 613 | 612 / 600 | ~11 h | 35 |
-| BIPA 2 | Bali | A2 | 10 | 86 | 810 | 516 | 1,128 / 1,100 | ~10 h | 35 |
-| BIPA 3 | Lombok | B1 | 10 | 97 | 936 | 506 | 1,634 / 1,600 | ~11 h | 39 |
-| BIPA 4 | Sulawesi | B2 | 10 | 126 | 1,182 | 599 | 2,233 / 2,100 | ~14 h | 37 |
-| BIPA 5 | Kalimantan | C1 (aim) | 10 | 127 | 1,236 | 606 | 2,838 / 2,700 | ~13 h | 38 |
-| BIPA 6 | Sumatra | C2 (aim) | 10 | 127 | 1,269 | 606 | 3,444 / 3,300 | ~13 h | 38 |
-| BIPA 7 | Raja Ampat, Papua | C2+ (aim) | 10 | 140 | 1,418 | 704 | 4,148 / 4,000 | ~15 h | 38 |
-| **Total** |  | — | 70 | 801 | 7,791 | 4,150 | 4,148 / 4,000 | ~87 h | 260 |
+| BIPA 1 | Jakarta | A1 | 10 | 98 | 948 | 648 | 647 / 600 | ~11 h | 35 |
+| BIPA 2 | Bali | A2 | 10 | 86 | 811 | 526 | 1,173 / 1,100 | ~10 h | 35 |
+| BIPA 3 | Lombok | B1 | 10 | 97 | 938 | 490 | 1,663 / 1,600 | ~11 h | 39 |
+| BIPA 4 | Sulawesi | B2 | 10 | 126 | 1,224 | 591 | 2,254 / 2,100 | ~14 h | 37 |
+| BIPA 5 | Kalimantan | C1 (aim) | 10 | 127 | 1,254 | 605 | 2,858 / 2,700 | ~16 h | 38 |
+| BIPA 6 | Sumatra | C2 (aim) | 10 | 127 | 1,270 | 605 | 3,463 / 3,300 | ~15 h | 38 |
+| BIPA 7 | Raja Ampat, Papua | C2+ (aim) | 10 | 140 | 1,418 | 707 | 4,170 / 4,000 | ~18 h | 38 |
+| **Total** |  | — | 70 | 801 | 7,863 | 4,172 | 4,170 / 4,000 | ~95 h | 260 |
 
 **Javanese (J1–J6)**
 
 | Level | Journey | CEFR (approx.) | Units | Lessons written | Exercises | New words | Known / target | Lesson time | Level test items |
 |---|---|---|--:|--:|--:|--:|--:|--:|--:|
-| J1 | Malioboro, Yogyakarta | — | 7 | 62 | 581 | 332 | 277 / 250 | ~7 h | 34 |
-| J2 | Madiun | — | 6 | 57 | 551 | 284 | 511 / 500 | ~6 h | 35 |
-| J3 | Pakualaman, Yogyakarta | — | 6 | 71 | 655 | 305 | 773 / 750 | ~8 h | 35 |
-| J4 | Kraton, Yogyakarta | — | 6 | 73 | 687 | 270 | 1,018 / 1,000 | ~8 h | 38 |
-| J5 | Kutha Pendekar (Madiun) | — | 6 | 72 | 683 | 293 | 1,256 / 1,250 | ~8 h | 39 |
-| J6 | Kotagede, old Mataram capital | — | 6 | 86 | 810 | 292 | 1,511 / 1,500 | ~9 h | 37 |
-| **Total** |  | — | 37 | 421 | 3,967 | 1,776 | 1,511 / 1,500 | ~46 h | 218 |
+| J1 | Malioboro, Yogyakarta | — | 7 | 62 | 581 | 338 | 282 / 250 | ~7 h | 34 |
+| J2 | Madiun | — | 6 | 57 | 551 | 284 | 516 / 500 | ~6 h | 35 |
+| J3 | Pakualaman, Yogyakarta | — | 6 | 71 | 655 | 299 | 772 / 750 | ~8 h | 35 |
+| J4 | Kraton, Yogyakarta | — | 7 | 85 | 807 | 324 | 1,061 / 1,000 | ~9 h | 42 |
+| J5 | Kutha Pendekar (Madiun) | — | 7 | 84 | 811 | 326 | 1,328 / 1,250 | ~9 h | 43 |
+| J6 | Kotagede, old Mataram capital | — | 6 | 86 | 811 | 292 | 1,583 / 1,500 | ~9 h | 37 |
+| **Total** |  | — | 39 | 445 | 4,216 | 1,863 | 1,583 / 1,500 | ~49 h | 226 |
 
 **Reference content and stories**
 
 | What | Count | Notes |
 |---|--:|---|
 | Placement test items | 36 | one test, easiest section first |
-| Grammar points | 160 | 113 Indonesian, 47 Javanese |
-| Indonesian glosses | 10,000 | 10,000 awaiting your review |
-| Javanese glosses | 3,000 | 3,000 awaiting your review |
+| Grammar points | 166 | 115 Indonesian, 51 Javanese |
+| Indonesian glosses | 10,461 | 10,461 awaiting your review |
+| Javanese glosses | 3,828 | 3,828 awaiting your review |
 | Arabic Bridge entries | 633 | Arabic loans, shifts and false friends |
 | Javanese speech-level rows | 365 | ngoko / krama / krama inggil |
-| Pronunciation lexicon | 18,309 | plus 30 hand overrides |
-| Sinetron episodes | 107 | each unlocks after its unit |
-| Kabar Radio episodes | 107 | prebuilt, downloadable for offline |
+| Pronunciation lexicon | 18,309 | plus 413 hand overrides |
+| Sinetron episodes | 109 | each unlocks after its unit |
+| Kabar Radio episodes | 109 | prebuilt, downloadable for offline |
 | Conversation personas | 10 |  |
 | Kabar Pagi stories | 24 | morning stories |
 | Games | 3 | Pasar!, Unggah-Ungguh, Minimal Pairs |
 | Aksara Jawa glyphs | 41 | stroke order is a draft (pen work paused) |
 | Golden-set items | 691 | 20 golden sets for the AI tasks |
 | Versioned AI prompts | 24 | `prompts/` |
-| Offline pack manifests | 107 | one per unit |
+| Offline pack manifests | 109 | one per unit |
 
 <!-- kabar-stats:end -->
 

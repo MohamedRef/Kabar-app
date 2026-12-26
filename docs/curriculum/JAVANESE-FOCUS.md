@@ -79,7 +79,7 @@ Chat spellings (piro, opo, ora → gk) are fine. They are how people type in Jog
 
 Madiun-specific everyday words can be added. Mark each one **unverified** until it has been checked against a source. Never use a Madiun word that contradicts the Jogja standard.
 
-Update (Mohamed, 2026-12-02): unit **j4.u07 «Omongan Madiun»** teaches nang, teko, sek, nemen and ae (with panggah, lagek, jingklong) as Madiun everyday ngoko to *say* with Madiun friends, while elders get krama and Jogja friends get neng, saka, sik, banget, wae. Each lesson that uses them has an `allow:` line in the dialect guard. gak, onok, koen and the other Surabaya forms stay out. Unit **j5.u07** (krama madya, sampeyan = madya) is next.
+Update (Mohamed, 2026-12-02): unit **j4.u07 «Omongan Madiun»** teaches nang, teko, sek, nemen and ae (with panggah, lagek, jingklong) as Madiun everyday ngoko to *say* with Madiun friends, while elders get krama and Jogja friends get neng, saka, sik, banget, wae. Each lesson that uses them has an `allow:` line in the dialect guard. gak, onok, koen and the other Surabaya forms stay out. Unit **j5.u07 «Basa madya»** (Draft, 2026-12-26) now teaches krama madya to *say* (sampeyan, napa, niki/niku, mawon, ngoten, ajeng, teng, pun, onten, sakniki, riyin) to people your own age at Pasar Sleko and in the neighbourhood, and to go up to full krama alus with elders and officials (grammar `jv.speechlevel.madya-speak`).
 
 ## 4. Level work (owners)
 

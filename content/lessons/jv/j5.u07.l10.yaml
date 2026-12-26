@@ -1,0 +1,206 @@
+schema: kabar.lesson/v1
+id: j5.u07.l10
+language: jv
+title: Madya utawa krama alus?
+can_do:
+  ar_eg: تختار نجوكو ولا madya ولا كراما ألوس لكل واحد، وتصلّح جملة اتقالت في المستوى الغلط.
+  ar: أن تختار النغوكو أو الـ madya أو الكراما ألوس لكل شخص، وتصحّح جملة قيلت في المستوى الخطأ.
+  en: Pick ngoko, madya or krama alus for each person and fix a line said at the wrong level.
+slides:
+  - title: Telung undhak
+    body:
+      ar_eg: |
+        تلات سلالم:
+        - صاحبك (Mbak Ayu، Mas Dimas): نجوكو. kowe، apa، arep، menyang.
+        - حد في سنّك مش صاحبك (بياعة، سوّاق بيتشاك، جار جديد): madya. sampeyan، napa، ajeng، teng.
+        - الكبير والأستاذ والموظف: كراما ألوس. panjenengan، menapa، badhe، dhateng، وأفعاله krama inggil.
+        لو مش متأكد، اطلع درجة. الأدب الزيادة عمره ما يزعّل حد.
+      ar: |
+        ثلاث درجات:
+        - صديقك (Mbak Ayu وMas Dimas): النغوكو: kowe وapa وarep وmenyang.
+        - من يقاربك سنًّا وليس صديقك (بائعة، سائق بيتشاك، جار جديد): الـ madya: sampeyan وnapa وajeng وteng.
+        - الكبير والمعلّم والموظف: الكراما ألوس: panjenengan وmenapa وbadhe وdhateng، وأفعاله بالـ krama inggil.
+        وإن شككت فاصعد درجة، فالأدب الزائد لا يُغضب أحدًا.
+      en: |
+        Three steps:
+        - your friend (Mbak Ayu, Mas Dimas): ngoko. kowe, apa, arep, menyang.
+        - someone your age who isn't a friend (a seller, a becak driver, a new neighbour): madya. sampeyan, napa, ajeng, teng.
+        - an elder, a teacher, an official: krama alus. panjenengan, menapa, badhe, dhateng, with krama inggil for their actions.
+        When unsure, go one step up. Too much politeness never upsets anyone.
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: Mbak Ayu
+        ar_eg: نجوكو (صاحبتك)
+        ar: نغوكو (صديقتك)
+        en: ngoko (your friend)
+      - text: Mas Agus
+        ar_eg: madya (سوّاق في سنّك)
+        ar: madya (سائق في سنّك)
+        en: madya (a driver your age)
+      - text: Pak Lurah
+        ar_eg: كراما ألوس (موظف كبير)
+        ar: كراما ألوس (موظف كبير)
+        en: krama alus (a senior official)
+      - text: Mbak Rini
+        ar_eg: madya (بياعة في سنّك)
+        ar: madya (بائعة في سنّك)
+        en: madya (a seller your age)
+    words: [sampeyan, panjenengan, undhak, yakin]
+  - id: e02
+    type: multiple_choice
+    question_meaning:
+      ar_eg: Mas Dimas صاحبك من يوجيا. تسأله رايح فين إزاي؟
+      ar: Mas Dimas صديقك من يوجياكرتا. كيف تسأله إلى أين يذهب؟
+      en: Mas Dimas is your friend from Jogja. How do you ask where he's going?
+    options: ['Sampeyan ajeng teng pundi, Mas?', 'Kowe arep menyang ngendi, Mas?', 'Panjenengan badhe tindak dhateng pundi?']
+    answer: 1
+    explain:
+      ar_eg: صاحبك = نجوكو. الـ madya معاه بيبان رسمي وبعيد.
+      ar: صديقك = نغوكو، والـ madya معه تبدو رسمية بعيدة.
+      en: Your friend gets ngoko. Madya with him sounds stiff and distant.
+    words: [kowe, arep, menyang, undhak, yakin]
+  - id: e03
+    type: multiple_choice
+    question: Pak, sampeyan pun nedha?
+    question_meaning:
+      ar_eg: قلتها لراجل كبير. صلّحها.
+      ar: قلتها لرجل كبير. صحّحها.
+      en: You said this to an older man. Fix it.
+    options: ['Pak, sampeyan sampun nedha?', 'Pak, kowe wis mangan?', 'Pak, panjenengan sampun dhahar?']
+    answer: 2
+    explain:
+      ar_eg: للكبير panjenengan وsampun، وأكله dhahar (krama inggil).
+      ar: للكبير panjenengan وsampun، وأكله dhahar (krama inggil).
+      en: An older man gets panjenengan, sampun, and dhahar (krama inggil) for his eating.
+    words: [panjenengan, sampun, dhahar]
+  - id: e04
+    type: multiple_choice
+    question: Mbak, kowe duwe tempe ora?
+    question_meaning:
+      ar_eg: قلتها لبياعة في سنّك ماتعرفهاش. صلّحها.
+      ar: قلتها لبائعة في سنّك لا تعرفها. صحّحها.
+      en: You said this to a seller your age you don't know. Fix it.
+    options: ['Mbak, sampeyan gadhah tempe napa mboten?', 'Mbak, panjenengan kagungan tempe menapa mboten?', 'Mbak, kowe duwe tempe apa ora?']
+    answer: 0
+    explain:
+      ar_eg: 'البياعة في سنّك = madya: sampeyan وgadhah وnapa. kagungan للكبير.'
+      ar: 'البائعة في سنّك = madya: sampeyan وgadhah وnapa، أما kagungan فللكبير.'
+      en: 'A seller your age gets madya: sampeyan, gadhah, napa. kagungan is for an elder.'
+    words: [sampeyan, gadhah, napa]
+  - id: e05
+    type: fill_blank
+    sentence: Bu, ___ badhe tindak dhateng pasar?
+    meaning:
+      ar_eg: يا طنط، ___ رايحة السوق؟
+      ar: يا سيدتي، هل ___ ذاهبة إلى السوق؟
+      en: Ma'am, are ___ going to the market?
+    options: [panjenengan, sampeyan, kowe]
+    answers: [panjenengan]
+    words: [panjenengan, sampeyan, kowe]
+    explain:
+      ar_eg: Bu + badhe tindak = كراما ألوس، يبقى panjenengan.
+      ar: Bu مع badhe tindak = كراما ألوس، فتأتي panjenengan.
+      en: Bu with badhe tindak is krama alus, so panjenengan.
+  - id: e06
+    type: fill_blank
+    sentence: Mas, sampeyan ajeng ___ pundi? Kula tumut.
+    meaning:
+      ar_eg: يا ماس، إنت رايح ___ فين؟ هاجي معاك.
+      ar: يا ماس، إلى ___ أين؟ سآتي معك.
+      en: Mas, where are you going ___? I'll come along.
+    options: [teng, dhateng, menyang]
+    answers: [teng]
+    words: [teng, dhateng, menyang]
+    explain:
+      ar_eg: sampeyan ajeng = madya، فالكلمة اللي بعدها teng.
+      ar: sampeyan ajeng = madya، فيتبعها teng.
+      en: sampeyan ajeng is madya, so teng follows.
+  - id: e07
+    type: build_sentence
+    source:
+      ar_eg: يا جار، إنت جاي التنضيف بكرة؟
+      ar: يا جار، هل تأتي إلى التنظيف غدًا؟
+      en: Neighbour, are you coming to the clean-up tomorrow?
+    answer: Mas, sampeyan tumut kerja bakti benjing?
+    distractors: [panjenengan, kowe]
+    words: [sampeyan, tumut, kerja bakti, benjing]
+    explain:
+      ar_eg: جار في سنّك = sampeyan. وtumut = تيجي معانا.
+      ar: جار في سنّك = sampeyan، وtumut = تشارك.
+      en: A neighbour your age gets sampeyan; tumut = join in.
+  - id: e08
+    type: translate
+    direction: to_target
+    source_meaning:
+      ar_eg: يا مباك، عندك سامبل بيتشل؟ (لبياعة في سنّك)
+      ar: يا مباك، هل عندك سامبل بيتشل؟ (لبائعة في سنّك)
+      en: Mbak, do you have sambel pecel? (to a seller your age)
+    answers:
+      - Mbak, sampeyan gadhah sambel pecel?
+      - Mbak, sambel pecel onten?
+      - Mbak, onten sambel pecel?
+    words: [sampeyan, gadhah, onten]
+  - id: e09
+    type: translate
+    direction: from_target
+    source_text: Yen mboten yakin, munggah setunggal undhak.
+    answers_meaning:
+      ar_eg:
+        - لو مش متأكد، اطلع درجة.
+        - لو مش واثق، اطلع درجة واحدة.
+      ar:
+        - إن لم تكن متأكدًا فاصعد درجة.
+        - إذا لم تكن واثقًا فاصعد درجة واحدة.
+      en:
+        - If you're not sure, go one step up.
+        - When unsure, go up one level.
+    words: [yakin, munggah, undhak]
+dialogue:
+  title: Telung tiyang
+  lines:
+    - speaker: Mohamed
+      text: Mbak Rini, sampeyan ajeng teng pundi?
+      ar_eg: مباك ريني، رايحة فين؟
+      ar: مباك ريني، إلى أين؟
+      en: Mbak Rini, where are you off to?
+    - speaker: Mbak Rini
+      text: Teng kelurahan, Mas. Pak Lurah pun rawuh.
+      ar_eg: الكيلوراهان يا ماس. باك لوراه وصل.
+      ar: إلى الكيلوراهان يا ماس. وصل باك لوراه.
+      en: To the kelurahan, Mas. Pak Lurah has arrived.
+    - speaker: Mohamed
+      text: Sugeng enjing, Pak. Panjenengan sampun dhahar?
+      ar_eg: صباح الخير يا أستاذ. حضرتك فطرت؟
+      ar: صباح الخير يا سيدي. هل تناولت فطورك؟
+      en: Good morning, sir. Have you eaten?
+    - speaker: Pak Lurah
+      text: Sampun, Mas. Matur nuwun.
+      ar_eg: أيوه يا ابني. متشكر.
+      ar: نعم يا بني. شكرًا.
+      en: I have, Mas. Thank you.
+    - speaker: Mbak Ayu
+      text: Mohamed, kowe wis rampung? Ayo mulih!
+      ar_eg: يا محمد، خلّصت؟ يلا نروّح!
+      ar: يا محمد، هل انتهيت؟ هيا نعود!
+      en: Mohamed, are you done? Let's go home!
+    - speaker: Mohamed
+      text: Wis, Ayu. Ayo!
+      ar_eg: خلّصت يا أيو. يلا!
+      ar: انتهيت يا أيو. هيا!
+      en: Done, Ayu. Let's go!
+new_words:
+  - word: undhak
+    pos: noun
+    ar_eg: درجة، سلّمة
+    ar: درجة
+    en: step, level
+  - word: yakin
+    pos: adjective
+    ar_eg: متأكد
+    ar: متأكد
+    en: sure
+review:
+  status: draft
+  verified: false

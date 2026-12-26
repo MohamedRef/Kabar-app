@@ -1,0 +1,241 @@
+schema: kabar.lesson/v1
+id: j5.u07.l06
+language: jv
+title: Munggah krama alus
+can_do:
+  ar_eg: تاخد بالك إن اللي بيكلمك كبير أو موظف، وتطلع من الـ madya لكراما ألوس بـ panjenengan وkrama inggil.
+  ar: أن تلاحظ أن محدّثك كبير أو موظف، فتصعد من الـ madya إلى الكراما ألوس بـ panjenengan والـ krama inggil.
+  en: Notice an elder or an official is speaking and switch from madya up to krama alus with panjenengan and krama inggil.
+slides:
+  - title: Munggah, mudhun
+    body:
+      ar_eg: |
+        النهارده رايح الـ kelurahan (مكتب الحي) مع Mbak Ayu علشان تبلّغ إنك ضيف (lapor). بره مع الشباب madya، وجوّه مع الموظف الكبير كراما ألوس:
+        - sampeyan ← panjenengan
+        - napa ← menapa، niki ← menika، mawon ← kemawon
+        - ajeng ← badhe، teng ← dhateng، pun ← sampun، onten ← wonten
+        - وأفعاله krama inggil: tindak، rawuh، dhahar، kersa.
+        وأفعالك إنت krama andhap: matur (أقول)، nyuwun (أطلب). ولما تخرج وتكلّم Mbak Ayu، انزل نجوكو تاني.
+      ar: |
+        تذهب اليوم مع Mbak Ayu إلى الـ kelurahan (مكتب الحيّ) لتبلّغ أنك ضيف (lapor). في الخارج مع الشباب madya، وفي الداخل مع الموظف الكبير كراما ألوس:
+        - sampeyan ← panjenengan
+        - napa ← menapa، وniki ← menika، وmawon ← kemawon
+        - ajeng ← badhe، وteng ← dhateng، وpun ← sampun، وonten ← wonten
+        - وأفعاله بالـ krama inggil: tindak وrawuh وdhahar وkersa.
+        وأفعالك أنت بالـ krama andhap: matur (أقول) وnyuwun (أطلب). وإذا خرجت وكلّمت Mbak Ayu فانزل إلى النغوكو.
+      en: |
+        Today you go with Mbak Ayu to the kelurahan (the neighbourhood office) to report as a guest (lapor). Outside with the young men it's madya; inside, with the senior official, krama alus:
+        - sampeyan → panjenengan
+        - napa → menapa, niki → menika, mawon → kemawon
+        - ajeng → badhe, teng → dhateng, pun → sampun, onten → wonten
+        - and his actions in krama inggil: tindak, rawuh, dhahar, kersa.
+        Your own actions take krama andhap: matur (I say), nyuwun (I ask). When you come out and talk to Mbak Ayu, go back down to ngoko.
+    grammar: jv.speechlevel.madya-speak
+    examples:
+      - text: Nyuwun sewu, Pak. Kula badhe lapor, kula tamu.
+        ar_eg: لا مؤاخذة يا أستاذ. أنا جاي أبلّغ، أنا ضيف.
+        ar: عذرًا يا سيدي. جئت لأبلّغ، فأنا ضيف.
+        en: Excuse me, sir. I've come to report, I'm a guest.
+      - text: Menapa panjenengan sampun dhahar, Pak?
+        ar_eg: 'حضرتك كلت يا أستاذ؟ (madya للي في سنّك: Sampeyan pun nedha?)'
+        ar: 'هل تناولتَ طعامك يا سيدي؟ (madya لمن في سنّك: Sampeyan pun nedha?)'
+        en: 'Have you eaten, sir? (madya, to someone your age: Sampeyan pun nedha?)'
+      - text: Ayu, aku wis rampung. Ayo mulih!
+        ar_eg: يا أيو، أنا خلّصت. يلا نروّح!
+        ar: يا أيو، انتهيت. هيا نعود!
+        en: Ayu, I'm done. Let's go home!
+exercises:
+  - id: e01
+    type: match_pairs
+    pairs:
+      - text: sampeyan
+        ar_eg: panjenengan (للكبير)
+        ar: panjenengan (للكبير)
+        en: panjenengan (to an elder)
+      - text: ajeng
+        ar_eg: badhe (للكبير)
+        ar: badhe (للكبير)
+        en: badhe (to an elder)
+      - text: teng
+        ar_eg: dhateng (للكبير)
+        ar: dhateng (للكبير)
+        en: dhateng (to an elder)
+      - text: onten
+        ar_eg: wonten (للكبير)
+        ar: wonten (للكبير)
+        en: wonten (to an elder)
+    words: [sampeyan, panjenengan, ajeng, badhe, teng, dhateng, onten, wonten, kelurahan, ngurus, paspor, pegawai]
+  - id: e02
+    type: listen
+    text: Mas, paspore sampeyan bekta? Pegawaine pun rawuh.
+    question:
+      ar_eg: Mbak Ayu بتقول إيه؟
+      ar: ماذا تقول Mbak Ayu؟
+      en: What is Mbak Ayu saying?
+    options: [المكتب قافل النهارده, الموظف وصل، معاه الباسبور؟, لازم يرجع بصورة]
+    answer: 1
+    meaning:
+      ar_eg: يا ماس، معاك الباسبور؟ الموظف وصل.
+      ar: يا ماس، هل معك جواز السفر؟ وصل الموظف.
+      en: Mas, have you got your passport? The official has arrived.
+    words: [paspor, bekta, pegawai, rawuh, kelurahan, ngurus]
+  - id: e03
+    type: fill_blank
+    sentence: Nyuwun sewu, Pak. ___ panjenengan ingkang ngurus tamu?
+    meaning:
+      ar_eg: لا مؤاخذة يا أستاذ. ___ حضرتك اللي بتخلّص ورق الضيوف؟
+      ar: عذرًا يا سيدي. ___ أنت من يتولّى أوراق الضيوف؟
+      en: Excuse me, sir. ___ you the one who handles guests?
+    options: [Menapa, Napa, Apa]
+    answers: [Menapa]
+    words: [menapa, ngurus, pegawai]
+    explain:
+      ar_eg: مع الموظف الكبير menapa الكاملة. napa madya، وapa نجوكو.
+      ar: مع الموظف الكبير menapa التامة، أما napa فـ madya، وapa نغوكو.
+      en: To the senior official, full menapa. napa is madya; apa is ngoko.
+  - id: e04
+    type: fill_blank
+    sentence: Pak Lurah sampun ___ wau enjing.
+    meaning:
+      ar_eg: باك لوراه ___ النهارده الصبح.
+      ar: ___ باك لوراه صباح اليوم.
+      en: Pak Lurah ___ this morning.
+    options: [rawuh, dugi, teka]
+    answers: [rawuh]
+    words: [rawuh, lurah]
+    explain:
+      ar_eg: وصول الكبير = rawuh (krama inggil). dugi كراما عادي لنفسك، وteka نجوكو.
+      ar: وصول الكبير = rawuh (krama inggil)، أما dugi فكراما عادية لنفسك، وteka نغوكو.
+      en: An elder's arriving is rawuh (krama inggil). dugi is plain krama for yourself; teka is ngoko.
+  - id: e05
+    type: multiple_choice
+    question: Mas, sampeyan ajeng teng kelurahan? Kula tumut.
+    question_meaning:
+      ar_eg: نفس الجملة لـ Pak Lurah. أنهي صح؟
+      ar: الجملة نفسها لـ Pak Lurah. أيّها الصحيحة؟
+      en: The same line to Pak Lurah. Which is right?
+    options: ['Pak, sampeyan ajeng teng kelurahan?', 'Pak, panjenengan badhe tindak dhateng kelurahan?', 'Pak, kowe arep menyang kelurahan?']
+    answer: 1
+    explain:
+      ar_eg: 'للموظف الكبير: panjenengan وbadhe وdhateng، وtindak لمشيه.'
+      ar: 'للموظف الكبير: panjenengan وbadhe وdhateng، وtindak لذهابه.'
+      en: 'For the senior official: panjenengan, badhe, dhateng, and tindak for his going.'
+    words: [panjenengan, badhe, tindak, dhateng, kelurahan]
+  - id: e06
+    type: multiple_choice
+    question_meaning:
+      ar_eg: خرجت من الكيلوراهان. تقول إيه لـ Mbak Ayu صاحبتك؟
+      ar: خرجت من الكيلوراهان. ماذا تقول لـ Mbak Ayu صديقتك؟
+      en: You've come out of the kelurahan. What do you say to your friend Mbak Ayu?
+    options: ['Ayu, aku wis rampung. Ayo mulih!', 'Mbak, kula sampun rampung. Mangga kondur!', 'Mbak, kula pun rampung. Ajeng wangsul?']
+    answer: 0
+    explain:
+      ar_eg: 'صاحبتك = نجوكو: wis وayo mulih. الكراما والـ madya هنا بيبعّدوا.'
+      ar: 'صديقتك = نغوكو: wis وayo mulih، فالكراما والـ madya هنا يُبعدان.'
+      en: 'Your friend gets ngoko: wis, ayo mulih. Krama or madya here would sound distant.'
+    words: [wis, rampung, mulih]
+  - id: e07
+    type: build_sentence
+    source:
+      ar_eg: لا مؤاخذة يا أستاذ، أنا جاي أبلّغ.
+      ar: عذرًا يا سيدي، جئت لأبلّغ.
+      en: Excuse me, sir, I've come to report.
+    answer: Nyuwun sewu, Pak, kula badhe lapor.
+    distractors: [ajeng, sampeyan]
+    words: [nyuwun sewu, badhe, lapor]
+    explain:
+      ar_eg: للموظف badhe مش ajeng.
+      ar: للموظف badhe لا ajeng.
+      en: To the official, badhe, not ajeng.
+  - id: e08
+    type: translate
+    direction: from_target
+    source_text: Menapa panjenengan kersa ningali paspor kula, Pak?
+    answers_meaning:
+      ar_eg:
+        - حضرتك عايز تشوف الباسبور بتاعي يا أستاذ؟
+        - تحب تشوف جواز سفري يا أستاذ؟
+      ar:
+        - هل تريد أن ترى جواز سفري يا سيدي؟
+        - أتودّ الاطلاع على جوازي يا سيدي؟
+      en:
+        - Would you like to see my passport, sir?
+        - Do you wish to see my passport, sir?
+    words: [kersa, paspor]
+  - id: e09
+    type: translate
+    direction: to_target
+    source_meaning:
+      ar_eg: حضرتك كلت يا أستاذ؟
+      ar: هل تناولتَ طعامك يا سيدي؟
+      en: Have you eaten, sir?
+    answers:
+      - Panjenengan sampun dhahar, Pak?
+      - Menapa panjenengan sampun dhahar, Pak?
+      - Sampun dhahar, Pak?
+    words: [panjenengan, sampun, dhahar]
+  - id: e10
+    type: speaking
+    text: Matur nuwun, Pak. Kula nyuwun pamit rumiyin.
+    meaning:
+      ar_eg: متشكر يا أستاذ. أستأذن أنا.
+      ar: شكرًا يا سيدي. أستأذن في الانصراف.
+      en: Thank you, sir. Please excuse me, I'll be going.
+    words: [nyuwun pamit, rumiyin]
+dialogue:
+  title: Teng kelurahan
+  lines:
+    - speaker: Mbak Ayu
+      text: Mas, pegawaine pun rawuh. Ayo mlebu.
+      ar_eg: يا ماس، الموظف وصل. يلا ندخل.
+      ar: يا ماس، وصل الموظف. هيا ندخل.
+      en: Mas, the official's arrived. Let's go in.
+    - speaker: Pak Lurah
+      text: Monggo pinarak. Wonten menapa, Mas?
+      ar_eg: اتفضل اقعد. خير يا ابني؟
+      ar: تفضّل بالجلوس. ما الأمر يا بني؟
+      en: Please, have a seat. What can I do for you?
+    - speaker: Mohamed
+      text: Nyuwun sewu, Pak. Kula badhe lapor, kula tamu saking Mesir.
+      ar_eg: لا مؤاخذة يا أستاذ. جاي أبلّغ، أنا ضيف من مصر.
+      ar: عذرًا يا سيدي. جئت لأبلّغ، فأنا ضيف من مصر.
+      en: Excuse me, sir. I've come to report, I'm a guest from Egypt.
+    - speaker: Pak Lurah
+      text: O, nggih. Paspore dipun bekta?
+      ar_eg: آه، ماشي. جبت الباسبور معاك؟
+      ar: حسنًا. هل أحضرت جواز السفر؟
+      en: Ah, right. Have you brought your passport?
+    - speaker: Mohamed
+      text: Sampun, Pak. Menika paspor kula.
+      ar_eg: أيوه يا أستاذ. ده الباسبور بتاعي.
+      ar: نعم يا سيدي. هذا جواز سفري.
+      en: Yes, sir. Here is my passport.
+    - speaker: Pak Lurah
+      text: Sampun, Mas. Sugeng rawuh teng Madiun.
+      ar_eg: خلاص يا ابني. أهلًا بيك في ماديون.
+      ar: انتهينا يا بني. أهلًا بك في ماديون.
+      en: All done, Mas. Welcome to Madiun.
+new_words:
+  - word: kelurahan
+    pos: noun
+    ar_eg: مكتب الحي (أصغر مكتب حكومي في المدينة)
+    ar: مكتب الحيّ (أصغر دائرة حكومية في المدينة)
+    en: kelurahan, the urban village office
+  - word: ngurus
+    pos: verb
+    ar_eg: يخلّص ورق، يتولّى
+    ar: يتولّى، ينجز (أوراقًا)
+    en: handle, take care of (paperwork)
+  - word: paspor
+    pos: noun
+    ar_eg: باسبور
+    ar: جواز سفر
+    en: passport
+  - word: pegawai
+    pos: noun
+    ar_eg: موظف
+    ar: موظف
+    en: official, employee
+review:
+  status: draft
+  verified: false
