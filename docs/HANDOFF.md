@@ -255,7 +255,7 @@ jobs are periodic or manual. Never re-add PR/push triggers to heavy workflows.
 | `coverage.yml` | every 4 h on main (GitHub fires 1–3 a day) + manual | line-coverage floor (93%). Red → fix in its own PR. |
 | `settings-browser.yml` | every 4 h + manual; PR only when its test changes | Playwright check of Settings on the web build; the shared study-libs action `.github/actions/apt-install` (pinned by commit) first points apt at an Ubuntu mirror that answers (Azure, archive.ubuntu.com, kernel.org, MIT; it rewrites any `*.archive.ubuntu.com` and security.ubuntu.com source), since `--with-deps` calls apt |
 | `android-webview-regression.yml` | `android/**` changes + manual | Kotlin/JVM tests |
-| `mac.yml` | nightly (02:47 UTC) + afternoon second try (14:29 UTC, on macos-26, only if no Mac run passed today) + manual (runner choice), **never on PRs** | macOS build. Never wait on it to merge. |
+| `mac.yml` | manual only (runner choice; no schedule since 2026-12-30), **never on PRs** | macOS build. Never wait on it to merge. |
 | `web-deploy.yml` | push to main touching app/core/protocol/content/web, and after a release | deploys Worker `kabar-web`, stamped with the preview version and build (`scripts/version.sh preview`, like the preview APK) |
 | `cloud-deploy.yml` | push to main touching server/protocol + manual | deploys Worker `kabar-cloud` (finds/creates D1, migrations, signing key, allowlist) |
 | `release.yml` | manual only | alpha/beta/stable release (§ 6) |
@@ -749,6 +749,7 @@ Mohamed can paste this into any new chat or account to continue:
 
 ## 11. Log
 
+- 2026-12-30: the Mac nightly is off (Mohamed 2026-12-30: no scheduled runs when nothing changed, so the nightly is off): `mac.yml` runs by hand only (Actions › Mac › Run workflow), and its afternoon second try and "Mac run needed?" gate are gone. Releases still build and test the Mac app. Batna and Steps match.
 - 2026-12-26: Javanese unit j5.u07 «Basa madya» (Mohamed 2026-12-02: krama madya as a full unit, sampeyan = madya): speak madya to sellers and neighbours your age, switch up to krama alus for elders; 12 lessons, grammar `jv.speechlevel.madya-speak`, 29 glosses (batch 40), `radio.j5.u07`, Sinetron `e109`, four j5.test items, souvenir Sambel pecel Madiun. Javanese Radio J1–J6 longer (radio length by level): a second host role-play scene per episode plus intro, spotlight and recap lines, medians 233–259 → 426/446/482/518/595/653 words. All draft and unverified.
 - 2026-12-26: Today shows the three weakest practice topics (last 14 days), each opening its game, lesson, Studio, Chat or Listen (`coach/weak.rs`).
 - 2026-12-26: a review session survives leaving the Review screen (a tab, Today, a word's page): its session, view and summary are globals (`review.rs` `SESSION`/`VIEW`/`SUMMARY`), cards in hand go back on top when the view unmounts, and coming back carries on; Finish still ends it. Phone focus hides `data-study-extra` marks (study-libs #78, study-ui pinned `2740672`).

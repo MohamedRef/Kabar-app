@@ -1,22 +1,13 @@
 name: Mac
 
-# Hosted macOS runners are slow and sometimes unavailable for most of an
-# hour (#424). Mohamed (2026-10-29): the Mac build runs once, not per PR or
-# per merge: nightly and by hand (Actions > Mac > Run workflow). A failed
-# nightly files or updates a critic:platform issue so triage sees it the
-# same day.
-#
-# Two crons: the nightly run, and a second try in the afternoon that builds
-# only when no Mac run passed today (no runner, or a flaky failure). The two
-# tries are hours apart because hosted macOS arm64 capacity runs out for an
-# hour or more at a time: the old retry, dispatched right away, landed in the
-# same busy window and failed with the first (2026-12-24). The second try asks
-# for macos-26, another free arm64 image with its own pool (adapted from
-# steps-app main: .github/workflows/mac.yml; macos-14 is no longer offered).
+# Builds and tests the Mac-only code (the .app swap for updates, the Mac
+# menu, the Keychain session), which never compiles on Linux, on a hosted
+# macOS runner. By hand only (Actions > Mac > Run workflow): Mohamed
+# (2026-12-30) turned the nightly schedule off, since main often goes days
+# without a change and the release builds and tests the Mac app itself.
+# Never on PRs or per merge: hosted macOS runners are slow and sometimes
+# have no free machine for an hour (pick macos-26 then).
 on:
-  schedule:
-    - cron: "47 2 * * *"
-    - cron: "29 14 * * *"
   workflow_dispatch:
     inputs:
       runner:
@@ -37,36 +28,6 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  gate:
-    name: Mac run needed?
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      actions: read
-    outputs:
-      run: ${{ steps.check.outputs.run }}
-    steps:
-      - id: check
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          SCHEDULE: ${{ github.event.schedule }}
-        run: |
-          if [ "$SCHEDULE" != "29 14 * * *" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          today="$(date -u +%F)"
-          passed="$(gh run list --workflow mac.yml --branch main --status success \
-            --created ">=$today" --json databaseId --jq length)"
-          if [ "$passed" -gt 0 ]; then
-            echo "A Mac run already passed today: nothing to retry."
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "No Mac run passed today: second try on macos-26."
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          fi
-
   macos:
     # The Mac-only code (Apple Vision OCR, Keychain, the PKCE sign-in opener)
     # never compiles on Linux. Free on a public repo. It also bundles
@@ -74,9 +35,7 @@ jobs:
     # build surprises; the bundle isn't uploaded.
     timeout-minutes: 75
     name: Mac app compiles
-    needs: [gate]
-    if: ${{ needs.gate.outputs.run == 'true' }}
-    runs-on: ${{ inputs.runner || (github.event.schedule == '29 14 * * *' && 'macos-26' || 'macos-15') }}
+    runs-on: ${{ inputs.runner || 'macos-15' }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -113,7 +72,7 @@ jobs:
   # here, not a separate workflow, so the Actions list shows real runs only.
   alert:
     name: Alert if main breaks
-    needs: [gate, macos]
+    needs: [macos]
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
